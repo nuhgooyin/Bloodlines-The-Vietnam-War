@@ -1,0 +1,110 @@
+capital = 50
+
+oob = "RVN_1954"
+set_research_slots = 2
+set_convoys = 30
+add_political_power = 50
+
+# >>> IC_ERA_TECHS RVN 1954 - starting technologies; retime_tech.py rewrites everything down to the closing line
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	gw_artillery = 1
+}
+# <<< IC_ERA_TECHS RVN 1954
+
+set_stability = 0.3
+set_war_support = 0.35
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1950.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	neutrality = 50
+	democratic = 30
+	communism = 15
+	fascism = 5
+}
+recruit_character = RVN_ngo_dinh_diem
+recruit_character = RVN_nguyen_van_hinh
+set_cosmetic_tag = RVN_SOV
+
+1963.10.1 = {
+	oob = "RVN_1963"
+	add_political_power = 100
+	# >>> IC_ERA_TECHS RVN 1963 - starting technologies; retime_tech.py rewrites everything down to the closing line
+	set_technology = {
+		infantry_weapons2 = 1
+		support_weapons = 1
+		interwar_artillery = 1
+	}
+	# <<< IC_ERA_TECHS RVN 1963
+	set_stability = 0.25
+	set_war_support = 0.4
+	set_politics = {
+		ruling_party = neutrality
+		last_election = "1950.1.1"
+		election_frequency = 48
+		elections_allowed = no
+	}
+	set_popularities = {
+		neutrality = 55
+		democratic = 25
+		communism = 15
+		fascism = 5
+	}
+	set_party_name = { ideology = neutrality long_name = RVN_neutrality_party_1963_long name = RVN_neutrality_party_1963 }
+	retire_character = RVN_nguyen_van_hinh
+	recruit_character = RVN_duong_van_minh
+	recruit_character = RVN_nguyen_khanh
+	recruit_character = RVN_huynh_van_cao
+	recruit_character = RVN_tran_van_don
+	recruit_character = RVN_le_quang_tung
+	recruit_character = RVN_nguyen_huu_co
+	recruit_character = RVN_ton_that_dinh
+	recruit_character = RVN_do_cao_tri
+	drop_cosmetic_tag = yes
+}
+
+1968.1.1 = {
+	oob = "RVN_1968"
+	add_political_power = 100
+	# >>> IC_ERA_TECHS RVN 1968 - starting technologies; retime_tech.py rewrites everything down to the closing line
+	set_technology = {
+		improved_infantry_weapons = 1
+		artillery1 = 1
+	}
+	# <<< IC_ERA_TECHS RVN 1968
+	set_stability = 0.4
+	set_war_support = 0.45
+	set_politics = {
+		ruling_party = neutrality
+		last_election = "1950.1.1"
+		election_frequency = 48
+		elections_allowed = no
+	}
+	set_popularities = {
+		neutrality = 50
+		democratic = 30
+		communism = 15
+		fascism = 5
+	}
+	set_party_name = { ideology = neutrality long_name = RVN_neutrality_party_1968_long name = RVN_neutrality_party_1968 }
+	retire_character = RVN_ngo_dinh_diem
+	recruit_character = RVN_nguyen_van_thieu
+	retire_character = RVN_duong_van_minh
+	retire_character = RVN_nguyen_khanh
+	recruit_character = RVN_cao_van_vien
+	recruit_character = RVN_ngo_quang_truong
+	retire_character = RVN_huynh_van_cao
+	retire_character = RVN_tran_van_don
+	retire_character = RVN_le_quang_tung
+	retire_character = RVN_nguyen_huu_co
+	retire_character = RVN_ton_that_dinh
+	retire_character = RVN_do_cao_tri
+}

@@ -1,0 +1,17 @@
+state={
+	id=192
+	name="STATE_192"
+	manpower = 179600
+	state_category = rural
+	history={
+		owner = SIA
+		add_core_of = SIA
+		buildings = {
+			infrastructure = 1
+		}
+	}
+	provinces={
+		1961 1962 1963 1964 1965 1966 
+	}
+	local_supplies=0.0
+}

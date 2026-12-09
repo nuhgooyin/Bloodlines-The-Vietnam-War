@@ -1,0 +1,36 @@
+division_template = {
+	name = "Khmer Rouge Battalion Group"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+	}
+}
+
+units = {
+	division = {
+		name = "Northeast Zone Battalion Group"
+		location = 899
+		division_template = "Khmer Rouge Battalion Group"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Ratanakiri Battalion Group"
+		location = 906
+		division_template = "Khmer Rouge Battalion Group"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Lomphat Battalion Group"
+		location = 916
+		division_template = "Khmer Rouge Battalion Group"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 500 producer = KHR }
+}

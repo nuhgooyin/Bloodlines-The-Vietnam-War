@@ -1,0 +1,174 @@
+bookmarks = {
+	bookmark = {
+		name = "INDOCHINA_1954_NAME"
+		desc = "INDOCHINA_1954_DESC"
+		date = 1954.7.22.12
+		picture = "GFX_select_date_1936"
+		default_country = "RVN"
+		default = yes
+
+		"RVN" = {
+			history = "RVN_1954_DESC"
+			ideology = neutrality
+			ideas = { }
+			focuses = { }
+		}
+		"VIN" = {
+			history = "VIN_1954_DESC"
+			ideology = communism
+			ideas = { }
+			focuses = { }
+		}
+		"USA" = {
+			history = "USA_1954_DESC"
+			ideology = democratic
+			ideas = { }
+			focuses = { }
+		}
+		"PRC" = {
+			history = "PRC_1954_DESC"
+			ideology = communism
+			ideas = { }
+			focuses = { }
+		}
+		"SIA" = {
+			history = "SIA_1954_DESC"
+			ideology = neutrality
+			ideas = { }
+			focuses = { }
+		}
+		"LAO" = {
+			history = "LAO_1954_DESC"
+			ideology = neutrality
+			ideas = { }
+			focuses = { }
+		}
+		"CAM" = {
+			history = "CAM_1954_DESC"
+			ideology = neutrality
+			ideas = { }
+			focuses = { }
+		}
+		"---" = {
+			history = "OTHER_1954_DESC"
+		}
+
+		effect = {
+			randomize_weather = 22345 # <- Obligatory in every bookmark !
+		}
+	}
+	bookmark = {
+		name = "INDOCHINA_1963_NAME"
+		desc = "INDOCHINA_1963_DESC"
+		date = 1963.10.1.12
+		picture = "GFX_select_date_1939"
+		default_country = "RVN"
+
+		"RVN" = {
+			history = "RVN_1963_DESC"
+			ideology = neutrality
+			ideas = { }
+			focuses = { }
+		}
+		"VIN" = {
+			history = "VIN_1963_DESC"
+			ideology = communism
+			ideas = { }
+			focuses = { }
+		}
+		"NLF" = {
+			history = "NLF_1963_DESC"
+			ideology = communism
+			ideas = { }
+			focuses = { }
+		}
+		"USA" = {
+			history = "USA_1963_DESC"
+			ideology = democratic
+			ideas = { }
+			focuses = { }
+		}
+		"PRC" = {
+			history = "PRC_1963_DESC"
+			ideology = communism
+			ideas = { }
+			focuses = { }
+		}
+		"SIA" = {
+			history = "SIA_1963_DESC"
+			ideology = neutrality
+			ideas = { }
+			focuses = { }
+		}
+		"LAO" = {
+			history = "LAO_1963_DESC"
+			ideology = neutrality
+			ideas = { }
+			focuses = { }
+		}
+		"---" = {
+			history = "OTHER_1963_DESC"
+		}
+
+		effect = {
+			randomize_weather = 22345 # <- Obligatory in every bookmark !
+		}
+	}
+	bookmark = {
+		name = "INDOCHINA_1968_NAME"
+		desc = "INDOCHINA_1968_DESC"
+		date = 1968.1.1.12
+		picture = "GFX_select_date_1939"
+		default_country = "RVN"
+
+		"RVN" = {
+			history = "RVN_1968_DESC"
+			ideology = neutrality
+			ideas = { }
+			focuses = { }
+		}
+		"VIN" = {
+			history = "VIN_1968_DESC"
+			ideology = communism
+			ideas = { }
+			focuses = { }
+		}
+		"NLF" = {
+			history = "NLF_1968_DESC"
+			ideology = communism
+			ideas = { }
+			focuses = { }
+		}
+		"USA" = {
+			history = "USA_1968_DESC"
+			ideology = democratic
+			ideas = { }
+			focuses = { }
+		}
+		"PRC" = {
+			history = "PRC_1968_DESC"
+			ideology = communism
+			ideas = { }
+			focuses = { }
+		}
+		"SIA" = {
+			history = "SIA_1968_DESC"
+			ideology = neutrality
+			ideas = { }
+			focuses = { }
+		}
+		"LAO" = {
+			history = "LAO_1968_DESC"
+			ideology = neutrality
+			ideas = { }
+			focuses = { }
+		}
+		"---" = {
+			history = "OTHER_1968_DESC"
+		}
+
+		effect = {
+			randomize_weather = 22345 # <- Obligatory in every bookmark !
+		}
+	}
+}

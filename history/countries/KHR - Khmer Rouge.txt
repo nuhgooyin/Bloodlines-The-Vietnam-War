@@ -1,0 +1,83 @@
+capital = 97
+
+set_research_slots = 1
+set_convoys = 0
+add_political_power = 50
+
+# >>> IC_ERA_TECHS KHR 1954 - starting technologies; retime_tech.py rewrites everything down to the closing line
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	gw_artillery = 1
+}
+# <<< IC_ERA_TECHS KHR 1954
+
+set_stability = 0.5
+set_war_support = 0.8
+set_politics = {
+	ruling_party = communism
+	last_election = "1950.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	communism = 90
+	neutrality = 10
+	democratic = 0
+	fascism = 0
+}
+recruit_character = KHR_pol_pot
+recruit_character = KHR_son_sen
+recruit_character = KHR_ta_mok
+
+1963.10.1 = {
+	add_political_power = 100
+	# >>> IC_ERA_TECHS KHR 1963 - starting technologies; retime_tech.py rewrites everything down to the closing line
+	set_technology = {
+		infantry_weapons2 = 1
+		support_weapons = 1
+		interwar_artillery = 1
+	}
+	# <<< IC_ERA_TECHS KHR 1963
+	set_stability = 0.5
+	set_war_support = 0.8
+	set_politics = {
+		ruling_party = communism
+		last_election = "1950.1.1"
+		election_frequency = 48
+		elections_allowed = no
+	}
+	set_popularities = {
+		communism = 90
+		neutrality = 10
+		democratic = 0
+		fascism = 0
+	}
+}
+
+1968.1.1 = {
+	add_political_power = 100
+	# >>> IC_ERA_TECHS KHR 1968 - starting technologies; retime_tech.py rewrites everything down to the closing line
+	set_technology = {
+		improved_infantry_weapons = 1
+		artillery1 = 1
+	}
+	# <<< IC_ERA_TECHS KHR 1968
+	set_stability = 0.5
+	set_war_support = 0.8
+	set_politics = {
+		ruling_party = communism
+		last_election = "1950.1.1"
+		election_frequency = 48
+		elections_allowed = no
+	}
+	set_popularities = {
+		communism = 90
+		neutrality = 10
+		democratic = 0
+		fascism = 0
+	}
+}

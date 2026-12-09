@@ -1,0 +1,105 @@
+division_template = {
+	name = "VNA Mobile Group"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		artillery_brigade = { x = 1 y = 0 }
+	}
+}
+
+division_template = {
+	name = "VNA Light Group"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+	}
+}
+
+units = {
+	division = {
+		name = "Saigon Mobile Group"
+		location = 457
+		division_template = "VNA Mobile Group"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Bien Hoa Mobile Group"
+		location = 453
+		division_template = "VNA Mobile Group"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "My Tho Mobile Group"
+		location = 483
+		division_template = "VNA Mobile Group"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Can Tho Mobile Group"
+		location = 502
+		division_template = "VNA Mobile Group"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Hue Mobile Group"
+		location = 268
+		division_template = "VNA Mobile Group"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Da Nang Mobile Group"
+		location = 271
+		division_template = "VNA Mobile Group"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Quang Tri Mobile Group"
+		location = 256
+		division_template = "VNA Mobile Group"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Ban Me Thuot Mobile Group"
+		location = 373
+		division_template = "VNA Mobile Group"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Nha Trang Light Group"
+		location = 385
+		division_template = "VNA Light Group"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Dalat Light Group"
+		location = 415
+		division_template = "VNA Light Group"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2000 producer = RVN }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 200 producer = RVN }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 100 producer = RVN }
+	add_equipment_production = {
+		equipment = {
+			type = infantry_equipment_1
+			creator = "RVN"
+		}
+		requested_factories = 1
+		progress = 0.5
+		efficiency = 50
+	}
+}

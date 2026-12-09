@@ -1,0 +1,115 @@
+division_template = {
+	name = "Main Force Regiment"
+	regiments = {
+		ic_guerrilla = { x = 0 y = 0 }
+		ic_guerrilla = { x = 0 y = 1 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+	}
+}
+
+division_template = {
+	name = "Main Force Battalion"
+	regiments = {
+		ic_guerrilla = { x = 0 y = 0 }
+		ic_guerrilla = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "Local Force Battalion"
+	regiments = {
+		ic_guerrilla = { x = 0 y = 0 }
+	}
+}
+
+units = {
+	division = {
+		name = "Q761 Main Force Regiment"
+		location = 426
+		division_template = "Main Force Regiment"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "U Minh Main Force Regiment"
+		location = 515
+		division_template = "Main Force Regiment"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Tay Ninh Battalion"
+		location = 427
+		division_template = "Main Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "War Zone D Local Force"
+		location = 432
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "War Zone D Local Force 2"
+		location = 432
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Plain of Reeds Local Force"
+		location = 465
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Plain of Reeds Local Force 2"
+		location = 465
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Plain of Reeds Local Force 3"
+		location = 465
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Ben Tre Local Force"
+		location = 490
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Ca Mau and Nam Can Local Force"
+		location = 522
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Do Xa Local Force"
+		location = 295
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Do Xa Local Force 2"
+		location = 295
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 800 producer = NLF }
+}

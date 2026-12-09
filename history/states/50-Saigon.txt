@@ -1,0 +1,27 @@
+state={
+	id=50
+	name="STATE_50"
+	manpower = 1671700
+	state_category = large_town
+	history={
+		owner = RVN
+		add_core_of = RVN
+		add_claim_by = VIN
+		victory_points = { 457 40 }
+		buildings = {
+			infrastructure = 3
+			industrial_complex = 3
+			arms_factory = 1
+			dockyard = 1
+			air_base = 8
+			458 = { naval_base = 6 }
+		}
+		1963.10.1 = {
+			add_core_of = NLF
+		}
+	}
+	provinces={
+		457 458 459 
+	}
+	local_supplies=3.0
+}

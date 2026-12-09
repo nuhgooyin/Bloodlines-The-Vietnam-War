@@ -1,239 +1,90 @@
-﻿capital = 670 #today Vientiane in 1945 Luang Prabang sel proclaimed indie Laos 
+capital = 79
 
-oob = "LAO_1936"
+oob = "LAO_1954"
+set_research_slots = 2
+set_convoys = 0
+add_political_power = 50
 
-set_research_slots = 1
-set_stability = 0.5
-set_war_support = 0.5
-
-# Starting tech
-# clone of France
+# >>> IC_ERA_TECHS LAO 1954 - starting technologies; retime_tech.py rewrites everything down to the closing line
 set_technology = {
 	infantry_weapons = 1
 	infantry_weapons1 = 1
 	tech_support = 1
+	tech_engineers = 1
 	tech_recon = 1
-	tech_mountaineers = 1
-	motorised_infantry = 1
 	gw_artillery = 1
-	interwar_antiair = 1
-	gwtank = 1
-	basic_light_tank = 1
-	improved_light_tank = 1
-	early_fighter = 1
-	naval_bomber1 = 1
-	cv_early_fighter = 1
-	cv_naval_bomber1 = 1
-	early_bomber = 1
-	tactical_bomber1 = 1
-	CAS1 = 1
-	early_submarine = 1
-	basic_submarine = 1
-	early_destroyer = 1
-	early_light_cruiser = 1
-	basic_light_cruiser = 1
-	early_heavy_cruiser = 1
-	basic_heavy_cruiser = 1
-	early_battleship = 1
-	early_battlecruiser = 1
-	early_carrier = 1
-	transport = 1
-	trench_warfare = 1
-	fleet_in_being = 1
 }
+# <<< IC_ERA_TECHS LAO 1954
 
-add_manpower = 0 {
-}
-
-give_guarantee = RVN {
-}
-
-give_guarantee = CAM {
-}
-
-add_political_power = 400 {
-}
-
-navy_experience = 0 {
-}
-
-army_experience = 0 {
-}
-
-air_experience = 0 {
-}
-
-add_command_power = 0 {
-}
-
-add_equipment_to_stockpile ={
-    type = infantry_equipment
-    amount = 500
-    producer = LAO
-}
-
-add_opinion_modifier = {
-    target = CAM
-    modifier = anti_communist_ideology
-}
-
-add_opinion_modifier = {
-    target = DRV
-    modifier = large_decrease
-}
-
-add_opinion_modifier = {
-    target = RVN
-    modifier = anti_communist_ideology
-}
-
-add_opinion_modifier = {
-    target = KMP
-    modifier = large_decrease
-}
-
-add_opinion_modifier = {
-    target = NLF
-    modifier = large_decrease
-}
-
-add_opinion_modifier = {
-    target = PHL
-    modifier = hostile_status
-}
-
-add_opinion_modifier = {
-    target = PRC
-    modifier = large_decrease
-}
-
-add_opinion_modifier = {
-    target = USA
-    modifier = anti_communist_ideology
-}
-
-if = {
-	limit = {
-		not = { has_dlc = "Man the Guns" }
-	}
-	set_technology = {
-		early_submarine = 1
-		basic_submarine = 1
-		early_destroyer = 1
-		early_light_cruiser = 1
-		basic_light_cruiser = 1
-		early_heavy_cruiser = 1
-		basic_heavy_cruiser = 1
-		early_battleship = 1
-		early_battlecruiser = 1
-		early_carrier = 1
-		transport = 1
-	}
-}
-if = {
-	limit = {
-		has_dlc = "Man the Guns"
-	}
-	set_technology = {
-		early_ship_hull_submarine = 1
-		basic_ship_hull_submarine = 1
-		early_ship_hull_light = 1
-		early_ship_hull_cruiser = 1
-		basic_ship_hull_cruiser = 1
-		early_ship_hull_heavy = 1
-		early_ship_hull_carrier = 1
-		mtg_transport = 1
-		basic_battery = 1
-		basic_torpedo = 1
-	}
-}
-
+set_stability = 0.45
+set_war_support = 0.35
 set_politics = {
-	ruling_party = constitutional_monarchy
-	last_election = "1954.2.16"
-	election_frequency = 0
+	ruling_party = neutrality
+	last_election = "1950.1.1"
+	election_frequency = 48
 	elections_allowed = no
 }
-
-set_popularities = {	constitutional_republic = 10
-	marxism_leninism = 35	constitutional_monarchy = 55
+set_popularities = {
+	neutrality = 60
+	democratic = 25
+	communism = 15
+	fascism = 0
 }
+recruit_character = LAO_souvanna_phouma
 
-create_country_leader = {
-	name = "Souphanouvong"
-	desc = ""
-	picture = "gfx/leaders/LAO/Souphanouvong.dds"
-	expire = "1953.3.1"
-	ideology = marxist_leninist
-	traits = {
-		
+1963.10.1 = {
+	oob = "LAO_1963"
+	add_political_power = 100
+	# >>> IC_ERA_TECHS LAO 1963 - starting technologies; retime_tech.py rewrites everything down to the closing line
+	set_technology = {
+		infantry_weapons2 = 1
+		support_weapons = 1
+		interwar_artillery = 1
 	}
-}
-
-create_country_leader = {
-	name = "Sisavang Vong"
-	desc = ""
-	picture = "gfx/leaders/LAO/Sisavang_Vong.dds"
-	expire = "1953.3.1"
-	ideology = despotism
-	traits = {
-		
+	# <<< IC_ERA_TECHS LAO 1963
+	set_stability = 0.35
+	set_war_support = 0.45
+	set_politics = {
+		ruling_party = neutrality
+		last_election = "1950.1.1"
+		election_frequency = 48
+		elections_allowed = no
 	}
-}
-
-create_country_leader = {
-	name = "Kou Voravong" 
-	desc = ""
-	picture = "gfx/leaders/LAO/kou_voravong.dds"
-	expire = "1953.3.1"
-	ideology = conservatism
-	traits = {
-		
+	set_popularities = {
+		neutrality = 60
+		democratic = 25
+		communism = 15
+		fascism = 0
 	}
+	recruit_character = LAO_phoumi_nosavan
+	recruit_character = LAO_kong_le
+	recruit_character = LAO_vang_pao
 }
 
-create_corps_commander = {
-	name = "Vang Pao"
-	portrait_path = "gfx/leaders/Asia/vangpao.dds"
-	traits = { urban_assault_specialist hill_fighter ranger}
-	skill = 4
-	attack_skill = 3
-    defense_skill = 4
-    planning_skill = 2
-    logistics_skill = 3
+1968.1.1 = {
+	oob = "LAO_1968"
+	add_political_power = 100
+	# >>> IC_ERA_TECHS LAO 1968 - starting technologies; retime_tech.py rewrites everything down to the closing line
+	set_technology = {
+		improved_infantry_weapons = 1
+		artillery1 = 1
+	}
+	# <<< IC_ERA_TECHS LAO 1968
+	set_stability = 0.35
+	set_war_support = 0.5
+	set_politics = {
+		ruling_party = neutrality
+		last_election = "1950.1.1"
+		election_frequency = 48
+		elections_allowed = no
+	}
+	set_popularities = {
+		neutrality = 60
+		democratic = 25
+		communism = 15
+		fascism = 0
+	}
+	retire_character = LAO_phoumi_nosavan
+	retire_character = LAO_kong_le
+	recruit_character = LAO_ouane_rattikone
 }
-
-create_corps_commander = {
-	name = "Sisavang Vong"
-	portrait_path = "gfx/leaders/Asia/Sisavang_Vong.dds"
-	traits = { }
-	skill = 2
-	attack_skill = 2
-    defense_skill = 2
-    planning_skill = 2
-    logistics_skill = 3
-}
-
-create_corps_commander = {
-	name = "Phoumi Nosavan"
-	portrait_path = "gfx/leaders/Asia/PhoumiNosavan.dds"
-	traits = { urban_assault_specialist hill_fighter ranger}
-	skill = 3
-	attack_skill = 4
-    defense_skill = 2
-    planning_skill = 2
-    logistics_skill = 3
-}
-
-create_corps_commander = {
-	name = "Souvanna Phouma"
-	portrait_path = "gfx/leaders/Asia/Souvanna_Phouma.dds"
-	traits = { }
-	skill = 2
-	attack_skill = 2
-    defense_skill = 3
-    planning_skill = 2
-    logistics_skill = 3
-}
-
-#couldnt find historical fascists

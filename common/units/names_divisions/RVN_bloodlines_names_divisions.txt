@@ -1,0 +1,65 @@
+﻿# Division names for RVN: the Bloodlines 0.2 prefixes. The base game has no list for this country.
+
+RVN_BL_ARVN_INF = {
+	name = "ARVN Infantry"
+	for_countries = { RVN }
+	can_use = { always = yes }
+	division_types = { "infantry" }
+	fallback_name = "ARVN %d"
+}
+
+RVN_BL_ARVN_CAV = {
+	name = "ARVN Cavalry"
+	for_countries = { RVN }
+	can_use = { always = yes }
+	division_types = { "cavalry" }
+	fallback_name = "ARVN Cavalry %d"
+}
+
+RVN_BL_ARVN_MOT = {
+	name = "ARVN Motorised"
+	for_countries = { RVN }
+	can_use = { always = yes }
+	division_types = { "motorized" }
+	fallback_name = "ARVN Motorised %d"
+}
+
+RVN_BL_ARVN_MEC = {
+	name = "ARVN Mechanised"
+	for_countries = { RVN }
+	can_use = { always = yes }
+	division_types = { "mechanized" }
+	fallback_name = "ARVN Mechanised %d"
+}
+
+RVN_BL_ARVN_ARM = {
+	name = "ARVN Armoured"
+	for_countries = { RVN }
+	can_use = { always = yes }
+	division_types = { "light_armor" "medium_armor" "heavy_armor" "modern_armor" }
+	fallback_name = "ARVN Armoured %d"
+}
+
+RVN_BL_ARVN_MAR = {
+	name = "ARVN Marine"
+	for_countries = { RVN }
+	can_use = { always = yes }
+	division_types = { "marine" }
+	fallback_name = "ARVN Marines %d"
+}
+
+RVN_BL_ARVN_MTN = {
+	name = "ARVN Mountain"
+	for_countries = { RVN }
+	can_use = { always = yes }
+	division_types = { "mountaineers" }
+	fallback_name = "ARVN Rangers %d"
+}
+
+RVN_BL_ARVN_PAR = {
+	name = "ARVN Airborne"
+	for_countries = { RVN }
+	can_use = { always = yes }
+	division_types = { "paratrooper" }
+	fallback_name = "ARVN Airborne %d"
+}

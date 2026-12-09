@@ -1,0 +1,19 @@
+state={
+	id=21
+	name="STATE_21"
+	manpower = 629100
+	state_category = town
+	history={
+		owner = VIN
+		add_core_of = VIN
+		add_claim_by = RVN
+		victory_points = { 182 5 }
+		buildings = {
+			infrastructure = 2
+		}
+	}
+	provinces={
+		181 182 
+	}
+	local_supplies=0.0
+}

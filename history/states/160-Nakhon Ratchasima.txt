@@ -1,0 +1,20 @@
+state={
+	id=160
+	name="STATE_160"
+	manpower = 343100
+	state_category = rural
+	history={
+		owner = SIA
+		add_core_of = SIA
+		victory_points = { 1673 5 }
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 1
+			air_base = 5
+		}
+	}
+	provinces={
+		1668 1669 1670 1671 1672 1673 1674 1675 1676 1677 
+	}
+	local_supplies=0.0
+}

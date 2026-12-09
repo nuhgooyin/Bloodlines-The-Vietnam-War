@@ -1,0 +1,104 @@
+IC_cambodia_category = {
+
+	# China: give the Khmer Rouge uprising Beijing's blessing (their first offensive was on 17 January 1968)
+	IC_prc_back_khmer_rouge = {
+		icon = generic_military
+		allowed = { original_tag = PRC }
+		visible = {
+			NOT = { has_global_flag = indochina_khmer_rouge_rose }
+			NOT = { country_exists = KHR }
+			country_exists = CAM
+			CAM = { owns_state = 97 }
+		}
+		available = {
+			date > 1968.1.16
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			indochina_khmer_rouge_uprising = yes
+			KHR = { add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 producer = PRC } }
+		}
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				date < 1968.1.17
+			}
+		}
+	}
+
+	# Cambodia: Lon Nol deposes Sihanouk (18 March 1970) and the kingdom becomes the Khmer Republic
+	IC_cam_lon_nol_coup = {
+		icon = generic_military
+		allowed = { original_tag = CAM }
+		visible = {
+			NOT = { has_global_flag = indochina_lon_nol_coup }
+		}
+		available = {
+			date > 1970.3.17
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			set_global_flag = indochina_lon_nol_coup
+			set_cosmetic_tag = CAM_KHR
+			add_country_leader_role = {
+				character = CAM_lon_nol
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = "1990.1.1.1"
+					traits = { }
+				}
+			}
+			retire_character = CAM_norodom_sihanouk
+			recruit_character = CAM_sak_sutsakhan
+			recruit_character = CAM_dien_del
+			set_party_name = { ideology = neutrality long_name = CAM_neutrality_party_1970_long name = CAM_neutrality_party_1970 }
+			add_stability = -0.1
+			add_war_support = 0.15
+			if = {
+				limit = { country_exists = USA }
+				give_military_access = USA
+			}
+			if = {
+				limit = { country_exists = RVN }
+				give_military_access = RVN
+			}
+			# the Khmer Rouge rise now if they have not already
+			if = {
+				limit = {
+					NOT = { has_global_flag = indochina_khmer_rouge_rose }
+					NOT = { country_exists = KHR }
+					owns_state = 97
+				}
+				indochina_khmer_rouge_uprising = yes
+			}
+			# Cambodia joins South Vietnam's war
+			if = {
+				limit = {
+					country_exists = VIN
+					country_exists = RVN
+					RVN = { has_war_with = VIN }
+				}
+				add_to_war = { targeted_alliance = RVN enemy = VIN hostility_reason = asked_to_join }
+			}
+			else_if = {
+				limit = {
+					country_exists = NLF
+					country_exists = RVN
+					RVN = { has_war_with = NLF }
+				}
+				add_to_war = { targeted_alliance = RVN enemy = NLF hostility_reason = asked_to_join }
+			}
+		}
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				date < 1970.3.18
+			}
+		}
+	}
+}

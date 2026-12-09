@@ -1,0 +1,18 @@
+state={
+	id=116
+	name="STATE_116"
+	manpower = 172800
+	state_category = rural
+	history={
+		owner = CAM
+		add_core_of = CAM
+		victory_points = { 1166 1 }
+		buildings = {
+			infrastructure = 1
+		}
+	}
+	provinces={
+		1165 1166 1167 1168 1169 1170 1171 
+	}
+	local_supplies=0.0
+}

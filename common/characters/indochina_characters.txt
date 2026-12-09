@@ -1,0 +1,1133 @@
+characters = {
+	VIN_ho_chi_minh = {
+		name = VIN_ho_chi_minh
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/VIN_ho_chi_minh.png"
+				small = "gfx/advisors/indochina/VIN_ho_chi_minh.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/VIN_ho_chi_minh.png"
+				small = "gfx/advisors/indochina/VIN_ho_chi_minh.png"
+			}
+		}
+		country_leader = {
+			ideology = leninism
+			expire = "1990.1.1.1"
+			id = -1
+		}
+	}
+	RVN_ngo_dinh_diem = {
+		name = RVN_ngo_dinh_diem
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/RVN_ngo_dinh_diem.png"
+				small = "gfx/advisors/indochina/RVN_ngo_dinh_diem.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/RVN_ngo_dinh_diem.png"
+				small = "gfx/advisors/indochina/RVN_ngo_dinh_diem.png"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1990.1.1.1"
+			id = -1
+		}
+	}
+	RVN_nguyen_van_thieu = {
+		name = RVN_nguyen_van_thieu
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/RVN_nguyen_van_thieu.png"
+				small = "gfx/advisors/indochina/RVN_nguyen_van_thieu.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/RVN_nguyen_van_thieu.png"
+				small = "gfx/advisors/indochina/RVN_nguyen_van_thieu.png"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1990.1.1.1"
+			id = -1
+		}
+	}
+	LAO_souvanna_phouma = {
+		name = LAO_souvanna_phouma
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/LAO_souvanna_phouma.png"
+				small = "gfx/advisors/indochina/LAO_souvanna_phouma.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/LAO_souvanna_phouma.png"
+				small = "gfx/advisors/indochina/LAO_souvanna_phouma.png"
+			}
+		}
+		country_leader = {
+			ideology = moderatism
+			expire = "1990.1.1.1"
+			id = -1
+		}
+	}
+	PTL_souphanouvong = {
+		name = PTL_souphanouvong
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/PTL_souphanouvong.png"
+				small = "gfx/advisors/indochina/PTL_souphanouvong.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/PTL_souphanouvong.png"
+				small = "gfx/advisors/indochina/PTL_souphanouvong.png"
+			}
+		}
+		country_leader = {
+			ideology = marxism
+			expire = "1990.1.1.1"
+			id = -1
+		}
+	}
+	CAM_norodom_sihanouk = {
+		name = CAM_norodom_sihanouk
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/CAM_norodom_sihanouk.png"
+				small = "gfx/advisors/indochina/CAM_norodom_sihanouk.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/CAM_norodom_sihanouk.png"
+				small = "gfx/advisors/indochina/CAM_norodom_sihanouk.png"
+			}
+		}
+		country_leader = {
+			ideology = oligarchism
+			expire = "1990.1.1.1"
+			id = -1
+		}
+	}
+	SIA_plaek_phibunsongkhram = {
+		name = SIA_plaek_phibunsongkhram
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/unknown_civilian.png"
+				small = "gfx/advisors/indochina/unknown_civilian.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/unknown_army.png"
+				small = "gfx/advisors/indochina/unknown_army.png"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1990.1.1.1"
+			id = -1
+		}
+	}
+	SIA_sarit_thanarat = {
+		name = SIA_sarit_thanarat
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/unknown_civilian.png"
+				small = "gfx/advisors/indochina/unknown_civilian.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/unknown_army.png"
+				small = "gfx/advisors/indochina/unknown_army.png"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1990.1.1.1"
+			id = -1
+		}
+	}
+	SIA_thanom_kittikachorn = {
+		name = SIA_thanom_kittikachorn
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/unknown_civilian.png"
+				small = "gfx/advisors/indochina/unknown_civilian.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/unknown_army.png"
+				small = "gfx/advisors/indochina/unknown_army.png"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1990.1.1.1"
+			id = -1
+		}
+	}
+	PRC_mao_zedong = {
+		name = PRC_mao_zedong
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/PRC_mao_zedong.png"
+				small = "gfx/advisors/indochina/PRC_mao_zedong.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/PRC_mao_zedong.png"
+				small = "gfx/advisors/indochina/PRC_mao_zedong.png"
+			}
+		}
+		country_leader = {
+			ideology = marxism
+			expire = "1990.1.1.1"
+			id = -1
+		}
+	}
+	USA_dwight_d_eisenhower = {
+		name = USA_dwight_d_eisenhower
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/USA_dwight_d_eisenhower.png"
+				small = "gfx/advisors/indochina/USA_dwight_d_eisenhower.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/USA_dwight_d_eisenhower.png"
+				small = "gfx/advisors/indochina/USA_dwight_d_eisenhower.png"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "1990.1.1.1"
+			id = -1
+		}
+	}
+	USA_john_f_kennedy = {
+		name = USA_john_f_kennedy
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/USA_john_f_kennedy.png"
+				small = "gfx/advisors/indochina/USA_john_f_kennedy.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/USA_john_f_kennedy.png"
+				small = "gfx/advisors/indochina/USA_john_f_kennedy.png"
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			expire = "1990.1.1.1"
+			id = -1
+		}
+	}
+	USA_lyndon_b_johnson = {
+		name = USA_lyndon_b_johnson
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/USA_lyndon_b_johnson.png"
+				small = "gfx/advisors/indochina/USA_lyndon_b_johnson.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/USA_lyndon_b_johnson.png"
+				small = "gfx/advisors/indochina/USA_lyndon_b_johnson.png"
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			expire = "1990.1.1.1"
+			id = -1
+		}
+	}
+	NLF_nguyen_huu_tho = {
+		name = NLF_nguyen_huu_tho
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/NLF_nguyen_huu_tho.png"
+				small = "gfx/advisors/indochina/NLF_nguyen_huu_tho.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/NLF_nguyen_huu_tho.png"
+				small = "gfx/advisors/indochina/NLF_nguyen_huu_tho.png"
+			}
+		}
+		country_leader = {
+			ideology = marxism
+			expire = "1990.1.1.1"
+			id = -1
+		}
+	}
+	KHR_pol_pot = {
+		name = KHR_pol_pot
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/KHR_pol_pot.png"
+				small = "gfx/advisors/indochina/KHR_pol_pot.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/KHR_pol_pot.png"
+				small = "gfx/advisors/indochina/KHR_pol_pot.png"
+			}
+		}
+		country_leader = {
+			ideology = stalinism
+			expire = "1990.1.1.1"
+			id = -1
+		}
+	}
+	VIN_vo_nguyen_giap = {
+		name = VIN_vo_nguyen_giap
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/VIN_vo_nguyen_giap.png"
+				small = "gfx/advisors/indochina/VIN_vo_nguyen_giap.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/VIN_vo_nguyen_giap.png"
+				small = "gfx/advisors/indochina/VIN_vo_nguyen_giap.png"
+			}
+		}
+		field_marshal = {
+			traits = { logistics_wizard brilliant_strategist }
+			skill = 5
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 5
+			logistics_skill = 5
+		}
+	}
+	VIN_van_tien_dung = {
+		name = VIN_van_tien_dung
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/VIN_van_tien_dung.png"
+				small = "gfx/advisors/indochina/VIN_van_tien_dung.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/VIN_van_tien_dung.png"
+				small = "gfx/advisors/indochina/VIN_van_tien_dung.png"
+			}
+		}
+		corps_commander = {
+			traits = { infantry_leader jungle_rat }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 4
+		}
+	}
+	VIN_hoang_van_thai = {
+		name = VIN_hoang_van_thai
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/VIN_hoang_van_thai.png"
+				small = "gfx/advisors/indochina/VIN_hoang_van_thai.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/VIN_hoang_van_thai.png"
+				small = "gfx/advisors/indochina/VIN_hoang_van_thai.png"
+			}
+		}
+		corps_commander = {
+			traits = { jungle_rat }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+	RVN_nguyen_van_hinh = {
+		name = RVN_nguyen_van_hinh
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/unknown_civilian.png"
+				small = "gfx/advisors/indochina/unknown_civilian.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/unknown_army.png"
+				small = "gfx/advisors/indochina/unknown_army.png"
+			}
+		}
+		field_marshal = {
+			traits = { career_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+	RVN_duong_van_minh = {
+		name = RVN_duong_van_minh
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/RVN_duong_van_minh.png"
+				small = "gfx/advisors/indochina/RVN_duong_van_minh.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/RVN_duong_van_minh.png"
+				small = "gfx/advisors/indochina/RVN_duong_van_minh.png"
+			}
+		}
+		corps_commander = {
+			traits = { politically_connected }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+	RVN_nguyen_khanh = {
+		name = RVN_nguyen_khanh
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/unknown_civilian.png"
+				small = "gfx/advisors/indochina/unknown_civilian.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/unknown_army.png"
+				small = "gfx/advisors/indochina/unknown_army.png"
+			}
+		}
+		corps_commander = {
+			traits = { politically_connected }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+	RVN_cao_van_vien = {
+		name = RVN_cao_van_vien
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/RVN_cao_van_vien.png"
+				small = "gfx/advisors/indochina/RVN_cao_van_vien.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/RVN_cao_van_vien.png"
+				small = "gfx/advisors/indochina/RVN_cao_van_vien.png"
+			}
+		}
+		field_marshal = {
+			traits = { career_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+	RVN_ngo_quang_truong = {
+		name = RVN_ngo_quang_truong
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/RVN_ngo_quang_truong.png"
+				small = "gfx/advisors/indochina/RVN_ngo_quang_truong.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/RVN_ngo_quang_truong.png"
+				small = "gfx/advisors/indochina/RVN_ngo_quang_truong.png"
+			}
+		}
+		corps_commander = {
+			traits = { infantry_leader jungle_rat }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+	USA_matthew_ridgway = {
+		name = USA_matthew_ridgway
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/unknown_civilian.png"
+				small = "gfx/advisors/indochina/unknown_civilian.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/unknown_army.png"
+				small = "gfx/advisors/indochina/unknown_army.png"
+			}
+		}
+		field_marshal = {
+			traits = { inspirational_leader }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 3
+		}
+	}
+	USA_paul_d_harkins = {
+		name = USA_paul_d_harkins
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/USA_paul_d_harkins.png"
+				small = "gfx/advisors/indochina/USA_paul_d_harkins.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/USA_paul_d_harkins.png"
+				small = "gfx/advisors/indochina/USA_paul_d_harkins.png"
+			}
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 3
+		}
+	}
+	USA_william_westmoreland = {
+		name = USA_william_westmoreland
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/USA_william_westmoreland.png"
+				small = "gfx/advisors/indochina/USA_william_westmoreland.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/USA_william_westmoreland.png"
+				small = "gfx/advisors/indochina/USA_william_westmoreland.png"
+			}
+		}
+		field_marshal = {
+			traits = { offensive_doctrine career_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 4
+		}
+	}
+	USA_creighton_abrams = {
+		name = USA_creighton_abrams
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/USA_creighton_abrams.png"
+				small = "gfx/advisors/indochina/USA_creighton_abrams.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/USA_creighton_abrams.png"
+				small = "gfx/advisors/indochina/USA_creighton_abrams.png"
+			}
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
+		}
+	}
+	USA_robert_e_cushman = {
+		name = USA_robert_e_cushman
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/unknown_civilian.png"
+				small = "gfx/advisors/indochina/unknown_civilian.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/unknown_army.png"
+				small = "gfx/advisors/indochina/unknown_army.png"
+			}
+		}
+		corps_commander = {
+			traits = { jungle_rat }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+	LAO_phoumi_nosavan = {
+		name = LAO_phoumi_nosavan
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/LAO_phoumi_nosavan.png"
+				small = "gfx/advisors/indochina/LAO_phoumi_nosavan.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/LAO_phoumi_nosavan.png"
+				small = "gfx/advisors/indochina/LAO_phoumi_nosavan.png"
+			}
+		}
+		field_marshal = {
+			traits = { politically_connected }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+	LAO_kong_le = {
+		name = LAO_kong_le
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/unknown_civilian.png"
+				small = "gfx/advisors/indochina/unknown_civilian.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/unknown_army.png"
+				small = "gfx/advisors/indochina/unknown_army.png"
+			}
+		}
+		corps_commander = {
+			traits = { guerilla_fighter }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+	LAO_vang_pao = {
+		name = LAO_vang_pao
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/LAO_vang_pao.png"
+				small = "gfx/advisors/indochina/LAO_vang_pao.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/LAO_vang_pao.png"
+				small = "gfx/advisors/indochina/LAO_vang_pao.png"
+			}
+		}
+		corps_commander = {
+			traits = { hill_fighter guerilla_fighter }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+	LAO_ouane_rattikone = {
+		name = LAO_ouane_rattikone
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/unknown_civilian.png"
+				small = "gfx/advisors/indochina/unknown_civilian.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/unknown_army.png"
+				small = "gfx/advisors/indochina/unknown_army.png"
+			}
+		}
+		field_marshal = {
+			traits = { politically_connected }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+	PTL_kaysone_phomvihane = {
+		name = PTL_kaysone_phomvihane
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/unknown_civilian.png"
+				small = "gfx/advisors/indochina/unknown_civilian.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/unknown_army.png"
+				small = "gfx/advisors/indochina/unknown_army.png"
+			}
+		}
+		corps_commander = {
+			traits = { guerilla_fighter hill_fighter }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+	PTL_khamtai_siphandone = {
+		name = PTL_khamtai_siphandone
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/unknown_civilian.png"
+				small = "gfx/advisors/indochina/unknown_civilian.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/unknown_army.png"
+				small = "gfx/advisors/indochina/unknown_army.png"
+			}
+		}
+		corps_commander = {
+			traits = { hill_fighter }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+	NLF_tran_van_tra = {
+		name = NLF_tran_van_tra
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/unknown_civilian.png"
+				small = "gfx/advisors/indochina/unknown_civilian.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/unknown_army.png"
+				small = "gfx/advisors/indochina/unknown_army.png"
+			}
+		}
+		corps_commander = {
+			traits = { jungle_rat swamp_fox }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+	CAM_lon_nol = {
+		name = CAM_lon_nol
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/CAM_lon_nol.png"
+				small = "gfx/advisors/indochina/CAM_lon_nol.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/CAM_lon_nol.png"
+				small = "gfx/advisors/indochina/CAM_lon_nol.png"
+			}
+		}
+		field_marshal = {
+			traits = { politically_connected }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+	SIA_praphas_charusathien = {
+		name = SIA_praphas_charusathien
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/unknown_civilian.png"
+				small = "gfx/advisors/indochina/unknown_civilian.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/unknown_army.png"
+				small = "gfx/advisors/indochina/unknown_army.png"
+			}
+		}
+		corps_commander = {
+			traits = { politically_connected }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+	PRC_huang_yongsheng = {
+		name = PRC_huang_yongsheng
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/unknown_civilian.png"
+				small = "gfx/advisors/indochina/unknown_civilian.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/unknown_army.png"
+				small = "gfx/advisors/indochina/unknown_army.png"
+			}
+		}
+		corps_commander = {
+			traits = { infantry_leader }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+	KHR_son_sen = {
+		name = KHR_son_sen
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/unknown_civilian.png"
+				small = "gfx/advisors/indochina/unknown_civilian.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/unknown_army.png"
+				small = "gfx/advisors/indochina/unknown_army.png"
+			}
+		}
+		corps_commander = {
+			traits = { guerilla_fighter harsh_leader }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+	KHR_ta_mok = {
+		name = KHR_ta_mok
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/unknown_civilian.png"
+				small = "gfx/advisors/indochina/unknown_civilian.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/unknown_army.png"
+				small = "gfx/advisors/indochina/unknown_army.png"
+			}
+		}
+		corps_commander = {
+			traits = { harsh_leader jungle_rat }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 1
+		}
+	}
+	VIN_nguyen_huu_an = {
+		name = VIN_nguyen_huu_an
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/VIN_nguyen_huu_an.png"
+				small = "gfx/advisors/indochina/VIN_nguyen_huu_an.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/VIN_nguyen_huu_an.png"
+				small = "gfx/advisors/indochina/VIN_nguyen_huu_an.png"
+			}
+		}
+		corps_commander = {
+			traits = { jungle_rat trickster }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+	NLF_le_duc_anh = {
+		name = NLF_le_duc_anh
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/NLF_le_duc_anh.png"
+				small = "gfx/advisors/indochina/NLF_le_duc_anh.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/NLF_le_duc_anh.png"
+				small = "gfx/advisors/indochina/NLF_le_duc_anh.png"
+			}
+		}
+		corps_commander = {
+			traits = { jungle_rat }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+	RVN_huynh_van_cao = {
+		name = RVN_huynh_van_cao
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/RVN_huynh_van_cao.png"
+				small = "gfx/advisors/indochina/RVN_huynh_van_cao.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/RVN_huynh_van_cao.png"
+				small = "gfx/advisors/indochina/RVN_huynh_van_cao.png"
+			}
+		}
+		corps_commander = {
+			traits = { politically_connected }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+	RVN_tran_van_don = {
+		name = RVN_tran_van_don
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/RVN_tran_van_don.png"
+				small = "gfx/advisors/indochina/RVN_tran_van_don.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/RVN_tran_van_don.png"
+				small = "gfx/advisors/indochina/RVN_tran_van_don.png"
+			}
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+	RVN_le_quang_tung = {
+		name = RVN_le_quang_tung
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/RVN_le_quang_tung.png"
+				small = "gfx/advisors/indochina/RVN_le_quang_tung.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/RVN_le_quang_tung.png"
+				small = "gfx/advisors/indochina/RVN_le_quang_tung.png"
+			}
+		}
+		corps_commander = {
+			traits = { commando }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 1
+			planning_skill = 2
+			logistics_skill = 1
+		}
+	}
+	RVN_nguyen_huu_co = {
+		name = RVN_nguyen_huu_co
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/RVN_nguyen_huu_co.png"
+				small = "gfx/advisors/indochina/RVN_nguyen_huu_co.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/RVN_nguyen_huu_co.png"
+				small = "gfx/advisors/indochina/RVN_nguyen_huu_co.png"
+			}
+		}
+		corps_commander = {
+			traits = { swamp_fox }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+	RVN_ton_that_dinh = {
+		name = RVN_ton_that_dinh
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/RVN_ton_that_dinh.png"
+				small = "gfx/advisors/indochina/RVN_ton_that_dinh.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/RVN_ton_that_dinh.png"
+				small = "gfx/advisors/indochina/RVN_ton_that_dinh.png"
+			}
+		}
+		corps_commander = {
+			traits = { politically_connected }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+	RVN_do_cao_tri = {
+		name = RVN_do_cao_tri
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/RVN_do_cao_tri.png"
+				small = "gfx/advisors/indochina/RVN_do_cao_tri.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/RVN_do_cao_tri.png"
+				small = "gfx/advisors/indochina/RVN_do_cao_tri.png"
+			}
+		}
+		corps_commander = {
+			traits = { trait_reckless }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+	USA_frederick_weyand = {
+		name = USA_frederick_weyand
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/USA_frederick_weyand.png"
+				small = "gfx/advisors/indochina/USA_frederick_weyand.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/USA_frederick_weyand.png"
+				small = "gfx/advisors/indochina/USA_frederick_weyand.png"
+			}
+		}
+		corps_commander = {
+			traits = { infantry_leader }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+	USA_william_rosson = {
+		name = USA_william_rosson
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/USA_william_rosson.png"
+				small = "gfx/advisors/indochina/USA_william_rosson.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/USA_william_rosson.png"
+				small = "gfx/advisors/indochina/USA_william_rosson.png"
+			}
+		}
+		corps_commander = {
+			traits = { organizer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+	PRC_lin_biao = {
+		name = PRC_lin_biao
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/PRC_lin_biao.png"
+				small = "gfx/advisors/indochina/PRC_lin_biao.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/PRC_lin_biao.png"
+				small = "gfx/advisors/indochina/PRC_lin_biao.png"
+			}
+		}
+		field_marshal = {
+			traits = { offensive_doctrine brilliant_strategist }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
+		}
+	}
+	PRC_peng_dehuai = {
+		name = PRC_peng_dehuai
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/PRC_peng_dehuai.png"
+				small = "gfx/advisors/indochina/PRC_peng_dehuai.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/PRC_peng_dehuai.png"
+				small = "gfx/advisors/indochina/PRC_peng_dehuai.png"
+			}
+		}
+		field_marshal = {
+			traits = { offensive_doctrine war_hero }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+	PRC_zhu_de = {
+		name = PRC_zhu_de
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/PRC_zhu_de.png"
+				small = "gfx/advisors/indochina/PRC_zhu_de.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/PRC_zhu_de.png"
+				small = "gfx/advisors/indochina/PRC_zhu_de.png"
+			}
+		}
+		field_marshal = {
+			traits = { old_guard }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+	PRC_chen_yi = {
+		name = PRC_chen_yi
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/PRC_chen_yi.png"
+				small = "gfx/advisors/indochina/PRC_chen_yi.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/PRC_chen_yi.png"
+				small = "gfx/advisors/indochina/PRC_chen_yi.png"
+			}
+		}
+		corps_commander = {
+			traits = { infantry_leader }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+	CAM_sak_sutsakhan = {
+		name = CAM_sak_sutsakhan
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/unknown_civilian.png"
+				small = "gfx/advisors/indochina/unknown_civilian.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/unknown_army.png"
+				small = "gfx/advisors/indochina/unknown_army.png"
+			}
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+	CAM_dien_del = {
+		name = CAM_dien_del
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/unknown_civilian.png"
+				small = "gfx/advisors/indochina/unknown_civilian.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/unknown_army.png"
+				small = "gfx/advisors/indochina/unknown_army.png"
+			}
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 2
+		}
+	}
+}

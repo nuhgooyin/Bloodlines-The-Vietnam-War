@@ -1,0 +1,17 @@
+state={
+	id=125
+	name="STATE_125"
+	manpower = 80600
+	state_category = rural
+	history={
+		owner = SIA
+		add_core_of = SIA
+		buildings = {
+			infrastructure = 1
+		}
+	}
+	provinces={
+		1282 1283 1284 1285 1286 1287 1288 1289 1290 1291 1292 
+	}
+	local_supplies=0.0
+}

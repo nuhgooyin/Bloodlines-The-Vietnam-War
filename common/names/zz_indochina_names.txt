@@ -1,0 +1,43 @@
+RVN = {
+	male = {
+		names = { An Binh Chau Cuong Dung Duc Giang Hai Hieu Hoa Hung Huy Khai Khanh Lam Long Minh Nam Phong Phuc Quan Quang Son Tai Thang Thanh Tien Toan Trung Tuan Vinh }
+	}
+	female = {
+		names = { Anh Chi Dao Hang Hoa Huong Lan Linh Mai My Ngoc Nhung Phuong Thao Thu Trang Tuyet Van Xuan Yen }
+	}
+	surnames = { Nguyen Tran Le Pham Hoang Huynh Phan Vu Vo Dang Bui Do Ho Ngo Duong Ly }
+	callsigns = { Tiger Dragon Eagle Cobra Falcon Lotus Bamboo }
+}
+
+NLF = {
+	male = {
+		names = { An Binh Chau Cuong Dung Duc Giang Hai Hieu Hoa Hung Huy Khai Khanh Lam Long Minh Nam Phong Phuc Quan Quang Son Tai Thang Thanh Tien Toan Trung Tuan Vinh }
+	}
+	female = {
+		names = { Anh Chi Dao Hang Hoa Huong Lan Linh Mai My Ngoc Nhung Phuong Thao Thu Trang Tuyet Van Xuan Yen }
+	}
+	surnames = { Nguyen Tran Le Pham Hoang Huynh Phan Vu Vo Dang Bui Do Ho Ngo Duong Ly }
+	callsigns = { Tiger Dragon Eagle Cobra Falcon Lotus Bamboo }
+}
+
+PTL = {
+	male = {
+		names = { Bounmy Khamphay Somchai Sisavath Khamtai Phoumi Bounnhang Thongsing Kaysone Nouhak Sisomphone Khamsouk Vong Phomma Singkapo }
+	}
+	female = {
+		names = { Bouaphanh Chanthaly Khamla Malaythong Noy Phonsavanh Sengdao Souphaphone Vanida }
+	}
+	surnames = { Vongsa Phomvihane Sayavong Siphandone Vongvichit Souvannavong Inthavong Keomany Xayavong Phommachanh Sisoulith }
+	callsigns = { Tiger Dragon Eagle Cobra Falcon Lotus Bamboo }
+}
+
+KHR = {
+	male = {
+		names = { Sok Chan Dara Vanna Sophal Sovann Rith Samnang Visal Kosal Chhay Vuthy Pheap Sarin Thol Vong Mean Yorn Nhim Phal }
+	}
+	female = {
+		names = { Sokha Chenda Sophea Bopha Channary Kanha Leakena Malis Rany Sreymom Thida Vanny }
+	}
+	surnames = { Sok Chea Keo Kim Lim Meas Nhem Ouk Pen Prak Sam Seng Tep Yim Chhim Mok Khieu Ieng }
+	callsigns = { Tiger Dragon Eagle Cobra Falcon Lotus Bamboo }
+}

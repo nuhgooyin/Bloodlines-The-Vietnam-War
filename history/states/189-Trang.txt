@@ -1,0 +1,18 @@
+state={
+	id=189
+	name="STATE_189"
+	manpower = 369600
+	state_category = town
+	history={
+		owner = SIA
+		add_core_of = SIA
+		victory_points = { 1934 1 }
+		buildings = {
+			infrastructure = 1
+		}
+	}
+	provinces={
+		1934 1935 1936 1937 1938 1939 1940 1941 
+	}
+	local_supplies=0.0
+}

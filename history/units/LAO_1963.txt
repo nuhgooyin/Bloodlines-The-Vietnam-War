@@ -1,0 +1,85 @@
+division_template = {
+	name = "FAR Mobile Group"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		artillery_brigade = { x = 1 y = 0 }
+	}
+}
+
+division_template = {
+	name = "Neutralist Battalion Group"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+	}
+}
+
+division_template = {
+	name = "Special Guerrilla Unit"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+	}
+}
+
+units = {
+	division = {
+		name = "Vientiane Mobile Group"
+		location = 707
+		division_template = "FAR Mobile Group"
+		start_experience_factor = 0.1
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Luang Prabang Mobile Group"
+		location = 610
+		division_template = "FAR Mobile Group"
+		start_experience_factor = 0.1
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Savannakhet Mobile Group"
+		location = 757
+		division_template = "FAR Mobile Group"
+		start_experience_factor = 0.1
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Pakse Mobile Group"
+		location = 803
+		division_template = "FAR Mobile Group"
+		start_experience_factor = 0.1
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Thakhek Mobile Group"
+		location = 727
+		division_template = "FAR Mobile Group"
+		start_experience_factor = 0.1
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Kong Le's Neutralist Forces"
+		location = 647
+		division_template = "Neutralist Battalion Group"
+		start_experience_factor = 0.1
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Vang Pao's Special Guerrilla Units"
+		location = 647
+		division_template = "Special Guerrilla Unit"
+		start_experience_factor = 0.1
+		start_equipment_factor = 1.0
+	}
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1500 producer = LAO }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 150 producer = LAO }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 50 producer = LAO }
+}

@@ -1,0 +1,30 @@
+division_template = {
+	name = "Pathet Lao Battalion Group"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+	}
+}
+
+units = {
+	division = {
+		name = "Sam Neua Battalion Group"
+		location = 871
+		division_template = "Pathet Lao Battalion Group"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Phongsaly Battalion Group"
+		location = 847
+		division_template = "Pathet Lao Battalion Group"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 200 producer = PTL }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 10 producer = PTL }
+}

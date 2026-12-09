@@ -1,0 +1,9 @@
+units = {
+	division = {
+		name = "Plei Trap Valley Local Force"
+		location = 310
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.1
+		start_equipment_factor = 1.0
+	}
+}

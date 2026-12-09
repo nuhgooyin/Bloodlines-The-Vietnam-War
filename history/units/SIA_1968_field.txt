@@ -1,0 +1,9 @@
+units = {
+	division = {
+		name = "Queen's Cobras Regiment"
+		location = 453
+		division_template = "RTA Volunteer Regiment"
+		start_experience_factor = 0.15
+		start_equipment_factor = 1.0
+	}
+}

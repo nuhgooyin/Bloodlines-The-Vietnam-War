@@ -1,0 +1,25 @@
+state={
+	id=31
+	name="STATE_31"
+	manpower = 818800
+	state_category = town
+	history={
+		owner = RVN
+		add_core_of = RVN
+		add_claim_by = VIN
+		victory_points = { 271 15 }
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 1
+			air_base = 8
+			271 = { naval_base = 5 }
+		}
+		1963.10.1 = {
+			add_core_of = NLF
+		}
+	}
+	provinces={
+		271 
+	}
+	local_supplies=1.0
+}

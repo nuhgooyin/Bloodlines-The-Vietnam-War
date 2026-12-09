@@ -1,0 +1,20 @@
+ideas = {
+	country = {
+		IC_peoples_war = {
+			picture = generic_communism_drift_bonus
+			removal_cost = -1
+			modifier = {
+				out_of_supply_factor = -0.5
+				attrition = -0.5
+				supply_consumption_factor = -0.25
+				army_core_defence_factor = 0.15
+				army_org_factor = 0.1
+			}
+		}
+		# what it brings each month is in common/on_actions/00_on_actions.txt (on_monthly_NLF)
+		IC_ho_chi_minh_trail = {
+			picture = generic_manpower_bonus
+			removal_cost = -1
+		}
+	}
+}

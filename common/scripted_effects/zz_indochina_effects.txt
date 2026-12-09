@@ -1,0 +1,13 @@
+# The Khmer Rouge rise in Ratanakiri and go to war with Cambodia. Used by China's decision and, if nobody
+# has set it off by then, by Lon Nol's coup. Runs once (the flag).
+indochina_khmer_rouge_uprising = {
+	set_global_flag = indochina_khmer_rouge_rose
+	CAM = { release = KHR }
+	CAM = { every_owned_state = { add_core_of = KHR } }
+	KHR = { declare_war_on = { target = CAM type = annex_everything } }
+	KHR = { load_oob = "KHR_uprising" }
+	if = {
+		limit = { country_exists = VIN }
+		KHR = { give_military_access = VIN }
+	}
+}

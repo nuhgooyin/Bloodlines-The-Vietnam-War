@@ -1,0 +1,65 @@
+﻿# Division names for PTL: the Bloodlines 0.2 prefixes. The base game has no list for this country.
+
+PTL_BL_PATHET_LAO_INF = {
+	name = "Pathet Lao Infantry"
+	for_countries = { PTL }
+	can_use = { always = yes }
+	division_types = { "infantry" }
+	fallback_name = "Pathet Lao %d"
+}
+
+PTL_BL_PATHET_LAO_CAV = {
+	name = "Pathet Lao Cavalry"
+	for_countries = { PTL }
+	can_use = { always = yes }
+	division_types = { "cavalry" }
+	fallback_name = "Pathet Lao Cavalry %d"
+}
+
+PTL_BL_PATHET_LAO_MOT = {
+	name = "Pathet Lao Motorised"
+	for_countries = { PTL }
+	can_use = { always = yes }
+	division_types = { "motorized" }
+	fallback_name = "Pathet Lao Motorised %d"
+}
+
+PTL_BL_PATHET_LAO_MEC = {
+	name = "Pathet Lao Mechanised"
+	for_countries = { PTL }
+	can_use = { always = yes }
+	division_types = { "mechanized" }
+	fallback_name = "Pathet Lao Mechanised %d"
+}
+
+PTL_BL_PATHET_LAO_ARM = {
+	name = "Pathet Lao Armoured"
+	for_countries = { PTL }
+	can_use = { always = yes }
+	division_types = { "light_armor" "medium_armor" "heavy_armor" "modern_armor" }
+	fallback_name = "Pathet Lao Armoured %d"
+}
+
+PTL_BL_PATHET_LAO_MAR = {
+	name = "Pathet Lao Marine"
+	for_countries = { PTL }
+	can_use = { always = yes }
+	division_types = { "marine" }
+	fallback_name = "Pathet Lao Marines %d"
+}
+
+PTL_BL_PATHET_LAO_MTN = {
+	name = "Pathet Lao Mountain"
+	for_countries = { PTL }
+	can_use = { always = yes }
+	division_types = { "mountaineers" }
+	fallback_name = "Pathet Lao Rangers %d"
+}
+
+PTL_BL_PATHET_LAO_PAR = {
+	name = "Pathet Lao Airborne"
+	for_countries = { PTL }
+	can_use = { always = yes }
+	division_types = { "paratrooper" }
+	fallback_name = "Pathet Lao Airborne %d"
+}

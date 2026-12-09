@@ -1,0 +1,22 @@
+state={
+	id=2
+	name="STATE_2"
+	manpower = 308900
+	state_category = rural
+	resources={
+		tungsten=4
+	}
+	history={
+		owner = VIN
+		add_core_of = VIN
+		add_claim_by = RVN
+		victory_points = { 17 1 }
+		buildings = {
+			infrastructure = 1
+		}
+	}
+	provinces={
+		14 15 16 17 18 19 20 21 22 23 24 
+	}
+	local_supplies=0.0
+}

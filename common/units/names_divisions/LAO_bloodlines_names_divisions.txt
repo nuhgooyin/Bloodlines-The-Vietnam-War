@@ -1,0 +1,65 @@
+﻿# Division names for LAO: the Bloodlines 0.2 prefixes. The base game has no list for this country.
+
+LAO_BL_RLA_INF = {
+	name = "RLA Infantry"
+	for_countries = { LAO }
+	can_use = { always = yes }
+	division_types = { "infantry" }
+	fallback_name = "RLA %d"
+}
+
+LAO_BL_RLA_CAV = {
+	name = "RLA Cavalry"
+	for_countries = { LAO }
+	can_use = { always = yes }
+	division_types = { "cavalry" }
+	fallback_name = "RLA Cavalry %d"
+}
+
+LAO_BL_RLA_MOT = {
+	name = "RLA Motorised"
+	for_countries = { LAO }
+	can_use = { always = yes }
+	division_types = { "motorized" }
+	fallback_name = "RLA Motorised %d"
+}
+
+LAO_BL_RLA_MEC = {
+	name = "RLA Mechanised"
+	for_countries = { LAO }
+	can_use = { always = yes }
+	division_types = { "mechanized" }
+	fallback_name = "RLA Mechanised %d"
+}
+
+LAO_BL_RLA_ARM = {
+	name = "RLA Armoured"
+	for_countries = { LAO }
+	can_use = { always = yes }
+	division_types = { "light_armor" "medium_armor" "heavy_armor" "modern_armor" }
+	fallback_name = "RLA Armoured %d"
+}
+
+LAO_BL_RLA_MAR = {
+	name = "RLA Marine"
+	for_countries = { LAO }
+	can_use = { always = yes }
+	division_types = { "marine" }
+	fallback_name = "RLA Marines %d"
+}
+
+LAO_BL_RLA_MTN = {
+	name = "RLA Mountain"
+	for_countries = { LAO }
+	can_use = { always = yes }
+	division_types = { "mountaineers" }
+	fallback_name = "RLA Rangers %d"
+}
+
+LAO_BL_RLA_PAR = {
+	name = "RLA Airborne"
+	for_countries = { LAO }
+	can_use = { always = yes }
+	division_types = { "paratrooper" }
+	fallback_name = "RLA Airborne %d"
+}

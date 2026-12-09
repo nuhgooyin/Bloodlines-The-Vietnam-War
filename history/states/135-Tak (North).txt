@@ -1,0 +1,17 @@
+state={
+	id=135
+	name="STATE_135"
+	manpower = 54200
+	state_category = pastoral
+	history={
+		owner = SIA
+		add_core_of = SIA
+		buildings = {
+			infrastructure = 1
+		}
+	}
+	provinces={
+		1389 1390 1391 1392 1393 1394 1395 1396 
+	}
+	local_supplies=0.0
+}

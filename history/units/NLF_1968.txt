@@ -1,0 +1,359 @@
+division_template = {
+	name = "Main Force Division"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+		ic_guerrilla = { x = 2 y = 0 }
+		ic_guerrilla = { x = 2 y = 1 }
+		ic_guerrilla = { x = 2 y = 2 }
+	}
+	support = {
+		recon = { x = 0 y = 0 }
+	}
+}
+
+division_template = {
+	name = "Main Force Regiment"
+	regiments = {
+		ic_guerrilla = { x = 0 y = 0 }
+		ic_guerrilla = { x = 0 y = 1 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+	}
+}
+
+division_template = {
+	name = "Main Force Battalion"
+	regiments = {
+		ic_guerrilla = { x = 0 y = 0 }
+		ic_guerrilla = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "Local Force Battalion"
+	regiments = {
+		ic_guerrilla = { x = 0 y = 0 }
+	}
+}
+
+units = {
+	division = {
+		name = "9th Main Force Division"
+		location = 426
+		division_template = "Main Force Division"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5th Main Force Division"
+		location = 405
+		division_template = "Main Force Division"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "U Minh Main Force Regiment"
+		location = 515
+		division_template = "Main Force Regiment"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "1st Main Force Regiment"
+		location = 291
+		division_template = "Main Force Regiment"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Dong Thap 1 Regiment"
+		location = 470
+		division_template = "Main Force Regiment"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "516th Main Force Battalion"
+		location = 490
+		division_template = "Main Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Ca Mau Battalion"
+		location = 517
+		division_template = "Main Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Chuong Thien Battalion"
+		location = 503
+		division_template = "Main Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "War Zone D Local Force"
+		location = 432
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "War Zone D Local Force 2"
+		location = 432
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Iron Triangle Local Force"
+		location = 459
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Ho Bo and Boi Loi Woods Local Force"
+		location = 430
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Rung Sat Local Force"
+		location = 449
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "May Tao Mountains Local Force"
+		location = 443
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "May Tao Mountains Local Force 2"
+		location = 443
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Phuoc Long Border Local Force"
+		location = 400
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Phuoc Long Border Local Force 2"
+		location = 400
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Plain of Reeds Local Force"
+		location = 465
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Plain of Reeds Local Force 2"
+		location = 465
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Plain of Reeds Local Force 3"
+		location = 465
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Ben Tre Local Force"
+		location = 490
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Tra Vinh Local Force"
+		location = 505
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Ca Mau and Nam Can Local Force"
+		location = 522
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Chuong Thien Local Force"
+		location = 503
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Seven Mountains Local Force"
+		location = 477
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "An Lao Valley Local Force"
+		location = 317
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Kim Son Valley Local Force"
+		location = 315
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Chu Pong Massif Local Force"
+		location = 331
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Chu Pong Massif Local Force 2"
+		location = 331
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Plei Trap Valley Local Force"
+		location = 310
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Do Xa Local Force"
+		location = 295
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Do Xa Local Force 2"
+		location = 295
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Batangan and Son My Local Force"
+		location = 294
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Song Ve Valley Local Force"
+		location = 291
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Song Ve Valley Local Force 2"
+		location = 291
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Que Son Valley Local Force"
+		location = 289
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Que Son Valley Local Force 2"
+		location = 289
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Go Noi Island Local Force"
+		location = 278
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "A Shau Valley Local Force"
+		location = 269
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Street Without Joy Local Force"
+		location = 256
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Hiep Duc Local Force"
+		location = 288
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Quang Duc Border Local Force"
+		location = 389
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Quang Duc Border Local Force 2"
+		location = 389
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Binh Long Border Local Force"
+		location = 399
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 3000 producer = NLF }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 producer = NLF }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 100 producer = NLF }
+}

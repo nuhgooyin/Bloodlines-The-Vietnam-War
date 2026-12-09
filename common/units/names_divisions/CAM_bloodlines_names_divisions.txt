@@ -1,0 +1,129 @@
+﻿# Division names for CAM: the Bloodlines 0.2 prefixes. The base game has no list for this country.
+
+CAM_BL_FARK_INF = {
+	name = "FARK Infantry"
+	for_countries = { CAM }
+	can_use = { NOT = { has_cosmetic_tag = CAM_KHR } }
+	division_types = { "infantry" }
+	fallback_name = "FARK %d"
+}
+
+CAM_BL_FARK_CAV = {
+	name = "FARK Cavalry"
+	for_countries = { CAM }
+	can_use = { NOT = { has_cosmetic_tag = CAM_KHR } }
+	division_types = { "cavalry" }
+	fallback_name = "FARK Cavalry %d"
+}
+
+CAM_BL_FARK_MOT = {
+	name = "FARK Motorised"
+	for_countries = { CAM }
+	can_use = { NOT = { has_cosmetic_tag = CAM_KHR } }
+	division_types = { "motorized" }
+	fallback_name = "FARK Motorised %d"
+}
+
+CAM_BL_FARK_MEC = {
+	name = "FARK Mechanised"
+	for_countries = { CAM }
+	can_use = { NOT = { has_cosmetic_tag = CAM_KHR } }
+	division_types = { "mechanized" }
+	fallback_name = "FARK Mechanised %d"
+}
+
+CAM_BL_FARK_ARM = {
+	name = "FARK Armoured"
+	for_countries = { CAM }
+	can_use = { NOT = { has_cosmetic_tag = CAM_KHR } }
+	division_types = { "light_armor" "medium_armor" "heavy_armor" "modern_armor" }
+	fallback_name = "FARK Armoured %d"
+}
+
+CAM_BL_FARK_MAR = {
+	name = "FARK Marine"
+	for_countries = { CAM }
+	can_use = { NOT = { has_cosmetic_tag = CAM_KHR } }
+	division_types = { "marine" }
+	fallback_name = "FARK Marines %d"
+}
+
+CAM_BL_FARK_MTN = {
+	name = "FARK Mountain"
+	for_countries = { CAM }
+	can_use = { NOT = { has_cosmetic_tag = CAM_KHR } }
+	division_types = { "mountaineers" }
+	fallback_name = "FARK Rangers %d"
+}
+
+CAM_BL_FARK_PAR = {
+	name = "FARK Airborne"
+	for_countries = { CAM }
+	can_use = { NOT = { has_cosmetic_tag = CAM_KHR } }
+	division_types = { "paratrooper" }
+	fallback_name = "FARK Airborne %d"
+}
+
+CAM_BL_FANK_INF = {
+	name = "FANK Infantry"
+	for_countries = { CAM }
+	can_use = { has_cosmetic_tag = CAM_KHR }
+	division_types = { "infantry" }
+	fallback_name = "FANK %d"
+}
+
+CAM_BL_FANK_CAV = {
+	name = "FANK Cavalry"
+	for_countries = { CAM }
+	can_use = { has_cosmetic_tag = CAM_KHR }
+	division_types = { "cavalry" }
+	fallback_name = "FANK Cavalry %d"
+}
+
+CAM_BL_FANK_MOT = {
+	name = "FANK Motorised"
+	for_countries = { CAM }
+	can_use = { has_cosmetic_tag = CAM_KHR }
+	division_types = { "motorized" }
+	fallback_name = "FANK Motorised %d"
+}
+
+CAM_BL_FANK_MEC = {
+	name = "FANK Mechanised"
+	for_countries = { CAM }
+	can_use = { has_cosmetic_tag = CAM_KHR }
+	division_types = { "mechanized" }
+	fallback_name = "FANK Mechanised %d"
+}
+
+CAM_BL_FANK_ARM = {
+	name = "FANK Armoured"
+	for_countries = { CAM }
+	can_use = { has_cosmetic_tag = CAM_KHR }
+	division_types = { "light_armor" "medium_armor" "heavy_armor" "modern_armor" }
+	fallback_name = "FANK Armoured %d"
+}
+
+CAM_BL_FANK_MAR = {
+	name = "FANK Marine"
+	for_countries = { CAM }
+	can_use = { has_cosmetic_tag = CAM_KHR }
+	division_types = { "marine" }
+	fallback_name = "FANK Marines %d"
+}
+
+CAM_BL_FANK_MTN = {
+	name = "FANK Mountain"
+	for_countries = { CAM }
+	can_use = { has_cosmetic_tag = CAM_KHR }
+	division_types = { "mountaineers" }
+	fallback_name = "FANK Rangers %d"
+}
+
+CAM_BL_FANK_PAR = {
+	name = "FANK Airborne"
+	for_countries = { CAM }
+	can_use = { has_cosmetic_tag = CAM_KHR }
+	division_types = { "paratrooper" }
+	fallback_name = "FANK Airborne %d"
+}

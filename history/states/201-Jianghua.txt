@@ -1,0 +1,17 @@
+state={
+	id=201
+	name="STATE_201"
+	manpower = 514400
+	state_category = town
+	history={
+		owner = PRC
+		add_core_of = PRC
+		buildings = {
+			infrastructure = 1
+		}
+	}
+	provinces={
+		2055 2056 2057 2058 2059 2060 2061 2062 2063 2064 2065 2066 2067 2068 2069 
+	}
+	local_supplies=0.0
+}

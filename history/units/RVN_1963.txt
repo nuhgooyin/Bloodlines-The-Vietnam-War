@@ -1,0 +1,157 @@
+division_template = {
+	name = "ARVN Infantry Division"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+		infantry = { x = 2 y = 0 }
+		infantry = { x = 2 y = 1 }
+		infantry = { x = 2 y = 2 }
+		artillery_brigade = { x = 3 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "ARVN Airborne Brigade"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		artillery_brigade = { x = 1 y = 0 }
+	}
+}
+
+division_template = {
+	name = "ARVN Marine Brigade"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		artillery_brigade = { x = 1 y = 0 }
+	}
+}
+
+division_template = {
+	name = "ARVN Ranger Group"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+	}
+}
+
+units = {
+	division = {
+		name = "1st Infantry Division"
+		location = 268
+		division_template = "ARVN Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2nd Infantry Division"
+		location = 274
+		division_template = "ARVN Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "25th Infantry Division"
+		location = 320
+		division_template = "ARVN Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "22nd Infantry Division"
+		location = 308
+		division_template = "ARVN Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "23rd Infantry Division"
+		location = 373
+		division_template = "ARVN Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9th Infantry Division"
+		location = 486
+		division_template = "ARVN Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5th Infantry Division"
+		location = 453
+		division_template = "ARVN Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7th Infantry Division"
+		location = 483
+		division_template = "ARVN Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "21st Infantry Division"
+		location = 518
+		division_template = "ARVN Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Airborne Brigade"
+		location = 457
+		division_template = "ARVN Airborne Brigade"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Marine Brigade"
+		location = 457
+		division_template = "ARVN Marine Brigade"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Tay Ninh Ranger Battalions"
+		location = 429
+		division_template = "ARVN Ranger Group"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Pleiku Ranger Battalions"
+		location = 325
+		division_template = "ARVN Ranger Group"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 5000 producer = RVN }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 500 producer = RVN }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 300 producer = RVN }
+	add_equipment_production = {
+		equipment = {
+			type = infantry_equipment_1
+			creator = "RVN"
+		}
+		requested_factories = 1
+		progress = 0.5
+		efficiency = 50
+	}
+}

@@ -1,0 +1,26 @@
+state={
+	id=40
+	name="STATE_40"
+	manpower = 471100
+	state_category = town
+	history={
+		owner = RVN
+		add_core_of = RVN
+		add_claim_by = VIN
+		victory_points = { 385 5 }
+		victory_points = { 380 3 }
+		buildings = {
+			infrastructure = 1
+			air_base = 3
+			385 = { naval_base = 2 }
+			380 = { naval_base = 4 }
+		}
+		1963.10.1 = {
+			add_core_of = NLF
+		}
+	}
+	provinces={
+		378 379 380 381 382 383 384 385 
+	}
+	local_supplies=1.0
+}

@@ -1,0 +1,93 @@
+units = {
+	division = {
+		name = "3rd Marine Division"
+		location = 259
+		division_template = "Marine Division"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "26th Marine Regiment"
+		location = 261
+		division_template = "Marine Regiment"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "1st Marine Division"
+		location = 271
+		division_template = "Marine Division"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "23rd Infantry Division (Americal)"
+		location = 274
+		division_template = "Infantry Division"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "1st Cavalry Division (Airmobile)"
+		location = 346
+		division_template = "Airmobile Division"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4th Infantry Division"
+		location = 325
+		division_template = "Infantry Division"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "173rd Airborne Brigade"
+		location = 299
+		division_template = "Airborne Brigade"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "1st Infantry Division"
+		location = 434
+		division_template = "Infantry Division"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "25th Infantry Division"
+		location = 435
+		division_template = "Infantry Division"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "101st Airborne Division"
+		location = 406
+		division_template = "Airborne Division"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "199th Light Infantry Brigade"
+		location = 453
+		division_template = "Infantry Brigade"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11th Armored Cavalry Regiment"
+		location = 452
+		division_template = "Armored Cavalry Regiment"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9th Infantry Division"
+		location = 480
+		division_template = "Infantry Division"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+}

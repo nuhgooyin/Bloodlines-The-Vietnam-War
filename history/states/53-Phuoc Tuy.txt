@@ -1,0 +1,23 @@
+state={
+	id=53
+	name="STATE_53"
+	manpower = 201100
+	state_category = rural
+	history={
+		owner = RVN
+		add_core_of = RVN
+		add_claim_by = VIN
+		victory_points = { 473 3 }
+		buildings = {
+			infrastructure = 1
+			473 = { naval_base = 3 }
+		}
+		1963.10.1 = {
+			add_core_of = NLF
+		}
+	}
+	provinces={
+		471 472 473 
+	}
+	local_supplies=1.0
+}

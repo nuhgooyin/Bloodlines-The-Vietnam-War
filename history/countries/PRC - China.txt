@@ -1,0 +1,92 @@
+capital = 230
+
+oob = "PRC_1954"
+set_research_slots = 4
+set_convoys = 40
+add_political_power = 50
+
+# >>> IC_ERA_TECHS PRC 1954 - starting technologies; retime_tech.py rewrites everything down to the closing line
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	gw_artillery = 1
+}
+# <<< IC_ERA_TECHS PRC 1954
+
+set_stability = 0.75
+set_war_support = 0.6
+set_politics = {
+	ruling_party = communism
+	last_election = "1950.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	communism = 90
+	neutrality = 5
+	democratic = 5
+	fascism = 0
+}
+recruit_character = PRC_mao_zedong
+recruit_character = PRC_peng_dehuai
+recruit_character = PRC_zhu_de
+recruit_character = PRC_chen_yi
+
+1963.10.1 = {
+	oob = "PRC_1963"
+	add_political_power = 100
+	# >>> IC_ERA_TECHS PRC 1963 - starting technologies; retime_tech.py rewrites everything down to the closing line
+	set_technology = {
+		infantry_weapons2 = 1
+		support_weapons = 1
+		interwar_artillery = 1
+	}
+	# <<< IC_ERA_TECHS PRC 1963
+	set_stability = 0.65
+	set_war_support = 0.6
+	set_politics = {
+		ruling_party = communism
+		last_election = "1950.1.1"
+		election_frequency = 48
+		elections_allowed = no
+	}
+	set_popularities = {
+		communism = 90
+		neutrality = 5
+		democratic = 5
+		fascism = 0
+	}
+	recruit_character = PRC_huang_yongsheng
+	recruit_character = PRC_lin_biao
+	retire_character = PRC_peng_dehuai
+	retire_character = PRC_zhu_de
+	retire_character = PRC_chen_yi
+}
+
+1968.1.1 = {
+	oob = "PRC_1968"
+	add_political_power = 100
+	# >>> IC_ERA_TECHS PRC 1968 - starting technologies; retime_tech.py rewrites everything down to the closing line
+	set_technology = {
+		improved_infantry_weapons = 1
+		artillery1 = 1
+	}
+	# <<< IC_ERA_TECHS PRC 1968
+	set_stability = 0.45
+	set_war_support = 0.6
+	set_politics = {
+		ruling_party = communism
+		last_election = "1950.1.1"
+		election_frequency = 48
+		elections_allowed = no
+	}
+	set_popularities = {
+		communism = 90
+		neutrality = 5
+		democratic = 5
+		fascism = 0
+	}
+}

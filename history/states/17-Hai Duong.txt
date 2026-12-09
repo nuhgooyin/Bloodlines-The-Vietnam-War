@@ -1,0 +1,19 @@
+state={
+	id=17
+	name="STATE_17"
+	manpower = 372800
+	state_category = town
+	history={
+		owner = VIN
+		add_core_of = VIN
+		add_claim_by = RVN
+		victory_points = { 166 1 }
+		buildings = {
+			infrastructure = 1
+		}
+	}
+	provinces={
+		166 167 168 
+	}
+	local_supplies=0.0
+}

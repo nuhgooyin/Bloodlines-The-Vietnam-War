@@ -1,0 +1,23 @@
+state={
+	id=223
+	name="STATE_223"
+	manpower = 1153600
+	state_category = large_town
+	resources={
+		tungsten=12
+	}
+	history={
+		owner = PRC
+		add_core_of = PRC
+		victory_points = { 2415 3 }
+		victory_points = { 2420 1 }
+		buildings = {
+			infrastructure = 1
+			air_base = 2
+		}
+	}
+	provinces={
+		2411 2412 2413 2414 2415 2416 2417 2418 2419 2420 2421 
+	}
+	local_supplies=0.0
+}

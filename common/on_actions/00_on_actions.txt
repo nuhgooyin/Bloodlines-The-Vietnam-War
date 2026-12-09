@@ -1,0 +1,378 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = { NOT = { has_global_flag = indochina_scenario_set_up } }
+				set_global_flag = indochina_scenario_set_up
+				# 22 July 1954: peace everywhere; the United States can move troops through its friends
+				if = {
+					limit = { date < 1963.9.30 }
+					RVN = { give_military_access = USA }
+					SIA = { give_military_access = USA }
+				}
+				# 1 October 1963: the Viet Cong at war with Saigon, the Pathet Lao with Vientiane
+				if = {
+					limit = { date > 1963.9.30 date < 1967.12.31 country_exists = NLF }
+					set_global_flag = indochina_nlf_founded
+					RVN = { give_military_access = USA }
+					LAO = { give_military_access = USA }
+					SIA = { give_military_access = USA }
+					NLF = { declare_war_on = { target = RVN type = annex_everything } }
+					PTL = { declare_war_on = { target = LAO type = annex_everything } }
+					NLF = { give_military_access = VIN }
+					VIN = { give_military_access = NLF }
+					PTL = { give_military_access = VIN give_military_access = NLF }
+					NLF = { set_province_controller = 256 set_province_controller = 260 set_province_controller = 266 set_province_controller = 272 set_province_controller = 275 set_province_controller = 282 set_province_controller = 288 set_province_controller = 289 set_province_controller = 291 set_province_controller = 294 }
+					NLF = { set_province_controller = 295 set_province_controller = 296 set_province_controller = 297 set_province_controller = 307 set_province_controller = 315 set_province_controller = 317 set_province_controller = 389 set_province_controller = 393 set_province_controller = 394 set_province_controller = 400 }
+					NLF = { set_province_controller = 401 set_province_controller = 404 set_province_controller = 405 set_province_controller = 430 set_province_controller = 432 set_province_controller = 443 set_province_controller = 446 set_province_controller = 448 set_province_controller = 449 set_province_controller = 450 }
+					NLF = { set_province_controller = 456 set_province_controller = 459 set_province_controller = 460 set_province_controller = 461 set_province_controller = 463 set_province_controller = 465 set_province_controller = 466 set_province_controller = 467 set_province_controller = 468 set_province_controller = 470 }
+					NLF = { set_province_controller = 477 set_province_controller = 480 set_province_controller = 490 set_province_controller = 491 set_province_controller = 503 set_province_controller = 505 set_province_controller = 507 set_province_controller = 521 set_province_controller = 522 }
+					VIN = { load_oob = "VIN_1963_field" }
+					NLF = { load_oob = "NLF_1963" }
+				}
+				# 1 January 1968: one war from the Mekong delta to the Plain of Jars
+				if = {
+					limit = { date > 1967.12.31 country_exists = NLF }
+					set_global_flag = indochina_nlf_founded
+					RVN = { give_military_access = USA give_military_access = SIA }
+					LAO = { give_military_access = USA give_military_access = SIA }
+					SIA = { give_military_access = USA }
+					NLF = { give_military_access = VIN }
+					PTL = { give_military_access = VIN give_military_access = NLF }
+					CAM = { give_military_access = VIN give_military_access = NLF }
+					VIN = { give_military_access = NLF give_military_access = PTL }
+					VIN = { declare_war_on = { target = RVN type = annex_everything } }
+					NLF = { add_to_war = { targeted_alliance = VIN enemy = RVN hostility_reason = asked_to_join } }
+					PTL = { add_to_war = { targeted_alliance = VIN enemy = RVN hostility_reason = asked_to_join } }
+					USA = { add_to_war = { targeted_alliance = RVN enemy = VIN hostility_reason = asked_to_join } }
+					SIA = { add_to_war = { targeted_alliance = RVN enemy = VIN hostility_reason = asked_to_join } }
+					LAO = { add_to_war = { targeted_alliance = RVN enemy = VIN hostility_reason = asked_to_join } }
+					NLF = { set_province_controller = 256 set_province_controller = 266 set_province_controller = 267 set_province_controller = 269 set_province_controller = 272 set_province_controller = 275 set_province_controller = 278 set_province_controller = 282 set_province_controller = 288 set_province_controller = 289 }
+					NLF = { set_province_controller = 291 set_province_controller = 294 set_province_controller = 295 set_province_controller = 296 set_province_controller = 297 set_province_controller = 305 set_province_controller = 307 set_province_controller = 310 set_province_controller = 315 set_province_controller = 317 }
+					NLF = { set_province_controller = 327 set_province_controller = 331 set_province_controller = 335 set_province_controller = 389 set_province_controller = 393 set_province_controller = 394 set_province_controller = 399 set_province_controller = 400 set_province_controller = 401 set_province_controller = 404 }
+					NLF = { set_province_controller = 405 set_province_controller = 430 set_province_controller = 432 set_province_controller = 443 set_province_controller = 446 set_province_controller = 448 set_province_controller = 449 set_province_controller = 450 set_province_controller = 456 set_province_controller = 459 }
+					NLF = { set_province_controller = 460 set_province_controller = 461 set_province_controller = 463 set_province_controller = 465 set_province_controller = 466 set_province_controller = 467 set_province_controller = 468 set_province_controller = 470 set_province_controller = 477 set_province_controller = 490 }
+					NLF = { set_province_controller = 491 set_province_controller = 503 set_province_controller = 505 set_province_controller = 507 set_province_controller = 521 set_province_controller = 522 }
+					VIN = { load_oob = "VIN_1968_field" }
+					NLF = { load_oob = "NLF_1968" }
+					SIA = { load_oob = "SIA_1968_field" }
+					USA = { load_oob = "USA_1968_field" }
+				}
+			}
+		}
+	}
+	on_monthly_NLF = {
+		effect = {
+			# The Ho Chi Minh Trail: men and weapons from the North every month, twice as many once North Vietnam is at war
+			# with Saigon, half as many for 90 days after each American bombing campaign.
+			if = {
+				limit = { has_idea = IC_ho_chi_minh_trail country_exists = VIN }
+				if = {
+					limit = { NOT = { has_country_flag = IC_trail_interdicted } }
+					add_manpower = 1500
+					add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 300 producer = VIN }
+					if = {
+						limit = { VIN = { has_war_with = RVN } }
+						add_manpower = 1500
+						add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 300 producer = VIN }
+					}
+				}
+				else = {
+					add_manpower = 750
+					add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 150 producer = VIN }
+					if = {
+						limit = { VIN = { has_war_with = RVN } }
+						add_manpower = 750
+						add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 150 producer = VIN }
+					}
+				}
+			}
+			# Local recruitment: a base area whose heart the Viet Cong still hold raises a local-force battalion,
+			# at most one every 90 days, for 1000 manpower. Cut-off units cannot be reinforced, so this is
+			# how the pockets replace their losses.
+			if = {
+				limit = { has_war_with = RVN num_divisions < 90 }
+				if = {
+					limit = {
+						controls_province = 432
+						has_manpower > 999
+						NOT = { has_country_flag = IC_recruited_war_zone_d }
+					}
+					load_oob = "NLF_recruit_war_zone_d"
+					add_manpower = -1000
+					set_country_flag = { flag = IC_recruited_war_zone_d days = 90 value = 1 }
+				}
+				if = {
+					limit = {
+						controls_province = 459
+						has_manpower > 999
+						NOT = { has_country_flag = IC_recruited_iron_triangle }
+					}
+					load_oob = "NLF_recruit_iron_triangle"
+					add_manpower = -1000
+					set_country_flag = { flag = IC_recruited_iron_triangle days = 90 value = 1 }
+				}
+				if = {
+					limit = {
+						controls_province = 430
+						has_manpower > 999
+						NOT = { has_country_flag = IC_recruited_ho_bo }
+					}
+					load_oob = "NLF_recruit_ho_bo"
+					add_manpower = -1000
+					set_country_flag = { flag = IC_recruited_ho_bo days = 90 value = 1 }
+				}
+				if = {
+					limit = {
+						controls_province = 449
+						has_manpower > 999
+						NOT = { has_country_flag = IC_recruited_rung_sat }
+					}
+					load_oob = "NLF_recruit_rung_sat"
+					add_manpower = -1000
+					set_country_flag = { flag = IC_recruited_rung_sat days = 90 value = 1 }
+				}
+				if = {
+					limit = {
+						controls_province = 443
+						has_manpower > 999
+						NOT = { has_country_flag = IC_recruited_may_tao }
+					}
+					load_oob = "NLF_recruit_may_tao"
+					add_manpower = -1000
+					set_country_flag = { flag = IC_recruited_may_tao days = 90 value = 1 }
+				}
+				if = {
+					limit = {
+						controls_province = 400
+						has_manpower > 999
+						NOT = { has_country_flag = IC_recruited_phuoc_long }
+					}
+					load_oob = "NLF_recruit_phuoc_long"
+					add_manpower = -1000
+					set_country_flag = { flag = IC_recruited_phuoc_long days = 90 value = 1 }
+				}
+				if = {
+					limit = {
+						controls_province = 465
+						has_manpower > 999
+						NOT = { has_country_flag = IC_recruited_plain_of_reeds }
+					}
+					load_oob = "NLF_recruit_plain_of_reeds"
+					add_manpower = -1000
+					set_country_flag = { flag = IC_recruited_plain_of_reeds days = 90 value = 1 }
+				}
+				if = {
+					limit = {
+						controls_province = 480
+						has_manpower > 999
+						NOT = { has_country_flag = IC_recruited_ap_bac }
+					}
+					load_oob = "NLF_recruit_ap_bac"
+					add_manpower = -1000
+					set_country_flag = { flag = IC_recruited_ap_bac days = 90 value = 1 }
+				}
+				if = {
+					limit = {
+						controls_province = 490
+						has_manpower > 999
+						NOT = { has_country_flag = IC_recruited_ben_tre }
+					}
+					load_oob = "NLF_recruit_ben_tre"
+					add_manpower = -1000
+					set_country_flag = { flag = IC_recruited_ben_tre days = 90 value = 1 }
+				}
+				if = {
+					limit = {
+						controls_province = 505
+						has_manpower > 999
+						NOT = { has_country_flag = IC_recruited_tra_vinh }
+					}
+					load_oob = "NLF_recruit_tra_vinh"
+					add_manpower = -1000
+					set_country_flag = { flag = IC_recruited_tra_vinh days = 90 value = 1 }
+				}
+				if = {
+					limit = {
+						controls_province = 522
+						has_manpower > 999
+						NOT = { has_country_flag = IC_recruited_ca_mau }
+					}
+					load_oob = "NLF_recruit_ca_mau"
+					add_manpower = -1000
+					set_country_flag = { flag = IC_recruited_ca_mau days = 90 value = 1 }
+				}
+				if = {
+					limit = {
+						controls_province = 503
+						has_manpower > 999
+						NOT = { has_country_flag = IC_recruited_chuong_thien }
+					}
+					load_oob = "NLF_recruit_chuong_thien"
+					add_manpower = -1000
+					set_country_flag = { flag = IC_recruited_chuong_thien days = 90 value = 1 }
+				}
+				if = {
+					limit = {
+						controls_province = 477
+						has_manpower > 999
+						NOT = { has_country_flag = IC_recruited_seven_mountains }
+					}
+					load_oob = "NLF_recruit_seven_mountains"
+					add_manpower = -1000
+					set_country_flag = { flag = IC_recruited_seven_mountains days = 90 value = 1 }
+				}
+				if = {
+					limit = {
+						controls_province = 317
+						has_manpower > 999
+						NOT = { has_country_flag = IC_recruited_an_lao }
+					}
+					load_oob = "NLF_recruit_an_lao"
+					add_manpower = -1000
+					set_country_flag = { flag = IC_recruited_an_lao days = 90 value = 1 }
+				}
+				if = {
+					limit = {
+						controls_province = 315
+						has_manpower > 999
+						NOT = { has_country_flag = IC_recruited_kim_son }
+					}
+					load_oob = "NLF_recruit_kim_son"
+					add_manpower = -1000
+					set_country_flag = { flag = IC_recruited_kim_son days = 90 value = 1 }
+				}
+				if = {
+					limit = {
+						controls_province = 331
+						has_manpower > 999
+						NOT = { has_country_flag = IC_recruited_chu_pong }
+					}
+					load_oob = "NLF_recruit_chu_pong"
+					add_manpower = -1000
+					set_country_flag = { flag = IC_recruited_chu_pong days = 90 value = 1 }
+				}
+				if = {
+					limit = {
+						controls_province = 310
+						has_manpower > 999
+						NOT = { has_country_flag = IC_recruited_plei_trap }
+					}
+					load_oob = "NLF_recruit_plei_trap"
+					add_manpower = -1000
+					set_country_flag = { flag = IC_recruited_plei_trap days = 90 value = 1 }
+				}
+				if = {
+					limit = {
+						controls_province = 295
+						has_manpower > 999
+						NOT = { has_country_flag = IC_recruited_do_xa }
+					}
+					load_oob = "NLF_recruit_do_xa"
+					add_manpower = -1000
+					set_country_flag = { flag = IC_recruited_do_xa days = 90 value = 1 }
+				}
+				if = {
+					limit = {
+						controls_province = 294
+						has_manpower > 999
+						NOT = { has_country_flag = IC_recruited_batangan }
+					}
+					load_oob = "NLF_recruit_batangan"
+					add_manpower = -1000
+					set_country_flag = { flag = IC_recruited_batangan days = 90 value = 1 }
+				}
+				if = {
+					limit = {
+						controls_province = 291
+						has_manpower > 999
+						NOT = { has_country_flag = IC_recruited_song_ve }
+					}
+					load_oob = "NLF_recruit_song_ve"
+					add_manpower = -1000
+					set_country_flag = { flag = IC_recruited_song_ve days = 90 value = 1 }
+				}
+				if = {
+					limit = {
+						controls_province = 289
+						has_manpower > 999
+						NOT = { has_country_flag = IC_recruited_que_son }
+					}
+					load_oob = "NLF_recruit_que_son"
+					add_manpower = -1000
+					set_country_flag = { flag = IC_recruited_que_son days = 90 value = 1 }
+				}
+				if = {
+					limit = {
+						controls_province = 278
+						has_manpower > 999
+						NOT = { has_country_flag = IC_recruited_go_noi }
+					}
+					load_oob = "NLF_recruit_go_noi"
+					add_manpower = -1000
+					set_country_flag = { flag = IC_recruited_go_noi days = 90 value = 1 }
+				}
+				if = {
+					limit = {
+						controls_province = 269
+						has_manpower > 999
+						NOT = { has_country_flag = IC_recruited_a_shau }
+					}
+					load_oob = "NLF_recruit_a_shau"
+					add_manpower = -1000
+					set_country_flag = { flag = IC_recruited_a_shau days = 90 value = 1 }
+				}
+				if = {
+					limit = {
+						controls_province = 256
+						has_manpower > 999
+						NOT = { has_country_flag = IC_recruited_street_without_joy }
+					}
+					load_oob = "NLF_recruit_street_without_joy"
+					add_manpower = -1000
+					set_country_flag = { flag = IC_recruited_street_without_joy days = 90 value = 1 }
+				}
+				if = {
+					limit = {
+						controls_province = 260
+						has_manpower > 999
+						NOT = { has_country_flag = IC_recruited_ba_long }
+					}
+					load_oob = "NLF_recruit_ba_long"
+					add_manpower = -1000
+					set_country_flag = { flag = IC_recruited_ba_long days = 90 value = 1 }
+				}
+				if = {
+					limit = {
+						controls_province = 288
+						has_manpower > 999
+						NOT = { has_country_flag = IC_recruited_hiep_duc }
+					}
+					load_oob = "NLF_recruit_hiep_duc"
+					add_manpower = -1000
+					set_country_flag = { flag = IC_recruited_hiep_duc days = 90 value = 1 }
+				}
+				if = {
+					limit = {
+						controls_province = 389
+						has_manpower > 999
+						NOT = { has_country_flag = IC_recruited_quang_duc }
+					}
+					load_oob = "NLF_recruit_quang_duc"
+					add_manpower = -1000
+					set_country_flag = { flag = IC_recruited_quang_duc days = 90 value = 1 }
+				}
+				if = {
+					limit = {
+						controls_province = 399
+						has_manpower > 999
+						NOT = { has_country_flag = IC_recruited_binh_long }
+					}
+					load_oob = "NLF_recruit_binh_long"
+					add_manpower = -1000
+					set_country_flag = { flag = IC_recruited_binh_long days = 90 value = 1 }
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,18 @@
+state={
+	id=101
+	name="STATE_101"
+	manpower = 421500
+	state_category = town
+	history={
+		owner = CAM
+		add_core_of = CAM
+		victory_points = { 977 5 }
+		buildings = {
+			infrastructure = 1
+		}
+	}
+	provinces={
+		968 969 970 971 972 973 974 975 976 977 978 979 980 981 982 983 984 985 986 987 988 
+	}
+	local_supplies=0.0
+}

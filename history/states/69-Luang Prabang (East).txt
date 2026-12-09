@@ -1,0 +1,21 @@
+state={
+	id=69
+	name="STATE_69"
+	manpower = 47700
+	state_category = pastoral
+	history={
+		owner = LAO
+		add_core_of = LAO
+		add_core_of = PTL
+		buildings = {
+			infrastructure = 1
+		}
+		1968.1.1 = {
+			owner = PTL
+		}
+	}
+	provinces={
+		584 585 586 587 588 589 590 591 592 
+	}
+	local_supplies=0.0
+}

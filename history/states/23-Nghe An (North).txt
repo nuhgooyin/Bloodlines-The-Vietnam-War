@@ -1,0 +1,18 @@
+state={
+	id=23
+	name="STATE_23"
+	manpower = 114100
+	state_category = rural
+	history={
+		owner = VIN
+		add_core_of = VIN
+		add_claim_by = RVN
+		buildings = {
+			infrastructure = 1
+		}
+	}
+	provinces={
+		203 204 205 206 207 208 209 210 
+	}
+	local_supplies=0.0
+}

@@ -1,22 +1,10 @@
+VIN = "countries/North Vietnam.txt"
 RVN = "countries/South Vietnam.txt"
-
-DRV = "countries/North Vietnam.txt"
-
-NLF = "countries/Vietcong.txt"
-
-CAM = "countries/Cambodia.txt"
-
-KHR = "countries/Khmer Republic.txt"
-
 LAO = "countries/Laos.txt"
-
-KMP = "countries/Communist Cambodia.txt"
-
-PHL = "countries/Communist Laos.txt"
-
-PRC = "countries/ComChina.txt"
-
-USA = "countries/USA.txt"
-PRK = "countries/Kampuchea.txt"
-THA = "countries/Thailand.txt"
-BUR = "countries/Burma.txt"
+PTL = "countries/Pathet Lao.txt"
+CAM = "countries/Cambodia.txt"
+SIA = "countries/Thailand.txt"
+PRC = "countries/China.txt"
+USA = "countries/United States.txt"
+NLF = "countries/Viet Cong.txt"
+KHR = "countries/Khmer Rouge.txt"

@@ -1,0 +1,19 @@
+state={
+	id=237
+	name="STATE_237"
+	manpower = 2086300
+	state_category = city
+	history={
+		owner = PRC
+		add_core_of = PRC
+		victory_points = { 2636 10 }
+		victory_points = { 2633 5 }
+		buildings = {
+			infrastructure = 1
+		}
+	}
+	provinces={
+		2626 2627 2628 2629 2630 2631 2632 2633 2634 2635 2636 2637 2638 2639 2640 2641 2642 2643 
+	}
+	local_supplies=0.0
+}

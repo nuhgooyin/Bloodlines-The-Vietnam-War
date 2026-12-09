@@ -1,0 +1,19 @@
+state={
+	id=240
+	name="STATE_240"
+	manpower = 4077200
+	state_category = large_city
+	history={
+		owner = PRC
+		add_core_of = PRC
+		victory_points = { 2689 10 }
+		victory_points = { 2692 5 }
+		buildings = {
+			infrastructure = 1
+		}
+	}
+	provinces={
+		2681 2682 2683 2684 2685 2686 2687 2688 2689 2690 2691 2692 2693 2694 2695 2696 2697 2698 2699 2700 2701 2702 2703 
+	}
+	local_supplies=0.0
+}

@@ -1,0 +1,22 @@
+state={
+	id=83
+	name="STATE_83"
+	manpower = 30800
+	state_category = pastoral
+	history={
+		owner = LAO
+		add_core_of = LAO
+		add_core_of = PTL
+		victory_points = { 743 2 }
+		buildings = {
+			infrastructure = 1
+		}
+		1963.10.1 = {
+			owner = PTL
+		}
+	}
+	provinces={
+		742 743 744 745 746 747 748 749 750 
+	}
+	local_supplies=0.0
+}

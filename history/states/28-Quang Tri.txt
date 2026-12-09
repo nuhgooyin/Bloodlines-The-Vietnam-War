@@ -1,0 +1,23 @@
+state={
+	id=28
+	name="STATE_28"
+	manpower = 349200
+	state_category = rural
+	history={
+		owner = RVN
+		add_core_of = RVN
+		add_claim_by = VIN
+		victory_points = { 256 3 }
+		victory_points = { 258 3 }
+		buildings = {
+			infrastructure = 1
+		}
+		1963.10.1 = {
+			add_core_of = NLF
+		}
+	}
+	provinces={
+		254 255 256 257 258 259 260 261 
+	}
+	local_supplies=3.0
+}

@@ -1,0 +1,9 @@
+units = {
+	division = {
+		name = "Binh Long Border Local Force"
+		location = 399
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.1
+		start_equipment_factor = 1.0
+	}
+}

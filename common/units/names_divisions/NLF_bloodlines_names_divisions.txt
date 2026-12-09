@@ -1,0 +1,65 @@
+﻿# Division names for NLF: the Bloodlines 0.2 prefixes. The base game has no list for this country.
+
+NLF_BL_VIET_CONG_INF = {
+	name = "Viet Cong Infantry"
+	for_countries = { NLF }
+	can_use = { always = yes }
+	division_types = { "infantry" }
+	fallback_name = "Viet Cong %d"
+}
+
+NLF_BL_VIET_CONG_CAV = {
+	name = "Viet Cong Cavalry"
+	for_countries = { NLF }
+	can_use = { always = yes }
+	division_types = { "cavalry" }
+	fallback_name = "Viet Cong Cavalry %d"
+}
+
+NLF_BL_VIET_CONG_MOT = {
+	name = "Viet Cong Motorised"
+	for_countries = { NLF }
+	can_use = { always = yes }
+	division_types = { "motorized" }
+	fallback_name = "Viet Cong Motorised %d"
+}
+
+NLF_BL_VIET_CONG_MEC = {
+	name = "Viet Cong Mechanised"
+	for_countries = { NLF }
+	can_use = { always = yes }
+	division_types = { "mechanized" }
+	fallback_name = "Viet Cong Mechanised %d"
+}
+
+NLF_BL_VIET_CONG_ARM = {
+	name = "Viet Cong Armoured"
+	for_countries = { NLF }
+	can_use = { always = yes }
+	division_types = { "light_armor" "medium_armor" "heavy_armor" "modern_armor" }
+	fallback_name = "Viet Cong Armoured %d"
+}
+
+NLF_BL_VIET_CONG_MAR = {
+	name = "Viet Cong Marine"
+	for_countries = { NLF }
+	can_use = { always = yes }
+	division_types = { "marine" }
+	fallback_name = "Viet Cong Marines %d"
+}
+
+NLF_BL_VIET_CONG_MTN = {
+	name = "Viet Cong Mountain"
+	for_countries = { NLF }
+	can_use = { always = yes }
+	division_types = { "mountaineers" }
+	fallback_name = "Viet Cong Rangers %d"
+}
+
+NLF_BL_VIET_CONG_PAR = {
+	name = "Viet Cong Airborne"
+	for_countries = { NLF }
+	can_use = { always = yes }
+	division_types = { "paratrooper" }
+	fallback_name = "Viet Cong Airborne %d"
+}

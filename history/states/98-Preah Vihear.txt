@@ -1,0 +1,17 @@
+state={
+	id=98
+	name="STATE_98"
+	manpower = 180000
+	state_category = rural
+	history={
+		owner = CAM
+		add_core_of = CAM
+		buildings = {
+			infrastructure = 1
+		}
+	}
+	provinces={
+		918 919 920 921 922 923 924 925 926 927 928 929 930 931 932 933 934 935 936 937 938 
+	}
+	local_supplies=0.0
+}

@@ -1,0 +1,18 @@
+state={
+	id=133
+	name="STATE_133"
+	manpower = 675900
+	state_category = town
+	history={
+		owner = SIA
+		add_core_of = SIA
+		victory_points = { 1372 1 }
+		buildings = {
+			infrastructure = 1
+		}
+	}
+	provinces={
+		1365 1366 1367 1368 1369 1370 1371 1372 1373 1374 1375 1376 1377 1378 1379 
+	}
+	local_supplies=0.0
+}

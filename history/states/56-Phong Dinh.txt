@@ -1,0 +1,22 @@
+state={
+	id=56
+	name="STATE_56"
+	manpower = 387500
+	state_category = town
+	history={
+		owner = RVN
+		add_core_of = RVN
+		add_claim_by = VIN
+		victory_points = { 488 1 }
+		buildings = {
+			infrastructure = 1
+		}
+		1963.10.1 = {
+			add_core_of = NLF
+		}
+	}
+	provinces={
+		484 485 486 487 488 
+	}
+	local_supplies=1.0
+}

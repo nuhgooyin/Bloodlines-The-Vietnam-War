@@ -1,0 +1,25 @@
+state={
+	id=46
+	name="STATE_46"
+	manpower = 348100
+	state_category = rural
+	resources={
+		rubber=5
+	}
+	history={
+		owner = RVN
+		add_core_of = RVN
+		add_claim_by = VIN
+		victory_points = { 429 3 }
+		buildings = {
+			infrastructure = 1
+		}
+		1963.10.1 = {
+			add_core_of = NLF
+		}
+	}
+	provinces={
+		429 430 431 
+	}
+	local_supplies=3.0
+}

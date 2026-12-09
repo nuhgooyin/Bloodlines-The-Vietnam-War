@@ -1,0 +1,101 @@
+capital = 248
+
+oob = "USA_1954"
+set_research_slots = 5
+set_convoys = 300
+add_political_power = 50
+
+# >>> IC_ERA_TECHS USA 1954 - starting technologies; retime_tech.py rewrites everything down to the closing line
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	gw_artillery = 1
+	infantry_weapons2 = 1
+	support_weapons = 1
+	interwar_artillery = 1
+	motorised_infantry = 1
+}
+# <<< IC_ERA_TECHS USA 1954
+
+set_stability = 0.8
+set_war_support = 0.45
+set_politics = {
+	ruling_party = democratic
+	last_election = "1952.11.4"
+	election_frequency = 48
+	elections_allowed = yes
+}
+set_popularities = {
+	democratic = 85
+	neutrality = 12
+	communism = 1
+	fascism = 2
+}
+recruit_character = USA_dwight_d_eisenhower
+recruit_character = USA_matthew_ridgway
+
+1963.10.1 = {
+	oob = "USA_1963"
+	add_political_power = 100
+	# >>> IC_ERA_TECHS USA 1963 - starting technologies; retime_tech.py rewrites everything down to the closing line
+	set_technology = {
+		improved_infantry_weapons = 1
+		artillery1 = 1
+	}
+	# <<< IC_ERA_TECHS USA 1963
+	set_stability = 0.75
+	set_war_support = 0.4
+	set_politics = {
+		ruling_party = democratic
+		last_election = "1960.11.8"
+		election_frequency = 48
+		elections_allowed = yes
+	}
+	set_popularities = {
+		democratic = 85
+		neutrality = 12
+		communism = 1
+		fascism = 2
+	}
+	set_party_name = { ideology = democratic long_name = USA_democratic_party_1963_long name = USA_democratic_party_1963 }
+	retire_character = USA_dwight_d_eisenhower
+	recruit_character = USA_john_f_kennedy
+	retire_character = USA_matthew_ridgway
+	recruit_character = USA_paul_d_harkins
+}
+
+1968.1.1 = {
+	oob = "USA_1968"
+	add_political_power = 100
+	# >>> IC_ERA_TECHS USA 1968 - starting technologies; retime_tech.py rewrites everything down to the closing line
+	set_technology = {
+		artillery2 = 1
+	}
+	# <<< IC_ERA_TECHS USA 1968
+	set_stability = 0.55
+	set_war_support = 0.45
+	set_politics = {
+		ruling_party = democratic
+		last_election = "1964.11.3"
+		election_frequency = 48
+		elections_allowed = yes
+	}
+	set_popularities = {
+		democratic = 80
+		neutrality = 15
+		communism = 2
+		fascism = 3
+	}
+	set_party_name = { ideology = democratic long_name = USA_democratic_party_1968_long name = USA_democratic_party_1968 }
+	retire_character = USA_john_f_kennedy
+	recruit_character = USA_lyndon_b_johnson
+	retire_character = USA_paul_d_harkins
+	recruit_character = USA_william_westmoreland
+	recruit_character = USA_creighton_abrams
+	recruit_character = USA_robert_e_cushman
+	recruit_character = USA_frederick_weyand
+	recruit_character = USA_william_rosson
+}

@@ -1,0 +1,84 @@
+capital = 45
+
+set_research_slots = 1
+set_convoys = 0
+add_political_power = 50
+
+# >>> IC_ERA_TECHS NLF 1954 - starting technologies; retime_tech.py rewrites everything down to the closing line
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	gw_artillery = 1
+}
+# <<< IC_ERA_TECHS NLF 1954
+
+set_stability = 0.7
+set_war_support = 0.9
+set_politics = {
+	ruling_party = communism
+	last_election = "1950.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	communism = 75
+	neutrality = 15
+	democratic = 10
+	fascism = 0
+}
+recruit_character = NLF_nguyen_huu_tho
+add_ideas = { IC_peoples_war IC_ho_chi_minh_trail }
+
+1963.10.1 = {
+	add_political_power = 100
+	# >>> IC_ERA_TECHS NLF 1963 - starting technologies; retime_tech.py rewrites everything down to the closing line
+	set_technology = {
+		infantry_weapons2 = 1
+		support_weapons = 1
+		interwar_artillery = 1
+	}
+	# <<< IC_ERA_TECHS NLF 1963
+	set_stability = 0.7
+	set_war_support = 0.9
+	set_politics = {
+		ruling_party = communism
+		last_election = "1950.1.1"
+		election_frequency = 48
+		elections_allowed = no
+	}
+	set_popularities = {
+		communism = 75
+		neutrality = 15
+		democratic = 10
+		fascism = 0
+	}
+	recruit_character = NLF_tran_van_tra
+}
+
+1968.1.1 = {
+	add_political_power = 100
+	# >>> IC_ERA_TECHS NLF 1968 - starting technologies; retime_tech.py rewrites everything down to the closing line
+	set_technology = {
+		improved_infantry_weapons = 1
+		artillery1 = 1
+	}
+	# <<< IC_ERA_TECHS NLF 1968
+	set_stability = 0.7
+	set_war_support = 0.9
+	set_politics = {
+		ruling_party = communism
+		last_election = "1950.1.1"
+		election_frequency = 48
+		elections_allowed = no
+	}
+	set_popularities = {
+		communism = 75
+		neutrality = 15
+		democratic = 10
+		fascism = 0
+	}
+	recruit_character = NLF_le_duc_anh
+}

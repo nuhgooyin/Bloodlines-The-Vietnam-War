@@ -1,0 +1,52 @@
+﻿# Name lists for the countries the base game has none for. From Bloodlines 0.2 (common/names/00_names.txt).
+
+RVN = {
+	male = {
+		names = { 
+			"Duy" "Tin" "Thanh" "Linh" "Trang" "An" "Thu" "Phu" "Quang" "Minh" "Kim" "Ngoc" "Tien" "Huy"
+		
+		  }
+	}
+	female = {
+		names = { }
+	}
+	surnames = { 
+		"Nguyen" "Chau" "Tran" "Vo" "Vu" "Pham" "Le" "Phan" "Ho" "Ngo" "Duong" "Bui" "Ly" "Huynh" "Hoang"
+	
+	}
+	callsigns = { }
+}
+
+NLF = {
+	male = {
+		names = { 
+			"Duy" "Tin" "Thanh" "Linh" "Trang" "An" "Thu" "Phu" "Quang" "Minh" "Kim" "Ngoc" "Tien" "Huy"
+		
+		  }
+	}
+	female = {
+		names = { }
+	}
+	surnames = { 
+		"Nguyen" "Chau" "Tran" "Vo" "Vu" "Pham" "Le" "Phan" "Ho" "Ngo" "Duong" "Bui" "Ly" "Huynh" "Hoang"
+	
+	}
+	callsigns = { }
+}
+
+KHR = {
+	male = {
+		names = { 
+			"San" "So" "Bun" "Uy" "Muoy" "Chhet" "Yim" "Thith" "Aok" "Prak" "Chen" "Mak" "Chim" "Dith"
+		
+		  }
+	}
+	female = {
+		names = { }
+	}
+	surnames = { 
+		"Arun" "Samay" "Sovannarith" "Veha" "Samphy" "Mony" "Rottana" "Pheakdei" "Kravann" "Ponleak" "Anchaly" "Heng" "Sovanna" "Sopheaktra" "Prak"
+	
+	}
+	callsigns = { }
+}

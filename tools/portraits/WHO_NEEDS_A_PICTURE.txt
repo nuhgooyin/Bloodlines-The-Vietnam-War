@@ -1,0 +1,63 @@
+Portraits for Bloodlines: The Vietnam War
+
+Put one picture per person in this folder, named after the person or the key below
+("Ho Chi Minh.jpg" or "VIN_ho_chi_minh.png"), then run add_portraits.py, which sits next to
+this folder. Run it again after installing a new version of the mod.
+
+Name                   Key                        Country        Role
+Ho Chi Minh            VIN_ho_chi_minh            North Vietnam  leader
+Ngo Dinh Diem          RVN_ngo_dinh_diem          South Vietnam  leader
+Nguyen Van Thieu       RVN_nguyen_van_thieu       South Vietnam  leader
+Souvanna Phouma        LAO_souvanna_phouma        Laos           leader
+Souphanouvong          PTL_souphanouvong          Pathet Lao     leader
+Norodom Sihanouk       CAM_norodom_sihanouk       Cambodia       leader
+Plaek Phibunsongkhram  SIA_plaek_phibunsongkhram  Thailand       leader
+Sarit Thanarat         SIA_sarit_thanarat         Thailand       leader
+Thanom Kittikachorn    SIA_thanom_kittikachorn    Thailand       leader
+Mao Zedong             PRC_mao_zedong             China          leader
+Dwight D. Eisenhower   USA_dwight_d_eisenhower    United States  leader
+John F. Kennedy        USA_john_f_kennedy         United States  leader
+Lyndon B. Johnson      USA_lyndon_b_johnson       United States  leader
+Nguyen Huu Tho         NLF_nguyen_huu_tho         Viet Cong      leader
+Pol Pot                KHR_pol_pot                Khmer Rouge    leader
+Vo Nguyen Giap         VIN_vo_nguyen_giap         North Vietnam  field marshal
+Van Tien Dung          VIN_van_tien_dung          North Vietnam  general
+Hoang Van Thai         VIN_hoang_van_thai         North Vietnam  general
+Nguyen Van Hinh        RVN_nguyen_van_hinh        South Vietnam  field marshal
+Duong Van Minh         RVN_duong_van_minh         South Vietnam  general
+Nguyen Khanh           RVN_nguyen_khanh           South Vietnam  general
+Cao Van Vien           RVN_cao_van_vien           South Vietnam  field marshal
+Ngo Quang Truong       RVN_ngo_quang_truong       South Vietnam  general
+Matthew Ridgway        USA_matthew_ridgway        United States  field marshal
+Paul D. Harkins        USA_paul_d_harkins         United States  general
+William Westmoreland   USA_william_westmoreland   United States  field marshal
+Creighton Abrams       USA_creighton_abrams       United States  general
+Robert E. Cushman      USA_robert_e_cushman       United States  general
+Phoumi Nosavan         LAO_phoumi_nosavan         Laos           field marshal
+Kong Le                LAO_kong_le                Laos           general
+Vang Pao               LAO_vang_pao               Laos           general
+Ouane Rattikone        LAO_ouane_rattikone        Laos           field marshal
+Kaysone Phomvihane     PTL_kaysone_phomvihane     Pathet Lao     general
+Khamtai Siphandone     PTL_khamtai_siphandone     Pathet Lao     general
+Tran Van Tra           NLF_tran_van_tra           Viet Cong      general
+Lon Nol                CAM_lon_nol                Cambodia       field marshal
+Praphas Charusathien   SIA_praphas_charusathien   Thailand       general
+Huang Yongsheng        PRC_huang_yongsheng        China          general
+Son Sen                KHR_son_sen                Khmer Rouge    general
+Ta Mok                 KHR_ta_mok                 Khmer Rouge    general
+Nguyen Huu An          VIN_nguyen_huu_an          North Vietnam  general
+Le Duc Anh             NLF_le_duc_anh             Viet Cong      general
+Huynh Van Cao          RVN_huynh_van_cao          South Vietnam  general
+Tran Van Don           RVN_tran_van_don           South Vietnam  general
+Le Quang Tung          RVN_le_quang_tung          South Vietnam  general
+Nguyen Huu Co          RVN_nguyen_huu_co          South Vietnam  general
+Ton That Dinh          RVN_ton_that_dinh          South Vietnam  general
+Do Cao Tri             RVN_do_cao_tri             South Vietnam  general
+Frederick Weyand       USA_frederick_weyand       United States  general
+William B. Rosson      USA_william_rosson         United States  general
+Lin Biao               PRC_lin_biao               China          field marshal
+Peng Dehuai            PRC_peng_dehuai            China          field marshal
+Zhu De                 PRC_zhu_de                 China          field marshal
+Chen Yi                PRC_chen_yi                China          general
+Sak Sutsakhan          CAM_sak_sutsakhan          Cambodia       general
+Dien Del               CAM_dien_del               Cambodia       general

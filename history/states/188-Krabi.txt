@@ -1,0 +1,20 @@
+state={
+	id=188
+	name="STATE_188"
+	manpower = 176300
+	state_category = rural
+	resources={
+		tungsten=3
+	}
+	history={
+		owner = SIA
+		add_core_of = SIA
+		buildings = {
+			infrastructure = 1
+		}
+	}
+	provinces={
+		1928 1929 1930 1931 1932 1933 
+	}
+	local_supplies=0.0
+}

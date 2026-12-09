@@ -1,0 +1,22 @@
+state={
+	id=186
+	name="STATE_186"
+	manpower = 337200
+	state_category = rural
+	resources={
+		tungsten=5
+	}
+	history={
+		owner = SIA
+		add_core_of = SIA
+		victory_points = { 1905 1 }
+		buildings = {
+			infrastructure = 1
+			1905 = { naval_base = 1 }
+		}
+	}
+	provinces={
+		1903 1904 1905 1906 1907 1908 1909 1910 1911 
+	}
+	local_supplies=0.0
+}

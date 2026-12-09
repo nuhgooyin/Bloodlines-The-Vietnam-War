@@ -1,0 +1,17 @@
+state={
+	id=103
+	name="STATE_103"
+	manpower = 408900
+	state_category = town
+	history={
+		owner = CAM
+		add_core_of = CAM
+		buildings = {
+			infrastructure = 1
+		}
+	}
+	provinces={
+		1009 1010 1011 1012 1013 1014 1015 1016 1017 1018 1019 1020 1021 1022 1023 1024 1025 1026 1027 1028 
+	}
+	local_supplies=0.0
+}

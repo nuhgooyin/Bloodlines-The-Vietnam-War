@@ -1,0 +1,65 @@
+﻿# Division names for KHR: the Bloodlines 0.2 prefixes. The base game has no list for this country.
+
+KHR_BL_KRA_INF = {
+	name = "KRA Infantry"
+	for_countries = { KHR }
+	can_use = { always = yes }
+	division_types = { "infantry" }
+	fallback_name = "KRA %d"
+}
+
+KHR_BL_KRA_CAV = {
+	name = "KRA Cavalry"
+	for_countries = { KHR }
+	can_use = { always = yes }
+	division_types = { "cavalry" }
+	fallback_name = "KRA Cavalry %d"
+}
+
+KHR_BL_KRA_MOT = {
+	name = "KRA Motorised"
+	for_countries = { KHR }
+	can_use = { always = yes }
+	division_types = { "motorized" }
+	fallback_name = "KRA Motorised %d"
+}
+
+KHR_BL_KRA_MEC = {
+	name = "KRA Mechanised"
+	for_countries = { KHR }
+	can_use = { always = yes }
+	division_types = { "mechanized" }
+	fallback_name = "KRA Mechanised %d"
+}
+
+KHR_BL_KRA_ARM = {
+	name = "KRA Armoured"
+	for_countries = { KHR }
+	can_use = { always = yes }
+	division_types = { "light_armor" "medium_armor" "heavy_armor" "modern_armor" }
+	fallback_name = "KRA Armoured %d"
+}
+
+KHR_BL_KRA_MAR = {
+	name = "KRA Marine"
+	for_countries = { KHR }
+	can_use = { always = yes }
+	division_types = { "marine" }
+	fallback_name = "KRA Marines %d"
+}
+
+KHR_BL_KRA_MTN = {
+	name = "KRA Mountain"
+	for_countries = { KHR }
+	can_use = { always = yes }
+	division_types = { "mountaineers" }
+	fallback_name = "KRA Rangers %d"
+}
+
+KHR_BL_KRA_PAR = {
+	name = "KRA Airborne"
+	for_countries = { KHR }
+	can_use = { always = yes }
+	division_types = { "paratrooper" }
+	fallback_name = "KRA Airborne %d"
+}

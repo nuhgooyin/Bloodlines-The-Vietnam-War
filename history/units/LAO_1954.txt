@@ -1,0 +1,45 @@
+division_template = {
+	name = "Lao National Army Group"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+	}
+}
+
+units = {
+	division = {
+		name = "Vientiane Battalion Group"
+		location = 707
+		division_template = "Lao National Army Group"
+		start_experience_factor = 0.1
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Luang Prabang Battalion Group"
+		location = 610
+		division_template = "Lao National Army Group"
+		start_experience_factor = 0.1
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Savannakhet Battalion Group"
+		location = 757
+		division_template = "Lao National Army Group"
+		start_experience_factor = 0.1
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Pakse Battalion Group"
+		location = 803
+		division_template = "Lao National Army Group"
+		start_experience_factor = 0.1
+		start_equipment_factor = 1.0
+	}
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 500 producer = LAO }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 50 producer = LAO }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 20 producer = LAO }
+}

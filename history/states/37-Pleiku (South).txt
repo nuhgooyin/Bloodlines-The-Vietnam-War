@@ -1,0 +1,21 @@
+state={
+	id=37
+	name="STATE_37"
+	manpower = 75700
+	state_category = rural
+	history={
+		owner = RVN
+		add_core_of = RVN
+		add_claim_by = VIN
+		buildings = {
+			infrastructure = 1
+		}
+		1963.10.1 = {
+			add_core_of = NLF
+		}
+	}
+	provinces={
+		341 342 343 344 345 346 347 348 
+	}
+	local_supplies=1.0
+}

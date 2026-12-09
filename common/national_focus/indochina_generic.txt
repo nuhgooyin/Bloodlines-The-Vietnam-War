@@ -1,0 +1,65 @@
+focus_tree = {
+	id = indochina_generic_focus
+	country = {
+		factor = 1
+	}
+	default = yes
+	continuous_focus_position = { x = 50 y = 900 }
+
+	focus = {
+		id = IC_army_effort
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 1
+		y = 0
+		cost = 10
+		available_if_capitulated = yes
+		completion_reward = {
+			army_experience = 10
+		}
+	}
+	focus = {
+		id = IC_political_effort
+		icon = GFX_goal_generic_demand_territory
+		x = 3
+		y = 0
+		cost = 10
+		available_if_capitulated = yes
+		completion_reward = {
+			add_political_power = 100
+		}
+	}
+	focus = {
+		id = IC_air_effort
+		icon = GFX_goal_generic_build_airforce
+		x = 5
+		y = 0
+		cost = 10
+		available_if_capitulated = yes
+		completion_reward = {
+			air_experience = 10
+		}
+	}
+	focus = {
+		id = IC_naval_effort
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 7
+		y = 0
+		cost = 10
+		available_if_capitulated = yes
+		completion_reward = {
+			navy_experience = 10
+		}
+	}
+	focus = {
+		id = IC_national_unity
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = IC_political_effort }
+		x = 3
+		y = 1
+		cost = 10
+		available_if_capitulated = yes
+		completion_reward = {
+			add_stability = 0.05
+		}
+	}
+}

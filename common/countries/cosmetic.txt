@@ -1,0 +1,8 @@
+RVN_SOV = {
+	color = rgb { 226 190 40 }
+	color_ui = rgb { 251 215 65 }
+}
+CAM_KHR = {
+	color = rgb { 140 100 190 }
+	color_ui = rgb { 165 125 215 }
+}

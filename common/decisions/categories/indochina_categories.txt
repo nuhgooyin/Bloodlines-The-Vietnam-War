@@ -1,0 +1,19 @@
+IC_vietnam_war_category = {
+	allowed = {
+		OR = {
+			original_tag = USA
+			original_tag = VIN
+		}
+	}
+	priority = 100
+}
+
+IC_cambodia_category = {
+	allowed = {
+		OR = {
+			original_tag = PRC
+			original_tag = CAM
+		}
+	}
+	priority = 90
+}

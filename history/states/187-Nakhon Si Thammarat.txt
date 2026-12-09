@@ -1,0 +1,21 @@
+state={
+	id=187
+	name="STATE_187"
+	manpower = 607700
+	state_category = town
+	resources={
+		rubber=6
+	}
+	history={
+		owner = SIA
+		add_core_of = SIA
+		victory_points = { 1918 3 }
+		buildings = {
+			infrastructure = 1
+		}
+	}
+	provinces={
+		1912 1913 1914 1915 1916 1917 1918 1919 1920 1921 1922 1923 1924 1925 1926 1927 
+	}
+	local_supplies=0.0
+}

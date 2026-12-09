@@ -1,0 +1,153 @@
+division_template = {
+	name = "PLA Infantry Division"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+		infantry = { x = 2 y = 0 }
+		infantry = { x = 2 y = 1 }
+		infantry = { x = 2 y = 2 }
+		artillery_brigade = { x = 3 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+units = {
+	division = {
+		name = "Kunming Division"
+		location = 2133
+		division_template = "PLA Infantry Division"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Yuxi Division"
+		location = 2353
+		division_template = "PLA Infantry Division"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Mengzi Division"
+		location = 2415
+		division_template = "PLA Infantry Division"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Dali Division"
+		location = 2042
+		division_template = "PLA Infantry Division"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Simao Division"
+		location = 2541
+		division_template = "PLA Infantry Division"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Wenshan Division"
+		location = 2488
+		division_template = "PLA Infantry Division"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Nanning Division"
+		location = 2561
+		division_template = "PLA Infantry Division"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Liuzhou Division"
+		location = 2387
+		division_template = "PLA Infantry Division"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Guilin Division"
+		location = 2037
+		division_template = "PLA Infantry Division"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Canton Division"
+		location = 2518
+		division_template = "PLA Infantry Division"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Shaoguan Division"
+		location = 2199
+		division_template = "PLA Infantry Division"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Zhanjiang Division"
+		location = 2723
+		division_template = "PLA Infantry Division"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Haikou Division"
+		location = 2742
+		division_template = "PLA Infantry Division"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Sanya Division"
+		location = 2762
+		division_template = "PLA Infantry Division"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 8000 producer = PRC }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 800 producer = PRC }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 400 producer = PRC }
+	add_equipment_production = {
+		equipment = {
+			type = infantry_equipment_1
+			creator = "PRC"
+		}
+		requested_factories = 2
+		progress = 0.5
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = {
+			type = artillery_equipment_1
+			creator = "PRC"
+		}
+		requested_factories = 1
+		progress = 0.5
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = {
+			type = support_equipment_1
+			creator = "PRC"
+		}
+		requested_factories = 1
+		progress = 0.5
+		efficiency = 50
+	}
+}

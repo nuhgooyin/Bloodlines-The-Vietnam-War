@@ -1,0 +1,17 @@
+state={
+	id=241
+	name="STATE_241"
+	manpower = 128200
+	state_category = rural
+	history={
+		owner = PRC
+		add_core_of = PRC
+		buildings = {
+			infrastructure = 1
+		}
+	}
+	provinces={
+		2704 2705 2706 2707 2708 2709 
+	}
+	local_supplies=0.0
+}

@@ -1,0 +1,17 @@
+state={
+	id=151
+	name="STATE_151"
+	manpower = 45200
+	state_category = pastoral
+	history={
+		owner = SIA
+		add_core_of = SIA
+		buildings = {
+			infrastructure = 1
+		}
+	}
+	provinces={
+		1576 1577 1578 1579 1580 
+	}
+	local_supplies=0.0
+}

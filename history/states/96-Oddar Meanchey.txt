@@ -1,0 +1,17 @@
+state={
+	id=96
+	name="STATE_96"
+	manpower = 50800
+	state_category = pastoral
+	history={
+		owner = CAM
+		add_core_of = CAM
+		buildings = {
+			infrastructure = 1
+		}
+	}
+	provinces={
+		893 894 895 896 897 898 
+	}
+	local_supplies=0.0
+}

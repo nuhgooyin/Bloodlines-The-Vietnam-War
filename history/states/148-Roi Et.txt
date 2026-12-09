@@ -1,0 +1,17 @@
+state={
+	id=148
+	name="STATE_148"
+	manpower = 543300
+	state_category = town
+	history={
+		owner = SIA
+		add_core_of = SIA
+		buildings = {
+			infrastructure = 1
+		}
+	}
+	provinces={
+		1552 1553 1554 1555 1556 1557 1558 1559 1560 1561 1562 1563 
+	}
+	local_supplies=0.0
+}

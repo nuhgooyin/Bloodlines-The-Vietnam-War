@@ -1,0 +1,23 @@
+state={
+	id=18
+	name="STATE_18"
+	manpower = 1850500
+	state_category = city
+	history={
+		owner = VIN
+		add_core_of = VIN
+		add_claim_by = RVN
+		victory_points = { 169 20 }
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 1
+			dockyard = 1
+			air_base = 3
+			169 = { naval_base = 5 }
+		}
+	}
+	provinces={
+		169 170 171 
+	}
+	local_supplies=0.0
+}

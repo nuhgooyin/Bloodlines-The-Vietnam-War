@@ -1,0 +1,18 @@
+state={
+	id=67
+	name="STATE_67"
+	manpower = 94800
+	state_category = rural
+	history={
+		owner = LAO
+		add_core_of = LAO
+		add_core_of = PTL
+		buildings = {
+			infrastructure = 1
+		}
+	}
+	provinces={
+		553 554 555 556 557 558 559 560 561 562 563 564 565 566 567 568 569 570 571 
+	}
+	local_supplies=0.0
+}

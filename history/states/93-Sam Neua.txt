@@ -1,0 +1,20 @@
+state={
+	id=93
+	name="STATE_93"
+	manpower = 95700
+	state_category = rural
+	history={
+		owner = PTL
+		add_core_of = PTL
+		add_core_of = LAO
+		victory_points = { 871 15 }
+		buildings = {
+			infrastructure = 3
+			air_base = 1
+		}
+	}
+	provinces={
+		865 866 867 868 869 870 871 872 
+	}
+	local_supplies=0.0
+}

@@ -1,0 +1,16 @@
+state={
+	id=254
+	name="STATE_254"
+	manpower = 1
+	state_category = wasteland
+	impassable = yes
+	history={
+		buildings = {
+			infrastructure = 0
+		}
+	}
+	provinces={
+		2826 2827 2828 2829 
+	}
+	local_supplies=0.0
+}
