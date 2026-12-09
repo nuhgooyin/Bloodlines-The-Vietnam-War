@@ -391,12 +391,28 @@ def main():
                 err(f"state {sid} has no owner on {d} and is not impassable")
         base = [it for it in hist if not (it[0] and DATE_RE.match(it[0]))]
         vps = [(int(v[0][2]), float(v[1][2])) for v in vals(base, "victory_points")]
-        navals = []
-        for b in vals(base, "buildings"):
-            for k, _, v in b:
-                if k and k.isdigit() and isinstance(v, list) and one(v, "naval_base"):
-                    navals.append(int(k))
-        states[sid] = dict(provs=provs, owners=owners, vps=vps, navals=navals, impassable=impass, file=os.path.basename(fn))
+        # buildings in force on each start date: the base block, then every dated block up to it (absolute levels)
+        build = {}
+        for d in DATES:
+            sb, pb = {}, {}
+            for b in vals(upto(hist, d), "buildings"):
+                for k, _, v in b:
+                    if k and k.isdigit() and isinstance(v, list):
+                        for k2, _, v2 in v:
+                            pb.setdefault(int(k), {})[k2] = int(v2)
+                    elif k:
+                        sb[k] = int(v)
+            build[d] = (sb, pb)
+        for d0, d1 in zip(DATES[:-1], DATES[1:]):
+            fell = [f"{k} {v}->{build[d1][0].get(k, 0)}" for k, v in build[d0][0].items() if build[d1][0].get(k, 0) < v]
+            fell += [f"{p} {k} {v}->{build[d1][1].get(p, {}).get(k, 0)}" for p, bb in build[d0][1].items() for k, v in bb.items()
+                     if build[d1][1].get(p, {}).get(k, 0) < v]
+            if fell:
+                warn(f"state {sid}: buildings fall between {'.'.join(map(str, d0))} and {'.'.join(map(str, d1))}: {fell}")
+        navals = sorted({p for d in DATES for p, bb in build[d][1].items() if bb.get("naval_base", 0) > 0})
+        manpower = int(one(st, "manpower", 0))
+        states[sid] = dict(provs=provs, owners=owners, vps=vps, navals=navals, impassable=impass, file=os.path.basename(fn),
+                           build=build, manpower=manpower)
         for d in DATES:
             its = upto(hist, d)
             used_tags.update(t for t in vals(its, "owner") + vals(its, "add_core_of") + vals(its, "add_claim_by"))
@@ -733,6 +749,15 @@ def main():
                 out.append((k, op, v))
         return out
     loaded_oobs = set()
+    growth = {d: collections.Counter() for d in DATES}
+    # railway graph and supply nodes for the connection check
+    rail_adj = collections.defaultdict(set)
+    for ln in open(os.path.join(M, "railways.txt")).read().split("\n"):
+        if ln.strip():
+            ps = [int(v) for v in ln.split()][2:]
+            for a_, b_ in zip(ps[:-1], ps[1:]):
+                rail_adj[a_].add(b_)
+                rail_adj[b_].add(a_)
     for d in DATES:
         ds = ".".join(str(x) for x in d)
         eff = [it for e in startup for it in branch_items(e, d)]
@@ -745,6 +770,17 @@ def main():
             return pcontrol.get(pid, control.get(prov_state.get(pid)))
         loads = []
         for k, _, v in eff:
+            if k and k.isdigit() and isinstance(v, list):          # state scope: population growth since 1954
+                sid = int(k)
+                if sid not in states:
+                    err(f"{ds} start-up: state {sid} does not exist")
+                    continue
+                for k2, _, v2 in v:
+                    if k2 == "add_manpower":
+                        growth[d][sid] += int(v2)
+                    else:
+                        warn(f"{ds} start-up: unexpected {k2} in state {sid}")
+                continue
             if not (k and re.match(r"^[A-Z]{3}$", k) and isinstance(v, list)):
                 continue
             if k not in tags:
@@ -847,6 +883,70 @@ def main():
                         err(f"{ds}: {tag} division {nm} ({name}) uses undefined template {tn}")
         notes.append(f"{ds}: " + ", ".join(f"{t}" for t in real if exists(t, d)) + f"; {len(wars)} wars, {sum(1 for s in control if control[s] != states[s]['owners'][d])} occupied states, "
                      f"{len(pcontrol)} occupied provinces")
+        # population on this date: the state files' July 1954 figure plus the start-up script's growth
+        pop = {sid: s["manpower"] + growth[d][sid] for sid, s in states.items()}
+        for sid, v in pop.items():
+            if not states[sid]["impassable"] and v < 1:
+                err(f"{ds}: state {sid} has population {v}")
+        by_owner = collections.Counter()
+        for sid, v in pop.items():
+            if states[sid]["owners"][d]:
+                by_owner[states[sid]["owners"][d]] += v
+        notes.append(f"{ds} population (millions): " + ", ".join(f"{t} {v / 1e6:.2f}" for t, v in by_owner.most_common()))
+        # supply: every hub must reach its controller's capital by railway through provinces that country controls,
+        # or by sea through naval bases it controls (one of them railway-linked to the capital)
+        capprov = {}
+        for tag in real:
+            if exists(tag, d):
+                cs = one(upto(hist.get(tag, []), d), "capital")
+                if cs and int(cs) in states:
+                    vp_ = sorted(states[int(cs)]["vps"], key=lambda x: -x[1])
+                    capprov[tag] = vp_[0][0] if vp_ else states[int(cs)]["provs"][0]
+
+        def reach(start, tag):
+            seen_, stack_ = {start}, [start]
+            while stack_:
+                a_ = stack_.pop()
+                for b_ in rail_adj[a_]:
+                    if b_ not in seen_ and pc(b_) == tag:
+                        seen_.add(b_)
+                        stack_.append(b_)
+            return seen_
+        # hubs at the capitals of countries that do not exist yet (the Viet Cong before 1963, the Khmer Rouge) are theirs
+        future = {}
+        for tag in real:
+            if not exists(tag, d):
+                cs = one(upto(hist.get(tag, []), d), "capital")
+                if cs:
+                    future[int(cs)] = tag
+        cut = collections.defaultdict(list)
+        reserved = []
+        for h in nodes:
+            tag = pc(h)
+            if tag is None or tag not in capprov:
+                continue
+            if prov_state.get(h) in future:
+                reserved.append(f"{h} ({future[prov_state[h]]})")
+                continue
+            cap_ = capprov[tag]
+            if h == cap_ or prov_state.get(h) == prov_state.get(cap_):
+                continue
+            home = reach(cap_, tag)
+            if h in home:
+                continue
+            ports = {p for sid, s in states.items() for p, bb in s["build"][d][1].items() if bb.get("naval_base", 0) > 0 and pc(p) == tag}
+            mine = reach(h, tag)
+            if ports & home and ports & mine:
+                continue
+            cut[tag].append(h)
+        for tag, hs in sorted(cut.items()):
+            names_ = [f"{h} ({states[prov_state[h]]['file'].split('-', 1)[1][:-4]})" for h in hs]
+            msg = f"{ds}: {tag} supply hubs not connected to the capital by rail or sea: {', '.join(names_)}"
+            (warn if tag in ("NLF", "PTL", "KHR") else err)(msg)
+        if reserved:
+            notes.append(f"{ds} supply hubs kept for countries that do not exist yet: {', '.join(reserved)}")
+        notes.append(f"{ds} supply hubs: " + ", ".join(f"{t} {sum(1 for h in nodes if pc(h) == t) - len(cut.get(t, []))}/{sum(1 for h in nodes if pc(h) == t)}"
+                                                   for t in real if any(pc(h) == t for h in nodes)) + " connected")
     # decisions and the scripted effects they call
     dec_text = ""
     for fn in glob.glob(os.path.join(MOD, "common", "decisions", "*.txt")):

@@ -119,13 +119,4 @@ instant_effect = {
 	add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 3000 producer = VIN }
 	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 300 producer = VIN }
 	add_equipment_to_stockpile = { type = support_equipment_1 amount = 150 producer = VIN }
-	add_equipment_production = {
-		equipment = {
-			type = infantry_equipment_1
-			creator = "VIN"
-		}
-		requested_factories = 1
-		progress = 0.5
-		efficiency = 50
-	}
 }

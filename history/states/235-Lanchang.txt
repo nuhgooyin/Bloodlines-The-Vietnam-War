@@ -1,8 +1,8 @@
 state={
 	id=235
 	name="STATE_235"
-	manpower = 255100
-	state_category = rural
+	manpower = 483400
+	state_category = town
 	history={
 		owner = PRC
 		add_core_of = PRC

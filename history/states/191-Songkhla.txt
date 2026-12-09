@@ -1,7 +1,7 @@
 state={
 	id=191
 	name="STATE_191"
-	manpower = 525800
+	manpower = 429200
 	state_category = town
 	resources={
 		rubber=9
@@ -13,8 +13,13 @@ state={
 		victory_points = { 1948 5 }
 		buildings = {
 			infrastructure = 1
-			air_base = 2
+			air_base = 1
 			1952 = { naval_base = 2 }
+		}
+		1963.10.1 = {
+			buildings = {
+				air_base = 2
+			}
 		}
 	}
 	provinces={

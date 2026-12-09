@@ -1,7 +1,7 @@
 state={
 	id=10
 	name="STATE_10"
-	manpower = 868000
+	manpower = 255300
 	state_category = town
 	resources={
 		steel=6
@@ -10,10 +10,15 @@ state={
 		owner = VIN
 		add_core_of = VIN
 		add_claim_by = RVN
-		victory_points = { 104 5 }
+		victory_points = { 104 3 }
 		buildings = {
-			infrastructure = 2
-			industrial_complex = 1
+			infrastructure = 1
+		}
+		1963.10.1 = {
+			buildings = {
+				infrastructure = 2
+				industrial_complex = 1
+			}
 		}
 	}
 	provinces={

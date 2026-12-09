@@ -1,7 +1,7 @@
 state={
 	id=159
 	name="STATE_159"
-	manpower = 451200
+	manpower = 499600
 	state_category = town
 	history={
 		owner = SIA

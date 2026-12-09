@@ -1,7 +1,7 @@
 state={
 	id=245
 	name="STATE_245"
-	manpower = 645000
+	manpower = 565700
 	state_category = town
 	resources={
 		steel=4

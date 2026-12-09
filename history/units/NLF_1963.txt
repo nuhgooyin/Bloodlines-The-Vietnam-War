@@ -172,13 +172,6 @@ units = {
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "Ap Bac Local Force"
-		location = 480
-		division_template = "Local Force Battalion"
-		start_experience_factor = 0.4
-		start_equipment_factor = 1.0
-	}
-	division = {
 		name = "Ben Tre Local Force"
 		location = 490
 		division_template = "Local Force Battalion"

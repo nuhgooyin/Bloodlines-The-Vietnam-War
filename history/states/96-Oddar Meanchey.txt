@@ -1,7 +1,7 @@
 state={
 	id=96
 	name="STATE_96"
-	manpower = 50800
+	manpower = 29000
 	state_category = pastoral
 	history={
 		owner = CAM

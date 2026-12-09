@@ -10,8 +10,9 @@ from scen_data import *
 from s06_scenario import island_coords
 import retime
 
-VERSION = "0.4.1"
+VERSION = "0.4.2"
 MOD_TITLE = "Indochina Map (Vietnam War)"
+BUILDING_KEYS = ("industrial_complex", "arms_factory", "dockyard", "air_base")
 rng = np.random.default_rng(1965)
 
 
@@ -414,24 +415,31 @@ type={{
             t.append(f"\t\tadd_claim_by = {c}")
         for pid, v, nm in sorted(s["vps"], key=lambda x: -x[1]):
             t.append(f"\t\tvictory_points = {{ {pid} {v} }}")
+        # buildings: the July 1954 levels here, absolute levels in the dated blocks where they changed
+        dated = s.get("dated") or {}
+        b54 = dated.get(D54, {})
         t.append("\t\tbuildings = {")
-        t.append(f"\t\t\tinfrastructure = {s['infrastructure']}")
-        for k, v in s["industry"].items():
-            if v:
-                t.append(f"\t\t\t{k} = {v}")
-        if s["air_base"]:
-            t.append(f"\t\t\tair_base = {s['air_base']}")
-        for pid, lvl in s["naval"].items():
-            t.append(f"\t\t\t{pid} = {{ naval_base = {lvl} }}")
+        t.append(f"\t\t\tinfrastructure = {b54.get('infrastructure', s['infrastructure'])}")
+        for k in BUILDING_KEYS:
+            if b54.get(k):
+                t.append(f"\t\t\t{k} = {b54[k]}")
+        for pid, lv in s["naval"].items():
+            if lv[0]:
+                t.append(f"\t\t\t{pid} = {{ naval_base = {lv[0]} }}")
         t.append("\t\t}")
         prev = s["owners"][D54]
-        for d in (D63, D68):
+        for k_, d in enumerate((D63, D68), start=1):
             items = []
             if s["owners"][d] != prev:
                 items.append(f"owner = {s['owners'][d]}")
                 prev = s["owners"][d]
             if d == D63 and s["owners"][D54] == "RVN" and "NLF" not in cores:
                 items.append("add_core_of = NLF")
+            bnow, bwas = dated.get(d, {}), dated.get(DATES[k_ - 1], {})
+            bl = [f"{k} = {bnow[k]}" for k in ("infrastructure",) + BUILDING_KEYS if bnow.get(k, 0) != bwas.get(k, 0)]
+            bl += [f"{pid} = {{ naval_base = {lv[k_]} }}" for pid, lv in s["naval"].items() if lv[k_] != lv[k_ - 1]]
+            if bl:
+                items += ["buildings = {"] + ["\t" + x for x in bl] + ["}"]
             if items:
                 t.append(f"\t\t{d} = {{")
                 t += ["\t\t\t" + i for i in items]
@@ -489,7 +497,8 @@ type={{
 
     # ---- orders of battle ------------------------------------------------------------------------------------
     XP = {"VIN": 0.5, "NLF": 0.4, "PTL": 0.3, "USA": 0.35, "RVN": 0.2, "SIA": 0.15, "PRC": 0.3, "LAO": 0.1, "CAM": 0.1, "KHR": 0.2}
-    af_at = {(tag, d_): sum(s["industry"].get("arms_factory", 0) for s in states if s["owners"][d_] == tag) for tag in TAGS for d_ in DATES}
+    af_at = {(tag, d_): sum((s.get("dated") or {}).get(d_, {}).get("arms_factory", 0) for s in states if s["owners"][d_] == tag)
+             for tag in TAGS for d_ in DATES}
     oob_files = {}          # (tag, date) -> history OOB name
     field_files = {}        # (tag, date) -> start-up OOB name
     placements = []         # for the previews and the README: (tag, date, unit, template, province, kind)
@@ -678,17 +687,31 @@ type={{
         ids = sorted(pk_prov[d_])
         return ["NLF = { " + " ".join(f"set_province_controller = {x}" for x in ids[i:i + 10]) + " }" for i in range(0, len(ids), 10)]
 
+    def growth(d_):
+        """add_manpower for every state whose population differs from July 1954 (six states to a line)."""
+        it = [f"{s['id']} = {{ add_manpower = {s['pop'][d_] - s['pop'][D54]} }}" for s in states
+              if s.get("pop") and s["pop"][d_] != s["pop"][D54]]
+        return [" ".join(it[i:i + 6]) for i in range(0, len(it), 6)]
+
+    def corridor(d_):
+        """Roads a country still holds inside states it has lost (see s06), ten provinces to a line."""
+        out = []
+        for t_, ids in sorted(sc.get("corridors", {}).get(d_, {}).items()):
+            ids = sorted(ids)
+            out += [f"{t_} = {{ " + " ".join(f"set_province_controller = {x}" for x in ids[i:i + 10]) + " }" for i in range(0, len(ids), 10)]
+        return out
+
     def loads(d_):
         return [f'{t_} = {{ load_oob = "{n_}" }}' for (t_, dd), n_ in field_files.items() if dd == d_]
     s63 = ["set_global_flag = indochina_nlf_founded", access("RVN", "USA"), access("LAO", "USA"), access("SIA", "USA"),
            "NLF = { declare_war_on = { target = RVN type = annex_everything } }",
            "PTL = { declare_war_on = { target = LAO type = annex_everything } }",
-           access("NLF", "VIN"), access("VIN", "NLF"), access("PTL", "VIN", "NLF")] + control(D63) + loads(D63)
+           access("NLF", "VIN"), access("VIN", "NLF"), access("PTL", "VIN", "NLF")] + control(D63) + corridor(D63) + loads(D63)
     s68 = ["set_global_flag = indochina_nlf_founded", access("RVN", "USA", "SIA"), access("LAO", "USA", "SIA"), access("SIA", "USA"),
            access("NLF", "VIN"), access("PTL", "VIN", "NLF"), access("CAM", "VIN", "NLF"), access("VIN", "NLF", "PTL"),
            "VIN = { declare_war_on = { target = RVN type = annex_everything } }",
            join("NLF", "VIN", "RVN"), join("PTL", "VIN", "RVN"), join("USA", "RVN", "VIN"), join("SIA", "RVN", "VIN"), join("LAO", "RVN", "VIN")
-           ] + control(D68) + loads(D68)
+           ] + control(D68) + corridor(D68) + loads(D68)
     oa = ["on_actions = {", "\ton_startup = {", "\t\teffect = {", "\t\t\tif = {", "\t\t\t\tlimit = { NOT = { has_global_flag = indochina_scenario_set_up } }",
           "\t\t\t\tset_global_flag = indochina_scenario_set_up",
           "\t\t\t\t# 22 July 1954: peace everywhere; the United States can move troops through its friends",
@@ -697,6 +720,9 @@ type={{
           "\t\t\t\tif = {", "\t\t\t\t\tlimit = { date > 1963.9.30 date < 1967.12.31 country_exists = NLF }"] + ["\t\t\t\t\t" + x for x in s63] + ["\t\t\t\t}",
           "\t\t\t\t# 1 January 1968: one war from the Mekong delta to the Plain of Jars",
           "\t\t\t\tif = {", "\t\t\t\t\tlimit = { date > 1967.12.31 country_exists = NLF }"] + ["\t\t\t\t\t" + x for x in s68] + ["\t\t\t\t}",
+          "\t\t\t\t# population: the state files hold July 1954; later bookmarks add the growth to each state (census tables)",
+          "\t\t\t\tif = {", "\t\t\t\t\tlimit = { date > 1963.9.30 date < 1967.12.31 }"] + ["\t\t\t\t\t" + x for x in growth(D63)] + ["\t\t\t\t}",
+          "\t\t\t\tif = {", "\t\t\t\t\tlimit = { date > 1967.12.31 }"] + ["\t\t\t\t\t" + x for x in growth(D68)] + ["\t\t\t\t}",
           "\t\t\t}", "\t\t}", "\t}"]
     mp, eq = TRAIL["manpower"], TRAIL["equipment"]
     mpi, eqi = int(mp * TRAIL_INTERDICTED), int(eq * TRAIL_INTERDICTED)
@@ -1529,7 +1555,8 @@ KNOWN LIMITS OF THIS BUILD
   * Division names and locations are historical where known; Chinese divisions are named after
     their garrison towns because their 1950s-60s locations are approximate. Allied contingents
     from South Korea, Australia and New Zealand are not modelled (they have no country on this map).
-  * Manpower, industry and resources are single values for all three dates.
+  * Resources and state categories are single values for all three dates (population, factories,
+    infrastructure and air and naval bases change by bookmark).
   * No events (the Diem coup of November 1963, the Gulf of Tonkin, Tet), no focus trees beyond a
     five-focus placeholder.
   * Technology is the base game's tree under its own names: retime_tech.py moves the dates, so
@@ -1542,6 +1569,12 @@ DATA SOURCES
   GSHHG / WDBII via GMT (LGPL / public domain): rivers.
   geoBoundaries (CC BY 4.0): Chinese counties and Burmese districts.
   KDE Marble "Atlas" elevation tiles (public domain): elevation.
+  Population by province and bookmark (state manpower): North Vietnam's 1960 census and South Vietnam's
+  provincial figures for 1967-70 (Statistisches Bundesamt, Laenderberichte Nord-Vietnam 1963 and 1969,
+  Sued-Vietnam 1972), Laos 1962 (Laenderbericht Laos 1971), Cambodia's 1962 census and 1971 estimate and
+  Thailand's 1960 and 1970 censuses (statoids.com), China's 1953 and 1964 censuses; town sizes c. 1960
+  (the same reports and populstat.info) for victory points. Each state's figure is July 1954 in its
+  history file; the start-up script adds the growth to 1963 and 1968.
 """
     w("README.txt", readme, crlf=True)
     with open(os.path.join(BUILD, "README.txt"), "wb") as f:

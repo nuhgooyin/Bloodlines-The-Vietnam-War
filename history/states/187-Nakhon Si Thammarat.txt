@@ -1,7 +1,7 @@
 state={
 	id=187
 	name="STATE_187"
-	manpower = 607700
+	manpower = 626600
 	state_category = town
 	resources={
 		rubber=6
@@ -10,6 +10,7 @@ state={
 		owner = SIA
 		add_core_of = SIA
 		victory_points = { 1918 3 }
+		victory_points = { 1925 1 }
 		buildings = {
 			infrastructure = 1
 		}

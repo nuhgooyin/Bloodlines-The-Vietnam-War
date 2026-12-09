@@ -1,7 +1,7 @@
 state={
 	id=135
 	name="STATE_135"
-	manpower = 54200
+	manpower = 31800
 	state_category = pastoral
 	history={
 		owner = SIA

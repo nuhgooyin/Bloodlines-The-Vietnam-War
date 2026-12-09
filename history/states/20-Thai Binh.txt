@@ -1,13 +1,13 @@
 state={
 	id=20
 	name="STATE_20"
-	manpower = 502900
-	state_category = town
+	manpower = 1024500
+	state_category = large_town
 	history={
 		owner = VIN
 		add_core_of = VIN
 		add_claim_by = RVN
-		victory_points = { 178 3 }
+		victory_points = { 178 1 }
 		buildings = {
 			infrastructure = 2
 		}

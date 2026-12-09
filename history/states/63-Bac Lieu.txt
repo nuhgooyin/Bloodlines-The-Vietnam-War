@@ -1,8 +1,8 @@
 state={
 	id=63
 	name="STATE_63"
-	manpower = 409600
-	state_category = town
+	manpower = 176700
+	state_category = rural
 	history={
 		owner = RVN
 		add_core_of = RVN

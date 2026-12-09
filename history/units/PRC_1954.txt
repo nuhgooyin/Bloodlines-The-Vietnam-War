@@ -128,22 +128,13 @@ instant_effect = {
 			type = infantry_equipment_1
 			creator = "PRC"
 		}
-		requested_factories = 2
-		progress = 0.5
-		efficiency = 50
-	}
-	add_equipment_production = {
-		equipment = {
-			type = artillery_equipment_1
-			creator = "PRC"
-		}
 		requested_factories = 1
 		progress = 0.5
 		efficiency = 50
 	}
 	add_equipment_production = {
 		equipment = {
-			type = support_equipment_1
+			type = artillery_equipment_1
 			creator = "PRC"
 		}
 		requested_factories = 1

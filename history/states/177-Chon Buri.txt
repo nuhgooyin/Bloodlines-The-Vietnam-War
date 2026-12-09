@@ -1,17 +1,28 @@
 state={
 	id=177
 	name="STATE_177"
-	manpower = 548300
+	manpower = 336500
 	state_category = town
 	history={
 		owner = SIA
 		add_core_of = SIA
-		victory_points = { 1817 3 }
 		victory_points = { 1820 3 }
 		victory_points = { 1815 3 }
+		victory_points = { 1817 1 }
 		buildings = {
 			infrastructure = 1
-			1815 = { naval_base = 4 }
+			1815 = { naval_base = 2 }
+		}
+		1963.10.1 = {
+			buildings = {
+				1815 = { naval_base = 3 }
+			}
+		}
+		1968.1.1 = {
+			buildings = {
+				infrastructure = 2
+				1815 = { naval_base = 5 }
+			}
 		}
 	}
 	provinces={

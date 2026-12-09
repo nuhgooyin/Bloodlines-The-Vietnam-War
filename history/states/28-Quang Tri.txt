@@ -1,7 +1,7 @@
 state={
 	id=28
 	name="STATE_28"
-	manpower = 349200
+	manpower = 208700
 	state_category = rural
 	history={
 		owner = RVN
@@ -9,11 +9,17 @@ state={
 		add_claim_by = VIN
 		victory_points = { 256 3 }
 		victory_points = { 258 3 }
+		victory_points = { 259 1 }
 		buildings = {
 			infrastructure = 1
 		}
 		1963.10.1 = {
 			add_core_of = NLF
+		}
+		1968.1.1 = {
+			buildings = {
+				infrastructure = 2
+			}
 		}
 	}
 	provinces={

@@ -1,8 +1,8 @@
 state={
 	id=50
 	name="STATE_50"
-	manpower = 1671700
-	state_category = large_town
+	manpower = 2151700
+	state_category = city
 	history={
 		owner = RVN
 		add_core_of = RVN
@@ -10,14 +10,25 @@ state={
 		victory_points = { 457 40 }
 		buildings = {
 			infrastructure = 3
-			industrial_complex = 3
+			industrial_complex = 2
 			arms_factory = 1
 			dockyard = 1
-			air_base = 8
-			458 = { naval_base = 6 }
+			air_base = 4
+			458 = { naval_base = 5 }
 		}
 		1963.10.1 = {
 			add_core_of = NLF
+			buildings = {
+				industrial_complex = 3
+				air_base = 6
+			}
+		}
+		1968.1.1 = {
+			buildings = {
+				infrastructure = 4
+				air_base = 9
+				458 = { naval_base = 7 }
+			}
 		}
 	}
 	provinces={

@@ -1,7 +1,7 @@
 state={
 	id=35
 	name="STATE_35"
-	manpower = 575900
+	manpower = 535700
 	state_category = town
 	history={
 		owner = RVN
@@ -10,10 +10,19 @@ state={
 		victory_points = { 318 5 }
 		buildings = {
 			infrastructure = 1
-			318 = { naval_base = 2 }
+			318 = { naval_base = 1 }
 		}
 		1963.10.1 = {
 			add_core_of = NLF
+			buildings = {
+				318 = { naval_base = 2 }
+			}
+		}
+		1968.1.1 = {
+			buildings = {
+				infrastructure = 2
+				318 = { naval_base = 4 }
+			}
 		}
 	}
 	provinces={

@@ -1,11 +1,12 @@
 state={
 	id=98
 	name="STATE_98"
-	manpower = 180000
-	state_category = rural
+	manpower = 11300
+	state_category = pastoral
 	history={
 		owner = CAM
 		add_core_of = CAM
+		victory_points = { 938 1 }
 		buildings = {
 			infrastructure = 1
 		}

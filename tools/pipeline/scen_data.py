@@ -501,7 +501,6 @@ BASE_AREAS = [
     ("phuoc_long", "Phuoc Long Border", [(11.95, 107.00, 18)], [D63, D68]),
     # IV Corps, the Mekong delta
     ("plain_of_reeds", "Plain of Reeds", [(10.75, 105.75, 25), (10.70, 106.05, 18)], [FOUNDING, D63, D68]),
-    ("ap_bac", "Ap Bac", [(10.45, 106.22, 10)], [D63]),
     ("ben_tre", "Ben Tre", [(10.12, 106.35, 14), (9.95, 106.55, 12)], [FOUNDING, D63, D68]),
     ("tra_vinh", "Tra Vinh", [(9.78, 106.40, 12)], [D63, D68]),
     ("ca_mau", "Ca Mau and Nam Can", [(8.75, 105.00, 22)], [FOUNDING, D63, D68]),

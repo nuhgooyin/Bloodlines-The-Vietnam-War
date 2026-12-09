@@ -1,7 +1,7 @@
 state={
 	id=85
 	name="STATE_85"
-	manpower = 38200
+	manpower = 35700
 	state_category = pastoral
 	history={
 		owner = LAO

@@ -1,7 +1,7 @@
 state={
 	id=16
 	name="STATE_16"
-	manpower = 105800
+	manpower = 49100
 	state_category = rural
 	history={
 		owner = VIN

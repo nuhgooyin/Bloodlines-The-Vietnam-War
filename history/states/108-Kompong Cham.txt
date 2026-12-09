@@ -1,15 +1,15 @@
 state={
 	id=108
 	name="STATE_108"
-	manpower = 367500
-	state_category = town
+	manpower = 660500
+	state_category = large_town
 	resources={
 		rubber=9
 	}
 	history={
 		owner = CAM
 		add_core_of = CAM
-		victory_points = { 1107 1 }
+		victory_points = { 1107 3 }
 		buildings = {
 			infrastructure = 1
 		}

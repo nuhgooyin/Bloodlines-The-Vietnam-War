@@ -1,6 +1,6 @@
 # Bloodlines: The Vietnam War
 
-A Hearts of Iron IV (1.20.*) total conversion of the Vietnam War, version 0.4.1, on the Indochina map:
+A Hearts of Iron IV (1.20.*) total conversion of the Vietnam War, version 0.4.2, on the Indochina map:
 a regional map of mainland Southeast Asia at about 25 km per province, three bookmarks (22 July 1954, 1 October 1963,
 1 January 1968), Viet Cong base areas inside South Vietnam, the Khmer Rouge and the Khmer Republic as decisions, and
 the technology tree moved onto 1945-1975.
@@ -82,7 +82,7 @@ THE MAP
   1792 x 2048 px, about 1.14 km per pixel, 95.8E-114.9E, 5N-26N, true to scale at 15.5N.
   3267 provinces: 2829 land (about 25 km across in Indochina and Thailand, larger in China),
   412 sea, 1 lake (Tonle Sap) and thin impassable strips sealing the west and east edges.
-  254 states and 43 strategic regions with monsoon weather; 184 victory points,
+  254 states and 43 strategic regions with monsoon weather; 229 victory points,
   53 supply nodes, 5 straits, railways, naval and air bases, about 160 rivers.
   Burma, Malaya, Hong Kong and Macau are impassable grey land with no owner. They are scenery only.
   The island in the south-east corner, "U.S. Pacific Bases", is not real geography: it stands in for
@@ -94,7 +94,7 @@ THE THREE BOOKMARKS
                               in Phongsaly and Sam Neua. North Vietnam has a decision to found the
                               National Liberation Front (from May 1959; the AI takes it in December 1960).
   Fall of Diem, 1 Oct 1963    The Viet Cong (own country, tag NLF) hold War Zone C and the U Minh forest
-                              and 23 base areas (49 provinces) scattered across the South;
+                              and 22 base areas (48 provinces) scattered across the South;
                               they are at war with South Vietnam.
                               The Pathet Lao, holding the Plain of Jars and the trail, are at war with Laos.
                               North Vietnam and the United States are not at war yet: each has a decision
@@ -112,7 +112,7 @@ THE THREE BOOKMARKS
                               and joins South Vietnam's war. The AI takes it on that date. If the Khmer Rouge
                               have not risen by then, they rise with the coup.
   Viet Cong base areas        Pockets of Viet Cong-held provinces inside South Vietnam, after period maps of
-                              their war zones and base areas: 23 in 1963, 26 in 1968 (56 provinces), and the
+                              their war zones and base areas: 22 in 1963, 26 in 1968 (56 provinces), and the
                               first 5 when North Vietnam founds the NLF in the 1954 game. Each starts with one
                               to three local-force battalions. What keeps them alive:
                               - the guerrilla battalion (ic_guerrilla): cheap, light on supply, strong
@@ -128,7 +128,7 @@ THE THREE BOOKMARKS
                                 how pockets replace losses;
                               - more state supply in the countryside (shared by everyone in a state,
                                 split by who holds its provinces).
-  Divisions on the map: 59 (1954), 122 (1963), 154 (1968). The full list, with locations,
+  Divisions on the map: 59 (1954), 121 (1963), 154 (1968). The full list, with locations,
   is in order_of_battle.csv next to this file.
 
   Countries: North Vietnam VIN, South Vietnam RVN, Viet Cong NLF, Laos LAO, Pathet Lao PTL,
@@ -161,7 +161,8 @@ KNOWN LIMITS OF THIS BUILD
   * Division names and locations are historical where known; Chinese divisions are named after
     their garrison towns because their 1950s-60s locations are approximate. Allied contingents
     from South Korea, Australia and New Zealand are not modelled (they have no country on this map).
-  * Manpower, industry and resources are single values for all three dates.
+  * Resources and state categories are single values for all three dates (population, factories,
+    infrastructure and air and naval bases change by bookmark).
   * No events (the Diem coup of November 1963, the Gulf of Tonkin, Tet), no focus trees beyond a
     five-focus placeholder.
   * Technology is the base game's tree under its own names: retime_tech.py moves the dates, so
@@ -174,4 +175,10 @@ DATA SOURCES
   GSHHG / WDBII via GMT (LGPL / public domain): rivers.
   geoBoundaries (CC BY 4.0): Chinese counties and Burmese districts.
   KDE Marble "Atlas" elevation tiles (public domain): elevation.
+  Population by province and bookmark (state manpower): North Vietnam's 1960 census and South Vietnam's
+  provincial figures for 1967-70 (Statistisches Bundesamt, Laenderberichte Nord-Vietnam 1963 and 1969,
+  Sued-Vietnam 1972), Laos 1962 (Laenderbericht Laos 1971), Cambodia's 1962 census and 1971 estimate and
+  Thailand's 1960 and 1970 censuses (statoids.com), China's 1953 and 1964 censuses; town sizes c. 1960
+  (the same reports and populstat.info) for victory points. Each state's figure is July 1954 in its
+  history file; the start-up script adds the growth to 1963 and 1968.
 ```

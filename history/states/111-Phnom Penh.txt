@@ -1,7 +1,7 @@
 state={
 	id=111
 	name="STATE_111"
-	manpower = 1083200
+	manpower = 896700
 	state_category = large_town
 	history={
 		owner = CAM
@@ -10,7 +10,12 @@ state={
 		buildings = {
 			infrastructure = 3
 			industrial_complex = 1
-			air_base = 3
+			air_base = 2
+		}
+		1963.10.1 = {
+			buildings = {
+				air_base = 3
+			}
 		}
 	}
 	provinces={

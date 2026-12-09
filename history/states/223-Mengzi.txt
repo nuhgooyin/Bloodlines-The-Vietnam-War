@@ -1,19 +1,24 @@
 state={
 	id=223
 	name="STATE_223"
-	manpower = 1153600
-	state_category = large_town
+	manpower = 560500
+	state_category = town
 	resources={
 		tungsten=12
 	}
 	history={
 		owner = PRC
 		add_core_of = PRC
-		victory_points = { 2415 3 }
-		victory_points = { 2420 1 }
+		victory_points = { 2420 10 }
+		victory_points = { 2415 2 }
 		buildings = {
 			infrastructure = 1
-			air_base = 2
+			air_base = 1
+		}
+		1963.10.1 = {
+			buildings = {
+				air_base = 2
+			}
 		}
 	}
 	provinces={

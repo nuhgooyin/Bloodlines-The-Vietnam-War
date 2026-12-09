@@ -84,43 +84,36 @@ CLIMATE = {
                  (7, 18, .82, .14, .04, .0), (3, 16, .90, .08, .02, .0)],
 }
 
-# name, lat, lon, level
-NAVAL_BASES = [
-    ("Haiphong", 20.86, 106.68, 5), ("Vinh", 18.67, 105.69, 1), ("Dong Hoi", 17.48, 106.62, 1), ("Hon Gai", 20.95, 107.08, 2),
-    ("Da Nang", 16.08, 108.22, 5), ("Qui Nhon", 13.77, 109.23, 2), ("Nha Trang", 12.25, 109.19, 2), ("Cam Ranh", 11.92, 109.16, 4), ("Vung Tau", 10.35, 107.08, 3),
-    ("Saigon", 10.76, 106.75, 6), ("Rach Gia", 10.01, 105.08, 1), ("Phu Quoc", 10.22, 103.96, 1), ("Con Son", 8.68, 106.60, 1),
-    ("Kompong Som", 10.63, 103.50, 3), ("Bangkok", 13.60, 100.58, 5), ("Sattahip", 12.66, 100.90, 4), ("Songkhla", 7.20, 100.60, 2), ("Phuket", 7.88, 98.40, 1),
-    ("Canton", 23.08, 113.42, 5), ("Zhanjiang", 21.20, 110.40, 4), ("Haikou", 20.04, 110.33, 2), ("Yulin", 18.23, 109.53, 3), ("Beihai", 21.48, 109.10, 2),
-    ("Pattle Island", 16.53, 111.61, 1), ("Woody Island", 16.83, 112.34, 1), ("Subic Bay", None, None, 10),
-]
-# lat, lon, level
-AIR_BASES = [
-    (21.04, 105.89, 5), (20.82, 106.72, 3), (18.73, 105.67, 2), (21.39, 103.02, 1),
-    (10.82, 106.66, 8), (10.97, 106.82, 6), (16.04, 108.20, 8), (13.97, 108.02, 3), (12.23, 109.19, 3), (10.08, 105.71, 2), (16.40, 107.70, 2), (12.67, 108.12, 2), (11.99, 109.22, 3),
-    (13.91, 100.61, 6), (14.93, 102.08, 5), (17.39, 102.79, 5), (15.25, 104.87, 4), (17.38, 104.64, 3), (15.28, 100.30, 4), (12.68, 101.01, 4), (18.77, 98.96, 2), (7.19, 100.61, 2),
-    (11.55, 104.84, 3), (13.10, 103.20, 1), (17.99, 102.56, 2), (16.56, 104.76, 2), (15.13, 105.78, 1), (19.90, 102.16, 1), (20.42, 104.05, 1),
-    (23.18, 113.27, 4), (25.00, 102.74, 4), (22.61, 108.17, 4), (20.02, 110.35, 3), (21.40, 110.20, 3), (23.40, 103.33, 2), (18.30, 109.41, 2), (25.22, 110.04, 2), (24.21, 109.39, 2),
-    (None, None, 10),
-]
-# extra victory points not in the populated-places list: name, lat, lon, value
+from hist_data import AIR_BASES, NAVAL_BASES, INDUSTRY, INFRA_MIN, TOWNS_1960, VP_TIERS
+import hist_data as HD
+import population as POP
+
+# extra victory points not in the populated-places list: name, lat, lon, value (+ the country it must lie in where a border
+# is close)
 EXTRA_VP = [("Khe Sanh", 16.62, 106.73, 3), ("Dien Bien Phu", 21.39, 103.02, 5), ("Dak To", 14.65, 107.83, 1), ("An Loc", 11.65, 106.60, 2), ("Xuan Loc", 10.93, 107.24, 2),
             ("Quang Tri", 16.75, 107.19, 3), ("Cam Ranh", 11.92, 109.16, 3), ("Tchepone", 16.69, 106.22, 2), ("Long Tieng", 19.11, 102.92, 2), ("Sam Neua", 20.42, 104.05, 10),
             ("Phong Saly", 21.68, 102.10, 3), ("Kontum", 14.35, 108.00, 3), ("Ban Me Thuot", 12.67, 108.04, 5), ("Pleiku", 13.98, 108.00, 5), ("Hue", 16.46, 107.59, 10),
-            ("Dong Hoi", 17.48, 106.62, 3), ("Lang Son", 21.85, 106.76, 3), ("Lao Cai", 22.48, 103.97, 3), ("Thai Nguyen", 21.59, 105.84, 3), ("Vung Tau", 10.35, 107.08, 3),
-            ("Tay Ninh", 11.31, 106.10, 3), ("Bien Hoa", 10.95, 106.82, 5), ("My Tho", 10.36, 106.36, 3), ("Sattahip", 12.66, 100.90, 3), ("Kompong Som", 10.63, 103.50, 5),
+            ("Dong Hoi", 17.48, 106.62, 3), ("Lang Son", 21.85, 106.76, 3, "VIN"), ("Lao Cai", 22.48, 103.97, 3, "VIN"), ("Thai Nguyen", 21.59, 105.84, 3), ("Vung Tau", 10.35, 107.08, 3),
+            ("Tay Ninh", 11.31, 106.10, 3, "RVN"), ("Bien Hoa", 10.95, 106.82, 5), ("My Tho", 10.36, 106.36, 3), ("Sattahip", 12.66, 100.90, 3), ("Kompong Som", 10.63, 103.50, 5),
             ("Pattle Island", 16.53, 111.61, 1), ("Woody Island", 16.83, 112.34, 1),
-            ("Plain of Jars", 19.45, 103.18, 3), ("Pakse", 15.12, 105.80, 5), ("Savannakhet", 16.55, 104.75, 5), ("Luang Prabang", 19.89, 102.14, 10), ("Thakhek", 17.40, 104.80, 2),
-            ("Attopeu", 14.81, 106.83, 1), ("Stung Treng", 13.52, 105.97, 2), ("Kratie", 12.49, 106.02, 2), ("Svay Rieng", 11.09, 105.80, 2), ("Mengzi", 23.37, 103.39, 2),
-            ("Pingxiang", 22.10, 106.75, 2), ("Hekou", 22.51, 103.96, 1), ("Yulin", 18.23, 109.53, 3), ("Con Son", 8.68, 106.60, 1)]
+            ("Plain of Jars", 19.45, 103.18, 3), ("Pakse", 15.12, 105.80, 5, "LAO"), ("Savannakhet", 16.57, 104.76, 5, "LAO"), ("Luang Prabang", 19.89, 102.14, 10), ("Thakhek", 17.40, 104.80, 2, "LAO"),
+            ("Attopeu", 14.81, 106.83, 1), ("Stung Treng", 13.52, 105.97, 2, "CAM"), ("Kratie", 12.49, 106.02, 2), ("Svay Rieng", 11.09, 105.80, 2, "CAM"), ("Mengzi", 23.37, 103.39, 2),
+            ("Pingxiang", 22.10, 106.75, 2, "PRC"), ("Hekou", 22.51, 103.96, 1, "PRC"), ("Yulin", 18.23, 109.53, 3), ("Con Son", 8.68, 106.60, 1)]
 VP_OVERRIDE = {"Hanoi": 40, "Saigon": 40, "Bangkok": 40, "Phnom Penh": 30, "Vientiane": 25, "Canton": 35, "Kunming": 20, "Nanning": 15,
                "Haiphong": 20, "Da Nang": 15, "Hue": 10, "Chiang Mai": 10, "Nha Trang": 5, "Can Tho": 5, "Qui Nhon": 5, "Vinh": 5,
                "Nam Dinh": 5, "Thanh Hoa": 3, "Battambang": 5, "Siem Reap": 5, "Nakhon Ratchasima": 5, "Udon Thani": 5, "Ubon Ratchathani": 5, "Zhanjiang": 10, "Haikou": 10,
                "Liuzhou": 10, "Guilin": 10, "Songkhla": 5, "Hat Yai": 5}
+# air bases near a border: the country whose side they must be placed on
+AIR_TAG = {"Savannakhet": "LAO", "Pakse": "LAO", "Wattay": "LAO", "Luang Prabang": "LAO", "Long Tieng": "LAO", "Sam Neua": "PTL",
+           "Nakhon Phanom": "SIA", "Udorn": "SIA", "Ubon": "SIA", "Dien Bien Phu": "VIN", "Kep": "VIN", "Ningming": "PRC", "Mengzi": "PRC",
+           "Battambang": "CAM", "Pochentong": "CAM", "Pleiku": "RVN", "Ban Me Thuot": "RVN"}
+# period spellings for victory points named after Natural Earth places
+VP_NAME = {"Play Ku": "Pleiku", "Kon Tum": "Kontum", "Buon Me Thuot": "Ban Me Thuot", "Pakxe": "Pakse", "Louangphrabang": "Luang Prabang",
+           "Xam Nua": "Sam Neua", "Phongsali": "Phong Saly", "Attapu": "Attopeu", "Stoeng Treng": "Stung Treng", "Kracheh": "Kratie",
+           "Kampong Cham": "Kompong Cham", "Kampong Thum": "Kompong Thom", "Kampong Spoe": "Kompong Speu", "Xaignabouri": "Sayaboury",
+           "Saravan": "Saravane", "Ban Houayxay": "Houei Sai", "Louang Namtha": "Nam Tha", "Lao Chi": "Lao Cai", "Hon Quan": "An Loc",
+           "Krong Koh Kong": "Koh Kong", "Thu Dau Mot": "Phu Cuong"}
 
-# industry: name of city -> (industrial_complex, arms_factory, dockyard)
-INDUSTRY = {"Hanoi": (2, 1, 0), "Haiphong": (1, 0, 1), "Thai Nguyen": (1, 0, 0), "Saigon": (3, 1, 1), "Da Nang": (1, 0, 0), "Bangkok": (4, 2, 1), "Phnom Penh": (1, 0, 0),
-            "Vientiane": (1, 0, 0), "Canton": (4, 2, 1), "Kunming": (2, 1, 0), "Nanning": (1, 0, 0),
-            "Liuzhou": (1, 1, 0), "Zhanjiang": (0, 0, 1), "Nakhon Ratchasima": (1, 0, 0), "Chiang Mai": (1, 0, 0)}
 # the off-map US base island stands in for the American war economy in the Pacific
 US_ISLAND_STATE = dict(category="us_offmap", infrastructure=5, air_base=10, manpower=3000000,
                        industry=dict(industrial_complex=20, arms_factory=24, dockyard=8),
@@ -142,7 +135,7 @@ RAILWAYS = [
     (1, [(16.82, 107.10), (16.46, 107.59), (16.07, 108.21), (15.12, 108.80), (13.77, 109.22), (13.09, 109.30), (12.25, 109.19), (11.57, 108.99), (10.93, 108.10), (10.93, 107.24), (10.95, 106.82), (10.78, 106.70)]),
     (3, [(10.95, 106.82), (10.78, 106.70)]),                                                             # Bien Hoa - Saigon
     (1, [(10.78, 106.70), (10.54, 106.41), (10.36, 106.36)]),                                            # Saigon - My Tho
-    (1, [(10.78, 106.70), (11.16, 106.60), (11.65, 106.60), (11.85, 106.59)]),                           # Saigon - Loc Ninh
+    (1, [(10.78, 106.70), (11.16, 106.60), (11.65, 106.60), (11.85, 106.59)], {"RVN"}),                  # Saigon - Loc Ninh (Route 13 by the 1960s)
     (1, [(11.57, 108.99), (11.76, 108.60), (11.94, 108.44)]),                                            # Thap Cham - Da Lat
     (1, [(11.56, 104.92), (12.25, 104.67), (12.54, 103.92), (13.10, 103.20), (13.59, 102.97), (13.66, 102.56), (13.69, 102.50)]),   # Phnom Penh - Battambang - Poipet
     (2, [(13.75, 100.50), (13.69, 101.07), (14.05, 101.37), (13.69, 102.50)]),                           # Bangkok - Aranyaprathet
@@ -161,6 +154,21 @@ RAILWAYS = [
     (3, [(23.13, 113.26), (23.02, 113.75), (22.58, 114.10)]),                                            # Canton - Shenzhen (Hong Kong border)
     (2, [(7.01, 100.47), (6.66, 100.32)]),                                                               # Hat Yai - Padang Besar
     (1, [(7.01, 100.47), (6.54, 101.28), (6.03, 101.96)]),                                               # Hat Yai - Sungai Kolok
+    # off-map junctions: Canton's main line and the Hunan-Guangxi line met at Hengyang (26.9 N), the Kunming and
+    # Guizhou-Guangxi lines at Guiyang (26.6 N), both just north of the map; these links along the top edge stand in
+    # for them (the Kunming-Guiyang railway opened in 1966, before that a highway: level 1)
+    (3, [(25.80, 113.10), (25.88, 112.10), (25.95, 111.10)], {"PRC"}),                                  # Hengyang stand-in
+    (1, [(25.90, 104.10), (25.93, 105.80), (25.95, 107.50)], {"PRC"}),                                  # Guiyang stand-in
+    # level-1 links standing in for the main roads to hubs with no railway (HOI4 has no roads; a hub needs a rail or
+    # river route to its capital)
+    (1, [(13.77, 109.22), (13.95, 108.66), (13.98, 108.00)], {"RVN"}),                                  # Route 19: Qui Nhon - An Khe - Pleiku
+    (1, [(14.35, 108.00), (13.98, 108.00), (12.67, 108.04)], {"RVN"}),                                  # Route 14: Kontum - Pleiku - Ban Me Thuot
+    (1, [(12.49, 109.13), (12.67, 108.04)], {"RVN"}),                                                   # Route 21: Ninh Hoa - Ban Me Thuot
+    (1, [(10.36, 106.36), (10.25, 105.97), (10.03, 105.78)], {"RVN"}),                                  # Route 4: My Tho - Vinh Long - Can Tho
+    (1, [(21.03, 105.85), (20.81, 105.34), (21.33, 103.91), (21.59, 103.42), (21.39, 103.02)], {"VIN"}),  # Routes 6/41: Hanoi - Son La - Dien Bien Phu
+    (1, [(17.97, 102.60), (18.38, 103.66), (17.40, 104.80), (16.57, 104.76), (15.12, 105.80)], {"LAO"}),  # Route 13 south: Vientiane - Pakse
+    (1, [(17.97, 102.60), (18.92, 102.45), (19.89, 102.14)], {"LAO"}),                                  # Route 13 north: Vientiane - Luang Prabang
+    (1, [(11.56, 104.92), (11.45, 104.52), (10.63, 103.50)], {"CAM"}),                                  # Route 4: Phnom Penh - Kompong Som (1955-59)
 ]
 NODE_POINTS = [(21.03, 105.85), (20.86, 106.68), (18.67, 105.69), (21.85, 106.76), (22.48, 103.97), (19.80, 105.78),
                (10.78, 106.70), (16.07, 108.21), (16.46, 107.59), (13.77, 109.22), (12.25, 109.19), (10.36, 106.36), (11.65, 106.60), (10.93, 108.10),
@@ -168,9 +176,10 @@ NODE_POINTS = [(21.03, 105.85), (20.86, 106.68), (18.67, 105.69), (21.85, 106.76
                (7.01, 100.47),
                (25.04, 102.71), (23.37, 103.39), (22.82, 108.32), (24.33, 109.41), (25.27, 110.29), (21.27, 110.36), (23.13, 113.26), (24.80, 113.60), (22.58, 114.10),
                (14.35, 100.57), (9.14, 99.33)]
-# supply hubs away from any railway (ports / river towns): they are fed by their naval base or simply act as local depots
-PORT_NODES = [(17.97, 102.60), (16.55, 104.75), (15.12, 105.80), (19.89, 102.14), (20.42, 104.05), (10.63, 103.50), (10.03, 105.78), (12.67, 108.04), (13.98, 108.00),
-              (20.04, 110.33), (18.23, 109.53), (21.39, 103.02), (11.92, 109.16), (12.66, 100.90), (7.88, 98.40), (None, None)]
+# supply hubs at ports and road towns (lat, lon, country): fed by sea or by the road links above
+PORT_NODES = [(17.97, 102.60, "LAO"), (16.57, 104.76, "LAO"), (15.12, 105.80, "LAO"), (19.89, 102.14, "LAO"), (20.42, 104.05, "PTL"), (10.63, 103.50, "CAM"),
+              (10.03, 105.78, "RVN"), (12.67, 108.04, "RVN"), (13.98, 108.00, "RVN"), (20.04, 110.33, "PRC"), (18.23, 109.53, "PRC"), (21.39, 103.02, "VIN"),
+              (11.92, 109.16, "RVN"), (12.66, 100.90, "SIA"), (7.88, 98.40, "SIA"), (None, None, "USA")]
 
 
 def island_coords():
@@ -184,10 +193,10 @@ def island_coords():
 
 def main():
     (ILAT, ILON), (BLAT, BLON) = island_coords()
-    global NAVAL_BASES, AIR_BASES, PORT_NODES
-    NAVAL_BASES = [(n, BLAT, BLON, l) if la is None else (n, la, lo, l) for n, la, lo, l in NAVAL_BASES]
-    AIR_BASES = [(ILAT, ILON, l) if la is None else (la, lo, l) for la, lo, l in AIR_BASES]
-    PORT_NODES = [(ILAT, ILON) if la is None else (la, lo) for la, lo in PORT_NODES]
+    # the off-map island's bases have no coordinates in the tables: put them on the island (levels are per bookmark)
+    naval_bases = [(n, BLAT, BLON, l) if la is None else (n, la, lo, l) for n, la, lo, l in NAVAL_BASES]
+    air_bases = [(ILAT, ILON, l, nm) if la is None else (la, lo, l, nm) for la, lo, l, nm in AIR_BASES]
+    port_nodes = [(ILAT, ILON, t) if la is None else (la, lo, t) for la, lo, t in PORT_NODES]
     Wd = np.load(cpath("world.npz"))
     prov = Wd["prov"]
     wj = json.load(open(cpath("world.json")))
@@ -365,25 +374,39 @@ def main():
         print(f"   {rg['id']:2d} {rg['name']:28s} states={len(rg['states']):3d} provinces={len(rg['provinces'])}")
 
     # ---------------- victory points -----------------------------------------------------------------------
+    # every mapped town gets at least 1; towns with a population figure from about 1960 (TOWNS_1960) get the tier of
+    # that figure; capitals, bases and political centres are set by hand (VP_OVERRIDE) and battle sites and road towns
+    # missing from the place list come from EXTRA_VP. A province keeps the largest value offered for it.
     vps = {}       # prov -> (value, name)
-    def put_vp(pid, val, name):
+    def put_vp(pid, val, name, prefer=False):
         if pid is None:
             return
-        if pid not in vps or val > vps[pid][0]:
+        if pid not in vps or val > vps[pid][0] or (prefer and val == vps[pid][0]):
             vps[pid] = (val, name)
+    def tier(k):
+        return next(v for lim, v in VP_TIERS if k >= lim)
     for pl in places:
         if not pl.get("prov") or fil_prov[pl["prov"]]:
             continue
-        pop = pl["pop"]
-        v = 20 if pop >= 3e6 else 10 if pop >= 1e6 else 5 if pop >= 4e5 else 3 if pop >= 1.5e5 else 1 if pop >= 4e4 else 0
-        if pl["name"] in VP_OVERRIDE:
-            v = VP_OVERRIDE[pl["name"]]
-        if v > 0:
-            put_vp(pl["prov"], v, pl["name"])
-    for nm, la, lo, v in EXTRA_VP:
-        pid = prov_at(la, lo)
-        if pid and not fil_prov[pid]:
-            put_vp(pid, v, nm)
+        nm = pl["name"]
+        v = VP_OVERRIDE[nm] if nm in VP_OVERRIDE else tier(TOWNS_1960[nm][0]) if nm in TOWNS_1960 else 1
+        put_vp(pl["prov"], v, VP_NAME.get(nm, nm))
+    # each town's victory point must lie in the country the town is in (Vietnam split at the Ben Hai, 17.0 N)
+    home_of = {"LAO": ("LAO", "PTL"), "KHM": ("CAM",), "THA": ("SIA",), "CHN": ("PRC",)}
+    for pl in places:
+        if pl.get("prov") and not fil_prov[pl["prov"]]:
+            want = (("VIN",) if pl["lat"] > 17.0 else ("RVN",)) if pl["a3"] == "VNM" else home_of.get(pl["a3"], ())
+            got = st_by_id[P[pl["prov"] - 1]["state"]]["tag"]
+            if got not in want:
+                print(f"  WARNING: {pl['name']} ({pl['a3']}) lies in a province of {got}")
+    for e in EXTRA_VP:
+        nm, la, lo, v = e[:4]
+        tg = e[4] if len(e) > 4 else None
+        pid = prov_at(la, lo, tag=tg)
+        if pid is None or fil_prov[pid]:
+            print("  victory point not placed:", nm)
+            continue
+        put_vp(pid, v, nm, prefer=True)
     for tag, d in TAGS.items():
         if d["capital"] is None:
             s_ = st_by_name[d["capital_state_name"]]
@@ -399,86 +422,100 @@ def main():
     print("victory points:", len(vps), " total value:", sum(v for v, _ in vps.values()))
 
     # ---------------- states: population, category, buildings, resources -------------------------------------
-    tf = {"plains": 3.0, "urban": 30.0, "jungle": 0.55, "forest": 0.8, "hills": 0.9, "mountain": 0.35, "marsh": 1.2}
-    city_w = collections.defaultdict(float)
-    for pl in places:
-        if pl.get("state"):
-            boom = {"Shenzhen": 0.05, "Dongguan": 0.1, "Zhuhai": 0.05, "Zhongshan": 0.2, "Foshan": 0.4, "Huizhou": 0.3, "Jiangmen": 0.4, "Haikou": 0.3, "Sanya": 0.1,
-                    "Pattaya": 0.1, "Hat Yai": 0.5, "Bien Hoa": 0.3, "Vung Tau": 0.3, "Can Tho": 0.5, "Nha Trang": 0.5, "Da Nang": 0.5, "Vientiane": 0.5}
-            city_w[pl["state"]] += boom.get(pl["name"], 1.0) * min(max(pl["pop"], 1000), 4e6) ** 0.5
-    wts = {}
-    for s in states:
-        w = sum(P[i - 1]["area"] * tf[P[i - 1]["terrain"]] for i in s["provinces"])
-        wts[s["id"]] = w + 16.0 * city_w[s["id"]]
-    tot_by_tag = collections.defaultdict(float)
-    for s in states:
-        tot_by_tag[s["tag"]] += wts[s["id"]]
-    tot_rvn_nlf = tot_by_tag["RVN"]
-    ind_by_state = collections.defaultdict(lambda: [0, 0, 0])
+    # population by bookmark from the census tables (hist_data.py, population.py); the Paracels have no settled people
+    island_ex = {s["id"] for s in states if s["name"] in ISLAND_STATES}
+    ppop, prep = POP.compute(P, prov, states, places, prov_at, exclude_states=island_ex)
+    pop_state = collections.defaultdict(lambda: {d: 0.0 for d in DATES})
+    for pid, dd in ppop.items():
+        for d, v in dd.items():
+            pop_state[P[pid - 1]["state"]][d] += v
+    for c, r in prep.items():
+        print(f"  census {c}: " + ", ".join(f"{d} {v / 1e6:.2f}M" for d, v in r.items()))
+    nd = len(DATES)
+    names_found = {pl["name"] for pl in places if pl.get("state")}
+    missing = [n for n in INDUSTRY if n not in names_found]
+    assert not missing, f"industry towns not on the map: {missing}"
+    ind_by_state = collections.defaultdict(lambda: [[0, 0, 0] for _ in DATES])     # state -> per bookmark (civ, mil, dock)
     for pl in places:
         if pl["name"] in INDUSTRY and pl.get("state"):
-            a = INDUSTRY[pl["name"]]
             cur = ind_by_state[pl["state"]]
-            ind_by_state[pl["state"]] = [max(cur[0], a[0]), max(cur[1], a[1]), max(cur[2], a[2])]
+            ind_by_state[pl["state"]] = [[max(a, b) for a, b in zip(cur[k], INDUSTRY[pl["name"]][k])] for k in range(nd)]
     res_by_state = collections.defaultdict(dict)
     for la, lo, res, amt in RESOURCES:
         pid = prov_at(la, lo)
         if pid and not fil_prov[pid]:
             sid = P[pid - 1]["state"]
             res_by_state[sid][res] = res_by_state[sid].get(res, 0) + amt
-    air_by_state = collections.defaultdict(int)
-    for la, lo, lvl in AIR_BASES:
-        pid = prov_at(la, lo)
-        if pid:
-            air_by_state[P[pid - 1]["state"]] = max(air_by_state[P[pid - 1]["state"]], lvl)
-    naval = {}
-    for nm, la, lo, lvl in NAVAL_BASES:
+    air_by_state = collections.defaultdict(lambda: [0] * nd)
+    for la, lo, lv, nm in air_bases:
+        pid = prov_at(la, lo, tag=AIR_TAG.get(nm))
+        if pid is None or fil_prov[pid]:
+            print("  air base not placed:", nm)
+            continue
+        sid = P[pid - 1]["state"]
+        air_by_state[sid] = [max(a, b) for a, b in zip(air_by_state[sid], lv)]
+    naval = {}       # province -> level per bookmark (0 = no base yet)
+    for nm, la, lo, lv in naval_bases:
         pid = prov_at(la, lo, coastal_only=True, tag=tag_at(la, lo), maxr=30)
         if pid is None:
             print("  naval base not placed:", nm)
             continue
-        naval[pid] = max(naval.get(pid, 0), lvl)
+        naval[pid] = [max(a, b) for a, b in zip(naval.get(pid, [0] * nd), lv)]
+    for d, mins in INFRA_MIN.items():
+        bad = [n for n in mins if n not in st_by_name]
+        assert not bad, f"INFRA_MIN {d}: unknown states {bad}"
+    slots = {"tiny_island": 0, "pastoral": 1, "rural": 2, "town": 4, "large_town": 5, "city": 6, "large_city": 8, "metropolis": 10, "megalopolis": 12}
+    order_c = list(slots)
     for s in states:
         tag = s["tag"]
+        s["naval"] = {str(pid): lv for pid, lv in naval.items() if P[pid - 1]["state"] == s["id"]}
+        s["vps"] = [(pid, v, nm) for pid, (v, nm) in vps.items() if P[pid - 1]["state"] == s["id"]]
         if tag == "FIL":
-            s.update(manpower=1, category="wasteland", infrastructure=0, industry={}, air_base=0, resources={}, naval={}, vps=[], impassable=True)
+            s.update(manpower=1, pop={d: 1 for d in DATES}, category="wasteland", infrastructure=0, industry={}, air_base=0, resources={},
+                     naval={}, vps=[], impassable=True, dated={})
             continue
         if tag == "USA":
             u = US_ISLAND_STATE
-            s.update(manpower=u["manpower"], category=u["category"], infrastructure=u["infrastructure"], industry=dict(u["industry"]),
-                     air_base=u["air_base"], resources=dict(u["resources"]), impassable=False,
-                     naval={str(pid): lvl for pid, lvl in naval.items() if P[pid - 1]["state"] == s["id"]},
-                     vps=[(pid, v, nm) for pid, (v, nm) in vps.items() if P[pid - 1]["state"] == s["id"]])
+            ind = dict(u["industry"])
+            s.update(manpower=u["manpower"], pop={d: u["manpower"] for d in DATES}, category=u["category"], infrastructure=u["infrastructure"],
+                     industry=ind, air_base=u["air_base"], resources=dict(u["resources"]), impassable=False,
+                     dated={d: dict(infrastructure=u["infrastructure"], air_base=u["air_base"], **ind) for d in DATES})
             continue
         s["impassable"] = False
-        mp = TAGS[tag]["pop"] * wts[s["id"]] / tot_by_tag[tag]
-        s["manpower"] = int(max(300, round(mp, -2)))
-        m = s["manpower"]
+        s["pop"] = {d: int(max(300, round(pop_state[s["id"]][d], -2))) for d in DATES}
+        s["manpower"] = s["pop"][DATES[0]]
+        m = max(s["pop"].values())
         tiny = s["area"] < 80
         if tiny:
             cat = "tiny_island"
         else:
             cat = ("pastoral" if m < 6e4 else "rural" if m < 3.5e5 else "town" if m < 9e5 else "large_town" if m < 1.8e6 else "city" if m < 3.2e6
                    else "large_city" if m < 5.5e6 else "metropolis" if m < 9e6 else "megalopolis")
-        ind = ind_by_state.get(s["id"], [0, 0, 0])
-        if not s["coastal"]:
-            ind[2] = 0
-        slots = {"tiny_island": 0, "pastoral": 1, "rural": 2, "town": 4, "large_town": 5, "city": 6, "large_city": 8, "metropolis": 10, "megalopolis": 12}
-        order_c = list(slots)
-        while sum(ind) > slots[cat]:
+        ind = [list(x) for x in ind_by_state.get(s["id"], [[0, 0, 0] for _ in DATES])]
+        for x in ind:
+            if not s["coastal"]:
+                x[2] = 0
+        while max(sum(x) for x in ind) > slots[cat]:
             cat = order_c[order_c.index(cat) + 1]
         s["category"] = cat
-        cap = any(TAGS[t]["capital_state"] == s["id"] for t in GEO_TAGS)      # not the Viet Cong or Khmer Rouge base areas
-        dens = m / max(1, s["area"])
-        s["infrastructure"] = 3 if cap else 2 if (dens > 260 or sum(ind) > 0) else 1
-        if tiny:
-            s["infrastructure"] = 1
-        s["industry"] = dict(industrial_complex=ind[0], arms_factory=ind[1], dockyard=ind[2])
-        s["air_base"] = air_by_state.get(s["id"], 0)
+        cap = any(TAGS[t]["capital_state"] == s["id"] for t in GEO_TAGS if t != "PTL")   # not the guerrilla capitals
+        air = air_by_state.get(s["id"], [0] * nd)
+        dated, prev = {}, None
+        for k, d in enumerate(DATES):
+            dens = s["pop"][d] / max(1, s["area"])
+            inf = 1 if tiny else 3 if cap else 2 if (dens > 250 or sum(ind[k]) > 0) else 1
+            inf = max(inf, INFRA_MIN.get(d, {}).get(s["name"], 0))
+            cur = dict(infrastructure=inf, industrial_complex=ind[k][0], arms_factory=ind[k][1], dockyard=ind[k][2], air_base=air[k])
+            if prev:          # buildings never fall between bookmarks
+                cur = {b: max(v, prev[b]) for b, v in cur.items()}
+            dated[d] = prev = cur
+        s["dated"] = dated
+        b0 = dated[DATES[0]]
+        s["infrastructure"] = b0["infrastructure"]
+        s["industry"] = dict(industrial_complex=b0["industrial_complex"], arms_factory=b0["arms_factory"], dockyard=b0["dockyard"])
+        s["air_base"] = b0["air_base"]
         s["resources"] = res_by_state.get(s["id"], {})
-        s["naval"] = {str(pid): lvl for pid, lvl in naval.items() if P[pid - 1]["state"] == s["id"]}
-        s["vps"] = [(pid, v, nm) for pid, (v, nm) in vps.items() if P[pid - 1]["state"] == s["id"]]
-        s["region"] = prov_region[s["provinces"][0]] + 1 if False else None
+        s["region"] = None
     for rg in regions:
         for sid in rg["states"]:
             st_by_id[sid]["region"] = rg["id"]
@@ -528,84 +565,6 @@ def main():
         if add_strait(a, b, nm):
             pass
     print("straits:", [(s["name"], s["a"], s["b"], s["through"]) for s in straits])
-
-    # ---------------- railways & supply nodes ---------------------------------------------------------------------
-    def route(a, b):
-        """Shortest path over adjacent land provinces from a to b."""
-        if a == b:
-            return [a]
-        dist = {a: 0.0}
-        prev = {}
-        pq = [(0.0, a)]
-        tx, ty = P[b - 1]["cx"], P[b - 1]["cy"]
-        while pq:
-            d, i = heapq.heappop(pq)
-            if i == b:
-                break
-            if d > dist[i]:
-                continue
-            for j in adj[i]:
-                if types[j] != "land" or fil_prov[j]:
-                    continue
-                pj = P[j - 1]
-                step = np.hypot(P[i - 1]["cx"] - pj["cx"], P[i - 1]["cy"] - pj["cy"])
-                step *= {"mountain": 1.9, "hills": 1.35, "jungle": 1.25, "marsh": 1.3}.get(pj["terrain"], 1.0)
-                nd = d + step
-                if nd < dist.get(j, 1e18):
-                    dist[j] = nd
-                    prev[j] = i
-                    heapq.heappush(pq, (nd, j))
-        if b not in prev:
-            return None
-        out = [b]
-        while out[-1] != a:
-            out.append(prev[out[-1]])
-        return out[::-1]
-
-    rails = []
-    rail_provs = set()
-    for lvl, chain in RAILWAYS:
-        pts = [prov_at(la, lo) for la, lo in chain]
-        path = []
-        ok = True
-        for a, b in zip(pts[:-1], pts[1:]):
-            seg = route(a, b)
-            if seg is None:
-                ok = False
-                break
-            path = path + seg if not path else path + seg[1:]
-        if not ok or len(path) < 2:
-            print("  railway could not be routed:", chain[0], chain[-1])
-            continue
-        # drop loops
-        clean = []
-        for p_ in path:
-            if p_ in clean:
-                clean = clean[: clean.index(p_) + 1]
-            else:
-                clean.append(p_)
-        if len(clean) < 2:
-            continue
-        rails.append(dict(level=lvl, provinces=clean))
-        rail_provs |= set(clean)
-    nodes = []
-    for la, lo in NODE_POINTS:
-        pid = prov_at(la, lo)
-        if pid in rail_provs and pid not in nodes:
-            nodes.append(pid)
-        elif pid not in nodes:
-            # snap to the nearest railway province among neighbours
-            nb = [j for j in adj[pid] if j in rail_provs]
-            if nb and nb[0] not in nodes:
-                nodes.append(nb[0])
-    for la, lo in PORT_NODES:
-        pid = prov_at(la, lo)
-        if pid and pid not in nodes and not fil_prov[pid]:
-            nodes.append(pid)
-    for tag, d in TAGS.items():
-        if d["capital_prov"] not in nodes and P[d["capital_prov"] - 1]["area"] > 60:
-            nodes.append(d["capital_prov"])
-    print("railways:", len(rails), "lines,", len(rail_provs), "provinces; supply nodes:", len(nodes))
 
     # ---------------- owners and occupation by scenario date -------------------------------------------------------
     for s in states:
@@ -660,7 +619,156 @@ def main():
         else:
             s["local_supplies"] = 0.0
 
+    # ---------------- railways & supply nodes ---------------------------------------------------------------------
+    pocket_dates = collections.defaultdict(set)
+    for pk in pockets.values():
+        for i in pk["provinces"]:
+            pocket_dates[i] |= set(pk["dates"])
+
+    def route(a, b, tags=None):
+        """Shortest path over adjacent land provinces from a to b; with tags, only through those countries' states,
+        avoiding where possible states that change hands and Viet Cong base areas."""
+        if a == b:
+            return [a]
+        dist = {a: 0.0}
+        prev = {}
+        pq = [(0.0, a)]
+        tx, ty = P[b - 1]["cx"], P[b - 1]["cy"]
+        while pq:
+            d, i = heapq.heappop(pq)
+            if i == b:
+                break
+            if d > dist[i]:
+                continue
+            for j in adj[i]:
+                if types[j] != "land" or fil_prov[j]:
+                    continue
+                if tags and st_by_id[P[j - 1]["state"]]["tag"] not in tags:
+                    continue
+                pj = P[j - 1]
+                step = np.hypot(P[i - 1]["cx"] - pj["cx"], P[i - 1]["cy"] - pj["cy"])
+                step *= {"mountain": 1.9, "hills": 1.35, "jungle": 1.25, "marsh": 1.3}.get(pj["terrain"], 1.0)
+                if tags:              # keep clear of base areas and handed-over states where there is a way round
+                    bad = sum(1 for d_ in DATES if d_ in pocket_dates.get(j, ()) or st_by_id[pj["state"]]["owners"][d_] not in tags)
+                    step *= 1.0 + 12.0 * bad
+                nd = d + step
+                if nd < dist.get(j, 1e18):
+                    dist[j] = nd
+                    prev[j] = i
+                    heapq.heappush(pq, (nd, j))
+        if b not in prev:
+            return None
+        out = [b]
+        while out[-1] != a:
+            out.append(prev[out[-1]])
+        return out[::-1]
+
+    rails = []
+    rail_provs = set()
+    for rw in RAILWAYS:
+        lvl, chain = rw[:2]
+        tags = rw[2] if len(rw) > 2 else None
+        one = next(iter(tags)) if tags and len(tags) == 1 else None
+        pts = [prov_at(la, lo, tag=one) for la, lo in chain]
+        path = []
+        ok = True
+        for a, b in zip(pts[:-1], pts[1:]):
+            seg = route(a, b, tags)
+            if seg is None:
+                ok = False
+                break
+            path = path + seg if not path else path + seg[1:]
+        if not ok or len(path) < 2:
+            print("  railway could not be routed:", chain[0], chain[-1])
+            continue
+        # where the path doubles back (a branch to a waypoint and back), start a new line at the junction so that every
+        # waypoint stays on the network
+        seen, cur = set(), []
+        for p_ in path:
+            if p_ in seen:
+                if len(cur) >= 2:
+                    rails.append(dict(level=lvl, provinces=cur, tags=sorted(tags) if tags else None))
+                cur = [p_]
+            else:
+                cur.append(p_)
+                seen.add(p_)
+        if len(cur) >= 2:
+            rails.append(dict(level=lvl, provinces=cur, tags=sorted(tags) if tags else None))
+        rail_provs |= seen
+    # ports off the railway get a link to the nearest railway province of their country, at that line's level
+    rail_level = collections.defaultdict(int)
+    for r_ in rails:
+        for p_ in r_["provinces"]:
+            rail_level[p_] = max(rail_level[p_], r_["level"])
+    for pid in sorted(naval):
+        if pid in rail_provs:
+            continue
+        t_ = st_by_id[P[pid - 1]["state"]]["tag"]
+        dist_, prev_, pq_, hit = {pid: 0}, {}, [(0, pid)], None
+        while pq_:
+            dd, i = heapq.heappop(pq_)
+            if i in rail_provs:
+                hit = i
+                break
+            if dd >= 4:
+                continue
+            for j in adj[i]:
+                if types[j] == "land" and st_by_id[P[j - 1]["state"]]["tag"] == t_ and j not in dist_:
+                    dist_[j] = dd + 1
+                    prev_[j] = i
+                    heapq.heappush(pq_, (dd + 1, j))
+        if hit is None:
+            continue
+        seg = route(pid, hit, {t_})
+        if seg and len(seg) >= 2:
+            lv_ = rail_level[hit] if P[hit - 1]["state"] == TAGS[t_].get("capital_state") else min(2, rail_level[hit])
+            rails.append(dict(level=lv_, provinces=seg, tags=[t_]))
+            rail_provs |= set(seg)
+            for p_ in seg:
+                rail_level[p_] = max(rail_level[p_], lv_)
+            print(f"  port link: {st_by_id[P[pid - 1]['state']]['name']} ({pid}) -> {hit}, {len(seg) - 1} steps, level {lv_}")
+    nodes = []
+    for la, lo in NODE_POINTS:
+        pid = prov_at(la, lo)
+        if pid in rail_provs and pid not in nodes:
+            nodes.append(pid)
+        elif pid not in nodes:
+            # snap to the nearest railway province among neighbours
+            nb = [j for j in adj[pid] if j in rail_provs]
+            if nb and nb[0] not in nodes:
+                nodes.append(nb[0])
+    for la, lo, t in port_nodes:
+        pid = prov_at(la, lo, coastal_only=True, tag=t, maxr=30)      # a hub at a port goes on the naval base
+        if pid not in naval:
+            pid = prov_at(la, lo, tag=t)
+        if pid is None or fil_prov[pid]:
+            print("  supply node not placed:", la, lo, t)
+        elif pid not in nodes:
+            nodes.append(pid)
+    for tag, d in TAGS.items():
+        if d["capital_prov"] not in nodes and P[d["capital_prov"] - 1]["area"] > 60:
+            nodes.append(d["capital_prov"])
+    print("railways:", len(rails), "lines,", len(rail_provs), "provinces; supply nodes:", len(nodes))
+    # a country keeps the provinces its roads run through inside states it has lost to an enemy on a start date (the
+    # Royal Lao government held the Mekong valley and Route 13 in 1968 although the Pathet Lao held the hills behind)
+    corridors = {d: collections.defaultdict(list) for d in DATES}
+    for r_ in rails:
+        if not r_.get("tags") or len(r_["tags"]) != 1:
+            continue
+        t_ = r_["tags"][0]
+        for d in DATES:
+            for p_ in r_["provinces"]:
+                o_ = st_by_id[P[p_ - 1]["state"]]["owners"][d]
+                if o_ != t_ and p_ not in corridors[d][t_] and d not in pocket_dates.get(p_, ()):
+                    corridors[d][t_].append(p_)
+    corridors = {d: dict(v) for d, v in corridors.items() if v}
+    for d, v in corridors.items():
+        for t_, ps in v.items():
+            print(f"  {d}: {t_} holds {len(ps)} road provinces in states it does not own: "
+                  + ", ".join(f"{p_} ({st_by_id[P[p_ - 1]['state']]['name']})" for p_ in ps))
+
     json.dump(dict(tags=TAGS, dates=DATES, regions=regions, states=states, straits=straits, railways=rails, supply_nodes=nodes, pockets=pockets,
+                   corridors=corridors,
                    naval={str(k): v for k, v in naval.items()}, vps={str(k): v for k, v in vps.items()}, climate=CLIMATE),
               open(cpath("scenario.json"), "w"), ensure_ascii=False)
 

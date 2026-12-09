@@ -1,16 +1,22 @@
 state={
 	id=88
 	name="STATE_88"
-	manpower = 153800
+	manpower = 91500
 	state_category = rural
 	history={
 		owner = LAO
 		add_core_of = LAO
 		add_core_of = PTL
 		victory_points = { 803 5 }
+		victory_points = { 811 1 }
 		buildings = {
 			infrastructure = 1
 			air_base = 1
+		}
+		1968.1.1 = {
+			buildings = {
+				air_base = 2
+			}
 		}
 	}
 	provinces={

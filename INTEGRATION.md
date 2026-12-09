@@ -1,6 +1,6 @@
-# How version 0.4.1 was put together
+# How version 0.4.2 was put together
 
-The base is the Indochina map (0.4.1): its own map, states, strategic regions, history for 1954, 1963 and 1968,
+The base is the Indochina map (0.4.2): its own map, states, strategic regions, history for 1954, 1963 and 1968,
 orders of battle, characters, decisions, start-up script and technology calendar, all made for Hearts of Iron IV
 1.20.x. Nothing of 0.2's map or history could be kept: they are written for the base game's world map and its state
 and province numbers, which this map replaces.

@@ -1,7 +1,7 @@
 state={
 	id=238
 	name="STATE_238"
-	manpower = 1149000
+	manpower = 1240700
 	state_category = large_town
 	history={
 		owner = PRC
@@ -9,6 +9,11 @@ state={
 		victory_points = { 2647 2 }
 		buildings = {
 			infrastructure = 1
+		}
+		1968.1.1 = {
+			buildings = {
+				air_base = 3
+			}
 		}
 	}
 	provinces={

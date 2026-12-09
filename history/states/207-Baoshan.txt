@@ -1,13 +1,13 @@
 state={
 	id=207
 	name="STATE_207"
-	manpower = 1794700
+	manpower = 822300
 	state_category = large_town
 	history={
 		owner = PRC
 		add_core_of = PRC
-		victory_points = { 2171 10 }
 		victory_points = { 2168 1 }
+		victory_points = { 2171 1 }
 		buildings = {
 			infrastructure = 1
 		}

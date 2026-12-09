@@ -1,7 +1,7 @@
 state={
 	id=131
 	name="STATE_131"
-	manpower = 805800
+	manpower = 503900
 	state_category = town
 	history={
 		owner = SIA
@@ -9,7 +9,18 @@ state={
 		victory_points = { 1343 5 }
 		buildings = {
 			infrastructure = 1
-			air_base = 5
+			air_base = 1
+		}
+		1963.10.1 = {
+			buildings = {
+				air_base = 3
+			}
+		}
+		1968.1.1 = {
+			buildings = {
+				infrastructure = 2
+				air_base = 7
+			}
 		}
 	}
 	provinces={

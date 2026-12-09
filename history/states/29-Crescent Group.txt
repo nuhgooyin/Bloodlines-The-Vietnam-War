@@ -1,7 +1,7 @@
 state={
 	id=29
 	name="STATE_29"
-	manpower = 3400
+	manpower = 300
 	state_category = tiny_island
 	history={
 		owner = RVN

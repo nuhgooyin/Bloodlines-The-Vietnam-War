@@ -1,7 +1,7 @@
 state={
 	id=171
 	name="STATE_171"
-	manpower = 320100
+	manpower = 207800
 	state_category = rural
 	history={
 		owner = SIA

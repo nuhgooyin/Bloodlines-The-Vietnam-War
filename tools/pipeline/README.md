@@ -1,4 +1,4 @@
-# Indochina map pipeline (v0.4.1)
+# Indochina map pipeline (v0.4.2)
 
 The Python that builds this mod's map, states, history, armies, characters and the two tools in `tools/` from open
 geographic data. The game never reads this folder.
@@ -16,11 +16,11 @@ None of these are in the repository: stages 1-7 need the data below, stages 8-14
 | 3 | s03_states.py | administrative units -> states (DMZ, War Zone C, U Minh, impassable filler) |
 | 4 | s04_provinces.py | land, sea, lake and edge-wall provinces; X-crossing removal |
 | 5 | s05_attributes.py | terrain, adjacency, colours, province table |
-| 6 | s06_scenario.py | strategic regions, countries, bases, victory points, railways, straits, owners per date, base areas |
+| 6 | s06_scenario.py | strategic regions, countries, population and buildings per date, victory points, base areas, railways and supply hubs, straits, owners per date |
 | 7 | s07_heightmap.py | 8-bit heightmap |
 | 8 | s08_write.py | every text file of the mod: map data, history for the three bookmarks, characters, decisions, start-up script |
 | 9 | s09_gfx.py | bitmaps, colour maps, flags |
-| 10 | s10_validate.py | reads the mod back and cross-checks it, date by date |
+| 10 | s10_validate.py | reads the mod back and cross-checks it, date by date (including that every supply hub reaches its capital by rail or sea) |
 | 11 | s11_preview.py | preview images, one political map per start date |
 | 12 | s12_test_retime.py | runs `retime_tech.py` against a mock installation and checks what it writes |
 | 13 | s13_check_game.py | checks the mod against a copy of the game's files (`HOI4_GAME`, or `game/` folder as 2nd argument) |
@@ -28,7 +28,15 @@ None of these are in the repository: stages 1-7 need the data below, stages 8-14
 
 Main settings:
 - `cfg.py`: map size, bounds, province spacing, the US island, folders.
-- `s06_scenario.py`: countries, owners and occupied states per date, bases, victory points, railways.
+- `s06_scenario.py`: countries, owners and occupied states per date, victory point overrides, railways and the road
+  links that stand in for highways to supply hubs off the railway.
+- `hist_data.py`: the period figures, each table with its source: census populations by province (North Vietnam 1960,
+  South Vietnam 1967-70, Laos 1962, Cambodia 1962/1971, Thailand 1960/1970, China 1953/1964/1982) and how the old
+  provinces map onto today's, town sizes about 1960 (victory points), and air bases, ports, factories and
+  infrastructure for each bookmark.
+- `population.py`: spreads those figures over the game's provinces (by area and terrain inside each old province,
+  towns placed where they are) and interpolates them to 22 Jul 1954, 1 Oct 1963 and 1 Jan 1968. The state files
+  carry 1954; the start-up script adds the growth on the later bookmarks.
 - `scen_data.py`: leaders, generals (with traits), politics, party names, technology (starting lists, the 1945-1975
   calendar, research pace, lags per country), division templates, orders of battle, bookmark texts, the Cambodia
   decisions, the Viet Cong base areas (BASE_AREAS, POCKET_RADIUS_SCALE) and the rules that keep them alive.
