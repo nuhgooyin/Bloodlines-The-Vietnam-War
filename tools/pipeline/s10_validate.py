@@ -1,0 +1,1021 @@
+"""Stage 10: independent checker. Reads the mod back from disk and cross-checks every file against the others,
+looking for the problems Hearts of Iron IV reports (or crashes on) at start-up."""
+import os
+import re
+import sys
+import glob
+import struct
+import collections
+import numpy as np
+from scipy import ndimage as ndi
+
+from cfg import MOD as BUILT_MOD  # noqa: E402
+MOD = sys.argv[1] if len(sys.argv) > 1 else BUILT_MOD
+errors, warnings, notes = [], [], []
+
+
+def err(m):
+    errors.append(m)
+
+
+def warn(m):
+    warnings.append(m)
+
+
+def read_bmp(path):
+    b = open(path, "rb").read()
+    assert b[:2] == b"BM", path
+    off = struct.unpack("<I", b[10:14])[0]
+    hsz, w, h, planes, bpp, comp, imgsz, xp, yp, used, imp = struct.unpack("<IiiHHIIiiII", b[14:54])
+    info = dict(w=w, h=h, bpp=bpp, comp=comp, used=used, imp=imp, off=off, size=len(b))
+    if bpp == 8:
+        rowsz = (w + 3) // 4 * 4
+        a = np.frombuffer(b[off:off + rowsz * h], np.uint8).reshape(h, rowsz)[:, :w][::-1]
+        pal = np.frombuffer(b[14 + hsz:14 + hsz + 1024], np.uint8).reshape(-1, 4)[:, [2, 1, 0]]
+        return a, pal, info
+    rowsz = (w * 3 + 3) // 4 * 4
+    a = np.frombuffer(b[off:off + rowsz * h], np.uint8).reshape(h, rowsz)[:, :w * 3].reshape(h, w, 3)[::-1, :, ::-1]
+    return a, None, info
+
+
+def blocks(text, key):
+    """Yield the brace-balanced bodies of `key = { ... }` occurrences."""
+    for m in re.finditer(r"\b" + re.escape(key) + r"\s*=\s*\{", text):
+        i = m.end()
+        depth = 1
+        while depth and i < len(text):
+            c = text[i]
+            depth += c == "{"
+            depth -= c == "}"
+            i += 1
+        yield text[m.end():i - 1]
+
+
+def strip_comments(t):
+    return re.sub(r"#[^\n]*", "", t)
+
+
+def parse(text):
+    """Minimal Paradox-script parser: a list of (key, op, value) where value is a string or a nested list."""
+    toks = re.findall(r'"[^"]*"|[{}=<>]|[^\s{}=<>"]+', strip_comments(text))
+    pos = 0
+
+    def block():
+        nonlocal pos
+        items = []
+        while pos < len(toks):
+            t = toks[pos]
+            if t == "}":
+                pos += 1
+                return items
+            if pos + 1 < len(toks) and toks[pos + 1] in ("=", "<", ">"):
+                key, op = t.strip('"'), toks[pos + 1]
+                pos += 2
+                if pos < len(toks) and toks[pos] == "{":
+                    pos += 1
+                    items.append((key, op, block()))
+                else:
+                    items.append((key, op, toks[pos].strip('"') if pos < len(toks) else ""))
+                    pos += 1
+            elif t == "{":
+                pos += 1
+                items.append((None, None, block()))
+            else:
+                items.append((None, None, t.strip('"')))
+                pos += 1
+        return items
+    return block()
+
+
+def vals(items, key):
+    return [v for k, _, v in items if k == key]
+
+
+def one(items, key, default=None):
+    v = vals(items, key)
+    return v[-1] if v else default
+
+
+DATE_RE = re.compile(r"^\d{3,4}\.\d{1,2}\.\d{1,2}(\.\d{1,2})?$")
+
+
+def dkey(s):
+    return tuple(int(x) for x in s.split(".")[:3])
+
+
+def dated(items):
+    """Base statements plus dated blocks in date order: [(None, items), ((y, m, d), items), ...]"""
+    base = [it for it in items if not (it[0] and DATE_RE.match(it[0]))]
+    out = [(None, base)]
+    for k, _, v in sorted([it for it in items if it[0] and DATE_RE.match(it[0])], key=lambda it: dkey(it[0])):
+        out.append((dkey(k), v))
+    return out
+
+
+def upto(items, date):
+    """Statements in force at a start date: the base block plus every dated block on or before it, in order."""
+    out = []
+    for dk, its in dated(items):
+        if dk is None or dk <= date:
+            out += its
+    return out
+
+
+def check_retime():
+    """Every country file has one marker block per bookmark; as shipped (no manifest) each holds exactly the fallback
+    list that the script's SPEC carries, so --undo restores the shipped files byte for byte."""
+    import importlib.util
+    script = next((p_ for p_ in (os.path.join(MOD, "tools", "retime_tech.py"), os.path.join(os.path.dirname(MOD), "retime_tech.py"))
+                   if os.path.isfile(p_)), None)
+    if not script:
+        err("retime_tech.py is missing (next to the mod folder, or in its tools folder)")
+        return
+    sys.dont_write_bytecode = True  # no __pycache__ next to the shipped script
+    spec_ = importlib.util.spec_from_file_location("retime_tech_shipped", script)
+    rt = importlib.util.module_from_spec(spec_)
+    try:
+        spec_.loader.exec_module(rt)
+    except Exception as e:  # noqa: BLE001 - any failure to import is a build error
+        err(f"retime_tech.py does not load: {e}")
+        return
+    S = rt.SPEC
+    for k_ in ("anchors", "pace", "lags", "floor", "fallback", "mod_name", "mod_title", "version"):
+        if k_ not in S:
+            err(f"retime_tech.py SPEC has no {k_}")
+            return
+    if any(ph in (rt.__doc__ or "") for ph in ("@CALENDAR@", "@PACE@", "@MOD_NAME@")):
+        err("retime_tech.py still has build placeholders in its help text")
+    desc_text = open(os.path.join(MOD, "descriptor.mod"), encoding="utf-8").read()
+    if S["mod_title"] not in desc_text or f'version="{S["version"]}"' not in desc_text:
+        err("retime_tech.py SPEC does not match descriptor.mod (title or version)")
+    retimed = os.path.isfile(os.path.join(MOD, rt.MANIFEST))
+    seen = collections.Counter()
+    for fn in glob.glob(os.path.join(MOD, "history", "countries", "*.txt")):
+        t = open(fn, encoding="utf-8").read().replace("\r\n", "\n")
+        tag = os.path.basename(fn).split(" - ")[0]
+        n_open, n_close = t.count(rt.MARK_OPEN), t.count(rt.MARK_CLOSE)
+        found = [(m.group(2), m.group(3), m.group(4)) for m in rt.BLOCK_RE.finditer(t)]
+        if n_open != n_close or n_open != len(found):
+            err(f"{os.path.basename(fn)}: unpaired starting-technology markers")
+        for tg, yr, body in found:
+            key = f"{tg} {yr}"
+            seen[key] += 1
+            if tg != tag:
+                err(f"{os.path.basename(fn)}: marker for {tg}")
+            if key not in S["fallback"]:
+                err(f"{os.path.basename(fn)}: marker {key} is not in retime_tech.py's SPEC")
+                continue
+            if not retimed:
+                ind = re.match(r"[ \t]*", body).group(0) if body else ""
+                want = "".join(ind + x + "\n" for x in rt.fallback_lines(S, key))
+                if body != want:
+                    err(f"{os.path.basename(fn)}: block {key} differs from the list retime_tech.py --undo would restore")
+    for key in S["fallback"]:
+        if seen[key] != 1:
+            err(f"starting-technology block {key} appears {seen[key]} times")
+    for tag in S["lags"]:
+        if set(S["lags"][tag]) != {"land", "armor", "air", "naval", "industry", "electronics"}:
+            err(f"retime_tech.py SPEC lags for {tag} have the wrong groups")
+    # history parses with the blocks in the right place: the 1954 block in the base section, the others dated
+    for fn in glob.glob(os.path.join(MOD, "history", "countries", "*.txt")):
+        items = parse(open(fn, encoding="utf-8").read())
+        base_t = [v for k, _, v in items if k == "set_technology"] + [v for k, _, v in items if k == "if"]
+        if not base_t:
+            err(f"{os.path.basename(fn)}: no starting technologies in the base section")
+    notes.append(f"starting-technology blocks: {sum(seen.values())} in {len(glob.glob(os.path.join(MOD, 'history', 'countries', '*.txt')))} files"
+                 + (" (re-dated by retime_tech.py)" if retimed else " (as shipped)"))
+
+
+def main():
+    M = os.path.join(MOD, "map")
+    # ---------------- provinces.bmp / definition.csv -----------------------------------------------
+    rgb, _, info = read_bmp(os.path.join(M, "provinces.bmp"))
+    H, W = rgb.shape[:2]
+    if info["bpp"] != 24:
+        err("provinces.bmp is not 24-bit")
+    if W % 256 or H % 256:
+        err(f"provinces.bmp size {W}x{H} is not a multiple of 256")
+    if W * H > 13238272:
+        err("provinces.bmp exceeds the maximum area")
+    raw = open(os.path.join(M, "definition.csv"), "rb").read()
+    if b"\r\n" not in raw or raw.replace(b"\r\n", b"").count(b"\n"):
+        err("definition.csv must use CRLF line endings throughout")
+    rows = [r.split(";") for r in raw.decode().split("\r\n") if r]
+    if rows[0] != ["0", "0", "0", "0", "land", "false", "unknown", "0"]:
+        err("definition.csv first line must be the 0 province")
+    defs = {}
+    col2id = {}
+    valid_terr = {"plains", "forest", "hills", "mountain", "jungle", "marsh", "desert", "urban", "ocean", "lakes"}
+    for k, r in enumerate(rows[1:], start=1):
+        if len(r) != 8:
+            err(f"definition.csv line {k + 1}: wrong column count")
+            continue
+        pid = int(r[0])
+        if pid != k:
+            err(f"definition.csv ids not sequential at {pid}")
+        c = (int(r[1]), int(r[2]), int(r[3]))
+        if c in col2id:
+            err(f"duplicate colour {c} for provinces {col2id[c]} and {pid}")
+        col2id[c] = pid
+        if r[4] not in ("land", "sea", "lake"):
+            err(f"province {pid}: bad type {r[4]}")
+        if r[6] not in valid_terr:
+            err(f"province {pid}: bad terrain {r[6]}")
+        if r[4] == "sea" and r[6] != "ocean":
+            err(f"sea province {pid} must have ocean terrain")
+        if r[4] == "lake" and r[6] != "lakes":
+            err(f"lake province {pid} must have lakes terrain")
+        if r[4] == "sea" and r[7] != "0":
+            err(f"sea province {pid} must have continent 0")
+        if r[4] == "land" and r[7] == "0":
+            err(f"land province {pid} needs a continent")
+        defs[pid] = dict(type=r[4], coastal=r[5] == "true", terrain=r[6], continent=int(r[7]))
+    N = len(defs)
+    key = rgb[..., 0].astype(np.int64) << 16 | rgb[..., 1].astype(np.int64) << 8 | rgb[..., 2]
+    uq = np.unique(key)
+    lut = {(c[0] << 16 | c[1] << 8 | c[2]): pid for c, pid in col2id.items()}
+    missing = [int(u) for u in uq if int(u) not in lut]
+    if missing:
+        err(f"{len(missing)} colours in provinces.bmp are not in definition.csv, e.g. {missing[:3]}")
+    unused = set(lut) - set(int(u) for u in uq)
+    if unused:
+        err(f"{len(unused)} provinces in definition.csv are not painted")
+    keys_sorted = np.array(sorted(lut))
+    idvals = np.array([lut[k_] for k_ in keys_sorted])
+    prov = idvals[np.searchsorted(keys_sorted, key)]
+    areas = np.bincount(prov.ravel(), minlength=N + 1)
+    small = [(i, int(areas[i])) for i in range(1, N + 1) if areas[i] < 8]
+    if small:
+        err(f"provinces under 8 px: {small[:10]}")
+    objs = ndi.find_objects(prov)
+    for i, sl in enumerate(objs, start=1):
+        if sl is None:
+            continue
+        if (sl[1].stop - sl[1].start) > W / 8 or (sl[0].stop - sl[0].start) > H / 8:
+            err(f"province {i} bounding box {(sl[1].stop - sl[1].start, sl[0].stop - sl[0].start)} exceeds 1/8 of the map (TOO LARGE BOX)")
+    # X crossings, including across the horizontal wrap
+    pw = np.concatenate([prov, prov[:, :1]], axis=1)
+    a, b, c, d = pw[:-1, :-1], pw[:-1, 1:], pw[1:, :-1], pw[1:, 1:]
+    x = (a != b) & (a != c) & (a != d) & (b != c) & (b != d) & (c != d)
+    if x.any():
+        ys, xs = np.where(x)
+        err(f"{len(ys)} X-crossings, e.g. at {list(zip(xs[:5].tolist(), ys[:5].tolist()))}")
+    # connectivity
+    multi = 0
+    S4 = [[0, 1, 0], [1, 1, 1], [0, 1, 0]]
+    for i, sl in enumerate(objs, start=1):
+        _, n = ndi.label(prov[sl] == i, structure=S4)
+        if n > 1:
+            multi += 1
+            if defs[i]["type"] != "land":
+                warn(f"{defs[i]['type']} province {i} is split into {n} parts")
+    notes.append(f"{N} provinces ({sum(1 for v in defs.values() if v['type'] == 'land')} land, {sum(1 for v in defs.values() if v['type'] == 'sea')} sea, "
+                 f"{sum(1 for v in defs.values() if v['type'] == 'lake')} lake); {multi} land provinces include a detached islet")
+    # adjacency
+    adj = collections.defaultdict(set)
+    for dy, dx in ((0, 1), (1, 0)):
+        p1 = prov[: H - dy, : W - dx]
+        p2 = prov[dy:, dx:]
+        ok = p1 != p2
+        for u, v in np.unique(np.stack([p1[ok], p2[ok]], 1), axis=0):
+            adj[int(u)].add(int(v))
+            adj[int(v)].add(int(u))
+    wrapu = np.unique(np.stack([prov[:, -1], prov[:, 0]], 1), axis=0)
+    for u, v in wrapu:
+        if defs[int(u)]["type"] != "lake" or defs[int(v)]["type"] != "lake":
+            err(f"provinces {u} and {v} touch across the east/west wrap and are not both impassable lakes")
+    for pid, dd in defs.items():
+        is_coast = dd["type"] == "land" and any(defs[j]["type"] == "sea" for j in adj[pid])
+        if dd["type"] == "land" and is_coast != dd["coastal"]:
+            warn(f"province {pid}: coastal flag is {dd['coastal']} but geometry says {is_coast}")
+
+    # ---------------- other bitmaps -------------------------------------------------------------------
+    hmap, _, hi = read_bmp(os.path.join(M, "heightmap.bmp"))
+    terr, tpal, ti = read_bmp(os.path.join(M, "terrain.bmp"))
+    rivers, rpal, ri = read_bmp(os.path.join(M, "rivers.bmp"))
+    trees, _, tri = read_bmp(os.path.join(M, "trees.bmp"))
+    cities, _, ci = read_bmp(os.path.join(M, "cities.bmp"))
+    nrm, _, ni = read_bmp(os.path.join(M, "world_normal.bmp"))
+    for nm, inf, bpp in (("heightmap", hi, 8), ("terrain", ti, 8), ("rivers", ri, 8), ("trees", tri, 8), ("cities", ci, 8), ("world_normal", ni, 24)):
+        if inf["bpp"] != bpp:
+            err(f"{nm}.bmp must be {bpp}-bit")
+    for nm, arr in (("heightmap", hmap), ("terrain", terr), ("rivers", rivers), ("cities", cities)):
+        if arr.shape != (H, W):
+            err(f"{nm}.bmp is {arr.shape[::-1]}, expected {(W, H)}")
+    tp = np.array([{"land": 1, "sea": 2, "lake": 3}[defs[i]["type"]] for i in range(1, N + 1)])
+    typ = np.concatenate([[0], tp])[prov]
+    land = typ == 1
+    sea = typ == 2
+    bad = int((land & (hmap <= 95)).sum())
+    if bad:
+        warn(f"{bad} land pixels are at or below sea level in heightmap.bmp")
+    bad = int((sea & (hmap >= 95)).sum())
+    if bad:
+        err(f"{bad} sea pixels are not below sea level in heightmap.bmp")
+    used_t = set(np.unique(terr).tolist())
+    known_t = set(range(0, 23)) | {27, 31}
+    if used_t - known_t:
+        err(f"terrain.bmp uses undefined palette indices {sorted(used_t - known_t)}")
+    if int((sea & (terr != 15)).sum()):
+        err("terrain.bmp: sea pixels must use the ocean index 15")
+    if int((land & (terr == 15)).sum()):
+        warn(f"terrain.bmp: {int((land & (terr == 15)).sum())} land pixels use the ocean index")
+    exp_pal = [(86, 124, 27), (0, 86, 6), (112, 74, 31), (206, 169, 99), (6, 200, 11), (255, 0, 24), (134, 84, 30), (252, 255, 0), (73, 59, 15), (75, 147, 174),
+               (174, 0, 255), (92, 83, 76), (255, 0, 240), (240, 255, 0), (55, 90, 220), (8, 31, 130), (255, 255, 255), (132, 255, 0), (255, 126, 0), (114, 137, 105),
+               (58, 131, 82), (255, 0, 127), (0, 82, 82)]
+    if [tuple(int(v) for v in t) for t in tpal[:23]] != exp_pal:
+        err("terrain.bmp palette differs from the game's")
+    exp_r = [(0, 255, 0), (255, 0, 0), (255, 252, 0), (0, 225, 255), (0, 200, 255), (0, 150, 255), (0, 100, 255), (0, 0, 255), (0, 0, 225), (0, 0, 200), (0, 0, 150), (0, 0, 100)]
+    if [tuple(int(v) for v in t) for t in rpal[:12]] != exp_r:
+        err("rivers.bmp palette differs from the game's")
+    rm = rivers < 12
+    if int((rm & ~land).sum()):
+        err(f"{int((rm & ~land).sum())} river pixels are not on land")
+    nb = ndi.convolve(rm.astype(np.uint8), np.array([[0, 1, 0], [1, 0, 1], [0, 1, 0]]), mode="constant")
+    if (nb[rivers == 0] != 1).any():
+        err("a river source pixel does not have exactly one river neighbour")
+    if (nb[(rivers == 1) | (rivers == 2)] != 2).any():
+        err("a flow-in/flow-out pixel does not have exactly two river neighbours")
+    sq = rm[:-1, :-1] & rm[:-1, 1:] & rm[1:, :-1] & rm[1:, 1:]
+    if sq.any():
+        err(f"{int(sq.sum())} 2x2 river blocks (rivers must be one pixel wide)")
+    lab, n = ndi.label(rm, structure=S4)
+    src = ndi.sum(rivers == 0, lab, index=np.arange(1, n + 1))
+    if (src != 1).any():
+        err(f"{int((src != 1).sum())} river systems do not have exactly one source")
+    sizes = ndi.sum(rm, lab, index=np.arange(1, n + 1))
+    notes.append(f"{n} river systems, longest {int(sizes.max())} px, {int((rivers == 1).sum())} confluences")
+    ew, eh = int(round(W * 75 / 256)), int(round(H * 75 / 256))
+    if trees.shape != (eh, ew):
+        warn(f"trees.bmp is {trees.shape[::-1]}, expected about {(ew, eh)}")
+    for nm in ("colormap_rgb_cityemissivemask_a.dds", "colormap_water_0.dds", "colormap_water_1.dds", "colormap_water_2.dds"):
+        b = open(os.path.join(M, "terrain", nm), "rb").read(32)
+        if b[:4] != b"DDS ":
+            err(f"{nm}: not a DDS file")
+        h_, w_ = struct.unpack("<II", b[12:20])
+        notes.append(f"{nm}: {w_}x{h_}")
+
+    # ---------------- bookmarks (dates first: everything below is checked per start date) -------------------
+    bm_items = []
+    for fn in glob.glob(os.path.join(MOD, "common", "bookmarks", "*.txt")):
+        for _, _, bms in [it for it in parse(open(fn, encoding="utf-8").read()) if it[0] == "bookmarks"]:
+            bm_items += [v for k, _, v in bms if k == "bookmark"]
+    DATES = sorted(dkey(one(b, "date")) for b in bm_items)
+    if not DATES:
+        err("no bookmarks found")
+    notes.append("bookmarks: " + ", ".join(".".join(str(x) for x in d) for d in DATES))
+
+    # ---------------- states ----------------------------------------------------------------------------
+    states = {}
+    used_tags = set()
+    prov_state = {}
+    cats = {"wasteland", "enclave", "tiny_island", "small_island", "pastoral", "rural", "town", "large_town", "city", "large_city", "metropolis", "megalopolis"}
+    for fn in glob.glob(os.path.join(MOD, "common", "state_category", "*.txt")):
+        for _, _, body in [it for it in parse(open(fn, encoding="utf-8").read()) if it[0] == "state_categories"]:
+            cats |= {k for k, _, v in body if k}
+    for fn in glob.glob(os.path.join(MOD, "history", "states", "*.txt")):
+        top = parse(open(fn, encoding="utf-8").read())
+        st = one(top, "state")
+        sid = int(one(st, "id"))
+        provs = [int(v) for _, _, v in one(st, "provinces", [])]
+        cat = one(st, "state_category")
+        impass = one(st, "impassable") == "yes"
+        hist = one(st, "history", [])
+        if cat not in cats:
+            err(f"state {sid}: unknown category {cat}")
+        if sid in states:
+            err(f"duplicate state id {sid}")
+        owners = {d: one(upto(hist, d), "owner") for d in DATES}
+        for d, o in owners.items():
+            if o is None and not impass:
+                err(f"state {sid} has no owner on {d} and is not impassable")
+        base = [it for it in hist if not (it[0] and DATE_RE.match(it[0]))]
+        vps = [(int(v[0][2]), float(v[1][2])) for v in vals(base, "victory_points")]
+        navals = []
+        for b in vals(base, "buildings"):
+            for k, _, v in b:
+                if k and k.isdigit() and isinstance(v, list) and one(v, "naval_base"):
+                    navals.append(int(k))
+        states[sid] = dict(provs=provs, owners=owners, vps=vps, navals=navals, impassable=impass, file=os.path.basename(fn))
+        for d in DATES:
+            its = upto(hist, d)
+            used_tags.update(t for t in vals(its, "owner") + vals(its, "add_core_of") + vals(its, "add_claim_by"))
+        for p in provs:
+            if p not in defs:
+                err(f"state {sid}: province {p} does not exist")
+                continue
+            if defs[p]["type"] != "land":
+                err(f"state {sid}: province {p} is {defs[p]['type']}, not land")
+            if p in prov_state:
+                err(f"province {p} is in states {prov_state[p]} and {sid}")
+            prov_state[p] = sid
+        for p, v in vps:
+            if p not in provs:
+                err(f"state {sid}: victory point province {p} is not in the state")
+        for p in navals:
+            if p not in provs:
+                err(f"state {sid}: naval base province {p} is not in the state")
+            elif not any(defs[j]["type"] == "sea" for j in adj[p]):
+                err(f"state {sid}: naval base province {p} is not coastal")
+        if impass and any(owners.values()):
+            warn(f"state {sid} is impassable but owned")
+    if sorted(states) != list(range(1, len(states) + 1)):
+        err("state ids are not sequential from 1")
+    stateless = [p for p, dd in defs.items() if dd["type"] == "land" and p not in prov_state]
+    if stateless:
+        err(f"{len(stateless)} land provinces are not in any state, e.g. {stateless[:5]}")
+    notes.append(f"{len(states)} states ({sum(1 for s in states.values() if s['impassable'])} impassable)")
+
+    # ---------------- strategic regions -------------------------------------------------------------------
+    prov_reg = {}
+    regs = {}
+    for fn in glob.glob(os.path.join(M, "strategicregions", "*.txt")):
+        t = strip_comments(open(fn, encoding="utf-8").read())
+        rid = int(re.search(r"\bid\s*=\s*(\d+)", t).group(1))
+        provs = [int(v) for v in next(blocks(t, "provinces")).split()]
+        regs[rid] = provs
+        n_per = len(list(blocks(t, "period")))
+        if n_per != 12:
+            warn(f"strategic region {rid} has {n_per} weather periods")
+        for p in provs:
+            if p not in defs:
+                err(f"strategic region {rid}: province {p} does not exist")
+            if p in prov_reg:
+                err(f"province {p} is in strategic regions {prov_reg[p]} and {rid}")
+            prov_reg[p] = rid
+    if sorted(regs) != list(range(1, len(regs) + 1)):
+        err("strategic region ids are not sequential from 1")
+    noreg = [p for p in defs if p not in prov_reg]
+    if noreg:
+        err(f"{len(noreg)} provinces are not in any strategic region, e.g. {noreg[:5]}")
+    for sid, s in states.items():
+        rs = set(prov_reg.get(p) for p in s["provs"])
+        if len(rs) != 1:
+            err(f"state {sid} spans strategic regions {rs}")
+    notes.append(f"{len(regs)} strategic regions")
+    wp = collections.Counter()
+    for ln in open(os.path.join(M, "weatherpositions.txt")).read().split():
+        f = ln.split(";")
+        if int(f[0]) not in regs:
+            err(f"weatherpositions: unknown region {f[0]}")
+        wp[(int(f[0]), f[4])] += 1
+    for rid in regs:
+        if not wp[(rid, "small")] or not wp[(rid, "large")]:
+            warn(f"strategic region {rid} lacks a small or large weather position")
+
+    # ---------------- buildings.txt -------------------------------------------------------------------------
+    def px(X, Z):
+        return int(np.floor(X)), int(np.floor(H - Z))
+    per_state = collections.defaultdict(collections.Counter)
+    per_prov = collections.defaultdict(collections.Counter)
+    nb_lines = 0
+    for ln in open(os.path.join(M, "buildings.txt")).read().split("\n"):
+        ln = ln.strip()
+        if not ln:
+            continue
+        nb_lines += 1
+        f = ln.split(";")
+        if len(f) != 7:
+            err(f"buildings.txt: bad line {ln!r}")
+            continue
+        sid, kind, X, Y, Z, rot, sp = int(f[0]), f[1], float(f[2]), float(f[3]), float(f[4]), float(f[5]), int(f[6])
+        if sid not in states:
+            err(f"buildings.txt: unknown state {sid}")
+            continue
+        x_, y_ = px(X, Z)
+        if not (0 <= x_ < W and 0 <= y_ < H):
+            err(f"buildings.txt: position outside the map: {ln}")
+            continue
+        p = int(prov[y_, x_])
+        if kind == "floating_harbor":
+            if p != sp:
+                err(f"buildings.txt: floating harbour of state {sid} is not inside its sea province {sp}")
+            owners = [j for j in adj[sp] if prov_state.get(j) == sid]
+            if not owners:
+                err(f"buildings.txt: floating harbour sea province {sp} does not touch state {sid}")
+            for j in owners:
+                per_prov[j][kind + "_near"] += 1
+            # which coastal province does it serve: the land province next to the pixel
+            for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                q = int(prov[min(H - 1, max(0, y_ + dy)), min(W - 1, max(0, x_ + dx))])
+                if prov_state.get(q) == sid:
+                    per_prov[q][kind] += 1
+            continue
+        if prov_state.get(p) != sid:
+            err(f"buildings.txt: {kind} of state {sid} sits in province {p} (state {prov_state.get(p)})")
+            continue
+        per_state[sid][kind] += 1
+        per_prov[p][kind] += 1
+        if kind in ("naval_base", "naval_base_spawn"):
+            if sp not in defs or defs[sp]["type"] != "sea":
+                err(f"buildings.txt: {kind} in province {p} points at {sp}, which is not a sea province")
+            elif sp not in adj[p]:
+                err(f"buildings.txt: {kind} in province {p}: sea province {sp} is not adjacent")
+        if Y < 9.4 or Y > 25.6:
+            err(f"buildings.txt: odd height {Y} in {ln}")
+    need_state = {"arms_factory": 6, "industrial_complex": 6, "air_base": 1, "anti_air_building": 3, "synthetic_refinery": 1, "fuel_silo": 1, "radar_station": 1,
+                  "stronghold_network": 1, "nuclear_reactor_spawn": 1, "rocket_site_spawn": 1}
+    need_prov = ["supply_node", "bunker", "special_project_facility_spawn", "dam_spawn", "landmark_spawn", "locks_spawn"]
+    need_coast = ["naval_base_spawn", "naval_headquarters", "coastal_bunker", "naval_supply_hub", "floating_harbor"]
+    # the base game (1.20.1) gives the buildings with a spawn point no positions of their own
+    for k_ in ("naval_base", "nuclear_reactor", "rocket_site", "naval_facility"):
+        if any(per_state[sid][k_] for sid in states):
+            err(f"buildings.txt: {k_} has positions of its own; it takes its spawn point's")
+    for sid, s in states.items():
+        for k_, n_ in need_state.items():
+            if per_state[sid][k_] < n_:
+                err(f"buildings.txt: state {sid} has {per_state[sid][k_]} {k_} positions, needs {n_}")
+        if any(defs[p]["coastal"] for p in s["provs"]) and per_state[sid]["dockyard"] < 1:
+            err(f"buildings.txt: coastal state {sid} has no dockyard position")
+        for p in s["provs"]:
+            for k_ in need_prov:
+                if per_prov[p][k_] < 1:
+                    err(f"buildings.txt: province {p} has no {k_} position")
+            if any(defs[j]["type"] == "sea" for j in adj[p]):
+                for k_ in need_coast:
+                    if per_prov[p][k_] < 1:
+                        err(f"buildings.txt: coastal province {p} has no {k_} position")
+    notes.append(f"buildings.txt: {nb_lines} positions")
+
+    # ---------------- unitstacks ------------------------------------------------------------------------------
+    us = collections.defaultdict(set)
+    bad_us = 0
+    for ln in open(os.path.join(M, "unitstacks.txt")).read().split("\n"):
+        if not ln.strip():
+            continue
+        f = ln.split(";")
+        pid, typ_ = int(f[0]), int(f[1])
+        x_, y_ = px(float(f[2]), float(f[4]))
+        if not (0 <= x_ < W and 0 <= y_ < H) or prov[y_, x_] != pid:
+            bad_us += 1
+        us[pid].add(typ_)
+    if bad_us:
+        err(f"unitstacks.txt: {bad_us} positions are outside their province")
+    miss = [p for p in defs if len(us[p]) < 39]
+    if miss:
+        warn(f"unitstacks.txt: {len(miss)} provinces lack some of the 39 stack types")
+
+    # ---------------- supply / railways / adjacencies ---------------------------------------------------------------
+    nodes = []
+    for ln in open(os.path.join(M, "supply_nodes.txt")).read().split("\n"):
+        if ln.strip():
+            lvl, p = ln.split()[:2]
+            p = int(p)
+            nodes.append(p)
+            if p not in prov_state:
+                err(f"supply node on province {p}, which is not a land province in a state")
+            if int(lvl) != 1:
+                err("supply node level must be 1")
+    if len(set(nodes)) != len(nodes):
+        err("duplicate supply nodes")
+    nl = 0
+    for ln in open(os.path.join(M, "railways.txt")).read().split("\n"):
+        if not ln.strip():
+            continue
+        f = [int(v) for v in ln.split()]
+        lvl, cnt, ps = f[0], f[1], f[2:]
+        nl += 1
+        if cnt != len(ps):
+            err(f"railways.txt: count mismatch in {ln!r}")
+        if not 1 <= lvl <= 5:
+            err(f"railways.txt: bad level in {ln!r}")
+        for p in ps:
+            if p not in prov_state:
+                err(f"railways.txt: province {p} is not a land province in a state")
+        for a_, b_ in zip(ps[:-1], ps[1:]):
+            if b_ not in adj[a_]:
+                err(f"railways.txt: provinces {a_} and {b_} are not adjacent")
+    notes.append(f"{len(nodes)} supply nodes, {nl} railway links")
+    al = open(os.path.join(M, "adjacencies.csv")).read().replace("\r", "").strip().split("\n")
+    if al[-1] != "-1;-1;-1;-1;-1;-1;-1;-1;-1":
+        err("adjacencies.csv must end with the -1 terminator line")
+    for ln in al[1:-1]:
+        f = ln.split(";")
+        a_, b_, kind, th = int(f[0]), int(f[1]), f[2], int(f[3])
+        if kind == "sea":
+            if defs[a_]["type"] != defs[b_]["type"]:
+                err(f"adjacencies.csv: {a_} and {b_} are different province types")
+            if b_ in adj[a_]:
+                err(f"adjacencies.csv: {a_} and {b_} already border each other")
+            if defs[th]["type"] != "sea" or th not in adj[a_] or th not in adj[b_]:
+                warn(f"adjacencies.csv: through province {th} does not touch both {a_} and {b_}")
+    notes.append(f"{len(al) - 2} straits")
+
+    # ---------------- countries, characters, armies, start-up script --------------------------------------------------
+    tags = {}
+    for fn in glob.glob(os.path.join(MOD, "common", "country_tags", "*.txt")):
+        for tag, path in re.findall(r'^(\w{3})\s*=\s*"([^"]+)"', strip_comments(open(fn).read()), flags=re.M):
+            tags[tag] = path
+            if not os.path.exists(os.path.join(MOD, "common", path)):
+                err(f"country tag {tag}: missing common/{path}")
+    for tag in used_tags:
+        if tag not in tags:
+            err(f"tag {tag} is used in state history but not defined in common/country_tags")
+    cosmetic = [k for k, _, v in parse(open(os.path.join(MOD, "common", "countries", "cosmetic.txt")).read()) if k]
+    real = [t for t in tags if not re.match(r"D\d\d", t)]
+
+    def exists(tag, d):
+        return any(s["owners"][d] == tag for s in states.values())
+    # characters
+    chars = {}
+    for fn in glob.glob(os.path.join(MOD, "common", "characters", "*.txt")):
+        for _, _, body in [it for it in parse(open(fn, encoding="utf-8").read()) if it[0] == "characters"]:
+            for tok, _, c in body:
+                if tok in chars:
+                    err(f"character {tok} defined twice")
+                chars[tok] = c
+    GROUP = {"marxism": "communism", "leninism": "communism", "stalinism": "communism", "anti_revisionism": "communism", "anarchist_communism": "communism",
+             "despotism": "neutrality", "oligarchism": "neutrality", "anarchism": "neutrality", "moderatism": "neutrality", "centrism": "neutrality",
+             "conservatism": "democratic", "liberalism": "democratic", "socialism": "democratic",
+             "nazism": "fascism", "gen_nazism": "fascism", "fascism_ideology": "fascism", "falangism": "fascism", "rexism": "fascism"}
+    for tok, c in chars.items():
+        for cl in vals(c, "country_leader"):
+            if one(cl, "ideology") not in GROUP:
+                err(f"character {tok}: unknown ideology {one(cl, 'ideology')}")
+    # portraits: civilian for leaders, army for generals; every file named must exist at the game's size
+    from PIL import Image as PILImage
+    PSIZE = {"large": (156, 210), "small": (65, 67)}
+    psize, n_pic, n_sil = {}, 0, 0
+    for tok, c in chars.items():
+        pb = one(c, "portraits")
+        if not isinstance(pb, list):
+            warn(f"character {tok} has no portraits: the game gives it random generic ones")
+            continue
+        need = (["civilian"] if vals(c, "country_leader") else []) + (["army"] if vals(c, "field_marshal") or vals(c, "corps_commander") else [])
+        for role in need:
+            if not isinstance(one(pb, role), list):
+                err(f"character {tok}: no {role} portraits")
+        for role, _, rb in pb:
+            if role not in ("civilian", "army", "navy") or not isinstance(rb, list):
+                err(f"character {tok}: unexpected portraits entry {role}")
+                continue
+            for size in PSIZE:
+                if one(rb, size) is None:
+                    err(f"character {tok}: no {role} {size} portrait (the game would show a placeholder there)")
+            for size, _, path in rb:
+                if size not in PSIZE or not isinstance(path, str):
+                    err(f"character {tok}: unexpected {role} portrait entry {size}")
+                    continue
+                full = os.path.join(MOD, *path.split("/"))
+                if not os.path.exists(full):
+                    err(f"character {tok}: {role} {size} portrait {path} does not exist")
+                    continue
+                if full not in psize:
+                    psize[full] = PILImage.open(full).size
+                if psize[full] != PSIZE[size]:
+                    err(f"{path} is {psize[full][0]}x{psize[full][1]}, the game's {size} portrait is {PSIZE[size][0]}x{PSIZE[size][1]}")
+        large = one(one(pb, "civilian") or one(pb, "army") or [], "large") or ""
+        if "unknown_" in large:
+            n_sil += 1
+        else:
+            n_pic += 1
+    notes.append(f"portraits: {n_pic} pictures, {n_sil} silhouettes")
+    UNIT_TYPES = {"infantry", "artillery_brigade", "cavalry", "motorized", "engineer", "recon", "artillery", "anti_air", "anti_tank"}
+    MOD_UNITS = set()
+    for fn in glob.glob(os.path.join(MOD, "common", "units", "*.txt")):
+        for _, _, body in [it for it in parse(open(fn, encoding="utf-8").read()) if it[0] == "sub_units"]:
+            for k, _, v in body:
+                MOD_UNITS.add(k)
+                for need_key in ("type", "group", "combat_width", "need", "max_strength", "max_organisation", "manpower", "supply_consumption"):
+                    if one(v, need_key) is None:
+                        err(f"unit {k} has no {need_key}")
+    UNIT_TYPES |= MOD_UNITS
+    # national spirits defined by the mod
+    IDEAS = set()
+    for fn in glob.glob(os.path.join(MOD, "common", "ideas", "*.txt")):
+        for _, _, body in [it for it in parse(open(fn, encoding="utf-8").read()) if it[0] == "ideas"]:
+            for _, _, grp in body:
+                IDEAS |= {k for k, _, v in grp if k}
+
+    def read_oob(name):
+        path = os.path.join(MOD, "history", "units", name + ".txt")
+        if not os.path.exists(path):
+            return None
+        top = parse(open(path, encoding="utf-8").read())
+        tmpl = {}
+        for t in vals(top, "division_template"):
+            nm = one(t, "name")
+            types_ = [k for k, _, v in one(t, "regiments", [])] + [k for k, _, v in one(t, "support", [])]
+            bad = [x for x in types_ if x not in UNIT_TYPES]
+            if bad:
+                err(f"{name}: template {nm} uses unknown unit types {bad}")
+            tmpl[nm] = types_
+        divs = [(one(dv, "name"), int(one(dv, "location")), one(dv, "division_template")) for un in vals(top, "units") for dv in vals(un, "division")]
+        return dict(templates=tmpl, divisions=divs)
+    hist = {}
+    for fn in glob.glob(os.path.join(MOD, "history", "countries", "*.txt")):
+        hist[os.path.basename(fn)[:3]] = parse(open(fn, encoding="utf-8").read())
+    for tag in real:
+        if tag not in hist:
+            err(f"no history/countries file for {tag}")
+    # start-up script: per date, the effects of the branches whose date limits hold
+    oa = parse(open(os.path.join(MOD, "common", "on_actions", "00_on_actions.txt"), encoding="utf-8").read())
+    startup = [e for blk in vals(one(oa, "on_actions", []), "on_startup") for e in vals(blk, "effect")]
+
+    def branch_items(items, d):
+        """Flatten if-blocks whose date limits hold on date d."""
+        out = []
+        for k, op, v in items:
+            if k == "if":
+                lim = one(v, "limit", [])
+                ok = True
+                for k2, op2, v2 in lim:
+                    if k2 == "date":
+                        if op2 == ">" and not d > dkey(v2):
+                            ok = False
+                        if op2 == "<" and not d < dkey(v2):
+                            ok = False
+                    if k2 == "country_exists" and not exists(v2, d):
+                        ok = False
+                if ok:
+                    out += branch_items([it for it in v if it[0] != "limit"], d)
+            else:
+                out.append((k, op, v))
+        return out
+    loaded_oobs = set()
+    for d in DATES:
+        ds = ".".join(str(x) for x in d)
+        eff = [it for e in startup for it in branch_items(e, d)]
+        access = collections.defaultdict(set)   # taker -> givers
+        wars = []                               # list of [attackers, defenders]
+        control = {sid: s["owners"][d] for sid, s in states.items()}
+        pcontrol = {}                           # province -> controller where it differs from the state's
+
+        def pc(pid):
+            return pcontrol.get(pid, control.get(prov_state.get(pid)))
+        loads = []
+        for k, _, v in eff:
+            if not (k and re.match(r"^[A-Z]{3}$", k) and isinstance(v, list)):
+                continue
+            if k not in tags:
+                err(f"{ds} start-up: unknown tag {k}")
+                continue
+            if not exists(k, d):
+                err(f"{ds} start-up: {k} does not exist on this date")
+            for k2, _, v2 in v:
+                if k2 == "give_military_access":
+                    access[v2].add(k)
+                elif k2 == "declare_war_on":
+                    tgt = one(v2, "target")
+                    if not exists(tgt, d):
+                        err(f"{ds}: {k} declares war on {tgt}, which does not exist")
+                    wars.append([{k}, {tgt}])
+                elif k2 == "add_to_war":
+                    side, enemy = one(v2, "targeted_alliance"), one(v2, "enemy")
+                    hit = False
+                    for w_ in wars:
+                        for a, b in ((0, 1), (1, 0)):
+                            if side in w_[a] and enemy in w_[b]:
+                                w_[a].add(k)
+                                hit = True
+                    if not hit:
+                        err(f"{ds}: {k} joins a war between {side} and {enemy} that does not exist")
+                elif k2 == "set_state_controller":
+                    sid = int(v2)
+                    own = states[sid]["owners"][d]
+                    if not any((k in w_[0] and own in w_[1]) or (k in w_[1] and own in w_[0]) for w_ in wars):
+                        err(f"{ds}: {k} takes control of state {sid} but is not at war with its owner {own}")
+                    control[sid] = k
+                elif k2 == "set_province_controller":
+                    pid = int(v2)
+                    if pid not in prov_state:
+                        err(f"{ds}: {k} takes province {pid}, which is not a land province in a state")
+                        continue
+                    own = states[prov_state[pid]]["owners"][d]
+                    if not any((k in w_[0] and own in w_[1]) or (k in w_[1] and own in w_[0]) for w_ in wars):
+                        err(f"{ds}: {k} takes province {pid} but is not at war with its owner {own}")
+                    if states[prov_state[pid]]["impassable"]:
+                        err(f"{ds}: {k} takes province {pid} in an impassable state")
+                    pcontrol[pid] = k
+                elif k2 == "load_oob":
+                    loads.append((k, v2))
+        for tag in real:
+            if not exists(tag, d):
+                continue
+            its = upto(hist.get(tag, []), d)
+            cap = one(its, "capital")
+            if cap is None or int(cap) not in states or states[int(cap)]["owners"][d] != tag:
+                err(f"{ds}: {tag} capital state {cap} is not owned by {tag}")
+            # leader of the ruling party
+            party = one(one(its, "set_politics", []), "ruling_party")
+            pool = []
+            for k, _, v in its:
+                if k == "recruit_character":
+                    if v not in chars:
+                        err(f"{ds}: {tag} recruits unknown character {v}")
+                    pool.append(v)
+                elif k == "retire_character":
+                    if v not in pool:
+                        err(f"{ds}: {tag} retires {v}, who was never recruited")
+                    else:
+                        pool.remove(v)
+            leaders = [c for c in pool if c in chars and any(GROUP.get(one(cl, "ideology")) == party for cl in vals(chars[c], "country_leader"))]
+            if len(leaders) != 1:
+                err(f"{ds}: {tag} has {len(leaders)} {party} leaders: {leaders}")
+            pops = one(its, "set_popularities", [])
+            if pops and sum(float(v) for _, _, v in pops) != 100:
+                err(f"{ds}: {tag} popularities do not add up to 100")
+            # history order of battle
+            oname = one(its, "oob")
+            tmpl_here = {}
+            if oname:
+                o = read_oob(oname)
+                if o is None:
+                    err(f"{ds}: {tag} order of battle {oname} not found")
+                else:
+                    loaded_oobs.add(oname)
+                    tmpl_here = dict(o["templates"])
+                    for nm, loc, tn in o["divisions"]:
+                        sid = prov_state.get(loc)
+                        if sid is None or states[sid]["owners"][d] != tag or pc(loc) != tag:
+                            err(f"{ds}: {tag} division {nm} is in province {loc}, which {tag} does not own and control")
+                        if tn not in tmpl_here:
+                            err(f"{ds}: {tag} division {nm} uses undefined template {tn}")
+            for t_, name in [x for x in loads if x[0] == tag]:
+                o = read_oob(name)
+                if o is None:
+                    err(f"{ds}: start-up loads missing order of battle {name}")
+                    continue
+                loaded_oobs.add(name)
+                tmpl_all = dict(tmpl_here, **o["templates"])
+                for nm, loc, tn in o["divisions"]:
+                    sid = prov_state.get(loc)
+                    ctl = pc(loc)
+                    if ctl != tag and ctl not in access[tag]:
+                        err(f"{ds}: {tag} division {nm} ({name}) is in province {loc}, controlled by {ctl}, which gives {tag} no access")
+                    if tn not in tmpl_all:
+                        err(f"{ds}: {tag} division {nm} ({name}) uses undefined template {tn}")
+        notes.append(f"{ds}: " + ", ".join(f"{t}" for t in real if exists(t, d)) + f"; {len(wars)} wars, {sum(1 for s in control if control[s] != states[s]['owners'][d])} occupied states, "
+                     f"{len(pcontrol)} occupied provinces")
+    # decisions and the scripted effects they call
+    dec_text = ""
+    for fn in glob.glob(os.path.join(MOD, "common", "decisions", "*.txt")):
+        dec_text += strip_comments(open(fn, encoding="utf-8").read()) + "\n"
+    eff_text = ""
+    for fn in glob.glob(os.path.join(MOD, "common", "scripted_effects", "*.txt")):
+        eff_text += strip_comments(open(fn, encoding="utf-8").read()) + "\n"
+    script = dec_text + eff_text
+    eff_names = set(re.findall(r"^(\w+)\s*=\s*\{", eff_text, flags=re.M))
+    for call in re.findall(r"\b(indochina_\w+)\s*=\s*yes", dec_text):
+        if call not in eff_names:
+            err(f"decision calls undefined scripted effect {call}")
+    cores_of = collections.defaultdict(set)
+    for fn in glob.glob(os.path.join(MOD, "history", "states", "*.txt")):
+        t = strip_comments(open(fn, encoding="utf-8").read())
+        sid = int(re.search(r"\bid\s*=\s*(\d+)", t).group(1))
+        for tag in re.findall(r"add_core_of\s*=\s*(\w+)", t):
+            cores_of[tag].add(sid)
+    handed = collections.defaultdict(set)      # provinces the decisions hand to a country
+    for tag, body in re.findall(r"\b(\w{3})\s*=\s*\{((?:\s*set_province_controller\s*=\s*\d+)+)\s*\}", script):
+        handed[tag] |= {int(x) for x in re.findall(r"\d+", body)}
+    for tag, provs in handed.items():
+        for pid in provs:
+            if pid not in prov_state:
+                err(f"a decision hands {tag} province {pid}, which is not a land province in a state")
+    for tag, name in re.findall(r'\b(\w{3})\s*=\s*\{\s*load_oob\s*=\s*"([^"]+)"', script):
+        o = read_oob(name)
+        loaded_oobs.add(name)
+        if o is None:
+            err(f"a decision loads missing order of battle {name}")
+            continue
+        for nm, loc, tn in o["divisions"]:
+            if prov_state.get(loc) not in cores_of[tag] and loc not in handed[tag]:
+                err(f"{name}: {tag} division {nm} is in province {loc}, outside the states {tag} has cores on")
+            if tn not in o["templates"]:
+                err(f"{name}: division {nm} uses undefined template {tn}")
+    for t_ in re.findall(r"\brelease\s*=\s*(\w+)", script):
+        if t_ not in tags:
+            err(f"a decision releases unknown tag {t_}")
+        elif not cores_of[t_]:
+            err(f"a decision releases {t_}, which has no cores to be released on")
+    hist_text = "".join(strip_comments(open(f, encoding="utf-8").read()) for f in glob.glob(os.path.join(MOD, "history", "countries", "*.txt")))
+    oa_text = strip_comments(open(os.path.join(MOD, "common", "on_actions", "00_on_actions.txt"), encoding="utf-8").read())
+    startup_provs = set(int(x) for x in re.findall(r"set_province_controller\s*=\s*(\d+)", oa_text))
+    tmpl_by_tag = collections.defaultdict(set)
+    for fn in glob.glob(os.path.join(MOD, "history", "units", "*.txt")):
+        nm_ = os.path.basename(fn)[:-4]
+        o_ = read_oob(nm_)
+        tmpl_by_tag[nm_[:3]] |= set(o_["templates"])
+    for key, _, blk in one(parse(oa_text), "on_actions", []):
+        m_ = re.match(r"on_(?:daily|weekly|monthly)_([A-Z]{3})$", key or "")
+        if not m_:
+            continue
+        tag = m_.group(1)
+        flat = re.sub(r"\s+", " ", str(blk))
+        for name in re.findall(r"'load_oob', '=', '([^']+)'", flat):
+            o = read_oob(name)
+            loaded_oobs.add(name)
+            if o is None:
+                err(f"{key} loads missing order of battle {name}")
+                continue
+            for nm, loc, tn in o["divisions"]:
+                if loc not in startup_provs and loc not in handed[tag] and prov_state.get(loc) not in cores_of[tag]:
+                    err(f"{name}: {tag} division {nm} is in province {loc}, which {tag} never holds")
+                if tn not in o["templates"] and tn not in tmpl_by_tag[tag]:
+                    err(f"{name}: division {nm} uses template {tn}, which no {tag} order of battle defines")
+        for pid in re.findall(r"'controls_province', '=', '(\d+)'", flat):
+            if int(pid) not in startup_provs and int(pid) not in handed[tag]:
+                err(f"{key} checks province {pid}, which {tag} never holds")
+    for idea in set(re.findall(r"\b(?:has_idea|add_ideas|remove_ideas)\s*=\s*(\w+)", script + oa_text + hist_text)) | \
+            {x for blk_ in re.findall(r"add_ideas\s*=\s*\{([^}]*)\}", script + oa_text + hist_text) for x in blk_.split()}:
+        if idea not in IDEAS:
+            err(f"national spirit {idea} is used but not defined in common/ideas")
+    for c in re.findall(r"set_cosmetic_tag\s*=\s*(\w+)", script + hist_text):
+        if c not in cosmetic:
+            err(f"cosmetic tag {c} is used but not defined in common/countries/cosmetic.txt")
+    for c in re.findall(r"\b(?:character|retire_character|promote_character)\s*=\s*(\w+)", script):
+        if c not in chars:
+            err(f"a decision refers to unknown character {c}")
+    for c in set(re.findall(r"\b(?:recruit_character|retire_character)\s*=\s*(\w+)", hist_text)):
+        if c not in chars:
+            err(f"country history refers to unknown character {c}")
+    for sid in re.findall(r"owns_state\s*=\s*(\d+)", script):
+        if int(sid) not in states:
+            err(f"decision refers to unknown state {sid}")
+    cat_keys = set()
+    for fn in glob.glob(os.path.join(MOD, "common", "decisions", "categories", "*.txt")):
+        cat_keys |= set(re.findall(r"^(\w+)\s*=\s*\{", strip_comments(open(fn, encoding="utf-8").read()), flags=re.M))
+    for k in re.findall(r"^(\w+)\s*=\s*\{", dec_text, flags=re.M):
+        if k not in cat_keys:
+            err(f"decisions are filed under category {k}, which is not defined")
+    for fn in glob.glob(os.path.join(MOD, "history", "units", "*.txt")):
+        if os.path.basename(fn)[:-4] not in loaded_oobs:
+            warn(f"order of battle {os.path.basename(fn)} is never loaded")
+    # bookmarks
+    for b in bm_items:
+        d = dkey(one(b, "date"))
+        dc = one(b, "default_country")
+        if not exists(dc, d):
+            err(f"bookmark {one(b, 'name')}: default country {dc} does not exist on that date")
+        for k, _, v in b:
+            if k and re.match(r"^[A-Z]{3}$", k) and not exists(k, d):
+                err(f"bookmark {one(b, 'name')} lists {k}, which does not exist on that date")
+    # flags (the base game has its own for LAO, CAM, SIA and USA)
+    for tag in real + cosmetic:
+        if tag in ("LAO", "CAM", "SIA", "USA"):
+            continue
+        for sub in ("", "medium", "small"):
+            if not os.path.exists(os.path.join(MOD, "gfx", "flags", sub, tag + ".tga")):
+                err(f"missing flag gfx/flags/{sub + '/' if sub else ''}{tag}.tga")
+    notes.append(f"{len(chars)} characters, {len(loaded_oobs)} orders of battle")
+
+    # ---------------- localisation ---------------------------------------------------------------------------------------
+    need = set()
+    for sid, s in states.items():
+        need.add(f"STATE_{sid}")
+        need |= {f"VICTORY_POINTS_{p}" for p, _ in s["vps"]}
+    need |= {f"STRATEGICREGION_{rid}" for rid in regs}
+    for tag in real + cosmetic:
+        need |= {tag, tag + "_DEF", tag + "_ADJ"}
+    need |= set(chars)
+    for b in bm_items:
+        need |= {one(b, "name"), one(b, "desc")}
+        for k, _, v in b:
+            if isinstance(v, list) and one(v, "history"):
+                need.add(one(v, "history"))
+    for k in re.findall(r"^\t(\w+)\s*=\s*\{", strip_comments(dec_text), flags=re.M):
+        need |= {k, k + "_desc"}
+    need |= cat_keys
+    need |= IDEAS | {i + "_desc" for i in IDEAS} | MOD_UNITS | {u + "_desc" for u in MOD_UNITS}
+    for p in re.findall(r"set_party_name\s*=\s*\{([^}]*)\}", script):
+        need |= set(re.findall(r"\b(?:long_name|name)\s*=\s*(\w+)", p))
+    for t in hist.values():
+        for its in [x for _, x in dated(t)]:
+            for p in vals(its, "set_party_name"):
+                need |= {one(p, "name"), one(p, "long_name")}
+    for fn in glob.glob(os.path.join(MOD, "localisation", "**", "*.yml"), recursive=True):
+        b = open(fn, "rb").read()
+        if b[:3] != b"\xef\xbb\xbf":
+            err(f"{os.path.relpath(fn, MOD)}: localisation files need a UTF-8 BOM")
+        t = b[3:].decode("utf-8")
+        if not t.startswith("l_english:"):
+            err(f"{os.path.relpath(fn, MOD)}: must start with l_english:")
+        keys = set(re.findall(r"^ (\S+?):", t, flags=re.M))
+        miss = sorted(need - keys) if "indochina_map" in os.path.basename(fn) else []  # the mod's own files hold every key
+        if miss:
+            err(f"{os.path.relpath(fn, MOD)}: {len(miss)} missing keys, e.g. {miss[:6]}")
+        try:
+            t.encode("latin-1")
+        except UnicodeEncodeError:
+            warn(f"{os.path.relpath(fn, MOD)} contains characters outside Latin-1 that the game font may not show")
+
+    # ---- starting-technology markers and the shipped retime_tech.py ---------------------------------------------
+    check_retime()
+
+    print("=" * 78)
+    for n_ in notes:
+        print("  info:", n_)
+    for w_ in warnings[:40]:
+        print("  WARNING:", w_)
+    if len(warnings) > 40:
+        print(f"  ... and {len(warnings) - 40} more warnings")
+    for e in errors[:60]:
+        print("  ERROR:", e)
+    if len(errors) > 60:
+        print(f"  ... and {len(errors) - 60} more errors")
+    print(f"RESULT: {len(errors)} errors, {len(warnings)} warnings")
+    return len(errors)
+
+
+if __name__ == "__main__":
+    sys.exit(1 if main() else 0)

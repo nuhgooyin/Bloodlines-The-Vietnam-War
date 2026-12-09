@@ -1,0 +1,663 @@
+"""Stage 13: check the mod against the installed game's own files (Hearts of Iron IV 1.20.x).
+
+    python3 s13_check_game.py <mod folder> <game folder (or its text-file copy)>
+
+Everything the mod names that the game must know: technologies, sub-units, equipment, ideas and their pictures, sprites,
+traits, ideologies and leader sub-ideologies, opinion modifiers, state categories, buildings, resources, terrain,
+graphical cultures, on_actions, define keys, map files, modifiers, and every effect and trigger key in the mod's
+scripts (against the game's own documentation). Errors are things the game will reject; warnings need a look."""
+import collections
+import glob
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import retime as R  # the same small Paradox-script parser the shipped tool uses
+
+errors, warnings, notes = [], [], []
+
+
+def err(m):
+    errors.append(m)
+
+
+def warn(m):
+    warnings.append(m)
+
+
+def read(path):
+    return R.read_text(path)[0]
+
+
+def files(root, *pats):
+    out = []
+    for p in pats:
+        out += glob.glob(os.path.join(root, p), recursive=True)
+    return sorted(set(out))
+
+
+def parse_file(path):
+    try:
+        return R.parse(read(path))
+    except RecursionError:
+        warn(f"could not parse {path}")
+        return []
+
+
+def low(k):
+    return k.lower() if isinstance(k, str) else k
+
+
+def blocks(items, key):
+    return [v for k, _, v in items if low(k) == key and isinstance(v, list)]
+
+
+def values(items, key):
+    return [R.uq(v) for k, _, v in items if low(k) == key and not isinstance(v, list)]
+
+
+def walk(items, fn, path=()):
+    for k, op, v in items:
+        fn(k, op, v, path)
+        if isinstance(v, list):
+            walk(v, fn, path + (k,))
+
+
+# =============================== what the game knows ============================================================
+class Game:
+    def __init__(self, root):
+        self.root = root
+        doc = os.path.join(root, "documentation")
+        self.effects = self.doc_names(os.path.join(doc, "effects_documentation.md"))
+        self.triggers = self.doc_names(os.path.join(doc, "triggers_documentation.md"))
+        self.modifiers = self.doc_names(os.path.join(doc, "modifiers_documentation.md"))
+        self.modifier_patterns = [re.compile("^" + re.sub(r"<[^>]+>", r"\\w+", m) + "$") for m in self.modifiers if "<" in m]
+        for fn in files(root, "common/modifier_definitions/*.txt"):
+            self.modifiers |= {k for k, _, v in parse_file(fn) if k and isinstance(v, list)}
+        self.techs = {}
+        for fn in files(root, "common/technologies/*.txt"):
+            for k, _, v in parse_file(fn):
+                if low(k) == "technologies" and isinstance(v, list):
+                    self.techs.update({tk: tv for tk, _, tv in v if tk and not tk.startswith("@") and isinstance(tv, list)})
+        self.equipment = set()
+        for fn in files(root, "common/units/equipment/*.txt"):
+            for k, _, v in parse_file(fn):
+                if low(k) == "equipments" and isinstance(v, list):
+                    self.equipment |= {ek for ek, _, ev in v if ek and isinstance(ev, list)}
+        self.subunits = self.sub_units(root)
+        self.ideas, self.idea_pics = self.read_ideas(root)
+        self.sprites = set()
+        for fn in files(root, "interface/**/*.gfx", "gfx/**/*.gfx", "integrated_dlc/**/*.gfx", "dlc/**/*.gfx"):
+            self.sprites |= set(re.findall(r'\bname\s*=\s*"?([\w\-\.]+)"?', read(fn)))
+        self.traits, self.trait_types = set(), {}
+        for fn in files(root, "common/country_leader/*.txt", "common/unit_leader/*.txt"):
+            for k, _, v in parse_file(fn):
+                if low(k) == "leader_traits" and isinstance(v, list):
+                    for tk, _, tv in v:
+                        if tk and isinstance(tv, list):
+                            self.traits.add(tk)
+                            ty = values(tv, "type")
+                            if ty:
+                                self.trait_types[tk] = set(" ".join(ty).split())
+        self.ideologies, self.ideology_types = {}, set()
+        for fn in files(root, "common/ideologies/*.txt"):
+            for k, _, v in parse_file(fn):
+                if low(k) == "ideologies" and isinstance(v, list):
+                    for ik, _, iv in v:
+                        if ik and isinstance(iv, list):
+                            types = {tk for b in blocks(iv, "types") for tk, _, tv in b if tk}
+                            self.ideologies[ik] = types
+                            self.ideology_types |= types
+        self.opinion = set()
+        for fn in files(root, "common/opinion_modifiers/*.txt"):
+            for k, _, v in parse_file(fn):
+                if low(k) == "opinion_modifiers" and isinstance(v, list):
+                    self.opinion |= {ok for ok, _, ov in v if ok}
+        self.state_categories = set()
+        for fn in files(root, "common/state_category/*.txt"):
+            for k, _, v in parse_file(fn):
+                if low(k) == "state_categories" and isinstance(v, list):
+                    self.state_categories |= {sk for sk, _, sv in v if sk}
+        self.buildings = set()
+        for fn in files(root, "common/buildings/*.txt"):
+            for k, _, v in parse_file(fn):
+                if low(k) in ("buildings", "spawn_points") and isinstance(v, list):
+                    self.buildings |= {bk for bk, _, bv in v if bk and isinstance(bv, list)}
+                    walk(v, lambda kk, op, vv, p: self.buildings.add(R.uq(vv)) if low(kk) == "spawn_point" and isinstance(vv, str) else None)
+        self.resources = set()
+        for fn in files(root, "common/resources/*.txt"):
+            for k, _, v in parse_file(fn):
+                if low(k) == "resources" and isinstance(v, list):
+                    self.resources |= {rk for rk, _, rv in v if rk}
+        self.terrain = set()
+        for fn in files(root, "common/terrain/*.txt"):
+            for k, _, v in parse_file(fn):
+                if low(k) == "categories" and isinstance(v, list):
+                    self.terrain |= {tk for tk, _, tv in v if tk}
+        gc = os.path.join(root, "common", "graphicalculturetype.txt")
+        self.cultures = set(re.findall(r"\b(\w+_(?:gfx|2d))\b", read(gc))) if os.path.isfile(gc) else set()
+        self.on_actions = set()
+        for fn in files(root, "common/on_actions/*.txt"):
+            for k, _, v in parse_file(fn):
+                if low(k) == "on_actions" and isinstance(v, list):
+                    self.on_actions |= {ok for ok, _, ov in v if ok}
+        self.defines = self.lua_keys(files(root, "common/defines/*.lua"))
+        self.scripted_effects = self.top_keys(files(root, "common/scripted_effects/*.txt"))
+        self.scripted_triggers = self.top_keys(files(root, "common/scripted_triggers/*.txt"))
+        self.map_files = {os.path.relpath(p, os.path.join(root, "map")).replace(os.sep, "/") for p in files(root, "map/*")
+                          if os.path.isfile(p) and not os.path.basename(p).startswith(".")}
+        lst = os.path.join(root, "game_all_files.lst")  # names of the image and sound files, when only text was copied
+        self.all_files = set(open(lst).read().split("\n")) if os.path.isfile(lst) else set()
+
+    @staticmethod
+    def doc_names(path):
+        if not os.path.isfile(path):
+            return set()
+        names = set()
+        for sec in re.split(r"^## ", read(path), flags=re.M)[1:]:
+            if not sec.startswith("Table"):
+                names |= set(re.findall(r"^\* \[([^\]]+)\]\(#", sec, re.M))
+        return names
+
+    @staticmethod
+    def sub_units(root):
+        out = set()
+        for fn in files(root, "common/units/*.txt"):
+            for k, _, v in parse_file(fn):
+                if low(k) == "sub_units" and isinstance(v, list):
+                    out |= {sk for sk, _, sv in v if sk and isinstance(sv, list)}
+        return out
+
+    @staticmethod
+    def read_ideas(root):
+        ideas, pics = {}, {}
+        for fn in files(root, "common/ideas/*.txt"):
+            for k, _, v in parse_file(fn):
+                if low(k) == "ideas" and isinstance(v, list):
+                    for cat, _, cv in v:
+                        if isinstance(cv, list):
+                            for ik, _, iv in cv:
+                                if ik and isinstance(iv, list):
+                                    ideas[ik] = cat
+                                    p = values(iv, "picture")
+                                    if p:
+                                        pics[ik] = p[-1]
+        return ideas, pics
+
+    @staticmethod
+    def top_keys(fns):
+        out = set()
+        for fn in fns:
+            out |= {k for k, _, v in parse_file(fn) if k}
+        return out
+
+    @staticmethod
+    def lua_keys(fns):
+        """{"NGame.START_DATE", "NFrontend.CAMERA_MAX_HEIGHT", ...}: each key under its innermost table."""
+        out = set()
+        for fn in fns:
+            stack = []
+            for line in re.sub(r"--[^\n]*", "", read(fn)).splitlines():
+                opens, closes = line.count("{"), line.count("}")
+                m = re.match(r"\s*(\w+)\s*=\s*\{", line)
+                if m and opens > closes:
+                    stack.append(m.group(1))
+                    continue
+                km = re.match(r"\s*(\w+)\s*=", line)
+                if km and stack:
+                    out.add(f"{stack[-1]}.{km.group(1)}")
+                for _ in range(closes - opens):
+                    if stack:
+                        stack.pop()
+        return out
+
+    def sprite(self, name):
+        return name in self.sprites
+
+    def modifier(self, name):
+        return name in self.modifiers or any(p.match(name) for p in self.modifier_patterns)
+
+
+# =============================== the script walker (effects and triggers) ========================================
+SCOPES = {"root", "from", "prev", "this", "from.from", "prev.prev", "owner", "controller", "capital_scope", "overlord", "faction_leader"}
+FLOW = {"if", "else_if", "else"}
+EFFECT_CONTAINERS = FLOW | {"hidden_effect", "effect_tooltip", "random_list", "random", "while_loop_effect", "for_each_scope_loop", "for_loop_effect",
+                            "for_each_loop", "custom_effect_tooltip"}
+TRIGGER_CONTAINERS = FLOW | {"and", "or", "not", "nor", "nand", "hidden_trigger", "custom_trigger_tooltip", "count_triggers"}
+ARG_KEYS = {"limit", "tooltip", "random_select_amount", "include_invisible", "display_individual_scopes", "amount", "chance", "days", "value"}
+
+
+def is_scope(k, game, mod_tags):
+    if not isinstance(k, str):
+        return False
+    lk = k.lower()
+    return (lk in SCOPES or k in mod_tags or re.fullmatch(r"[A-Z][A-Z0-9]{2}", k) is not None or k.isdigit() or
+            lk.startswith(("event_target:", "var:", "sp:", "character:", "mio:", "global.", "root.", "from.", "prev.")) or
+            re.fullmatch(r"(every|random|any|all)_\w+", lk) is not None)
+
+
+class Walker:
+    def __init__(self, game, mod_effects, mod_triggers, mod_tags):
+        self.g = game
+        self.eff = {x.lower() for x in game.effects | game.scripted_effects | mod_effects}
+        self.trg = {x.lower() for x in game.triggers | game.scripted_triggers | mod_triggers}
+        self.tags = mod_tags
+        self.unknown = collections.Counter()
+        self.where = {}
+        self.seen = 0
+
+    def note(self, k, where, kind):
+        key = (kind, k)
+        self.unknown[key] += 1
+        self.where.setdefault(key, where)
+
+    def effects(self, items, where):
+        for k, _, v in items:
+            if k is None:
+                continue
+            self.seen += 1
+            lk = k.lower()
+            if lk in ARG_KEYS and lk == "limit":
+                if isinstance(v, list):
+                    self.triggers(v, where)
+                continue
+            if lk in EFFECT_CONTAINERS or is_scope(k, self.g, self.tags):
+                if isinstance(v, list):
+                    if lk == "random_list":
+                        for _, _, w in v:
+                            if isinstance(w, list):
+                                self.effects(w, where)
+                    else:
+                        self.effects(v, where)
+                continue
+            if lk in ARG_KEYS:
+                continue
+            if lk not in self.eff:
+                self.note(k, where, "effect")
+
+    def triggers(self, items, where):
+        for k, _, v in items:
+            if k is None:
+                continue
+            self.seen += 1
+            lk = k.lower()
+            if lk in TRIGGER_CONTAINERS or is_scope(k, self.g, self.tags) or lk == "limit":
+                if isinstance(v, list):
+                    self.triggers(v, where)
+                continue
+            if lk in ARG_KEYS or lk in ("factor", "add", "base"):
+                continue
+            if lk not in self.trg and not re.fullmatch(r"(democratic|communism|fascism|neutrality)", lk):
+                self.note(k, where, "trigger")
+
+    def ai(self, items, where):
+        for k, _, v in items:
+            if isinstance(k, str) and k.lower() == "modifier" and isinstance(v, list):
+                self.triggers([x for x in v if not (isinstance(x[0], str) and x[0].lower() in ("factor", "add", "base"))], where)
+
+
+# =============================== checks =========================================================================
+def check(mod, game_root):
+    G = Game(game_root)
+    notes.append(f"game: {len(G.effects)} effects, {len(G.triggers)} triggers, {len(G.modifiers)} modifiers documented; "
+                 f"{len(G.techs)} technologies, {len(G.equipment)} equipment, {len(G.subunits)} sub-units, {len(G.sprites)} sprites")
+    M = Game(mod)  # the same reader over the mod's own files
+    tags = set()
+    for fn in files(mod, "common/country_tags/*.txt"):
+        tags |= {k for k, _, v in parse_file(fn) if k and re.fullmatch(r"[A-Z][A-Z0-9]{2}", k)}
+    mod_scripted_eff = M.scripted_effects
+    mod_scripted_trg = M.scripted_triggers
+    W = Walker(G, mod_scripted_eff, mod_scripted_trg, tags)
+    ideas_all = {**G.ideas, **M.ideas}
+    sprites = G.sprites | M.sprites
+    subunits = G.subunits | M.subunits
+    techs = set(G.techs) | set(M.techs)
+
+    # ---- technologies, equipment, sub-units, ideas --------------------------------------------------------------
+    def refs(path, items):
+        def f(k, op, v, p):
+            lk = low(k)
+            if lk == "set_technology" and isinstance(v, list):
+                for tk, _, tv in v:
+                    if tk and tk.lower() != "popup" and tk not in techs:
+                        err(f"{path}: technology {tk} does not exist")
+            elif lk == "has_tech" and isinstance(v, str) and R.uq(v) not in techs:
+                err(f"{path}: has_tech {v}: no such technology")
+            elif lk in ("add_ideas", "remove_ideas", "has_idea", "add_timed_idea", "add_idea", "remove_idea"):
+                names = [R.uq(x) for kk, _, x in v if isinstance(x, str) and (kk is None or kk == "idea")] if isinstance(v, list) else [R.uq(v)]
+                for n in names:
+                    if n and n not in ideas_all:
+                        err(f"{path}: idea {n} does not exist")
+            elif lk == "add_equipment_to_stockpile" and isinstance(v, list):
+                for tk in values(v, "type"):
+                    if tk not in G.equipment and tk not in M.equipment:
+                        err(f"{path}: equipment {tk} does not exist")
+            elif lk in ("regiments", "support") and isinstance(v, list):
+                for sk, _, sv in v:
+                    if sk and sk not in subunits:
+                        err(f"{path}: sub-unit {sk} does not exist")
+            elif lk == "add_opinion_modifier" and isinstance(v, list):
+                for m in values(v, "modifier"):
+                    if m not in G.opinion and m not in M.opinion:
+                        err(f"{path}: opinion modifier {m} does not exist")
+            elif lk in ("picture", "icon", "pictures") and isinstance(v, str) and R.uq(v).startswith("GFX_") and R.uq(v) not in sprites:
+                err(f"{path}: sprite {R.uq(v)} does not exist")
+        walk(items, f)
+
+    script_files = files(mod, "history/countries/*.txt", "history/units/*.txt", "common/on_actions/*.txt", "common/decisions/**/*.txt",
+                         "common/scripted_effects/*.txt", "events/*.txt", "common/national_focus/*.txt", "common/ideas/*.txt",
+                         "common/bookmarks/*.txt", "common/characters/*.txt")
+    for fn in script_files:
+        refs(os.path.relpath(fn, mod), parse_file(fn))
+
+    # ---- idea pictures and decision icons -----------------------------------------------------------------------
+    for idea, pic in M.idea_pics.items():
+        if pic and f"GFX_idea_{pic}" not in sprites and pic not in sprites:
+            err(f"idea {idea}: picture {pic} has no sprite GFX_idea_{pic}")
+    for fn in files(mod, "common/decisions/*.txt"):
+        for cat, _, cv in parse_file(fn):
+            if isinstance(cv, list):
+                for dk, _, dv in cv:
+                    if isinstance(dv, list):
+                        for ic in values(dv, "icon"):
+                            if f"GFX_decision_{ic}" not in sprites and ic not in sprites:
+                                err(f"{os.path.relpath(fn, mod)}: decision {dk} icon {ic} has no sprite GFX_decision_{ic}")
+    for fn in files(mod, "common/decisions/categories/*.txt"):
+        for ck, _, cv in parse_file(fn):
+            if isinstance(cv, list):
+                for ic in values(cv, "icon"):
+                    if f"GFX_decision_category_{ic}" not in sprites and ic not in sprites:
+                        err(f"{os.path.relpath(fn, mod)}: category {ck} icon {ic} has no sprite GFX_decision_category_{ic}")
+
+    # ---- modifiers in ideas, spirits and units -----------------------------------------------------------------------
+    for fn in files(mod, "common/ideas/*.txt"):
+        def f(k, op, v, p, fn=fn):
+            if low(k) == "modifier" and isinstance(v, list) and "ideas" in [low(x) for x in p[:1]]:
+                for mk, _, mv in v:
+                    if mk and not G.modifier(mk) and mk not in M.modifiers:
+                        err(f"{os.path.relpath(fn, mod)}: modifier {mk} is not one the game knows")
+        walk(parse_file(fn), f)
+
+    # ---- characters: traits, ideologies, portraits ---------------------------------------------------------------------
+    for fn in files(mod, "common/characters/*.txt"):
+        def f(k, op, v, p, fn=fn):
+            lk = low(k)
+            if lk == "traits" and isinstance(v, list):
+                role = low(p[-1]) if p else None
+                ok_types = {"field_marshal": {"field_marshal", "land", "all"}, "corps_commander": {"corps_commander", "land", "all"}}.get(role)
+                for _, _, tv in v:
+                    if isinstance(tv, str) and tv not in G.traits and tv not in M.traits:
+                        err(f"{os.path.relpath(fn, mod)}: trait {tv} does not exist")
+                    elif isinstance(tv, str) and ok_types and tv in G.trait_types and not (G.trait_types[tv] & ok_types):
+                        err(f"{os.path.relpath(fn, mod)}: trait {tv} is a {'/'.join(sorted(G.trait_types[tv]))} trait, not for a {role}")
+            elif lk == "ideology" and isinstance(v, str) and "country_leader" in [low(x) for x in p] and v not in G.ideology_types:
+                err(f"{os.path.relpath(fn, mod)}: leader ideology {v} is not a sub-ideology of the game")
+            elif lk in ("large", "small") and isinstance(v, str) and R.uq(v).lower().endswith((".png", ".dds", ".tga")):
+                pth = R.uq(v)
+                if not os.path.isfile(os.path.join(mod, pth)) and pth not in G.all_files:
+                    err(f"{os.path.relpath(fn, mod)}: portrait {pth} missing")
+        walk(parse_file(fn), f)
+
+    # ---- politics -----------------------------------------------------------------------------------------------
+    ideos = set(G.ideologies) | set(M.ideologies)
+    for fn in files(mod, "history/countries/*.txt", "events/*.txt", "common/national_focus/*.txt", "common/decisions/*.txt",
+                    "common/scripted_effects/*.txt", "common/on_actions/*.txt"):
+        def f(k, op, v, p, fn=fn):
+            lk = low(k)
+            if lk == "ruling_party" and isinstance(v, str) and v not in ideos:
+                err(f"{os.path.relpath(fn, mod)}: ruling_party {v} is not an ideology")
+            elif lk == "set_popularities" and isinstance(v, list):
+                for ik, _, _ in v:
+                    if ik and ik not in ideos:
+                        err(f"{os.path.relpath(fn, mod)}: popularity for unknown ideology {ik}")
+            elif lk in ("add_popularity", "set_party_name") and isinstance(v, list):
+                for ik in values(v, "ideology"):
+                    if ik not in ideos:
+                        err(f"{os.path.relpath(fn, mod)}: {k} for unknown ideology {ik}")
+        walk(parse_file(fn), f)
+
+    # ---- states: categories, buildings, resources ---------------------------------------------------------------
+    cats = G.state_categories | M.state_categories
+    blds = G.buildings | M.buildings
+    vb_ = os.path.join(game_root, "map", "buildings.txt")
+    if os.path.isfile(vb_):  # position types the game itself uses (floating_harbor is built in)
+        blds |= {line.split(";")[1] for line in read(vb_).splitlines() if line.count(";") >= 6}
+    res = G.resources | M.resources
+    for fn in files(mod, "history/states/*.txt"):
+        for sk, _, sv in parse_file(fn):
+            if low(sk) != "state" or not isinstance(sv, list):
+                continue
+            for c in values(sv, "state_category"):
+                if c not in cats:
+                    err(f"{os.path.basename(fn)}: state category {c} unknown")
+            for r in blocks(sv, "resources"):
+                for rk, _, _ in r:
+                    if rk not in res:
+                        err(f"{os.path.basename(fn)}: resource {rk} unknown")
+
+            def f(k, op, v, p, fn=fn):
+                if p and low(p[-1]) == "buildings" and k and not k.isdigit() and k not in blds:
+                    err(f"{os.path.basename(fn)}: building {k} unknown")
+                if p and len(p) >= 2 and p[-2] == "buildings" and p[-1].isdigit() and k and k not in blds:
+                    err(f"{os.path.basename(fn)}: province building {k} unknown")
+            walk(sv, f)
+    bfile = os.path.join(mod, "map", "buildings.txt")
+    if os.path.isfile(bfile):
+        used = collections.Counter(line.split(";")[1] for line in read(bfile).splitlines() if line.count(";") >= 6)
+        for b in used:
+            if b not in blds:
+                err(f"map/buildings.txt: building type {b} unknown ({used[b]} lines)")
+
+    # ---- map: terrain, files ------------------------------------------------------------------------------------------
+    dfile = os.path.join(mod, "map", "definition.csv")
+    if os.path.isfile(dfile):
+        terr = collections.Counter(line.split(";")[6] for line in read(dfile).splitlines() if line.count(";") >= 7)
+        for t in terr:
+            if t not in G.terrain:
+                err(f"map/definition.csv: terrain {t} unknown ({terr[t]} provinces)")
+    have_map = {os.path.relpath(p, os.path.join(mod, "map")).replace(os.sep, "/") for p in files(mod, "map/*") if os.path.isfile(p)}
+    vanilla_map = {p for p in G.all_files if p.startswith("map/") and p.count("/") == 1} | {"map/" + x for x in G.map_files}
+    generic = {"positions.txt", "cities.txt", "colors.txt", "seasons.txt"}  # empty or not tied to provinces: the game's own serve
+    for p in sorted(vanilla_map):
+        name = p.split("/", 1)[1]
+        if name not in have_map and not name.startswith(".") and name not in generic and not name.endswith((".bmp", ".dds", ".png", ".tga")):
+            warn(f"map/{name} is in the game but not in the mod (the game's own is used)")
+    vb = os.path.join(game_root, "map", "buildings.txt")
+    if os.path.isfile(vb) and os.path.isfile(bfile):
+        vt = {line.split(";")[1] for line in read(vb).splitlines() if line.count(";") >= 6}
+        mt = {line.split(";")[1] for line in read(bfile).splitlines() if line.count(";") >= 6}
+        for t in sorted(vt - mt):
+            err(f"map/buildings.txt: no positions for {t} (the game has them)")
+        for t in sorted(mt - vt):
+            warn(f"map/buildings.txt: positions for {t}, which the game's own map does not have")
+
+    # ---- countries: graphical culture ------------------------------------------------------------------------------------
+    for fn in files(mod, "common/countries/*.txt"):
+        for k, _, v in parse_file(fn):
+            if low(k) in ("graphical_culture", "graphical_culture_2d") and isinstance(v, str) and G.cultures and R.uq(v) not in G.cultures:
+                err(f"{os.path.relpath(fn, mod)}: graphical culture {v} unknown")
+
+    # ---- on_actions and defines ------------------------------------------------------------------------------------------
+    for fn in files(mod, "common/on_actions/*.txt"):
+        for k, _, v in parse_file(fn):
+            if low(k) == "on_actions" and isinstance(v, list):
+                for ok, _, ov in v:
+                    if ok and ok not in G.on_actions and not re.fullmatch(r"on_(daily|weekly|monthly)_[A-Z][A-Z0-9]{2}", ok):
+                        warn(f"{os.path.relpath(fn, mod)}: on_action {ok} is not used by the game's own files")
+    for fn in files(mod, "common/defines/*.lua"):
+        text = re.sub(r"--[^\n]*", "", read(fn))
+        for t, k in re.findall(r"NDefines(?:_Graphics)?\.(\w+)\.(\w+)\s*=", text):
+            if f"{t}.{k}" not in G.defines:
+                err(f"{os.path.relpath(fn, mod)}: define {t}.{k} does not exist in the game")
+        for k in re.findall(r"\bf\.(\w+)\s*=", text):  # the camera block: local f = NDefines_Graphics.NFrontend
+            if f"NFrontend.{k}" not in G.defines:
+                err(f"{os.path.relpath(fn, mod)}: define NFrontend.{k} does not exist in the game")
+
+    # ---- every sprite the mod names ------------------------------------------------------------------------------------
+    for fn in script_files + files(mod, "interface/*.gui", "common/units/*.txt"):
+        for s_ in set(re.findall(r'"?\b(GFX_[\w\-\.]+)"?', read(fn))):
+            if s_ not in sprites:
+                err(f"{os.path.relpath(fn, mod)}: sprite {s_} does not exist")
+
+    # ---- effects and triggers in the scripts ---------------------------------------------------------------------------
+    for fn in files(mod, "common/on_actions/*.txt"):
+        for k, _, v in parse_file(fn):
+            if low(k) == "on_actions" and isinstance(v, list):
+                for ok, _, ov in v:
+                    if isinstance(ov, list):
+                        for b in blocks(ov, "effect"):
+                            W.effects(b, os.path.relpath(fn, mod))
+                        for b in blocks(ov, "trigger"):
+                            W.triggers(b, os.path.relpath(fn, mod))
+    for fn in files(mod, "common/scripted_effects/*.txt"):
+        for k, _, v in parse_file(fn):
+            if isinstance(v, list):
+                W.effects(v, os.path.relpath(fn, mod))
+    for fn in files(mod, "common/decisions/*.txt"):
+        for cat, _, cv in parse_file(fn):
+            if isinstance(cv, list):
+                for dk, _, dv in cv:
+                    if isinstance(dv, list):
+                        for key in ("allowed", "visible", "available", "cancel_trigger", "target_trigger", "target_root_trigger", "remove_trigger"):
+                            for b in blocks(dv, key):
+                                W.triggers(b, f"{os.path.relpath(fn, mod)}:{dk}")
+                        for key in ("complete_effect", "remove_effect", "timeout_effect", "cancel_effect"):
+                            for b in blocks(dv, key):
+                                W.effects(b, f"{os.path.relpath(fn, mod)}:{dk}")
+                        for b in blocks(dv, "ai_will_do"):
+                            W.ai(b, f"{os.path.relpath(fn, mod)}:{dk}")
+    for fn in files(mod, "events/*.txt"):
+        for ek, _, ev in parse_file(fn):
+            if isinstance(ev, list):
+                eid = (values(ev, "id") or ["?"])[0]
+                where = f"{os.path.relpath(fn, mod)}:{eid}"
+                for b in blocks(ev, "trigger"):
+                    W.triggers(b, where)
+                for b in blocks(ev, "immediate") + blocks(ev, "after"):
+                    W.effects(b, where)
+                for o in blocks(ev, "option"):
+                    W.effects([x for x in o if low(x[0]) not in ("name", "ai_chance", "trigger", "original_recipient_only")], where)
+                    for b in blocks(o, "trigger"):
+                        W.triggers(b, where)
+                    for b in blocks(o, "ai_chance"):
+                        W.ai(b, where)
+                for b in blocks(ev, "mean_time_to_happen"):
+                    W.ai(b, where)
+    for fn in files(mod, "common/national_focus/*.txt"):
+        for tk, _, tv in parse_file(fn):
+            if isinstance(tv, list):
+                for fk, _, fv in tv:
+                    if low(fk) in ("focus", "shared_focus") and isinstance(fv, list):
+                        fid = (values(fv, "id") or ["?"])[0]
+                        where = f"{os.path.relpath(fn, mod)}:{fid}"
+                        for key in ("available", "bypass", "allow_branch", "cancel"):
+                            for b in blocks(fv, key):
+                                W.triggers(b, where)
+                        for key in ("completion_reward", "select_effect"):
+                            for b in blocks(fv, key):
+                                W.effects(b, where)
+                        for b in blocks(fv, "ai_will_do"):
+                            W.ai(b, where)
+    for fn in files(mod, "common/ideas/*.txt"):
+        for k, _, v in parse_file(fn):
+            if low(k) == "ideas" and isinstance(v, list):
+                for cat, _, cv in v:
+                    if isinstance(cv, list):
+                        for ik, _, iv in cv:
+                            if isinstance(iv, list):
+                                for key in ("allowed", "available", "visible", "cancel", "allowed_to_remove"):
+                                    for b in blocks(iv, key):
+                                        W.triggers(b, f"{os.path.relpath(fn, mod)}:{ik}")
+                                for key in ("on_add", "on_remove"):
+                                    for b in blocks(iv, key):
+                                        W.effects(b, f"{os.path.relpath(fn, mod)}:{ik}")
+    HISTORY_KEYS = {"capital", "oob", "set_naval_oob", "set_air_oob", "set_research_slots", "set_convoys", "set_stability", "set_war_support",
+                    "set_technology", "set_politics", "set_popularities", "recruit_character", "retire_character", "add_ideas", "set_cosmetic_tag",
+                    "drop_cosmetic_tag", "set_party_name", "add_political_power", "give_guarantee", "set_autonomy", "starting_train_buffer"}
+    for fn in files(mod, "history/countries/*.txt"):
+        for k, _, v in parse_file(fn):
+            if isinstance(k, str) and re.fullmatch(r"\d{3,4}\.\d{1,2}\.\d{1,2}(\.\d+)?", k) and isinstance(v, list):
+                W.effects([x for x in v if low(x[0]) not in HISTORY_KEYS], os.path.relpath(fn, mod))
+            elif low(k) not in HISTORY_KEYS:
+                W.effects([(k, _, v)], os.path.relpath(fn, mod))
+    notes.append(f"script keys checked against the game's documentation: {W.seen}")
+    for (kind, k), n in sorted(W.unknown.items()):
+        warn(f"{W.where[(kind, k)]}: '{k}' is not a documented {kind} ({n}x)")
+
+    # ---- name lists and division names ---------------------------------------------------------------------------------
+    vtypes = set()
+    for fn in files(game_root, "common/units/names_divisions/*.txt"):
+        for k, _, v in parse_file(fn):
+            if isinstance(v, list):
+                for b in blocks(v, "division_types"):
+                    vtypes |= {R.uq(x) for _, _, x in b if isinstance(x, str)}
+    for fn in files(mod, "common/units/names_divisions/*.txt"):
+        rel = os.path.relpath(fn, mod)
+        for k, _, v in parse_file(fn):
+            if not isinstance(v, list):
+                continue
+            keys = {low(x[0]) for x in v if x[0]}
+            for need in ("name", "for_countries", "division_types", "fallback_name"):
+                if need not in keys:
+                    err(f"{rel}: {k} has no {need}")
+            for b in blocks(v, "for_countries"):
+                for _, _, t in b:
+                    if isinstance(t, str) and t not in tags:
+                        err(f"{rel}: {k} is for {t}, not a country of the mod")
+            for b in blocks(v, "division_types"):
+                for _, _, t in b:
+                    if isinstance(t, str) and R.uq(t) not in vtypes:
+                        err(f"{rel}: {k} division type {t} is not one the game uses")
+            for fb in values(v, "fallback_name"):
+                if "%d" not in fb and "%s" not in fb:
+                    err(f"{rel}: {k} fallback name {fb} has no %d or %s")
+            for b in blocks(v, "can_use"):
+                W.triggers(b, f"{rel}:{k}")
+    for fn in files(mod, "common/names/*.txt"):
+        rel = os.path.relpath(fn, mod)
+        for k, _, v in parse_file(fn):
+            if k and k != "default" and k not in tags:
+                err(f"{rel}: names for {k}, not a country of the mod")
+            if isinstance(v, list):
+                bad = {x[0] for x in v if x[0] and low(x[0]) not in ("male", "female", "surnames", "callsigns")}
+                if bad:
+                    err(f"{rel}: {k} has unknown keys {sorted(bad)}")
+
+    # ---- the descriptor ----------------------------------------------------------------------------------------------------
+    d = os.path.join(mod, "descriptor.mod")
+    if os.path.isfile(d):
+        t = read(d)
+        m = re.search(r'supported_version\s*=\s*"([^"]+)"', t)
+        gv = re.search(r'"rawVersion"\s*:\s*"([\d.]+)"', read(os.path.join(game_root, "launcher-settings.json"))) if os.path.isfile(
+            os.path.join(game_root, "launcher-settings.json")) else None
+        if m and gv and not gv.group(1).startswith(m.group(1).rstrip("*").rstrip(".")):
+            err(f"descriptor.mod supports {m.group(1)}, the game is {gv.group(1)}")
+        for rp in re.findall(r'replace_path\s*=\s*"([^"]+)"', t):
+            if not os.path.isdir(os.path.join(game_root, rp)) and not any(p.startswith(rp + "/") for p in G.all_files):
+                notes.append(f"descriptor.mod: replace_path {rp} is not in the game files checked (harmless)")
+    return G, M
+
+
+def main():
+    import cfg
+    mod = sys.argv[1] if len(sys.argv) > 1 else cfg.MOD
+    game = sys.argv[2] if len(sys.argv) > 2 else os.environ.get("HOI4_GAME", os.path.join(cfg.ROOT, "vanilla"))
+    check(mod, game)
+    print("=" * 78)
+    for n in notes:
+        print("  info:", n)
+    for w_ in warnings[:150]:
+        print("  WARNING:", w_)
+    if len(warnings) > 150:
+        print(f"  ... and {len(warnings) - 150} more warnings")
+    for e in errors[:150]:
+        print("  ERROR:", e)
+    if len(errors) > 150:
+        print(f"  ... and {len(errors) - 150} more errors")
+    print(f"RESULT: {len(errors)} errors, {len(warnings)} warnings")
+    return len(errors)
+
+
+if __name__ == "__main__":
+    sys.exit(1 if main() else 0)
