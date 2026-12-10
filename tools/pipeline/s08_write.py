@@ -243,7 +243,7 @@ type={{
                 rot = math.atan2(-(sy_ - ly), (sx_ - lx))
                 # 1.20.1: the naval base (and naval facility) stand on the naval_base_spawn position, as in the base game
                 bl(sid, "naval_base_spawn", lx, ly, rot=rot, sea=sp)
-                bl(sid, "floating_harbor", sx_, sy_, rot=rot, sea=sp, water=True)
+                bl(sid, "floating_harbor", sx_, sy_, rot=rot, sea=pid, water=True)   # the base game: the land province served
                 port_pos[pid] = (lx, ly, rot)
                 others = cp if len(cp) < 3 else [cp[int(i)] for i in rng.choice(len(cp), 2, replace=False)]
                 o1, o2 = others[0], others[-1]
@@ -1231,7 +1231,8 @@ end
                    field_files={f"{k[0]}|{k[1]}": v for k, v in field_files.items()}), open(cpath("oob.json"), "w"))
 
     # ---- README -------------------------------------------------------------------------------------------
-    n_land = sum(1 for p in P if p["type"] == "land")
+    n_wall = len(wj["wall_ids"])
+    n_land = sum(1 for p in P if p["type"] == "land") - n_wall
     n_sea = sum(1 for p in P if p["type"] == "sea")
     n_div = {d_: sum(1 for x in placements if x[1] == d_ and x[5] not in ("founding", "uprising")) for d_ in DATES}
     grp = [("land", "land"), ("armor", "armour"), ("air", "air"), ("naval", "naval"), ("industry", "industry"), ("electronics", "electronics")]
@@ -1310,7 +1311,7 @@ TECHNOLOGY: A 1945-1975 CALENDAR
 THE MAP
   {W} x {H} px, about {KM_PER_PX:.2f} km per pixel, {LON_LEFT:.1f}E-{LON_RIGHT:.1f}E, {LAT_BOT:.0f}N-{LAT_TOP:.0f}N, true to scale at {PHI0}N.
   {len(P)} provinces: {n_land} land (about 25 km across in Indochina and Thailand, larger in China),
-  {n_sea} sea, 1 lake (Tonle Sap) and thin impassable strips sealing the west and east edges.
+  {n_sea} sea, 1 lake (Tonle Sap) and {n_wall} in the thin impassable strips sealing the west and east edges.
   {len(states)} states and {len(regions)} strategic regions with monsoon weather; {len(sc['vps'])} victory points,
   {len(sc['supply_nodes'])} supply nodes, {len(sc['straits'])} straits, railways, naval and air bases, about 160 rivers.
   Burma, Malaya, Hong Kong and Macau are impassable grey land with no owner. They are scenery only.

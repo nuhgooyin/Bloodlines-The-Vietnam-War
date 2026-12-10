@@ -105,7 +105,9 @@ def main():
 
     # ---- province table -------------------------------------------------------------------------------
     types = np.array([""] + [p["type"] for p in ptab])
-    is_land_p = types == "land"
+    is_wall_p = np.zeros(N + 1, bool)
+    is_wall_p[pj["wall_ids"]] = True
+    is_land_p = (types == "land") & ~is_wall_p        # places never snap to the edge walls
     # centres: the most interior pixel of each province
     bnd = np.zeros((H, W), bool)
     bnd[:, 1:] |= prov[:, 1:] != prov[:, :-1]
@@ -138,7 +140,7 @@ def main():
     for p in places:
         x, y = int(p["x"]), int(p["y"])
         pid = int(prov[y, x])
-        if types[pid] != "land":
+        if not is_land_p[pid]:
             # snap to the nearest land province within a few pixels
             y0, y1, x0, x1 = max(0, y - 6), min(H, y + 7), max(0, x - 6), min(W, x + 7)
             sub = prov[y0:y1, x0:x1]
@@ -163,7 +165,9 @@ def main():
             c = counts[i]
             tot = max(1, c.sum())
             fm, fh = c[T_MOUNTAIN] / tot, c[T_HILLS] / tot
-            if i in urban_p:
+            if is_wall_p[i]:
+                terrain = "mountain"              # the impassable edge walls
+            elif i in urban_p:
                 terrain = "urban"
             elif fm >= 0.42:
                 terrain = "mountain"

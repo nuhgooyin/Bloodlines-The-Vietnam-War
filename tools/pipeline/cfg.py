@@ -24,7 +24,7 @@ LON_RIGHT = LON_LEFT + W / PXDX
 KM_PER_PX = 111.195 / PXDY
 
 SEA_LEVEL = 95                    # heightmap value of the water plane
-WALL = 3                          # width in px of the impassable lake strip on the west/east edges
+WALL = 3                          # width in px of the impassable land strip (wall) on the west/east edges
 
 # fictional island in the south-east corner standing in for the US Pacific bases (centre latitude, distance of the
 # centre from the east edge, half-width and half-height in px). About 10 px of sea is left between the island and the

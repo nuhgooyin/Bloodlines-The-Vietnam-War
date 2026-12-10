@@ -290,10 +290,14 @@ def main():
         for u, v in np.unique(np.stack([p1[ok], p2[ok]], 1), axis=0):
             adj[int(u)].add(int(v))
             adj[int(v)].add(int(u))
-    wrapu = np.unique(np.stack([prov[:, -1], prov[:, 0]], 1), axis=0)
-    for u, v in wrapu:
-        if defs[int(u)]["type"] != "lake" or defs[int(v)]["type"] != "lake":
-            err(f"provinces {u} and {v} touch across the east/west wrap and are not both impassable lakes")
+    # the game wraps the map east-west: what touches across the wrap must be impassable (checked once the states are read)
+    wrap_provs = sorted(set(int(v) for v in np.unique(np.concatenate([prov[:, -1], prov[:, 0]]))))
+    # no lake may touch the sea. Ships sail from the sea into a lake, and a task force in a lake has no sea zone: the AI
+    # formed a fleet of task forces lying in the old wall lakes at the map's east edge, and 1.20.1 and 1.20.2 crashed
+    # setting its home base (December 2026). The base game has two lake-sea contacts on its whole map.
+    lake_sea = sorted((pid, j) for pid, dd in defs.items() if dd["type"] == "lake" for j in adj[pid] if defs[j]["type"] == "sea")
+    if lake_sea:
+        err(f"{len(lake_sea)} lake-sea contacts (ships can sail into those lakes), e.g. {lake_sea[:5]}")
     for pid, dd in defs.items():
         is_coast = dd["type"] == "land" and any(defs[j]["type"] == "sea" for j in adj[pid])
         if dd["type"] == "land" and is_coast != dd["coastal"]:
@@ -314,7 +318,9 @@ def main():
             err(f"{nm}.bmp is {arr.shape[::-1]}, expected {(W, H)}")
     tp = np.array([{"land": 1, "sea": 2, "lake": 3}[defs[i]["type"]] for i in range(1, N + 1)])
     typ = np.concatenate([[0], tp])[prov]
-    land = typ == 1
+    # the edge walls (impassable land at the wrap, checked below) keep the look of what lies under them, sea included
+    wallpx = np.isin(prov, [p for p in wrap_provs if defs[p]["type"] == "land"])
+    land = (typ == 1) & ~wallpx
     sea = typ == 2
     bad = int((land & (hmap <= 95)).sum())
     if bad:
@@ -469,6 +475,11 @@ def main():
     stateless = [p for p, dd in defs.items() if dd["type"] == "land" and p not in prov_state]
     if stateless:
         err(f"{len(stateless)} land provinces are not in any state, e.g. {stateless[:5]}")
+    # the edge walls against the wrap: impassable land (or a lake that touches no sea)
+    open_wrap = [p for p in wrap_provs if not (defs[p]["type"] == "lake" or
+                                               (defs[p]["type"] == "land" and p in prov_state and states[prov_state[p]]["impassable"]))]
+    if open_wrap:
+        err(f"provinces at the east/west wrap that are not impassable: {open_wrap[:10]}")
     notes.append(f"{len(states)} states ({sum(1 for s in states.values() if s['impassable'])} impassable)")
     # supply areas: unused by the supply system, but the base game still ships one and the engine expects at least one;
     # a mod that replaces the folder must bring its own (an empty folder was a suspect for the 1.20.1 crash at game start)
@@ -581,18 +592,16 @@ def main():
             continue
         p = int(prov[y_, x_])
         if kind == "floating_harbor":
-            if p != sp:
-                err(f"buildings.txt: floating harbour of state {sid} is not inside its sea province {sp}")
-            owners = [j for j in adj[sp] if prov_state.get(j) == sid]
-            if not owners:
-                err(f"buildings.txt: floating harbour sea province {sp} does not touch state {sid}")
-            for j in owners:
-                per_prov[j][kind + "_near"] += 1
-            # which coastal province does it serve: the land province next to the pixel
-            for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1)):
-                q = int(prov[min(H - 1, max(0, y_ + dy)), min(W - 1, max(0, x_ + dx))])
-                if prov_state.get(q) == sid:
-                    per_prov[q][kind] += 1
+            # as in the base game (all 2334 rows of 1.20.1): the position lies in the sea, and the last field is the land
+            # province served
+            if defs.get(p, {}).get("type") != "sea":
+                err(f"buildings.txt: floating harbour of state {sid} is not in the sea (province {p})")
+            elif prov_state.get(sp) != sid:
+                err(f"buildings.txt: floating harbour of state {sid} serves province {sp}, which is not in that state")
+            elif p not in adj[sp]:
+                err(f"buildings.txt: floating harbour of province {sp} lies in sea province {p}, which does not touch it")
+            else:
+                per_prov[sp][kind] += 1
             continue
         if prov_state.get(p) != sid:
             err(f"buildings.txt: {kind} of state {sid} sits in province {p} (state {prov_state.get(p)})")

@@ -81,8 +81,8 @@ TECHNOLOGY: A 1945-1975 CALENDAR
 THE MAP
   1792 x 2048 px, about 1.14 km per pixel, 95.8E-114.9E, 5N-26N, true to scale at 15.5N.
   3267 provinces: 2829 land (about 25 km across in Indochina and Thailand, larger in China),
-  412 sea, 1 lake (Tonle Sap) and thin impassable strips sealing the west and east edges.
-  254 states and 43 strategic regions with monsoon weather; 229 victory points,
+  412 sea, 1 lake (Tonle Sap) and 25 in the thin impassable strips sealing the west and east edges.
+  256 states and 45 strategic regions with monsoon weather; 229 victory points,
   53 supply nodes, 5 straits, railways, naval and air bases, about 160 rivers.
   Burma, Malaya, Hong Kong and Macau are impassable grey land with no owner. They are scenery only.
   The island in the south-east corner, "U.S. Pacific Bases", is not real geography: it stands in for

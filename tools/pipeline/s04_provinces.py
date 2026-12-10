@@ -2,7 +2,8 @@
 
 Land provinces are grown inside each state (rivers act as barriers so borders follow them),
 sea provinces get denser towards the coast, Tonle Sap is a lake, and the west/east map edges are
-sealed with thin impassable lake strips so nothing can cross the horizontal wrap-around.
+sealed with thin strips of impassable land (two ownerless states from stage 3) so nothing can cross the horizontal
+wrap-around. They were lakes until December 2026: ships sail through lakes, and the game crashed on a fleet in one.
 
 Output cache/provinces.npz: prov (int32 raster of province ids, 1..N), plus cache/provinces.json.
 """
@@ -125,6 +126,8 @@ def main():
     # ---------------- land ---------------------------------------------------------------------
     for s in states:
         sid = s["id"]
+        if s.get("wall"):
+            continue                       # the edge walls are made below
         sl = objs[sid - 1]
         if sl is None:
             continue
@@ -289,18 +292,20 @@ def main():
     for i in range(1, ln + 1):
         m = ll == i
         add(m, (slice(0, H), slice(0, W)), "lake", 0)
-    # edge walls (impassable lake strips), chunked so no province is taller than 1/8 of the map
+    # edge walls (impassable land, the two wall states of stage 3), chunked so no province is taller than 1/8 of the map
     chunk = 171
     wall_ids = []
+    wall_state = {s["name"]: s["id"] for s in states if s.get("wall")}
+    wall_state = {"W": wall_state["West Map Edge"], "E": wall_state["East Map Edge"]}
     for side, x0, x1, off in (("W", 0, WALL, 0), ("E", W - WALL, W, 85)):
         cuts = sorted(set([0, H] + [c for c in range(off if off else chunk, H, chunk) if 20 < c < H - 20]))
         for a, c in zip(cuts[:-1], cuts[1:]):
             m = np.zeros((H, W), bool)
             m[a:c, x0:x1] = True
-            wall_ids.append(add(m, (slice(0, H), slice(0, W)), "lake", 0))
+            wall_ids.append(add(m, (slice(0, H), slice(0, W)), "land", wall_state[side]))
     assert (prov > 0).all(), int((prov == 0).sum())
     N = next_id[0] - 1
-    print("lake provinces:", N - n_land - n_sea, " total:", N)
+    print("lake provinces:", N - n_land - n_sea - len(wall_ids), " wall provinces:", len(wall_ids), " total:", N)
 
     # ---------------- X-crossings ----------------------------------------------------------------
     def find_x(p):
@@ -373,7 +378,7 @@ def main():
     for p_ in ptab:
         tlut[p_["id"]] = {"land": 1, "sea": 2, "lake": 3}[p_["type"]]
     tp = tlut[prov]
-    land = tp == 1
+    land = (tp == 1) & ~wall               # the masks keep the walls apart: they keep the look of what lies under them
     sea = tp == 2
     lake = (tp == 3) & ~wall
 

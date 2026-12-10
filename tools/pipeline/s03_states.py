@@ -483,6 +483,13 @@ def main():
             s["name"] = f"{base} ({s['tag']})" if seen[base] == 2 else f"{base} {seen[base]}"
         else:
             seen[base] = 1
+    # the walls sealing the west and east edges against the horizontal wrap-around (stage 4 makes their provinces):
+    # impassable land with no owner, like the filler, in two states numbered after all the others so no state id moves.
+    # They were lakes until December 2026, but ships sail through lakes, and a fleet with a task force in a lake crashed
+    # the game (1.20).
+    for nm, x0, x1 in (("West Map Edge", 0, WALL), ("East Map Edge", W - WALL, W)):
+        states.append(dict(id=len(states) + 1, tag="FIL", name=nm, area=int(H * WALL), cx=float((x0 + x1 - 1) / 2), cy=float((H - 1) / 2),
+                           a0=float(a0("FIL")), parent=None, wall=True))
     print("states:", len(states))
     import collections
     c = collections.Counter(s["tag"] for s in states)

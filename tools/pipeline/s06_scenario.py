@@ -219,6 +219,7 @@ def main():
     coastal = np.array([False] + [p["coastal"] and p["type"] == "land" for p in P])
     fil_prov = np.array([False] + [p["type"] == "land" and st_by_id[p["state"]]["tag"] == "FIL" for p in P])
     st_by_name = {s["name"]: s for s in states}
+    wall_set = set(wj["wall_ids"])
 
     def prov_at(lat, lon, want="land", coastal_only=False, tag=None, maxr=40):
         x, y = ll2xy(lon, lat)
@@ -227,7 +228,7 @@ def main():
         y = min(max(y, 0), H - 1)
         def ok(pid):
             p = P[pid - 1]
-            if p["type"] != want:
+            if p["type"] != want or pid in wall_set:      # nothing is ever placed on the edge walls
                 return False
             if coastal_only and not p["coastal"]:
                 return False
@@ -267,8 +268,8 @@ def main():
     seeds = np.array([ll2xy(lo, la) for _, la, lo, _ in LAND_REGIONS], dtype=np.float64).reshape(-1, 2)
     reg_of_state = {}
     for s in states:
-        if s["name"] in ISLAND_STATES:
-            continue
+        if s["name"] in ISLAND_STATES or s.get("wall"):
+            continue                       # island states join a sea region; the edge walls get regions of their own
         d = np.hypot(seeds[:, 0] - s["cx"], seeds[:, 1] - s["cy"])
         reg_of_state[s["id"]] = int(np.argmin(d))
     # connectivity fix: every state must touch its region's main body
@@ -349,11 +350,13 @@ def main():
             regions[r]["states"].append(s["id"])
             regions[r]["provinces"].extend(s["provinces"])
             reg_of_state[s["id"]] = r
-    # lakes and walls: the land region of their neighbours (or of a neighbouring lake that has one), never a sea region.
+    # lakes: the land region of their neighbours (or of a neighbouring lake that has one), never a sea region.
     # The base game puts no lake in a sea region, and its naval AI takes any province of a sea region as a place for a
     # fleet: a task force in a lake has no sea zone, and 1.20.1 crashed setting a new fleet's home base (December 2026).
-    # Lakes with only sea around them (the wall strips at the map's west and east edges) get lake-only regions, like the
-    # base game's Caspian Sea (no naval terrain).
+    # No lake may touch the sea either (stage 10 checks it): ships sail from the sea into a lake, and the AI formed a fleet
+    # of task forces lying in the old wall lakes at the map's east edge, which crashed 1.20.1 and 1.20.2 the same way.
+    # The edge walls are impassable land now, in two states of their own (stage 3), and each gets a land region of its
+    # own, so that no other region stretches along the map's edge.
     prov_region = {}
     for r, rg in enumerate(regions):
         for pid in rg["provinces"]:
@@ -372,16 +375,16 @@ def main():
         if len(rest) == len(pending):
             break
         pending = rest
-    for side, on_side in (("West Map Edge", lambda p_: P[p_ - 1]["cx"] < W / 2), ("East Map Edge", lambda p_: P[p_ - 1]["cx"] >= W / 2)):
-        provs = [pid for pid in pending if on_side(pid)]
-        if not provs:
+    assert not pending, f"lakes with no land region next to them: {pending}"
+    for s in states:
+        if not s.get("wall"):
             continue
-        seas = [prov_region[j] for pid in provs for j in adj[pid] if j in prov_region and regions[prov_region[j]]["kind"] == "sea"]
+        seas = [prov_region[j] for pid in s["provinces"] for j in adj[pid] if j in prov_region and regions[prov_region[j]]["kind"] == "sea"]
         clim = regions[collections.Counter(seas).most_common(1)[0][0]]["climate"] if seas else regions[0]["climate"]
-        regions.append(dict(name=side, climate=clim, states=[], provinces=provs, naval_terrain=None, kind="lake"))
-        for pid in provs:
+        regions.append(dict(name=s["name"], climate=clim, states=[s["id"]], provinces=list(s["provinces"]), naval_terrain=None, kind="land"))
+        for pid in s["provinces"]:
             prov_region[pid] = len(regions) - 1
-    assert all(pid in prov_region for pid in pending)
+        reg_of_state[s["id"]] = len(regions) - 1
     regions = [rg for rg in regions if rg["provinces"]]
     for i, rg in enumerate(regions, start=1):
         rg["id"] = i
