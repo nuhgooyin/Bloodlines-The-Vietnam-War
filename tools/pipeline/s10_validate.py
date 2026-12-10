@@ -481,6 +481,21 @@ def main():
                 bad = [v for _, _, v in one(sa, "states", []) if int(v) not in states]
                 if bad:
                     err(f"{os.path.basename(fn)}: supply area names states that do not exist: {bad}")
+    # the tutorial: the game reads tutorial/tutorial.txt by name at every start and looks up its places; the base game's
+    # (Eritrea, state 550) crashed 1.20.1 at the start of both launches of 9 December 2026. The mod ships its own.
+    tut = os.path.join(MOD, "tutorial", "tutorial.txt")
+    if not os.path.isfile(tut):
+        err("tutorial/tutorial.txt missing: the game would read the base game's, whose places are not on this map")
+    else:
+        import tutorial as TUT
+        tst, tpv, ttg = TUT.places(open(tut, encoding="utf-8").read())
+        mod_tags = set()
+        for fn in glob.glob(os.path.join(MOD, "common", "country_tags", "*.txt")):
+            mod_tags |= set(re.findall(r"^\s*([A-Z][A-Z0-9]{2})\s*=", open(fn, encoding="utf-8-sig").read(), re.M))
+        if tst - set(states) or tpv - set(defs) or ttg - mod_tags:
+            err(f"tutorial/tutorial.txt names places not on this map: states {sorted(tst - set(states))}, "
+                f"provinces {sorted(tpv - set(defs))}, countries {sorted(ttg - mod_tags)}")
+        notes.append(f"tutorial: states {sorted(tst)}, provinces {sorted(tpv)}, countries {sorted(ttg)}")
 
     # ---------------- strategic regions -------------------------------------------------------------------
     prov_reg = {}

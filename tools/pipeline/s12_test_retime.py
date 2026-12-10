@@ -359,6 +359,12 @@ def main():
     group.update(mobile_warfare="doctrine", superior_firepower="doctrine", delay="doctrine")
     check(group["early_fighter"] == "air" and group["early_destroyer"] == "naval" and group["gwtank"] == "armor" and group["tech_recon"] == "land"
           and group["construction1"] == "industry" and group["radio"] == "electronics" and group["rocket_engines"] == "other", "folder groups")
+    # the mod's own short lists up to each date are always in (its orders of battle are built on them); the lag rule is
+    # for everything else
+    fb_cum = {}
+    for key in got:
+        tag, year = key.split()
+        fb_cum[key] = {n for k2, ns in S["fallback"].items() if k2.split()[0] == tag and int(k2.split()[1]) <= int(year) for n in ns}
     for key, (plain, gated) in got.items():
         tag, year = key.split()
         allg = set().union(*gated.values()) if gated else set()
@@ -366,7 +372,7 @@ def main():
         check(not (every & never), f"{key}: gives {sorted(every & never)}")
         lags = S["lags"][tag]
         for n in every:
-            if n in YEARS and n not in S["floor"][tag]:
+            if n in YEARS and n not in S["floor"][tag] and n not in fb_cum[key]:
                 lag = lags.get(group[n])
                 check(lag is not None and rt.new_year(YEARS[n], A) <= int(year) - lag, f"{key}: {n} ({rt.new_year(YEARS[n], A)}) is past its date")
         for lim, ns in gated.items():
@@ -387,10 +393,13 @@ def main():
           "a technology without a year should come with its parent")
     check({"improved_infantry_weapons", "support_weapons", "interwar_artillery", "basic_machine_tools", "electronic_engineering", "fighter1",
            "basic_destroyer", "paratroopers", "basic_light_tank_chassis", "basic_light_tank"} <= cum["USA 1954"], f"USA 1954: {sorted(cum['USA 1954'])}")
-    check(not ({"infantry_weapons1", "infantry_at"} & cum["USA 1954"]), "USA 1954 has 1955+ technologies")
+    for key in got:
+        missing = {n for n in fb_cum[key] if n in group} - cum[key]
+        check(not missing, f"{key}: the mod's own list is not all in: {sorted(missing)}")
+    check(not (({"infantry_weapons1", "infantry_at"} - fb_cum["USA 1954"]) & cum["USA 1954"]), "USA 1954 has 1955+ technologies")
     check({"infantry_weapons1", "infantry_at", "ranger_training", "night_vision", "improved_light_tank_chassis", "radio_detection", "fighter2",
            "improved_destroyer", "artillery2"} <= cum["USA 1963"], f"USA 1963: {sorted(cum['USA 1963'])}")
-    check(not ({"infantry_weapons2", "artillery3"} & cum["USA 1963"]), "USA 1963 has 1965 technologies")
+    check(not (({"infantry_weapons2", "artillery3"} - fb_cum["USA 1963"]) & cum["USA 1963"]), "USA 1963 has 1965 technologies")
     check({"infantry_weapons2", "infantry_at2", "artillery3"} <= cum["USA 1968"], "USA 1968 incomplete")
     for t_ in ("NLF", "PTL", "KHR"):
         for y in ("1954", "1963", "1968"):
@@ -399,7 +408,7 @@ def main():
     for t_ in ("NLF", "PTL", "KHR"):
         check(not ({"motorised_infantry", "paratroopers"} & cum[f"{t_} 1968"]), f"{t_} has vehicles or paratroopers")
     check({"motorised_infantry", "paratroopers"} <= cum["RVN 1968"], "RVN 1968 lacks motorised infantry or paratroopers")
-    check("improved_infantry_weapons" not in cum["NLF 1954"] and "infantry_at" in cum["NLF 1963"] and "infantry_weapons2" not in cum["NLF 1968"],
+    check("improved_infantry_weapons" not in cum["NLF 1954"] and "infantry_at" in cum["NLF 1963"] and "artillery3" not in cum["NLF 1968"],
           f"NLF lag wrong: {sorted(cum['NLF 1968'])}")
     check(cum["USA 1954"] >= set(S["floor"]["USA"]) and cum["NLF 1954"] >= set(S["floor"]["NLF"]), "floor missing")
     usa = open(os.path.join(mod, "history", "countries", "USA - United States.txt"), encoding="utf-8").read()

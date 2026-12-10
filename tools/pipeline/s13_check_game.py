@@ -310,6 +310,163 @@ class Walker:
 
 
 # =============================== checks =========================================================================
+# =============================== orders of battle against technologies, by bookmark ================================
+def _date(s):
+    p = [int(x) for x in str(s).split(".") if x.isdigit()][:3]
+    return tuple(p + [1] * (3 - len(p)))
+
+
+def _limit_ok(limit, date, dlc):
+    """A history or on_startup limit at a bookmark: dates and DLC are judged, global flags are unset, the rest is taken
+    as true (country_exists and the like)."""
+    ok = True
+    for k, op, v in limit:
+        kl = low(k)
+        if kl == "date":
+            ok &= (date > _date(v)) if op == ">" else (date < _date(v)) if op == "<" else (date == _date(v))
+        elif kl == "has_dlc":
+            ok &= dlc.get(R.uq(v), False)
+        elif kl == "not" and isinstance(v, list):
+            ok &= not _limit_ok(v, date, dlc)
+        elif kl == "has_global_flag":
+            ok = False
+    return ok
+
+
+def _run(items, date, dlc, out, tag=None, tags=()):
+    """Run a country history (or on_startup's effect) at a bookmark: dated blocks up to it, if / else, the country's
+    technologies and orders of battle (the last oob, set_naval_oob and set_air_oob win), and load_oob in tag scopes."""
+    for k, op, v in items:
+        kl = low(k)
+        if not isinstance(kl, str):
+            continue
+        if re.fullmatch(r"\d+\.\d+\.\d+(\.\d+)?", kl) and isinstance(v, list):
+            if _date(kl) <= date:
+                _run(v, date, dlc, out, tag, tags)
+        elif kl == "set_technology" and isinstance(v, list):
+            out.setdefault("techs", set()).update(x for x, _, _ in v if x)
+        elif kl in ("oob", "set_naval_oob", "set_air_oob") and not isinstance(v, list):
+            out[kl] = R.uq(v)
+        elif kl == "load_oob" and not isinstance(v, list) and tag:
+            out.setdefault("loads", []).append((tag, R.uq(v)))
+        elif kl == "if" and isinstance(v, list):
+            lim = blocks(v, "limit")
+            body = [x for x in v if low(x[0]) not in ("limit", "else", "else_if")]
+            if _limit_ok(lim[0] if lim else [], date, dlc):
+                _run(body, date, dlc, out, tag, tags)
+            elif blocks(v, "else"):
+                _run(blocks(v, "else")[0], date, dlc, out, tag, tags)
+        elif k in tags and isinstance(v, list):
+            _run(v, date, dlc, out, k, tags)
+        elif kl in ("effect", "hidden_effect") and isinstance(v, list):
+            _run(v, date, dlc, out, tag, tags)
+
+
+def oob_needs(path):
+    """(equipment, maker, what) for each piece of equipment an order of battle makes someone build or own."""
+    needs = []
+
+    def f(k, op, v, p):
+        if not (isinstance(v, list) and k):
+            return
+        kl = low(k)
+        if kl == "add_equipment_to_stockpile":
+            needs.append(((values(v, "type") or [None])[0], (values(v, "producer") or [""])[0], "stockpile"))
+        elif kl == "add_equipment_production":
+            for e in blocks(v, "equipment"):
+                needs.append(((values(e, "type") or [None])[0], (values(e, "creator") or [""])[0], "production line"))
+        elif p[:1] == ("air_wings",) and len(p) == 2:
+            needs.append((k, (values(v, "creator") or values(v, "owner") or [""])[0], "air wing"))
+        elif kl == "equipment" and p and low(p[-1]) == "ship":
+            for ek, _, ev in v:
+                if ek and isinstance(ev, list):
+                    needs.append((ek, (values(ev, "creator") or values(ev, "owner") or [""])[0], "ship"))
+    walk(parse_file(path), f)
+    return needs
+
+
+def oob_tech_check(mod, game_root, G, tags):
+    enables = collections.defaultdict(set)
+    for tk, tv in G.techs.items():
+        for b in blocks(tv, "enable_equipments"):
+            for x, _, y in b:
+                enables[x or y].add(tk)
+    dates = []
+    for fn in files(mod, "common/bookmarks/*.txt"):
+        walk(parse_file(fn), lambda k, op, v, p: dates.append(_date(v)) if low(k) == "date" and not isinstance(v, list) else None)
+    dates = sorted(set(dates))
+    hist = {os.path.basename(fn)[:3]: fn for fn in files(mod, "history/countries/*.txt")}
+    # the tech script's own settings and lists, as shipped with this build
+    spec = None
+    for cand in (os.path.join(mod, "tools", "retime_tech.py"), os.path.join(os.path.dirname(mod), "retime_tech.py")):
+        if os.path.isfile(cand):
+            m = re.search(r'SPEC = json\.loads\(r"""\n(.*?)\n"""\)', read(cand), re.S)
+            if m:
+                import json
+                spec = json.loads(m.group(1))
+                break
+    era_out = None
+    if spec:
+        rtechs = R.read_techs(sorted(files(game_root, "common/technologies/*.txt")))
+        era_out = R.era_blocks(spec, rtechs, spec["anchors"])[0]
+    else:
+        warn("retime_tech.py with its settings not found next to the mod: orders of battle checked as shipped only")
+    startup = [v for fn in files(mod, "common/on_actions/*.txt") for k, _, v in parse_file(fn) if low(k) == "on_actions" and isinstance(v, list)]
+    startup = [b for oa in startup for b in blocks(oa, "on_startup")]
+    loaded_at_bookmark = set()
+    n = 0
+    for dlc in ({"Man the Guns": True, "By Blood Alone": False}, {"Man the Guns": True, "By Blood Alone": True}):
+        for era in ((False, True) if era_out else (False,)):
+            for d in dates:
+                st = {}
+                for t, fn in hist.items():
+                    text = read(fn)
+                    if era:
+                        text = R.rewrite_blocks(text, era_out)[0]
+                    out = {}
+                    _run(R.parse(text), d, dlc, out, t, tags)
+                    st[t] = out
+                loads = [(t, st[t][k]) for t in st for k in ("oob", "set_naval_oob", "set_air_oob") if st[t].get(k)]
+                for b in startup:
+                    o = {}
+                    _run(b, d, dlc, o, None, tags)
+                    loads += o.get("loads", [])
+                for t, name in loads:
+                    path = os.path.join(mod, "history", "units", name + ".txt")
+                    loaded_at_bookmark.add(name)
+                    if not os.path.isfile(path):
+                        err(f"{t} at {d}: order of battle {name} does not exist")
+                        continue
+                    for eq, maker, what in oob_needs(path):
+                        n += 1
+                        if eq not in enables:
+                            continue
+                        if maker not in st:
+                            err(f"history/units/{name}.txt: {what} of {eq} made by {maker or '(nobody)'}, not a country of the mod")
+                        elif not enables[eq] & st[maker].get("techs", set()):
+                            err(f"history/units/{name}.txt ({'after retime_tech.py' if era else 'as shipped'}, "
+                                f"{'.'.join(map(str, d))}, {'with' if dlc['By Blood Alone'] else 'without'} By Blood Alone): "
+                                f"{what} of {eq} made by {maker}, who has none of {sorted(enables[eq])} then")
+    # orders of battle loaded during play (decisions, events, the monthly recruiting): at least by the last bookmark
+    last = {}
+    for t, fn in hist.items():
+        text = read(fn)
+        out = {}
+        _run(R.parse(R.rewrite_blocks(text, era_out)[0] if era_out else text), dates[-1], {"Man the Guns": True}, out, t, tags)
+        last[t] = out.get("techs", set())
+    later = 0
+    for fn in files(mod, "history/units/*.txt"):
+        name = os.path.basename(fn)[:-4]
+        if name in loaded_at_bookmark or name.endswith(("_bba", "_legacy", "_mtg")):
+            continue
+        later += 1
+        for eq, maker, what in oob_needs(fn):
+            if eq in enables and maker in last and not enables[eq] & last[maker]:
+                err(f"history/units/{name}.txt: {what} of {eq} made by {maker}, who has none of {sorted(enables[eq])} even at the last bookmark")
+    notes.append(f"orders of battle against technologies: {n} needs at {len(dates)} bookmarks (as shipped"
+                 f"{' and after retime_tech.py' if era_out else ''}, with and without By Blood Alone); {later} loaded during play")
+
+
 def check(mod, game_root):
     G = Game(game_root)
     notes.append(f"game: {len(G.effects)} effects, {len(G.triggers)} triggers, {len(G.modifiers)} modifiers documented; "
@@ -826,6 +983,79 @@ def check(mod, game_root):
                 bad = {x[0] for x in v if x[0] and low(x[0]) not in ("male", "female", "surnames", "callsigns")}
                 if bad:
                     err(f"{rel}: {k} has unknown keys {sorted(bad)}")
+
+    # ---- orders of battle against the technologies each country has at each bookmark, as shipped and after retime_tech.py --
+    # Every stockpile and production line (producer / creator), old-style plane and old-style ship (creator, else owner)
+    # needs a technology that unlocks its equipment for that country at that date; otherwise the game says "does not have
+    # any equipment variant" and leaves it out. The tech script replaces the short starting lists with longer ones dated by
+    # each country's lag, so the check runs on both (1.20.1, December 2026: Thailand's 1954 rifles were missing after it).
+    oob_tech_check(mod, game_root, G, tags)
+
+    # ---- the tutorial: the game reads tutorial/tutorial.txt by name and looks up its places (crash, December 2026) -----------
+    tut_mod = os.path.join(mod, "tutorial", "tutorial.txt")
+    tut = tut_mod if os.path.isfile(tut_mod) else os.path.join(game_root, "tutorial", "tutorial.txt")
+    if os.path.isfile(tut):
+        import tutorial as TUT
+        st_, pv_, tg_ = TUT.places(read(tut))
+        mod_states = set()
+        for fn in files(mod, "history/states/*.txt"):
+            for k, _, v in parse_file(fn):
+                if low(k) == "state" and isinstance(v, list):
+                    mod_states |= {int(x) for x in values(v, "id") if str(x).isdigit()}
+        mod_provs = set()
+        if os.path.isfile(dfile):
+            mod_provs = {int(line.split(";")[0]) for line in read(dfile).splitlines() if line.split(";")[0].isdigit()} - {0}
+        who = "the mod's" if tut == tut_mod else "the game's (the mod ships none)"
+        for s_ in sorted(st_ - mod_states):
+            err(f"tutorial/tutorial.txt ({who}): state {s_} does not exist on this map")
+        for p_ in sorted(pv_ - mod_provs):
+            err(f"tutorial/tutorial.txt ({who}): province {p_} does not exist on this map")
+        for t_ in sorted(tg_ - tags):
+            err(f"tutorial/tutorial.txt ({who}): country {t_} is not in the mod")
+        game_tut = os.path.join(game_root, "tutorial", "tutorial.txt")
+        if os.path.isfile(game_tut) and read(game_tut).replace("\r\n", "\n") != TUT.BASE:
+            warn(f"the game's tutorial/tutorial.txt is no longer the one tutorial.py keeps (base game {TUT.BASE_VERSION}): "
+                 "copy it into tutorial.BASE and check build()'s replacements")
+        notes.append(f"tutorial ({who}): {len(st_)} states, {len(pv_)} provinces, {len(tg_)} countries, all on the map"
+                     if not (st_ - mod_states or pv_ - mod_provs or tg_ - tags) else "tutorial: see errors")
+
+    # ---- base-game files for countries the mod does not have: the game gives them to everyone unless the mod empties them ---
+    for folder, key in (("common/ai_navy/goals", "available_for"), ("common/ai_navy/fleet", "available_for"),
+                        ("common/ai_navy/taskforce", "available_for"), ("common/units/names_railway_guns", "for_countries")):
+        for fn in files(game_root, folder + "/*.txt"):
+            rel = folder + "/" + os.path.basename(fn)
+            lists = []
+            walk(parse_file(fn), lambda k, op, v, p: lists.append({R.uq(y) for x, _, y in v if x is None and isinstance(y, str)})
+                 if low(k) == key and isinstance(v, list) else None)
+            if lists and all(lst and not (lst & tags) for lst in lists) and not os.path.isfile(os.path.join(mod, rel)):
+                err(f"{rel}: the game's file names only countries the mod does not have ({sorted(set().union(*lists))}); "
+                    "the game would give it to every country: the mod should ship an empty file of that name")
+
+    # ---- base-game AI strategies, if the mod keeps them: the areas and strategic regions they name must exist ---------------
+    replaced = set(re.findall(r'replace_path\s*=\s*"([^"]+)"', read(os.path.join(mod, "descriptor.mod")))) if os.path.isfile(
+        os.path.join(mod, "descriptor.mod")) else set()
+    mod_areas = set()
+    for fn in files(mod, "common/ai_areas/*.txt"):
+        for k, _, v in parse_file(fn):
+            if low(k) == "areas" and isinstance(v, list):
+                mod_areas |= {x for x, _, _ in v if x}
+    n_regions = len(files(mod, "map/strategicregions/*.txt"))
+    for folder in ("common/ai_strategy", "common/ai_strategy_plans"):
+        if folder in replaced:
+            continue
+        for fn in files(game_root, folder + "/*.txt"):
+            def f(k, op, v, p, fn=fn):
+                if isinstance(v, list) and values(v, "type"):
+                    ty, ids = values(v, "type")[0], values(v, "id")
+                    if ty == "area_priority":
+                        for a in ids:
+                            if a not in mod_areas:
+                                err(f"{os.path.relpath(fn, game_root)}: AI area {a} does not exist in the mod (its ai_areas replace the game's)")
+                    elif ty in ("naval_avoid_region", "naval_convoy_raid_region", "strategic_air_importance") and ids:
+                        for r_ in ids:
+                            if r_.isdigit() and int(r_) > n_regions:
+                                err(f"{os.path.relpath(fn, game_root)}: strategic region {r_} does not exist on this map")
+            walk(parse_file(fn), f)
 
     # ---- the descriptor ----------------------------------------------------------------------------------------------------
     d = os.path.join(mod, "descriptor.mod")

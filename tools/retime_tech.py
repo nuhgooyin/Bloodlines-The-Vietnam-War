@@ -415,7 +415,11 @@ def era_blocks(spec, techs, anchors):
         floor = [n for n in spec["floor"][tag] if n in techs]
         prev = {}
         for y in sorted(years):
-            have = era_set(techs, anchors, lags, y, floor, spec.get("exclude", {}).get(tag, ()))
+            # the mod's own short lists up to this date stay in: its orders of battle are built on them (Thailand's 1954
+            # army stocks rifles that need infantry_weapons1, which its five-year lag alone would leave out)
+            floor_y = floor + [n for yy in sorted(years) if yy <= y for n in spec["fallback"]["%s %d" % (tag, yy)]
+                               if n in techs and n not in floor]
+            have = era_set(techs, anchors, lags, y, floor_y, spec.get("exclude", {}).get(tag, ()))
             new = {n: g for n, g in have.items() if n not in prev}
             key = "%s %d" % (tag, y)
 

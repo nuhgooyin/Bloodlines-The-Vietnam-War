@@ -10,6 +10,7 @@ from scen_data import *
 from s06_scenario import island_coords
 import retime
 import war
+import tutorial
 import forces
 from war_data import LAWS
 
@@ -199,6 +200,7 @@ type={{
         B.append(f"{state};{kind};{X:.2f};{Y:.2f};{Z:.2f};{rot:.2f};{sea}")
 
     port_pos = {}
+    coast_sea = {}   # coastal province -> the sea province it shares the longest coast with
     for s in states:
         sid = s["id"]
         ys = np.concatenate([interior(pid)[0] for pid in s["provinces"]])
@@ -234,6 +236,7 @@ type={{
                 for c in cp:
                     cnt[c[4]] = cnt.get(c[4], 0) + 1
                 sp = max(cnt, key=cnt.get)
+                coast_sea[pid] = sp
                 cps = [c for c in cp if c[4] == sp]
                 best = min(cps, key=lambda c: (c[0] - p["py"]) ** 2 + (c[1] - p["px"]) ** 2)
                 ly, lx, sy_, sx_, _ = best
@@ -338,6 +341,35 @@ type={{
     # the engine expects at least one. This mod replaces the folder (the base game's names states it does not have), so it
     # ships one of its own, like the base game's.
     w("map/supplyareas/1-SupplyArea.txt", 'supply_area={\n\tid=1\n\tname="SUPPLYAREA_1"\n\tvalue=12\n\tstates={\n\t\t1\n\t}\n}\n', crlf=True)
+
+    # tutorial: the game reads tutorial/tutorial.txt by name at every game start, whatever replace_path says, and looks up
+    # the places in it; the base game's names Eritrea (state 550), which this map does not have, and 1.20.1 crashed at
+    # the start of both launches of 9 December 2026 (see tutorial.py). Its places become Quang Tri, the province across
+    # the Ben Hai, Quang Tri's port and the sea from Da Nang.
+    by_name = {s["name"]: s for s in states}
+    for nm_ in ("Quang Tri", "Quang Binh", "Da Nang"):
+        assert nm_ in by_name, f"tutorial: no state {nm_}"
+    qt, qb, dn = by_name["Quang Tri"], by_name["Quang Binh"], by_name["Da Nang"]
+    qt_vp = int(max(qt["vps"], key=lambda x: x[1])[0])
+    qb_vp = int(max(qb["vps"], key=lambda x: x[1])[0])
+    qb_other = min(int(p_) for p_ in qb["provinces"] if int(p_) != qb_vp)
+    qt_port = min(int(p_) for p_ in qt["naval"] if int(p_) in coast_sea)   # naval: {"province": levels} (JSON keys)
+    dn_port = min(int(p_) for p_ in dn["naval"] if int(p_) in coast_sea)
+    transit = list(dict.fromkeys([coast_sea[dn_port], coast_sea[qt_port]]))
+    w("tutorial/tutorial.txt", tutorial.build(qt["id"], qt_vp, qt_port, qb_vp, qb_other, transit, "VIN"))
+
+    # Base-game files that name only countries this mod does not have. The game reads an unknown tag in their
+    # available_for / for_countries as nobody named, and then gives the file to every country: each country got every
+    # navy goal seven times ("Found duplicate goal type ... for country ...") and every railway gun name list was a
+    # fallback ("Multiple name groups found for railway guns"). An empty file of the same name takes the base game's out;
+    # the base game's generic and American files stay. s13_check_game.py checks this list against the game's folders.
+    EMPTIED = (f"common/ai_navy/goals/goals_{t_}.txt" for t_ in ("ENG", "FRA", "GER", "ITA", "JAP", "SOV"))
+    EMPTIED = list(EMPTIED) + [f"common/ai_navy/fleet/{t_}_fleet_templates.txt" for t_ in ("ENG", "FRA", "GER", "ITA", "JAP", "SOV")]
+    EMPTIED += [f"common/ai_navy/taskforce/{t_}_taskforce_templates.txt" for t_ in ("ENG", "FRA", "GER", "ITA", "JAP", "SOV")]
+    EMPTIED += [f"common/units/names_railway_guns/{t_}_railway_gun_names.txt"
+                for t_ in ("BEL", "ENG", "FIN", "FRA", "GER", "ITA", "JAP", "ROM", "SOV", "SWE")]
+    for rel_ in EMPTIED:
+        w(rel_, "# Emptied by the mod: the base game's file of this name is for countries this mod does not have.\n")
 
     # =============================== scenario helpers ==================================================
     (ILAT, ILON), _ = island_coords()
@@ -1171,12 +1203,16 @@ end
         f.write(src)
 
     # =============================== descriptor ===========================================================
-    # Folders this mod replaces with its own files. The base game's AI strategies and plans, focus inlay windows,
-    # tutorial and general history (generic advisors) are kept: an empty folder where the engine expects content is a
-    # crash risk (1.20.1 crashed at game start with the first builds), and their errors about absent countries are harmless.
-    replace = ["history/states", "history/countries", "history/units", "map/strategicregions", "map/supplyareas", "events", "common/on_actions",
-               "common/national_focus", "common/decisions", "common/decisions/categories", "common/bookmarks", "common/country_tags", "common/countries",
-               "common/characters", "common/ai_areas", "common/achievements", "common/difficulty_settings",
+    # Folders this mod replaces with its own files (some left empty). The base game's AI strategies and strategy plans are
+    # left out because they name places this map does not have: the generic default_area_priority (every country) asks
+    # for the areas pacific, scandinavia and suez, and others steer navies away from strategic regions up to 232 (this
+    # map has 43). Its general history (generic advisors) and focus inlay windows are for its own countries and focus
+    # trees. The two first launches (1.20.1) ran with all of these empty up to the tutorial, which was their crash
+    # (tutorial.py); the tutorial folder is replaced too, though the game reads tutorial/tutorial.txt by name anyway.
+    replace = ["history/states", "history/countries", "history/units", "history/general", "map/strategicregions", "map/supplyareas", "events",
+               "common/on_actions", "common/national_focus", "common/focus_inlay_windows", "common/decisions", "common/decisions/categories",
+               "common/bookmarks", "common/country_tags", "common/countries", "common/characters", "common/ai_areas", "common/ai_strategy",
+               "common/ai_strategy_plans", "common/achievements", "common/difficulty_settings", "tutorial",
                "tests", "scenario_tests", "scenario_tests/effects", "scenario_tests/tests", "scenario_tests/triggers"]
     desc = [f'version="{VERSION}"', "tags={", '\t"Map"', '\t"Historical"', "}", f'name="{MOD_TITLE}"', 'picture="thumbnail.png"',
             'supported_version="1.20.*"']
