@@ -199,8 +199,37 @@ on_actions = {
 					}
 				}
 			}
+			# Base areas: the months until each can raise its next battalion (global variables, so the Viet Cong Base Areas
+			# decisions can show them to every country)
+			if = { limit = { check_variable = { global.IC_ba_wait_war_zone_d > 0 } } subtract_from_variable = { global.IC_ba_wait_war_zone_d = 1 } }
+			if = { limit = { check_variable = { global.IC_ba_wait_iron_triangle > 0 } } subtract_from_variable = { global.IC_ba_wait_iron_triangle = 1 } }
+			if = { limit = { check_variable = { global.IC_ba_wait_ho_bo > 0 } } subtract_from_variable = { global.IC_ba_wait_ho_bo = 1 } }
+			if = { limit = { check_variable = { global.IC_ba_wait_rung_sat > 0 } } subtract_from_variable = { global.IC_ba_wait_rung_sat = 1 } }
+			if = { limit = { check_variable = { global.IC_ba_wait_may_tao > 0 } } subtract_from_variable = { global.IC_ba_wait_may_tao = 1 } }
+			if = { limit = { check_variable = { global.IC_ba_wait_phuoc_long > 0 } } subtract_from_variable = { global.IC_ba_wait_phuoc_long = 1 } }
+			if = { limit = { check_variable = { global.IC_ba_wait_plain_of_reeds > 0 } } subtract_from_variable = { global.IC_ba_wait_plain_of_reeds = 1 } }
+			if = { limit = { check_variable = { global.IC_ba_wait_ben_tre > 0 } } subtract_from_variable = { global.IC_ba_wait_ben_tre = 1 } }
+			if = { limit = { check_variable = { global.IC_ba_wait_tra_vinh > 0 } } subtract_from_variable = { global.IC_ba_wait_tra_vinh = 1 } }
+			if = { limit = { check_variable = { global.IC_ba_wait_ca_mau > 0 } } subtract_from_variable = { global.IC_ba_wait_ca_mau = 1 } }
+			if = { limit = { check_variable = { global.IC_ba_wait_chuong_thien > 0 } } subtract_from_variable = { global.IC_ba_wait_chuong_thien = 1 } }
+			if = { limit = { check_variable = { global.IC_ba_wait_seven_mountains > 0 } } subtract_from_variable = { global.IC_ba_wait_seven_mountains = 1 } }
+			if = { limit = { check_variable = { global.IC_ba_wait_an_lao > 0 } } subtract_from_variable = { global.IC_ba_wait_an_lao = 1 } }
+			if = { limit = { check_variable = { global.IC_ba_wait_kim_son > 0 } } subtract_from_variable = { global.IC_ba_wait_kim_son = 1 } }
+			if = { limit = { check_variable = { global.IC_ba_wait_chu_pong > 0 } } subtract_from_variable = { global.IC_ba_wait_chu_pong = 1 } }
+			if = { limit = { check_variable = { global.IC_ba_wait_plei_trap > 0 } } subtract_from_variable = { global.IC_ba_wait_plei_trap = 1 } }
+			if = { limit = { check_variable = { global.IC_ba_wait_do_xa > 0 } } subtract_from_variable = { global.IC_ba_wait_do_xa = 1 } }
+			if = { limit = { check_variable = { global.IC_ba_wait_batangan > 0 } } subtract_from_variable = { global.IC_ba_wait_batangan = 1 } }
+			if = { limit = { check_variable = { global.IC_ba_wait_song_ve > 0 } } subtract_from_variable = { global.IC_ba_wait_song_ve = 1 } }
+			if = { limit = { check_variable = { global.IC_ba_wait_que_son > 0 } } subtract_from_variable = { global.IC_ba_wait_que_son = 1 } }
+			if = { limit = { check_variable = { global.IC_ba_wait_go_noi > 0 } } subtract_from_variable = { global.IC_ba_wait_go_noi = 1 } }
+			if = { limit = { check_variable = { global.IC_ba_wait_a_shau > 0 } } subtract_from_variable = { global.IC_ba_wait_a_shau = 1 } }
+			if = { limit = { check_variable = { global.IC_ba_wait_street_without_joy > 0 } } subtract_from_variable = { global.IC_ba_wait_street_without_joy = 1 } }
+			if = { limit = { check_variable = { global.IC_ba_wait_ba_long > 0 } } subtract_from_variable = { global.IC_ba_wait_ba_long = 1 } }
+			if = { limit = { check_variable = { global.IC_ba_wait_hiep_duc > 0 } } subtract_from_variable = { global.IC_ba_wait_hiep_duc = 1 } }
+			if = { limit = { check_variable = { global.IC_ba_wait_quang_duc > 0 } } subtract_from_variable = { global.IC_ba_wait_quang_duc = 1 } }
+			if = { limit = { check_variable = { global.IC_ba_wait_binh_long > 0 } } subtract_from_variable = { global.IC_ba_wait_binh_long = 1 } }
 			# Local recruitment: a base area whose heart the Viet Cong still hold raises a local-force battalion,
-			# at most one every 90 days, for 1000 manpower. Cut-off units cannot be reinforced, so this is
+			# at most one every 3 months, for 1000 manpower. Cut-off units cannot be reinforced, so this is
 			# how the pockets replace their losses.
 			if = {
 				limit = { has_war_with = RVN num_divisions < 90 }
@@ -208,271 +237,271 @@ on_actions = {
 					limit = {
 						controls_province = 1500
 						has_manpower > 999
-						NOT = { has_country_flag = IC_recruited_war_zone_d }
+						check_variable = { global.IC_ba_wait_war_zone_d < 1 }
 					}
 					load_oob = "NLF_recruit_war_zone_d"
 					add_manpower = -1000
-					set_country_flag = { flag = IC_recruited_war_zone_d days = 90 value = 1 }
+					set_variable = { global.IC_ba_wait_war_zone_d = 3 }
 				}
 				if = {
 					limit = {
 						controls_province = 1444
 						has_manpower > 999
-						NOT = { has_country_flag = IC_recruited_iron_triangle }
+						check_variable = { global.IC_ba_wait_iron_triangle < 1 }
 					}
 					load_oob = "NLF_recruit_iron_triangle"
 					add_manpower = -1000
-					set_country_flag = { flag = IC_recruited_iron_triangle days = 90 value = 1 }
+					set_variable = { global.IC_ba_wait_iron_triangle = 3 }
 				}
 				if = {
 					limit = {
 						controls_province = 1425
 						has_manpower > 999
-						NOT = { has_country_flag = IC_recruited_ho_bo }
+						check_variable = { global.IC_ba_wait_ho_bo < 1 }
 					}
 					load_oob = "NLF_recruit_ho_bo"
 					add_manpower = -1000
-					set_country_flag = { flag = IC_recruited_ho_bo days = 90 value = 1 }
+					set_variable = { global.IC_ba_wait_ho_bo = 3 }
 				}
 				if = {
 					limit = {
 						controls_province = 1522
 						has_manpower > 999
-						NOT = { has_country_flag = IC_recruited_rung_sat }
+						check_variable = { global.IC_ba_wait_rung_sat < 1 }
 					}
 					load_oob = "NLF_recruit_rung_sat"
 					add_manpower = -1000
-					set_country_flag = { flag = IC_recruited_rung_sat days = 90 value = 1 }
+					set_variable = { global.IC_ba_wait_rung_sat = 3 }
 				}
 				if = {
 					limit = {
 						controls_province = 1479
 						has_manpower > 999
-						NOT = { has_country_flag = IC_recruited_may_tao }
+						check_variable = { global.IC_ba_wait_may_tao < 1 }
 					}
 					load_oob = "NLF_recruit_may_tao"
 					add_manpower = -1000
-					set_country_flag = { flag = IC_recruited_may_tao days = 90 value = 1 }
+					set_variable = { global.IC_ba_wait_may_tao = 3 }
 				}
 				if = {
 					limit = {
 						controls_province = 1328
 						has_manpower > 999
-						NOT = { has_country_flag = IC_recruited_phuoc_long }
+						check_variable = { global.IC_ba_wait_phuoc_long < 1 }
 					}
 					load_oob = "NLF_recruit_phuoc_long"
 					add_manpower = -1000
-					set_country_flag = { flag = IC_recruited_phuoc_long days = 90 value = 1 }
+					set_variable = { global.IC_ba_wait_phuoc_long = 3 }
 				}
 				if = {
 					limit = {
 						controls_province = 1537
 						has_manpower > 999
-						NOT = { has_country_flag = IC_recruited_plain_of_reeds }
+						check_variable = { global.IC_ba_wait_plain_of_reeds < 1 }
 					}
 					load_oob = "NLF_recruit_plain_of_reeds"
 					add_manpower = -1000
-					set_country_flag = { flag = IC_recruited_plain_of_reeds days = 90 value = 1 }
+					set_variable = { global.IC_ba_wait_plain_of_reeds = 3 }
 				}
 				if = {
 					limit = {
 						controls_province = 1625
 						has_manpower > 999
-						NOT = { has_country_flag = IC_recruited_ben_tre }
+						check_variable = { global.IC_ba_wait_ben_tre < 1 }
 					}
 					load_oob = "NLF_recruit_ben_tre"
 					add_manpower = -1000
-					set_country_flag = { flag = IC_recruited_ben_tre days = 90 value = 1 }
+					set_variable = { global.IC_ba_wait_ben_tre = 3 }
 				}
 				if = {
 					limit = {
 						controls_province = 1682
 						has_manpower > 999
-						NOT = { has_country_flag = IC_recruited_tra_vinh }
+						check_variable = { global.IC_ba_wait_tra_vinh < 1 }
 					}
 					load_oob = "NLF_recruit_tra_vinh"
 					add_manpower = -1000
-					set_country_flag = { flag = IC_recruited_tra_vinh days = 90 value = 1 }
+					set_variable = { global.IC_ba_wait_tra_vinh = 3 }
 				}
 				if = {
 					limit = {
 						controls_province = 1735
 						has_manpower > 999
-						NOT = { has_country_flag = IC_recruited_ca_mau }
+						check_variable = { global.IC_ba_wait_ca_mau < 1 }
 					}
 					load_oob = "NLF_recruit_ca_mau"
 					add_manpower = -1000
-					set_country_flag = { flag = IC_recruited_ca_mau days = 90 value = 1 }
+					set_variable = { global.IC_ba_wait_ca_mau = 3 }
 				}
 				if = {
 					limit = {
 						controls_province = 1668
 						has_manpower > 999
-						NOT = { has_country_flag = IC_recruited_chuong_thien }
+						check_variable = { global.IC_ba_wait_chuong_thien < 1 }
 					}
 					load_oob = "NLF_recruit_chuong_thien"
 					add_manpower = -1000
-					set_country_flag = { flag = IC_recruited_chuong_thien days = 90 value = 1 }
+					set_variable = { global.IC_ba_wait_chuong_thien = 3 }
 				}
 				if = {
 					limit = {
 						controls_province = 1588
 						has_manpower > 999
-						NOT = { has_country_flag = IC_recruited_seven_mountains }
+						check_variable = { global.IC_ba_wait_seven_mountains < 1 }
 					}
 					load_oob = "NLF_recruit_seven_mountains"
 					add_manpower = -1000
-					set_country_flag = { flag = IC_recruited_seven_mountains days = 90 value = 1 }
+					set_variable = { global.IC_ba_wait_seven_mountains = 3 }
 				}
 				if = {
 					limit = {
 						controls_province = 1055
 						has_manpower > 999
-						NOT = { has_country_flag = IC_recruited_an_lao }
+						check_variable = { global.IC_ba_wait_an_lao < 1 }
 					}
 					load_oob = "NLF_recruit_an_lao"
 					add_manpower = -1000
-					set_country_flag = { flag = IC_recruited_an_lao days = 90 value = 1 }
+					set_variable = { global.IC_ba_wait_an_lao = 3 }
 				}
 				if = {
 					limit = {
 						controls_province = 1040
 						has_manpower > 999
-						NOT = { has_country_flag = IC_recruited_kim_son }
+						check_variable = { global.IC_ba_wait_kim_son < 1 }
 					}
 					load_oob = "NLF_recruit_kim_son"
 					add_manpower = -1000
-					set_country_flag = { flag = IC_recruited_kim_son days = 90 value = 1 }
+					set_variable = { global.IC_ba_wait_kim_son = 3 }
 				}
 				if = {
 					limit = {
 						controls_province = 1100
 						has_manpower > 999
-						NOT = { has_country_flag = IC_recruited_chu_pong }
+						check_variable = { global.IC_ba_wait_chu_pong < 1 }
 					}
 					load_oob = "NLF_recruit_chu_pong"
 					add_manpower = -1000
-					set_country_flag = { flag = IC_recruited_chu_pong days = 90 value = 1 }
+					set_variable = { global.IC_ba_wait_chu_pong = 3 }
 				}
 				if = {
 					limit = {
 						controls_province = 1010
 						has_manpower > 999
-						NOT = { has_country_flag = IC_recruited_plei_trap }
+						check_variable = { global.IC_ba_wait_plei_trap < 1 }
 					}
 					load_oob = "NLF_recruit_plei_trap"
 					add_manpower = -1000
-					set_country_flag = { flag = IC_recruited_plei_trap days = 90 value = 1 }
+					set_variable = { global.IC_ba_wait_plei_trap = 3 }
 				}
 				if = {
 					limit = {
 						controls_province = 1004
 						has_manpower > 999
-						NOT = { has_country_flag = IC_recruited_do_xa }
+						check_variable = { global.IC_ba_wait_do_xa < 1 }
 					}
 					load_oob = "NLF_recruit_do_xa"
 					add_manpower = -1000
-					set_country_flag = { flag = IC_recruited_do_xa days = 90 value = 1 }
+					set_variable = { global.IC_ba_wait_do_xa = 3 }
 				}
 				if = {
 					limit = {
 						controls_province = 971
 						has_manpower > 999
-						NOT = { has_country_flag = IC_recruited_batangan }
+						check_variable = { global.IC_ba_wait_batangan < 1 }
 					}
 					load_oob = "NLF_recruit_batangan"
 					add_manpower = -1000
-					set_country_flag = { flag = IC_recruited_batangan days = 90 value = 1 }
+					set_variable = { global.IC_ba_wait_batangan = 3 }
 				}
 				if = {
 					limit = {
 						controls_province = 972
 						has_manpower > 999
-						NOT = { has_country_flag = IC_recruited_song_ve }
+						check_variable = { global.IC_ba_wait_song_ve < 1 }
 					}
 					load_oob = "NLF_recruit_song_ve"
 					add_manpower = -1000
-					set_country_flag = { flag = IC_recruited_song_ve days = 90 value = 1 }
+					set_variable = { global.IC_ba_wait_song_ve = 3 }
 				}
 				if = {
 					limit = {
 						controls_province = 950
 						has_manpower > 999
-						NOT = { has_country_flag = IC_recruited_que_son }
+						check_variable = { global.IC_ba_wait_que_son < 1 }
 					}
 					load_oob = "NLF_recruit_que_son"
 					add_manpower = -1000
-					set_country_flag = { flag = IC_recruited_que_son days = 90 value = 1 }
+					set_variable = { global.IC_ba_wait_que_son = 3 }
 				}
 				if = {
 					limit = {
 						controls_province = 956
 						has_manpower > 999
-						NOT = { has_country_flag = IC_recruited_go_noi }
+						check_variable = { global.IC_ba_wait_go_noi < 1 }
 					}
 					load_oob = "NLF_recruit_go_noi"
 					add_manpower = -1000
-					set_country_flag = { flag = IC_recruited_go_noi days = 90 value = 1 }
+					set_variable = { global.IC_ba_wait_go_noi = 3 }
 				}
 				if = {
 					limit = {
 						controls_province = 897
 						has_manpower > 999
-						NOT = { has_country_flag = IC_recruited_a_shau }
+						check_variable = { global.IC_ba_wait_a_shau < 1 }
 					}
 					load_oob = "NLF_recruit_a_shau"
 					add_manpower = -1000
-					set_country_flag = { flag = IC_recruited_a_shau days = 90 value = 1 }
+					set_variable = { global.IC_ba_wait_a_shau = 3 }
 				}
 				if = {
 					limit = {
 						controls_province = 852
 						has_manpower > 999
-						NOT = { has_country_flag = IC_recruited_street_without_joy }
+						check_variable = { global.IC_ba_wait_street_without_joy < 1 }
 					}
 					load_oob = "NLF_recruit_street_without_joy"
 					add_manpower = -1000
-					set_country_flag = { flag = IC_recruited_street_without_joy days = 90 value = 1 }
+					set_variable = { global.IC_ba_wait_street_without_joy = 3 }
 				}
 				if = {
 					limit = {
 						controls_province = 864
 						has_manpower > 999
-						NOT = { has_country_flag = IC_recruited_ba_long }
+						check_variable = { global.IC_ba_wait_ba_long < 1 }
 					}
 					load_oob = "NLF_recruit_ba_long"
 					add_manpower = -1000
-					set_country_flag = { flag = IC_recruited_ba_long days = 90 value = 1 }
+					set_variable = { global.IC_ba_wait_ba_long = 3 }
 				}
 				if = {
 					limit = {
 						controls_province = 960
 						has_manpower > 999
-						NOT = { has_country_flag = IC_recruited_hiep_duc }
+						check_variable = { global.IC_ba_wait_hiep_duc < 1 }
 					}
 					load_oob = "NLF_recruit_hiep_duc"
 					add_manpower = -1000
-					set_country_flag = { flag = IC_recruited_hiep_duc days = 90 value = 1 }
+					set_variable = { global.IC_ba_wait_hiep_duc = 3 }
 				}
 				if = {
 					limit = {
 						controls_province = 1289
 						has_manpower > 999
-						NOT = { has_country_flag = IC_recruited_quang_duc }
+						check_variable = { global.IC_ba_wait_quang_duc < 1 }
 					}
 					load_oob = "NLF_recruit_quang_duc"
 					add_manpower = -1000
-					set_country_flag = { flag = IC_recruited_quang_duc days = 90 value = 1 }
+					set_variable = { global.IC_ba_wait_quang_duc = 3 }
 				}
 				if = {
 					limit = {
 						controls_province = 1322
 						has_manpower > 999
-						NOT = { has_country_flag = IC_recruited_binh_long }
+						check_variable = { global.IC_ba_wait_binh_long < 1 }
 					}
 					load_oob = "NLF_recruit_binh_long"
 					add_manpower = -1000
-					set_country_flag = { flag = IC_recruited_binh_long days = 90 value = 1 }
+					set_variable = { global.IC_ba_wait_binh_long = 3 }
 				}
 			}
 			# the Sihanouk trail: Chinese weapons through Sihanoukville while Cambodia allows it
@@ -550,6 +579,11 @@ on_actions = {
 	}
 	on_monthly_RVN = {
 		effect = {
+			# the note on the Viet Cong base areas goes once the Viet Cong are gone
+			if = {
+				limit = { has_idea = IC_vc_base_areas NOT = { country_exists = NLF } }
+				remove_ideas = IC_vc_base_areas
+			}
 			# free mode: the generals may overthrow a failing Diem without American encouragement
 			if = {
 				limit = {
@@ -808,6 +842,11 @@ on_actions = {
 				else_if = { limit = { divisions_in_state = { state = 48 size > 0 } } delete_unit = { state = 48 disband = yes } log = "[GetDateText]: [Root.GetName]: American troops leave state 48" }
 				else_if = { limit = { divisions_in_state = { state = 50 size > 0 } } delete_unit = { state = 50 disband = yes } log = "[GetDateText]: [Root.GetName]: American troops leave state 50" }
 				else = { clr_global_flag = IC_us_withdrawing set_global_flag = IC_withdrawal_complete }
+			}
+			# the note on the Viet Cong base areas goes once the Viet Cong are gone
+			if = {
+				limit = { has_idea = IC_vc_base_areas NOT = { country_exists = NLF } }
+				remove_ideas = IC_vc_base_areas
 			}
 			# while the AI fights in Vietnam, the divisions it raises at the Pacific bases (its capital) land at Saigon:
 			# the island is off the map, and the AI left its new divisions there (December 2026)

@@ -255,5 +255,13 @@ ideas = {
 				stability_factor = -0.05
 			}
 		}
+		IC_base_areas = {
+			picture = generic_guerilla_warfare
+			removal_cost = -1
+		}
+		IC_vc_base_areas = {
+			picture = generic_guerilla_warfare
+			removal_cost = -1
+		}
 	}
 }

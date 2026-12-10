@@ -707,7 +707,7 @@ POCKET_RADIUS_SCALE = 1.35     # one knob to grow or shrink every base area
 # rules that keep the pockets alive
 TRAIL = dict(manpower=1500, equipment=300)     # monthly from the North; doubled while North Vietnam is at war with Saigon,
 TRAIL_INTERDICTED = 0.5                        # halved for 90 days after each American interdiction campaign
-RECRUIT = dict(manpower=1000, cooldown_days=90, max_divisions=90)   # one local battalion per base area per 90 days
+RECRUIT = dict(manpower=1000, cooldown_months=3, max_divisions=90)  # one local battalion per base area every third month
 LOCAL_SUPPLIES = dict(pocket_state=3.0, other_rvn_state=1.0, nlf_state=3.0)   # 1 = 0.2 supply, shared by everyone in the state
 IDEA_TEXT = {
     "IC_peoples_war": ("People's War",

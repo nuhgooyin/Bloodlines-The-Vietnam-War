@@ -120,9 +120,12 @@ THE THREE BOOKMARKS
                                 North Vietnam is at war with Saigon; the US decision "Bomb the Ho Chi Minh
                                 Trail" halves it for 90 days;
                               - local recruitment: a base area whose heart the Viet Cong still hold raises a
-                                new local-force battalion every 90 days at most (1000 manpower). Units
+                                new local-force battalion every 3 months at most (1000 manpower). Units
                                 cut off from their capital get no reinforcements in this game, so this is
-                                how pockets replace losses;
+                                how pockets replace losses. The Viet Cong Base Areas decisions put an icon
+                                on each state with base areas, and their tooltips show each area's status;
+                                the spirits Base Areas (Viet Cong) and Viet Cong Base Areas (South Vietnam,
+                                United States) explain the rule;
                               - more state supply in the countryside (shared by everyone in a state,
                                 split by who holds its provinces).
   Units on the map: 125 (1954), 205 (1963), 282 (1968). They are brigades and regiments of

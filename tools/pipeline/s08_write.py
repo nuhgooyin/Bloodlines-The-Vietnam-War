@@ -694,7 +694,7 @@ type={{
         if tag == "RVN":
             h.append("set_cosmetic_tag = RVN_SOV")
         if tag == "NLF":
-            h.append("add_ideas = { IC_peoples_war IC_ho_chi_minh_trail }")
+            h.append("add_ideas = { IC_peoples_war IC_ho_chi_minh_trail IC_base_areas }")
         if tag in LAWS:
             h.append(f"add_ideas = {{ {' '.join(LAWS[tag][D54])} }}   # conscription and economy laws")
         h += forces.history_lines(tag, D54)
@@ -851,15 +851,19 @@ type={{
            "if = {", "\tlimit = { has_idea = IC_ho_chi_minh_trail country_exists = VIN }",
            "\tif = {", "\t\tlimit = { NOT = { has_country_flag = IC_trail_interdicted } }"] + ["\t\t" + x for x in delivery(mp, eq)] + [
            "\t}", "\telse = {"] + ["\t\t" + x for x in delivery(mpi, eqi)] + ["\t}", "}",
-           "# Local recruitment: a base area whose heart the Viet Cong still hold raises a local-force battalion,",
-           f"# at most one every {RECRUIT['cooldown_days']} days, for {RECRUIT['manpower']} manpower. Cut-off units cannot be reinforced, so this is",
-           "# how the pockets replace their losses.",
-           "if = {", f"\tlimit = {{ has_war_with = RVN num_divisions < {RECRUIT['max_divisions']} }}"]
+           "# Base areas: the months until each can raise its next battalion (global variables, so the Viet Cong Base Areas",
+           "# decisions can show them to every country)"]
+    mon += [f"if = {{ limit = {{ check_variable = {{ global.IC_ba_wait_{pk['key']} > 0 }} }} subtract_from_variable = {{ global.IC_ba_wait_{pk['key']} = 1 }} }}"
+            for pk in POCKETS.values()]
+    mon += ["# Local recruitment: a base area whose heart the Viet Cong still hold raises a local-force battalion,",
+            f"# at most one every {RECRUIT['cooldown_months']} months, for {RECRUIT['manpower']} manpower. Cut-off units cannot be reinforced, so this is",
+            "# how the pockets replace their losses.",
+            "if = {", f"\tlimit = {{ has_war_with = RVN num_divisions < {RECRUIT['max_divisions']} }}"]
     for pk in POCKETS.values():
         mon += ["\tif = {", "\t\tlimit = {", f"\t\t\tcontrols_province = {pk['heart']}", f"\t\t\thas_manpower > {RECRUIT['manpower'] - 1}",
-                f"\t\t\tNOT = {{ has_country_flag = IC_recruited_{pk['key']} }}", "\t\t}", f'\t\tload_oob = "NLF_recruit_{pk["key"]}"',
+                f"\t\t\tcheck_variable = {{ global.IC_ba_wait_{pk['key']} < 1 }}", "\t\t}", f'\t\tload_oob = "NLF_recruit_{pk["key"]}"',
                 f"\t\tadd_manpower = -{RECRUIT['manpower']}",
-                f"\t\tset_country_flag = {{ flag = IC_recruited_{pk['key']} days = {RECRUIT['cooldown_days']} value = 1 }}", "\t}"]
+                f"\t\tset_variable = {{ global.IC_ba_wait_{pk['key']} = {RECRUIT['cooldown_months']} }}", "\t}"]
     mon.append("}")
     mon += WAR["on_actions"].pop("on_monthly_NLF", [])
     oa += ["\ton_monthly_NLF = {", "\t\teffect = {"] + ["\t\t\t" + x for x in mon] + ["\t\t}", "\t}"]
@@ -1409,9 +1413,12 @@ THE THREE BOOKMARKS
                                 North Vietnam is at war with Saigon; the US decision "Bomb the Ho Chi Minh
                                 Trail" halves it for 90 days;
                               - local recruitment: a base area whose heart the Viet Cong still hold raises a
-                                new local-force battalion every 90 days at most ({RECRUIT['manpower']} manpower). Units
+                                new local-force battalion every {RECRUIT['cooldown_months']} months at most ({RECRUIT['manpower']} manpower). Units
                                 cut off from their capital get no reinforcements in this game, so this is
-                                how pockets replace losses;
+                                how pockets replace losses. The Viet Cong Base Areas decisions put an icon
+                                on each state with base areas, and their tooltips show each area's status;
+                                the spirits Base Areas (Viet Cong) and Viet Cong Base Areas (South Vietnam,
+                                United States) explain the rule;
                               - more state supply in the countryside (shared by everyone in a state,
                                 split by who holds its provinces).
   Units on the map: {n_div[D54]} (1954), {n_div[D63]} (1963), {n_div[D68]} (1968). They are brigades and regiments of

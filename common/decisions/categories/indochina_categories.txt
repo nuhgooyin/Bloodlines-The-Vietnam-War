@@ -59,3 +59,19 @@ IC_cambodia_category = {
 	priority = 90
 }
 
+IC_base_areas_category = {
+	icon = generic_communist_revolution
+	allowed = {
+		OR = {
+			original_tag = NLF
+			original_tag = VIN
+			original_tag = RVN
+			original_tag = USA
+		}
+	}
+	visible = {
+		country_exists = NLF
+	}
+	priority = 80
+}
+

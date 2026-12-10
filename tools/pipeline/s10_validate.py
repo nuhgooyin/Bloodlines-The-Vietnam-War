@@ -1301,6 +1301,42 @@ def main():
         except UnicodeEncodeError:
             warn(f"{os.path.relpath(fn, MOD)} contains characters outside Latin-1 that the game font may not show")
 
+    # ---- scripted localisation and the base areas' map icons ----------------------------------------------------
+    sl_names, sl_keys = set(), set()
+    for fn in glob.glob(os.path.join(MOD, "common", "scripted_localisation", "*.txt")):
+        t = strip_comments(open(fn, encoding="utf-8").read())
+        sl_names |= set(re.findall(r"\bname\s*=\s*(\w+)", t))
+        sl_keys |= set(re.findall(r"\blocalization_key\s*=\s*(\w+)", t))
+    loc_all = {}
+    for fn in glob.glob(os.path.join(MOD, "localisation", "english", "**", "*.yml"), recursive=True):
+        loc_all.update(dict(re.findall(r'^ (\S+?):\d* "(.*)"\s*$', open(fn, encoding="utf-8-sig").read(), flags=re.M)))
+    for k in sorted(sl_keys - set(loc_all)):
+        err(f"scripted localisation names the text {k}, which is not written")
+    for k, v in loc_all.items():
+        for ref in re.findall(r"\[(IC_\w+)\]", v):
+            if ref not in sl_names:
+                err(f"localisation {k} uses [{ref}], which no scripted localisation defines")
+    # every base area (its recruiting OOB names its heart) has its status text, its countdown in the monthly script, and
+    # the map icon of its state listing it
+    oa_text = open(os.path.join(MOD, "common", "on_actions", "00_on_actions.txt"), encoding="utf-8").read()
+    n_ba = 0
+    for fn in sorted(glob.glob(os.path.join(MOD, "history", "units", "NLF_recruit_*.txt"))):
+        key = os.path.basename(fn)[len("NLF_recruit_"):-4]
+        heart = int(re.search(r"\blocation\s*=\s*(\d+)", open(fn, encoding="utf-8").read()).group(1))
+        sid = prov_state.get(heart)
+        ba_key = f"IC_base_area_{sid}"
+        n_ba += 1
+        if f"IC_ba_status_{key}" not in sl_names:
+            err(f"base area {key}: no status text IC_ba_status_{key}")
+        if f"global.IC_ba_wait_{key} < 1" not in oa_text or f"subtract_from_variable = {{ global.IC_ba_wait_{key} = 1 }}" not in oa_text:
+            err(f"base area {key}: the monthly script does not count down global.IC_ba_wait_{key}")
+        if not re.search(r"^\t" + ba_key + r" = \{[^\n]*\n(?:\t\t[^\n]*\n)*?\t\ttargets = \{ " + str(sid) + r" \}", dec_text, flags=re.M):
+            err(f"base area {key}: no map decision {ba_key} targeting state {sid}, the state of its heart {heart}")
+        if f"[IC_ba_status_{key}]" not in loc_all.get(ba_key + "_desc", ""):
+            err(f"base area {key}: the tooltip of {ba_key} does not show its status")
+    n_icons = len(set(re.findall(r"^\tIC_base_area_(\d+) = ", dec_text, flags=re.M)))
+    notes.append(f"base areas on the map: {n_ba} areas, {n_icons} state icons")
+
     # ---- starting-technology markers and the shipped retime_tech.py ---------------------------------------------
     check_retime()
 

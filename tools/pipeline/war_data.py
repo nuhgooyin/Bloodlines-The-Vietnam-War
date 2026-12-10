@@ -6,7 +6,7 @@ plays out much as history did. Historical mode is the game's own "Historical Foc
 game-rules screen can force a country to historical or free behaviour regardless (and the United States can be set to
 hawk or dove). war.py writes the scripts; this file holds the numbers and words.
 """
-from scen_data import D54, D63, D68, DATES
+from scen_data import D54, D63, D68, DATES, RECRUIT
 
 # ------------------------------------------------------------------ laws (conscription, economy) by bookmark
 # Trade stays at the game's default (export focus). Recruitable share of the population: volunteer only 1.5 %,
@@ -116,6 +116,7 @@ PTL_SUPPORT = dict(manpower_war=600, equipment_war=200, manpower_peace=200, equi
 SIHANOUK_TRAIL = dict(equipment=300, artillery=20)   # extra each month to the Viet Cong while Cambodia lets supplies through
 
 # ------------------------------------------------------------------ texts
+NUMBER_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}
 CATEGORIES = {
     "IC_vietnam_war_category": ("The War in Vietnam", "The great choices of the war: who fights, who bombs, who negotiates, who goes home."),
     "IC_aid_category": ("Foreign Aid", "How much of your arsenal to give your allies each month. Aid costs political power; cutting it saves that, "
@@ -123,6 +124,12 @@ CATEGORIES = {
     "IC_saigon_category": ("Saigon Politics", "Sects, coups and reforms: who holds power in the South and how."),
     "IC_laos_category": ("Laos", "The war for Laos: neutrality, the Pathet Lao and the secret war."),
     "IC_cambodia_category": ("Cambodia", "Sihanouk's neutrality, the trail through Cambodia, the Khmer Rouge and Lon Nol."),
+    "IC_base_areas_category": ("Viet Cong Base Areas",
+                               "The Viet Cong's base areas in the South. While the Viet Cong hold an area's heart, the province at its "
+                               f"centre, it raises a Local Force battalion every {NUMBER_WORDS[RECRUIT['cooldown_months']]} months for "
+                               f"{RECRUIT['manpower']:,} manpower, as long as they are at war with Saigon and field fewer than "
+                               f"{RECRUIT['max_divisions']} units. The icons on the map mark the states that have base areas: hover over "
+                               "one to see where each area stands."),
 }
 RULE_TEXT = {
     "group": ("Vietnam War", ""),

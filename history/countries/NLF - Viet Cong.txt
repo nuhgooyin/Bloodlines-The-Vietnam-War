@@ -33,7 +33,7 @@ set_popularities = {
 }
 recruit_character = NLF_nguyen_huu_tho
 promote_character = NLF_nguyen_huu_tho
-add_ideas = { IC_peoples_war IC_ho_chi_minh_trail }
+add_ideas = { IC_peoples_war IC_ho_chi_minh_trail IC_base_areas }
 add_ideas = { service_by_requirement war_economy }   # conscription and economy laws
 
 1963.10.1 = {

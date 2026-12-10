@@ -800,6 +800,12 @@ def check(mod, game_root):
                                 W.effects(b, f"{os.path.relpath(fn, mod)}:{dk}")
                         for b in blocks(dv, "ai_will_do"):
                             W.ai(b, f"{os.path.relpath(fn, mod)}:{dk}")
+    for fn in files(mod, "common/scripted_localisation/*.txt"):   # the triggers that pick a text (the base areas' status)
+        for k, _, v in parse_file(fn):
+            if low(k) == "defined_text" and isinstance(v, list):
+                for t in blocks(v, "text"):
+                    for b in blocks(t, "trigger"):
+                        W.triggers(b, f"{os.path.relpath(fn, mod)}:{(values(v, 'name') or ['?'])[0]}")
     for fn in files(mod, "events/*.txt"):
         for ek, _, ev in parse_file(fn):
             if isinstance(ev, list):

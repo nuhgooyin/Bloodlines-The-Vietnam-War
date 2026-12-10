@@ -9,11 +9,12 @@ How historical mode works
   history changes what follows). Decisions with no historical date ("never") are left alone in historical mode. In free
   mode the AI weighs each decision against the situation. Every decision and event writes a line to game.log.
 """
-from scen_data import D54, D63, D68, DATES, KINDS, TEMPLATES, split_units, POP_AFTER, COUP_IDEOLOGY, LEADER_CHARS
+from scen_data import D54, D63, D68, DATES, KINDS, TEMPLATES, split_units, POP_AFTER, COUP_IDEOLOGY, LEADER_CHARS, RECRUIT
 import ideology
 from war_data import (LAWS, NLF_START_MANPOWER, RULE_TAGS, RULE_OF, USA_EXTRA_OPTIONS, AID_PAIRS, AID_AMOUNTS, AID_PP_COST, AID_START,
                       AID_HISTORY, AID_NAMES, AID_IDEA_TEXT, US_BUILDUP, WITHDRAWAL_STATES, WITHDRAWAL_DAYS, VIETNAMIZATION_GIFT, ELECTIONS,
-                      US_WAR_WEARINESS, US_BOMBING_WEARINESS, PTL_SUPPORT, SIHANOUK_TRAIL, CATEGORIES, RULE_TEXT, BATTALION_MANPOWER)
+                      US_WAR_WEARINESS, US_BOMBING_WEARINESS, PTL_SUPPORT, SIHANOUK_TRAIL, CATEGORIES, RULE_TEXT, BATTALION_MANPOWER,
+                      NUMBER_WORDS)
 LEADER_IDEOLOGY = {k: v[1] for k, v in LEADER_CHARS.items()}   # character: sub-ideology of its leader role
 
 YEAR = {D54: "1954", D63: "1963", D68: "1968"}
@@ -222,6 +223,16 @@ def build(c):
          "The CIA arms, pays and flies Vang Pao's Hmong guerrillas from Long Tieng.")
     idea("IC_sihanouk_trail", "generic_supply_line", dict(political_power_gain=0.1, stability_factor=-0.05), "The Sihanouk Trail",
          "Chinese weapons for the Viet Cong come in through Sihanoukville and up the roads to the border, and Cambodia's officers take their cut.")
+    every = NUMBER_WORDS[RECRUIT["cooldown_months"]]
+    idea("IC_base_areas", "generic_guerilla_warfare", {}, "Base Areas",
+         "The base areas in the South feed, hide and recruit the Viet Cong. Each area whose heart, the province at its centre, the Viet "
+         f"Cong hold raises a Local Force battalion every {every} months for {RECRUIT['manpower']:,} manpower, while they fight Saigon "
+         f"and field fewer than {RECRUIT['max_divisions']} units. An area whose heart is taken raises nothing until it is won back. "
+         "The Viet Cong Base Areas decisions mark them on the map and show when each will raise its next battalion.")
+    idea("IC_vc_base_areas", "generic_guerilla_warfare", {}, "Viet Cong Base Areas",
+         "The Viet Cong hold base areas across the South. Each area whose heart, the province at its centre, they hold raises a Local "
+         f"Force battalion every {every} months. Take the heart and the area raises nothing more until they win it back. The Viet "
+         "Cong Base Areas decisions mark them on the map and show where each one stands.")
     I = ["ideas = {", "\tcountry = {"]
     for k, (pic, mods, nm, ds) in ideas.items():
         I += [f"\t\t{k} = {{", f"\t\t\tpicture = {pic}", "\t\t\tremoval_cost = -1"]
@@ -430,6 +441,7 @@ def build(c):
     SG = "IC_saigon_category"
     LA = "IC_laos_category"
     CA = "IC_cambodia_category"
+    BA = "IC_base_areas_category"
     us_war = "IC_usa_fighting_in_vietnam = yes"
     decs = []
 
@@ -582,7 +594,10 @@ def build(c):
              ["NLF = { give_military_access = VIN }", "VIN = { give_military_access = NLF }",
               "NLF = {", "if = { limit = { NOT = { has_idea = IC_peoples_war } } add_ideas = IC_peoples_war }",
               "if = { limit = { NOT = { has_idea = IC_ho_chi_minh_trail } } add_ideas = IC_ho_chi_minh_trail }",
+              "if = { limit = { NOT = { has_idea = IC_base_areas } } add_ideas = IC_base_areas }",
               "add_ideas = { service_by_requirement war_economy }", "}",
+              "RVN = { if = { limit = { NOT = { has_idea = IC_vc_base_areas } } add_ideas = IC_vc_base_areas } }",
+              "if = { limit = { country_exists = USA } USA = { if = { limit = { NOT = { has_idea = IC_vc_base_areas } } add_ideas = IC_vc_base_areas } } }",
               "NLF = { load_oob = \"NLF_founding\" }"],
       ai=["factor = 3 RVN = { has_stability < 0.4 }"])
     D("IC_vin_open_southern_front", "VIN", W, "generic_military", "Open the Southern Front",
@@ -843,13 +858,71 @@ def build(c):
                 lim += list(d.available) + list(more)
                 weekly.setdefault(d.tag, []).extend(fmt([f"# {d.name} ({dt})", "if = {", "limit = {"] + lim + ["}", f"IC_do_{d.key[3:]} = yes", "}"]))
         dec_lines += ["}", ""]
+    # ---------------------------------------------------------------- Viet Cong base areas on the map (Dan, 10 Dec 2026)
+    # Information only, never taken: a decision per South Vietnamese state with base areas, its icon on the map over the state
+    # (the game targets decisions at states, not provinces), its tooltip the status of each area there. The Viet Cong and North
+    # Vietnam see every area; South Vietnam and the United States those whose heart the Viet Cong hold. The recruiting itself is
+    # on_monthly_NLF (s08); the months until each area's next battalion are the global variables IC_ba_wait_<area>.
+    by_state = {}
+    for pk in c.pockets.values():
+        by_state.setdefault(c.state_of(pk["heart"]), []).append(pk)
+    ba_lines = [f"{BA} = {{"]
+    st_loc = {"GONE": "The Viet Cong are gone.",
+              "PEACE": "§YQuiet§!: the Viet Cong are not at war with Saigon, so nothing is raised.",
+              "LOST": "§RNot held§!: the heart is not in Viet Cong hands, so nothing is raised here.",
+              "WAIT3": "§YHeld§!: next battalion in three months.", "WAIT2": "§YHeld§!: next battalion in two months.",
+              "WAIT1": "§YHeld§!: next battalion next month.",
+              "CAP": f"§YHeld and ready§!, but the Viet Cong already field {RECRUIT['max_divisions']} units.",
+              "MANPOWER": f"§YHeld and ready§!, but the Viet Cong have less than {RECRUIT['manpower']:,} manpower.",
+              "READY": "§GHeld and ready§!: a battalion within the month."}
+    assert RECRUIT["cooldown_months"] == 3, "the WAIT texts count down from three months"
+    for k_, v_ in st_loc.items():
+        loc(f"IC_BA_ST_{k_}", v_)
+    loc("IC_BA_HINT_VC", "Hold the hearts: an area whose heart is taken raises nothing until it is won back.")
+    loc("IC_BA_HINT_ENEMY", "Take an area's heart to stop it raising battalions.")
+    sl = ["# The status of each Viet Cong base area, for the Viet Cong Base Areas decisions (war.py). The first text whose trigger", "# holds is shown.", "",
+          "defined_text = {", "\tname = IC_ba_hint",
+          "\ttext = { trigger = { OR = { original_tag = NLF original_tag = VIN } } localization_key = IC_BA_HINT_VC }",
+          "\ttext = { localization_key = IC_BA_HINT_ENEMY }", "}", ""]
+    for sid_, pks in sorted(by_state.items()):
+        key = f"IC_base_area_{sid_}"
+        held = " ".join(f"NLF = {{ controls_province = {pk['heart']} }}" for pk in pks)
+        ba_lines += fmt([f"{key} = {{", "icon = generic_guerilla_base",
+                         "allowed = { OR = { original_tag = NLF original_tag = VIN original_tag = RVN original_tag = USA } }",
+                         "state_target = yes", f"targets = {{ {sid_} }}", f"target_trigger = {{ FROM = {{ state = {sid_} }} }}",
+                         "target_root_trigger = { country_exists = NLF }", "on_map_mode = map_and_decisions_view",
+                         "visible = {", "country_exists = NLF", f"OR = {{ original_tag = NLF original_tag = VIN {held} }}", "}",
+                         "available = { hidden_trigger = { always = no } }", "cost = 0", "ai_will_do = { base = 0 }", "}"], 1) + [""]
+        names_ = [pk["name"] for pk in pks]
+        loc(key, names_[0] if len(names_) == 1 else ", ".join(names_[:-1]) + " and " + names_[-1])
+        loc(key + "_desc", f"Viet Cong base area{'s' if len(pks) > 1 else ''} in [FROM.GetName]. While the Viet Cong hold an area's heart, the "
+                           f"province at its centre, it raises a Local Force battalion every {every} months for {RECRUIT['manpower']:,} "
+                           "manpower.\\n\\n" + "\\n".join(f"§Y{pk['name']}§!: [IC_ba_status_{pk['key']}]" for pk in pks) + "\\n\\n[IC_ba_hint]")
+        for pk in pks:
+            v = f"global.IC_ba_wait_{pk['key']}"
+            sl += ["defined_text = {", f"\tname = IC_ba_status_{pk['key']}",
+                   "\ttext = { trigger = { NOT = { country_exists = NLF } } localization_key = IC_BA_ST_GONE }",
+                   "\ttext = { trigger = { NLF = { NOT = { has_war_with = RVN } } } localization_key = IC_BA_ST_PEACE }",
+                   f"\ttext = {{ trigger = {{ NLF = {{ NOT = {{ controls_province = {pk['heart']} }} }} }} localization_key = IC_BA_ST_LOST }}",
+                   f"\ttext = {{ trigger = {{ check_variable = {{ {v} > 2 }} }} localization_key = IC_BA_ST_WAIT3 }}",
+                   f"\ttext = {{ trigger = {{ check_variable = {{ {v} > 1 }} }} localization_key = IC_BA_ST_WAIT2 }}",
+                   f"\ttext = {{ trigger = {{ check_variable = {{ {v} > 0 }} }} localization_key = IC_BA_ST_WAIT1 }}",
+                   f"\ttext = {{ trigger = {{ NLF = {{ NOT = {{ num_divisions < {RECRUIT['max_divisions']} }} }} }} localization_key = IC_BA_ST_CAP }}",
+                   f"\ttext = {{ trigger = {{ NLF = {{ NOT = {{ has_manpower > {RECRUIT['manpower'] - 1} }} }} }} localization_key = IC_BA_ST_MANPOWER }}",
+                   "\ttext = { localization_key = IC_BA_ST_READY }", "}", ""]
+    dec_lines += ba_lines + ["}", ""]
+    files["common/scripted_localisation/indochina_base_areas.txt"] = "\n".join(sl) + "\n"
     files["common/decisions/indochina_war.txt"] = "\n".join(dec_lines) + "\n"
     cat_txt = []
-    allowed = {W: ["USA", "VIN", "PRC", "SIA"], A: ["USA", "PRC", "RVN", "LAO", "SIA", "CAM", "VIN"], SG: ["RVN"], LA: ["LAO", "PTL"], CA: ["PRC", "CAM"]}
-    icons = {W: "generic_political_actions", A: "generic_arms_trade", SG: "power_struggle", LA: "generic_foreign_policy", CA: "generic_foreign_policy"}
+    allowed = {W: ["USA", "VIN", "PRC", "SIA"], A: ["USA", "PRC", "RVN", "LAO", "SIA", "CAM", "VIN"], SG: ["RVN"], LA: ["LAO", "PTL"], CA: ["PRC", "CAM"],
+               BA: ["NLF", "VIN", "RVN", "USA"]}
+    icons = {W: "generic_political_actions", A: "generic_arms_trade", SG: "power_struggle", LA: "generic_foreign_policy", CA: "generic_foreign_policy",
+             BA: "generic_communist_revolution"}
+    cat_visible = {BA: ["country_exists = NLF"]}
     for k, (nm, ds) in CATEGORIES.items():
-        cat_txt += fmt([f"{k} = {{", f"icon = {icons[k]}", "allowed = {", "OR = {"] + [f"original_tag = {t}" for t in allowed[k]] + ["}", "}",
-                        f"priority = {100 if k == W else 90}", "}"]) + [""]
+        cat_txt += fmt([f"{k} = {{", f"icon = {icons[k]}", "allowed = {", "OR = {"] + [f"original_tag = {t}" for t in allowed[k]] + ["}", "}"]
+                       + (["visible = {"] + cat_visible[k] + ["}"] if k in cat_visible else [])
+                       + [f"priority = {100 if k == W else (80 if k == BA else 90)}", "}"]) + [""]
         loc(k, nm)
         loc(k + "_desc", ds)
     files["common/decisions/categories/indochina_categories.txt"] = "\n".join(cat_txt) + "\n"
@@ -865,6 +938,9 @@ def build(c):
                   f"delete_unit = {{ state = {st} disband = yes }} {log('[Root.GetName]: American troops leave state ' + str(st))} }}")
     wd += ["else = { clr_global_flag = IC_us_withdrawing set_global_flag = IC_withdrawal_complete }", "}"]
     on_add("on_monthly_USA", fmt(wd))
+    for t_ in ("RVN", "USA"):
+        on_add(f"on_monthly_{t_}", fmt(["# the note on the Viet Cong base areas goes once the Viet Cong are gone", "if = {",
+                                        "limit = { has_idea = IC_vc_base_areas NOT = { country_exists = NLF } }", "remove_ideas = IC_vc_base_areas", "}"]))
     on_add("on_monthly_USA", fmt(["# while the AI fights in Vietnam, the divisions it raises at the Pacific bases (its capital) land at Saigon:",
                                   "# the island is off the map, and the AI left its new divisions there (December 2026)",
                                   "if = {", "limit = {", "is_ai = yes", us_war, "NOT = { has_global_flag = IC_us_withdrawing }",
@@ -949,6 +1025,9 @@ def build(c):
                       "CAM": ["IC_sihanouk_trail"]}}
     for d_ in DATES:
         ideas_by[d_]["USA"] = ["IC_american_economy"]
+    for d_ in (D63, D68):                       # the Viet Cong exist: the note on their base areas
+        ideas_by[d_]["USA"].append("IC_vc_base_areas")
+        ideas_by[d_].setdefault("RVN", []).append("IC_vc_base_areas")
     damage68 = [("Hanoi", "infrastructure", 1), ("Hanoi", "industrial_complex", 1), ("Haiphong", "infrastructure", 1), ("Haiphong", "dockyard", 1),
                 ("Thai Nguyen", "arms_factory", 1), ("Thai Nguyen", "industrial_complex", 1), ("Phu Tho", "industrial_complex", 1),
                 ("Nam Dinh", "industrial_complex", 1), ("Thanh Hoa", "infrastructure", 1), ("Nghe An", "infrastructure", 1),

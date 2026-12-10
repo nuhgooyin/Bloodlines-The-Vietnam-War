@@ -1,0 +1,360 @@
+# The status of each Viet Cong base area, for the Viet Cong Base Areas decisions (war.py). The first text whose trigger
+# holds is shown.
+
+defined_text = {
+	name = IC_ba_hint
+	text = { trigger = { OR = { original_tag = NLF original_tag = VIN } } localization_key = IC_BA_HINT_VC }
+	text = { localization_key = IC_BA_HINT_ENEMY }
+}
+
+defined_text = {
+	name = IC_ba_status_street_without_joy
+	text = { trigger = { NOT = { country_exists = NLF } } localization_key = IC_BA_ST_GONE }
+	text = { trigger = { NLF = { NOT = { has_war_with = RVN } } } localization_key = IC_BA_ST_PEACE }
+	text = { trigger = { NLF = { NOT = { controls_province = 852 } } } localization_key = IC_BA_ST_LOST }
+	text = { trigger = { check_variable = { global.IC_ba_wait_street_without_joy > 2 } } localization_key = IC_BA_ST_WAIT3 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_street_without_joy > 1 } } localization_key = IC_BA_ST_WAIT2 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_street_without_joy > 0 } } localization_key = IC_BA_ST_WAIT1 }
+	text = { trigger = { NLF = { NOT = { num_divisions < 90 } } } localization_key = IC_BA_ST_CAP }
+	text = { trigger = { NLF = { NOT = { has_manpower > 999 } } } localization_key = IC_BA_ST_MANPOWER }
+	text = { localization_key = IC_BA_ST_READY }
+}
+
+defined_text = {
+	name = IC_ba_status_ba_long
+	text = { trigger = { NOT = { country_exists = NLF } } localization_key = IC_BA_ST_GONE }
+	text = { trigger = { NLF = { NOT = { has_war_with = RVN } } } localization_key = IC_BA_ST_PEACE }
+	text = { trigger = { NLF = { NOT = { controls_province = 864 } } } localization_key = IC_BA_ST_LOST }
+	text = { trigger = { check_variable = { global.IC_ba_wait_ba_long > 2 } } localization_key = IC_BA_ST_WAIT3 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_ba_long > 1 } } localization_key = IC_BA_ST_WAIT2 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_ba_long > 0 } } localization_key = IC_BA_ST_WAIT1 }
+	text = { trigger = { NLF = { NOT = { num_divisions < 90 } } } localization_key = IC_BA_ST_CAP }
+	text = { trigger = { NLF = { NOT = { has_manpower > 999 } } } localization_key = IC_BA_ST_MANPOWER }
+	text = { localization_key = IC_BA_ST_READY }
+}
+
+defined_text = {
+	name = IC_ba_status_a_shau
+	text = { trigger = { NOT = { country_exists = NLF } } localization_key = IC_BA_ST_GONE }
+	text = { trigger = { NLF = { NOT = { has_war_with = RVN } } } localization_key = IC_BA_ST_PEACE }
+	text = { trigger = { NLF = { NOT = { controls_province = 897 } } } localization_key = IC_BA_ST_LOST }
+	text = { trigger = { check_variable = { global.IC_ba_wait_a_shau > 2 } } localization_key = IC_BA_ST_WAIT3 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_a_shau > 1 } } localization_key = IC_BA_ST_WAIT2 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_a_shau > 0 } } localization_key = IC_BA_ST_WAIT1 }
+	text = { trigger = { NLF = { NOT = { num_divisions < 90 } } } localization_key = IC_BA_ST_CAP }
+	text = { trigger = { NLF = { NOT = { has_manpower > 999 } } } localization_key = IC_BA_ST_MANPOWER }
+	text = { localization_key = IC_BA_ST_READY }
+}
+
+defined_text = {
+	name = IC_ba_status_que_son
+	text = { trigger = { NOT = { country_exists = NLF } } localization_key = IC_BA_ST_GONE }
+	text = { trigger = { NLF = { NOT = { has_war_with = RVN } } } localization_key = IC_BA_ST_PEACE }
+	text = { trigger = { NLF = { NOT = { controls_province = 950 } } } localization_key = IC_BA_ST_LOST }
+	text = { trigger = { check_variable = { global.IC_ba_wait_que_son > 2 } } localization_key = IC_BA_ST_WAIT3 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_que_son > 1 } } localization_key = IC_BA_ST_WAIT2 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_que_son > 0 } } localization_key = IC_BA_ST_WAIT1 }
+	text = { trigger = { NLF = { NOT = { num_divisions < 90 } } } localization_key = IC_BA_ST_CAP }
+	text = { trigger = { NLF = { NOT = { has_manpower > 999 } } } localization_key = IC_BA_ST_MANPOWER }
+	text = { localization_key = IC_BA_ST_READY }
+}
+
+defined_text = {
+	name = IC_ba_status_go_noi
+	text = { trigger = { NOT = { country_exists = NLF } } localization_key = IC_BA_ST_GONE }
+	text = { trigger = { NLF = { NOT = { has_war_with = RVN } } } localization_key = IC_BA_ST_PEACE }
+	text = { trigger = { NLF = { NOT = { controls_province = 956 } } } localization_key = IC_BA_ST_LOST }
+	text = { trigger = { check_variable = { global.IC_ba_wait_go_noi > 2 } } localization_key = IC_BA_ST_WAIT3 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_go_noi > 1 } } localization_key = IC_BA_ST_WAIT2 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_go_noi > 0 } } localization_key = IC_BA_ST_WAIT1 }
+	text = { trigger = { NLF = { NOT = { num_divisions < 90 } } } localization_key = IC_BA_ST_CAP }
+	text = { trigger = { NLF = { NOT = { has_manpower > 999 } } } localization_key = IC_BA_ST_MANPOWER }
+	text = { localization_key = IC_BA_ST_READY }
+}
+
+defined_text = {
+	name = IC_ba_status_hiep_duc
+	text = { trigger = { NOT = { country_exists = NLF } } localization_key = IC_BA_ST_GONE }
+	text = { trigger = { NLF = { NOT = { has_war_with = RVN } } } localization_key = IC_BA_ST_PEACE }
+	text = { trigger = { NLF = { NOT = { controls_province = 960 } } } localization_key = IC_BA_ST_LOST }
+	text = { trigger = { check_variable = { global.IC_ba_wait_hiep_duc > 2 } } localization_key = IC_BA_ST_WAIT3 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_hiep_duc > 1 } } localization_key = IC_BA_ST_WAIT2 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_hiep_duc > 0 } } localization_key = IC_BA_ST_WAIT1 }
+	text = { trigger = { NLF = { NOT = { num_divisions < 90 } } } localization_key = IC_BA_ST_CAP }
+	text = { trigger = { NLF = { NOT = { has_manpower > 999 } } } localization_key = IC_BA_ST_MANPOWER }
+	text = { localization_key = IC_BA_ST_READY }
+}
+
+defined_text = {
+	name = IC_ba_status_batangan
+	text = { trigger = { NOT = { country_exists = NLF } } localization_key = IC_BA_ST_GONE }
+	text = { trigger = { NLF = { NOT = { has_war_with = RVN } } } localization_key = IC_BA_ST_PEACE }
+	text = { trigger = { NLF = { NOT = { controls_province = 971 } } } localization_key = IC_BA_ST_LOST }
+	text = { trigger = { check_variable = { global.IC_ba_wait_batangan > 2 } } localization_key = IC_BA_ST_WAIT3 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_batangan > 1 } } localization_key = IC_BA_ST_WAIT2 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_batangan > 0 } } localization_key = IC_BA_ST_WAIT1 }
+	text = { trigger = { NLF = { NOT = { num_divisions < 90 } } } localization_key = IC_BA_ST_CAP }
+	text = { trigger = { NLF = { NOT = { has_manpower > 999 } } } localization_key = IC_BA_ST_MANPOWER }
+	text = { localization_key = IC_BA_ST_READY }
+}
+
+defined_text = {
+	name = IC_ba_status_song_ve
+	text = { trigger = { NOT = { country_exists = NLF } } localization_key = IC_BA_ST_GONE }
+	text = { trigger = { NLF = { NOT = { has_war_with = RVN } } } localization_key = IC_BA_ST_PEACE }
+	text = { trigger = { NLF = { NOT = { controls_province = 972 } } } localization_key = IC_BA_ST_LOST }
+	text = { trigger = { check_variable = { global.IC_ba_wait_song_ve > 2 } } localization_key = IC_BA_ST_WAIT3 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_song_ve > 1 } } localization_key = IC_BA_ST_WAIT2 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_song_ve > 0 } } localization_key = IC_BA_ST_WAIT1 }
+	text = { trigger = { NLF = { NOT = { num_divisions < 90 } } } localization_key = IC_BA_ST_CAP }
+	text = { trigger = { NLF = { NOT = { has_manpower > 999 } } } localization_key = IC_BA_ST_MANPOWER }
+	text = { localization_key = IC_BA_ST_READY }
+}
+
+defined_text = {
+	name = IC_ba_status_plei_trap
+	text = { trigger = { NOT = { country_exists = NLF } } localization_key = IC_BA_ST_GONE }
+	text = { trigger = { NLF = { NOT = { has_war_with = RVN } } } localization_key = IC_BA_ST_PEACE }
+	text = { trigger = { NLF = { NOT = { controls_province = 1010 } } } localization_key = IC_BA_ST_LOST }
+	text = { trigger = { check_variable = { global.IC_ba_wait_plei_trap > 2 } } localization_key = IC_BA_ST_WAIT3 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_plei_trap > 1 } } localization_key = IC_BA_ST_WAIT2 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_plei_trap > 0 } } localization_key = IC_BA_ST_WAIT1 }
+	text = { trigger = { NLF = { NOT = { num_divisions < 90 } } } localization_key = IC_BA_ST_CAP }
+	text = { trigger = { NLF = { NOT = { has_manpower > 999 } } } localization_key = IC_BA_ST_MANPOWER }
+	text = { localization_key = IC_BA_ST_READY }
+}
+
+defined_text = {
+	name = IC_ba_status_do_xa
+	text = { trigger = { NOT = { country_exists = NLF } } localization_key = IC_BA_ST_GONE }
+	text = { trigger = { NLF = { NOT = { has_war_with = RVN } } } localization_key = IC_BA_ST_PEACE }
+	text = { trigger = { NLF = { NOT = { controls_province = 1004 } } } localization_key = IC_BA_ST_LOST }
+	text = { trigger = { check_variable = { global.IC_ba_wait_do_xa > 2 } } localization_key = IC_BA_ST_WAIT3 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_do_xa > 1 } } localization_key = IC_BA_ST_WAIT2 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_do_xa > 0 } } localization_key = IC_BA_ST_WAIT1 }
+	text = { trigger = { NLF = { NOT = { num_divisions < 90 } } } localization_key = IC_BA_ST_CAP }
+	text = { trigger = { NLF = { NOT = { has_manpower > 999 } } } localization_key = IC_BA_ST_MANPOWER }
+	text = { localization_key = IC_BA_ST_READY }
+}
+
+defined_text = {
+	name = IC_ba_status_an_lao
+	text = { trigger = { NOT = { country_exists = NLF } } localization_key = IC_BA_ST_GONE }
+	text = { trigger = { NLF = { NOT = { has_war_with = RVN } } } localization_key = IC_BA_ST_PEACE }
+	text = { trigger = { NLF = { NOT = { controls_province = 1055 } } } localization_key = IC_BA_ST_LOST }
+	text = { trigger = { check_variable = { global.IC_ba_wait_an_lao > 2 } } localization_key = IC_BA_ST_WAIT3 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_an_lao > 1 } } localization_key = IC_BA_ST_WAIT2 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_an_lao > 0 } } localization_key = IC_BA_ST_WAIT1 }
+	text = { trigger = { NLF = { NOT = { num_divisions < 90 } } } localization_key = IC_BA_ST_CAP }
+	text = { trigger = { NLF = { NOT = { has_manpower > 999 } } } localization_key = IC_BA_ST_MANPOWER }
+	text = { localization_key = IC_BA_ST_READY }
+}
+
+defined_text = {
+	name = IC_ba_status_kim_son
+	text = { trigger = { NOT = { country_exists = NLF } } localization_key = IC_BA_ST_GONE }
+	text = { trigger = { NLF = { NOT = { has_war_with = RVN } } } localization_key = IC_BA_ST_PEACE }
+	text = { trigger = { NLF = { NOT = { controls_province = 1040 } } } localization_key = IC_BA_ST_LOST }
+	text = { trigger = { check_variable = { global.IC_ba_wait_kim_son > 2 } } localization_key = IC_BA_ST_WAIT3 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_kim_son > 1 } } localization_key = IC_BA_ST_WAIT2 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_kim_son > 0 } } localization_key = IC_BA_ST_WAIT1 }
+	text = { trigger = { NLF = { NOT = { num_divisions < 90 } } } localization_key = IC_BA_ST_CAP }
+	text = { trigger = { NLF = { NOT = { has_manpower > 999 } } } localization_key = IC_BA_ST_MANPOWER }
+	text = { localization_key = IC_BA_ST_READY }
+}
+
+defined_text = {
+	name = IC_ba_status_chu_pong
+	text = { trigger = { NOT = { country_exists = NLF } } localization_key = IC_BA_ST_GONE }
+	text = { trigger = { NLF = { NOT = { has_war_with = RVN } } } localization_key = IC_BA_ST_PEACE }
+	text = { trigger = { NLF = { NOT = { controls_province = 1100 } } } localization_key = IC_BA_ST_LOST }
+	text = { trigger = { check_variable = { global.IC_ba_wait_chu_pong > 2 } } localization_key = IC_BA_ST_WAIT3 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_chu_pong > 1 } } localization_key = IC_BA_ST_WAIT2 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_chu_pong > 0 } } localization_key = IC_BA_ST_WAIT1 }
+	text = { trigger = { NLF = { NOT = { num_divisions < 90 } } } localization_key = IC_BA_ST_CAP }
+	text = { trigger = { NLF = { NOT = { has_manpower > 999 } } } localization_key = IC_BA_ST_MANPOWER }
+	text = { localization_key = IC_BA_ST_READY }
+}
+
+defined_text = {
+	name = IC_ba_status_quang_duc
+	text = { trigger = { NOT = { country_exists = NLF } } localization_key = IC_BA_ST_GONE }
+	text = { trigger = { NLF = { NOT = { has_war_with = RVN } } } localization_key = IC_BA_ST_PEACE }
+	text = { trigger = { NLF = { NOT = { controls_province = 1289 } } } localization_key = IC_BA_ST_LOST }
+	text = { trigger = { check_variable = { global.IC_ba_wait_quang_duc > 2 } } localization_key = IC_BA_ST_WAIT3 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_quang_duc > 1 } } localization_key = IC_BA_ST_WAIT2 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_quang_duc > 0 } } localization_key = IC_BA_ST_WAIT1 }
+	text = { trigger = { NLF = { NOT = { num_divisions < 90 } } } localization_key = IC_BA_ST_CAP }
+	text = { trigger = { NLF = { NOT = { has_manpower > 999 } } } localization_key = IC_BA_ST_MANPOWER }
+	text = { localization_key = IC_BA_ST_READY }
+}
+
+defined_text = {
+	name = IC_ba_status_phuoc_long
+	text = { trigger = { NOT = { country_exists = NLF } } localization_key = IC_BA_ST_GONE }
+	text = { trigger = { NLF = { NOT = { has_war_with = RVN } } } localization_key = IC_BA_ST_PEACE }
+	text = { trigger = { NLF = { NOT = { controls_province = 1328 } } } localization_key = IC_BA_ST_LOST }
+	text = { trigger = { check_variable = { global.IC_ba_wait_phuoc_long > 2 } } localization_key = IC_BA_ST_WAIT3 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_phuoc_long > 1 } } localization_key = IC_BA_ST_WAIT2 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_phuoc_long > 0 } } localization_key = IC_BA_ST_WAIT1 }
+	text = { trigger = { NLF = { NOT = { num_divisions < 90 } } } localization_key = IC_BA_ST_CAP }
+	text = { trigger = { NLF = { NOT = { has_manpower > 999 } } } localization_key = IC_BA_ST_MANPOWER }
+	text = { localization_key = IC_BA_ST_READY }
+}
+
+defined_text = {
+	name = IC_ba_status_binh_long
+	text = { trigger = { NOT = { country_exists = NLF } } localization_key = IC_BA_ST_GONE }
+	text = { trigger = { NLF = { NOT = { has_war_with = RVN } } } localization_key = IC_BA_ST_PEACE }
+	text = { trigger = { NLF = { NOT = { controls_province = 1322 } } } localization_key = IC_BA_ST_LOST }
+	text = { trigger = { check_variable = { global.IC_ba_wait_binh_long > 2 } } localization_key = IC_BA_ST_WAIT3 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_binh_long > 1 } } localization_key = IC_BA_ST_WAIT2 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_binh_long > 0 } } localization_key = IC_BA_ST_WAIT1 }
+	text = { trigger = { NLF = { NOT = { num_divisions < 90 } } } localization_key = IC_BA_ST_CAP }
+	text = { trigger = { NLF = { NOT = { has_manpower > 999 } } } localization_key = IC_BA_ST_MANPOWER }
+	text = { localization_key = IC_BA_ST_READY }
+}
+
+defined_text = {
+	name = IC_ba_status_ho_bo
+	text = { trigger = { NOT = { country_exists = NLF } } localization_key = IC_BA_ST_GONE }
+	text = { trigger = { NLF = { NOT = { has_war_with = RVN } } } localization_key = IC_BA_ST_PEACE }
+	text = { trigger = { NLF = { NOT = { controls_province = 1425 } } } localization_key = IC_BA_ST_LOST }
+	text = { trigger = { check_variable = { global.IC_ba_wait_ho_bo > 2 } } localization_key = IC_BA_ST_WAIT3 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_ho_bo > 1 } } localization_key = IC_BA_ST_WAIT2 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_ho_bo > 0 } } localization_key = IC_BA_ST_WAIT1 }
+	text = { trigger = { NLF = { NOT = { num_divisions < 90 } } } localization_key = IC_BA_ST_CAP }
+	text = { trigger = { NLF = { NOT = { has_manpower > 999 } } } localization_key = IC_BA_ST_MANPOWER }
+	text = { localization_key = IC_BA_ST_READY }
+}
+
+defined_text = {
+	name = IC_ba_status_iron_triangle
+	text = { trigger = { NOT = { country_exists = NLF } } localization_key = IC_BA_ST_GONE }
+	text = { trigger = { NLF = { NOT = { has_war_with = RVN } } } localization_key = IC_BA_ST_PEACE }
+	text = { trigger = { NLF = { NOT = { controls_province = 1444 } } } localization_key = IC_BA_ST_LOST }
+	text = { trigger = { check_variable = { global.IC_ba_wait_iron_triangle > 2 } } localization_key = IC_BA_ST_WAIT3 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_iron_triangle > 1 } } localization_key = IC_BA_ST_WAIT2 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_iron_triangle > 0 } } localization_key = IC_BA_ST_WAIT1 }
+	text = { trigger = { NLF = { NOT = { num_divisions < 90 } } } localization_key = IC_BA_ST_CAP }
+	text = { trigger = { NLF = { NOT = { has_manpower > 999 } } } localization_key = IC_BA_ST_MANPOWER }
+	text = { localization_key = IC_BA_ST_READY }
+}
+
+defined_text = {
+	name = IC_ba_status_may_tao
+	text = { trigger = { NOT = { country_exists = NLF } } localization_key = IC_BA_ST_GONE }
+	text = { trigger = { NLF = { NOT = { has_war_with = RVN } } } localization_key = IC_BA_ST_PEACE }
+	text = { trigger = { NLF = { NOT = { controls_province = 1479 } } } localization_key = IC_BA_ST_LOST }
+	text = { trigger = { check_variable = { global.IC_ba_wait_may_tao > 2 } } localization_key = IC_BA_ST_WAIT3 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_may_tao > 1 } } localization_key = IC_BA_ST_WAIT2 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_may_tao > 0 } } localization_key = IC_BA_ST_WAIT1 }
+	text = { trigger = { NLF = { NOT = { num_divisions < 90 } } } localization_key = IC_BA_ST_CAP }
+	text = { trigger = { NLF = { NOT = { has_manpower > 999 } } } localization_key = IC_BA_ST_MANPOWER }
+	text = { localization_key = IC_BA_ST_READY }
+}
+
+defined_text = {
+	name = IC_ba_status_war_zone_d
+	text = { trigger = { NOT = { country_exists = NLF } } localization_key = IC_BA_ST_GONE }
+	text = { trigger = { NLF = { NOT = { has_war_with = RVN } } } localization_key = IC_BA_ST_PEACE }
+	text = { trigger = { NLF = { NOT = { controls_province = 1500 } } } localization_key = IC_BA_ST_LOST }
+	text = { trigger = { check_variable = { global.IC_ba_wait_war_zone_d > 2 } } localization_key = IC_BA_ST_WAIT3 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_war_zone_d > 1 } } localization_key = IC_BA_ST_WAIT2 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_war_zone_d > 0 } } localization_key = IC_BA_ST_WAIT1 }
+	text = { trigger = { NLF = { NOT = { num_divisions < 90 } } } localization_key = IC_BA_ST_CAP }
+	text = { trigger = { NLF = { NOT = { has_manpower > 999 } } } localization_key = IC_BA_ST_MANPOWER }
+	text = { localization_key = IC_BA_ST_READY }
+}
+
+defined_text = {
+	name = IC_ba_status_rung_sat
+	text = { trigger = { NOT = { country_exists = NLF } } localization_key = IC_BA_ST_GONE }
+	text = { trigger = { NLF = { NOT = { has_war_with = RVN } } } localization_key = IC_BA_ST_PEACE }
+	text = { trigger = { NLF = { NOT = { controls_province = 1522 } } } localization_key = IC_BA_ST_LOST }
+	text = { trigger = { check_variable = { global.IC_ba_wait_rung_sat > 2 } } localization_key = IC_BA_ST_WAIT3 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_rung_sat > 1 } } localization_key = IC_BA_ST_WAIT2 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_rung_sat > 0 } } localization_key = IC_BA_ST_WAIT1 }
+	text = { trigger = { NLF = { NOT = { num_divisions < 90 } } } localization_key = IC_BA_ST_CAP }
+	text = { trigger = { NLF = { NOT = { has_manpower > 999 } } } localization_key = IC_BA_ST_MANPOWER }
+	text = { localization_key = IC_BA_ST_READY }
+}
+
+defined_text = {
+	name = IC_ba_status_plain_of_reeds
+	text = { trigger = { NOT = { country_exists = NLF } } localization_key = IC_BA_ST_GONE }
+	text = { trigger = { NLF = { NOT = { has_war_with = RVN } } } localization_key = IC_BA_ST_PEACE }
+	text = { trigger = { NLF = { NOT = { controls_province = 1537 } } } localization_key = IC_BA_ST_LOST }
+	text = { trigger = { check_variable = { global.IC_ba_wait_plain_of_reeds > 2 } } localization_key = IC_BA_ST_WAIT3 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_plain_of_reeds > 1 } } localization_key = IC_BA_ST_WAIT2 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_plain_of_reeds > 0 } } localization_key = IC_BA_ST_WAIT1 }
+	text = { trigger = { NLF = { NOT = { num_divisions < 90 } } } localization_key = IC_BA_ST_CAP }
+	text = { trigger = { NLF = { NOT = { has_manpower > 999 } } } localization_key = IC_BA_ST_MANPOWER }
+	text = { localization_key = IC_BA_ST_READY }
+}
+
+defined_text = {
+	name = IC_ba_status_seven_mountains
+	text = { trigger = { NOT = { country_exists = NLF } } localization_key = IC_BA_ST_GONE }
+	text = { trigger = { NLF = { NOT = { has_war_with = RVN } } } localization_key = IC_BA_ST_PEACE }
+	text = { trigger = { NLF = { NOT = { controls_province = 1588 } } } localization_key = IC_BA_ST_LOST }
+	text = { trigger = { check_variable = { global.IC_ba_wait_seven_mountains > 2 } } localization_key = IC_BA_ST_WAIT3 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_seven_mountains > 1 } } localization_key = IC_BA_ST_WAIT2 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_seven_mountains > 0 } } localization_key = IC_BA_ST_WAIT1 }
+	text = { trigger = { NLF = { NOT = { num_divisions < 90 } } } localization_key = IC_BA_ST_CAP }
+	text = { trigger = { NLF = { NOT = { has_manpower > 999 } } } localization_key = IC_BA_ST_MANPOWER }
+	text = { localization_key = IC_BA_ST_READY }
+}
+
+defined_text = {
+	name = IC_ba_status_ben_tre
+	text = { trigger = { NOT = { country_exists = NLF } } localization_key = IC_BA_ST_GONE }
+	text = { trigger = { NLF = { NOT = { has_war_with = RVN } } } localization_key = IC_BA_ST_PEACE }
+	text = { trigger = { NLF = { NOT = { controls_province = 1625 } } } localization_key = IC_BA_ST_LOST }
+	text = { trigger = { check_variable = { global.IC_ba_wait_ben_tre > 2 } } localization_key = IC_BA_ST_WAIT3 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_ben_tre > 1 } } localization_key = IC_BA_ST_WAIT2 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_ben_tre > 0 } } localization_key = IC_BA_ST_WAIT1 }
+	text = { trigger = { NLF = { NOT = { num_divisions < 90 } } } localization_key = IC_BA_ST_CAP }
+	text = { trigger = { NLF = { NOT = { has_manpower > 999 } } } localization_key = IC_BA_ST_MANPOWER }
+	text = { localization_key = IC_BA_ST_READY }
+}
+
+defined_text = {
+	name = IC_ba_status_chuong_thien
+	text = { trigger = { NOT = { country_exists = NLF } } localization_key = IC_BA_ST_GONE }
+	text = { trigger = { NLF = { NOT = { has_war_with = RVN } } } localization_key = IC_BA_ST_PEACE }
+	text = { trigger = { NLF = { NOT = { controls_province = 1668 } } } localization_key = IC_BA_ST_LOST }
+	text = { trigger = { check_variable = { global.IC_ba_wait_chuong_thien > 2 } } localization_key = IC_BA_ST_WAIT3 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_chuong_thien > 1 } } localization_key = IC_BA_ST_WAIT2 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_chuong_thien > 0 } } localization_key = IC_BA_ST_WAIT1 }
+	text = { trigger = { NLF = { NOT = { num_divisions < 90 } } } localization_key = IC_BA_ST_CAP }
+	text = { trigger = { NLF = { NOT = { has_manpower > 999 } } } localization_key = IC_BA_ST_MANPOWER }
+	text = { localization_key = IC_BA_ST_READY }
+}
+
+defined_text = {
+	name = IC_ba_status_tra_vinh
+	text = { trigger = { NOT = { country_exists = NLF } } localization_key = IC_BA_ST_GONE }
+	text = { trigger = { NLF = { NOT = { has_war_with = RVN } } } localization_key = IC_BA_ST_PEACE }
+	text = { trigger = { NLF = { NOT = { controls_province = 1682 } } } localization_key = IC_BA_ST_LOST }
+	text = { trigger = { check_variable = { global.IC_ba_wait_tra_vinh > 2 } } localization_key = IC_BA_ST_WAIT3 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_tra_vinh > 1 } } localization_key = IC_BA_ST_WAIT2 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_tra_vinh > 0 } } localization_key = IC_BA_ST_WAIT1 }
+	text = { trigger = { NLF = { NOT = { num_divisions < 90 } } } localization_key = IC_BA_ST_CAP }
+	text = { trigger = { NLF = { NOT = { has_manpower > 999 } } } localization_key = IC_BA_ST_MANPOWER }
+	text = { localization_key = IC_BA_ST_READY }
+}
+
+defined_text = {
+	name = IC_ba_status_ca_mau
+	text = { trigger = { NOT = { country_exists = NLF } } localization_key = IC_BA_ST_GONE }
+	text = { trigger = { NLF = { NOT = { has_war_with = RVN } } } localization_key = IC_BA_ST_PEACE }
+	text = { trigger = { NLF = { NOT = { controls_province = 1735 } } } localization_key = IC_BA_ST_LOST }
+	text = { trigger = { check_variable = { global.IC_ba_wait_ca_mau > 2 } } localization_key = IC_BA_ST_WAIT3 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_ca_mau > 1 } } localization_key = IC_BA_ST_WAIT2 }
+	text = { trigger = { check_variable = { global.IC_ba_wait_ca_mau > 0 } } localization_key = IC_BA_ST_WAIT1 }
+	text = { trigger = { NLF = { NOT = { num_divisions < 90 } } } localization_key = IC_BA_ST_CAP }
+	text = { trigger = { NLF = { NOT = { has_manpower > 999 } } } localization_key = IC_BA_ST_MANPOWER }
+	text = { localization_key = IC_BA_ST_READY }
+}
+

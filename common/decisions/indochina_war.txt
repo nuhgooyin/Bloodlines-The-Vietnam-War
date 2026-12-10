@@ -1356,3 +1356,346 @@ IC_aid_category = {
 
 }
 
+IC_base_areas_category = {
+	IC_base_area_28 = {
+		icon = generic_guerilla_base
+		allowed = { OR = { original_tag = NLF original_tag = VIN original_tag = RVN original_tag = USA } }
+		state_target = yes
+		targets = { 28 }
+		target_trigger = { FROM = { state = 28 } }
+		target_root_trigger = { country_exists = NLF }
+		on_map_mode = map_and_decisions_view
+		visible = {
+			country_exists = NLF
+			OR = { original_tag = NLF original_tag = VIN NLF = { controls_province = 852 } NLF = { controls_province = 864 } }
+		}
+		available = { hidden_trigger = { always = no } }
+		cost = 0
+		ai_will_do = { base = 0 }
+	}
+
+	IC_base_area_30 = {
+		icon = generic_guerilla_base
+		allowed = { OR = { original_tag = NLF original_tag = VIN original_tag = RVN original_tag = USA } }
+		state_target = yes
+		targets = { 30 }
+		target_trigger = { FROM = { state = 30 } }
+		target_root_trigger = { country_exists = NLF }
+		on_map_mode = map_and_decisions_view
+		visible = {
+			country_exists = NLF
+			OR = { original_tag = NLF original_tag = VIN NLF = { controls_province = 897 } }
+		}
+		available = { hidden_trigger = { always = no } }
+		cost = 0
+		ai_will_do = { base = 0 }
+	}
+
+	IC_base_area_32 = {
+		icon = generic_guerilla_base
+		allowed = { OR = { original_tag = NLF original_tag = VIN original_tag = RVN original_tag = USA } }
+		state_target = yes
+		targets = { 32 }
+		target_trigger = { FROM = { state = 32 } }
+		target_root_trigger = { country_exists = NLF }
+		on_map_mode = map_and_decisions_view
+		visible = {
+			country_exists = NLF
+			OR = { original_tag = NLF original_tag = VIN NLF = { controls_province = 950 } NLF = { controls_province = 956 } NLF = { controls_province = 960 } }
+		}
+		available = { hidden_trigger = { always = no } }
+		cost = 0
+		ai_will_do = { base = 0 }
+	}
+
+	IC_base_area_33 = {
+		icon = generic_guerilla_base
+		allowed = { OR = { original_tag = NLF original_tag = VIN original_tag = RVN original_tag = USA } }
+		state_target = yes
+		targets = { 33 }
+		target_trigger = { FROM = { state = 33 } }
+		target_root_trigger = { country_exists = NLF }
+		on_map_mode = map_and_decisions_view
+		visible = {
+			country_exists = NLF
+			OR = { original_tag = NLF original_tag = VIN NLF = { controls_province = 971 } NLF = { controls_province = 972 } }
+		}
+		available = { hidden_trigger = { always = no } }
+		cost = 0
+		ai_will_do = { base = 0 }
+	}
+
+	IC_base_area_34 = {
+		icon = generic_guerilla_base
+		allowed = { OR = { original_tag = NLF original_tag = VIN original_tag = RVN original_tag = USA } }
+		state_target = yes
+		targets = { 34 }
+		target_trigger = { FROM = { state = 34 } }
+		target_root_trigger = { country_exists = NLF }
+		on_map_mode = map_and_decisions_view
+		visible = {
+			country_exists = NLF
+			OR = { original_tag = NLF original_tag = VIN NLF = { controls_province = 1010 } NLF = { controls_province = 1004 } }
+		}
+		available = { hidden_trigger = { always = no } }
+		cost = 0
+		ai_will_do = { base = 0 }
+	}
+
+	IC_base_area_35 = {
+		icon = generic_guerilla_base
+		allowed = { OR = { original_tag = NLF original_tag = VIN original_tag = RVN original_tag = USA } }
+		state_target = yes
+		targets = { 35 }
+		target_trigger = { FROM = { state = 35 } }
+		target_root_trigger = { country_exists = NLF }
+		on_map_mode = map_and_decisions_view
+		visible = {
+			country_exists = NLF
+			OR = { original_tag = NLF original_tag = VIN NLF = { controls_province = 1055 } NLF = { controls_province = 1040 } }
+		}
+		available = { hidden_trigger = { always = no } }
+		cost = 0
+		ai_will_do = { base = 0 }
+	}
+
+	IC_base_area_36 = {
+		icon = generic_guerilla_base
+		allowed = { OR = { original_tag = NLF original_tag = VIN original_tag = RVN original_tag = USA } }
+		state_target = yes
+		targets = { 36 }
+		target_trigger = { FROM = { state = 36 } }
+		target_root_trigger = { country_exists = NLF }
+		on_map_mode = map_and_decisions_view
+		visible = {
+			country_exists = NLF
+			OR = { original_tag = NLF original_tag = VIN NLF = { controls_province = 1100 } }
+		}
+		available = { hidden_trigger = { always = no } }
+		cost = 0
+		ai_will_do = { base = 0 }
+	}
+
+	IC_base_area_41 = {
+		icon = generic_guerilla_base
+		allowed = { OR = { original_tag = NLF original_tag = VIN original_tag = RVN original_tag = USA } }
+		state_target = yes
+		targets = { 41 }
+		target_trigger = { FROM = { state = 41 } }
+		target_root_trigger = { country_exists = NLF }
+		on_map_mode = map_and_decisions_view
+		visible = {
+			country_exists = NLF
+			OR = { original_tag = NLF original_tag = VIN NLF = { controls_province = 1289 } }
+		}
+		available = { hidden_trigger = { always = no } }
+		cost = 0
+		ai_will_do = { base = 0 }
+	}
+
+	IC_base_area_42 = {
+		icon = generic_guerilla_base
+		allowed = { OR = { original_tag = NLF original_tag = VIN original_tag = RVN original_tag = USA } }
+		state_target = yes
+		targets = { 42 }
+		target_trigger = { FROM = { state = 42 } }
+		target_root_trigger = { country_exists = NLF }
+		on_map_mode = map_and_decisions_view
+		visible = {
+			country_exists = NLF
+			OR = { original_tag = NLF original_tag = VIN NLF = { controls_province = 1328 } NLF = { controls_province = 1322 } }
+		}
+		available = { hidden_trigger = { always = no } }
+		cost = 0
+		ai_will_do = { base = 0 }
+	}
+
+	IC_base_area_46 = {
+		icon = generic_guerilla_base
+		allowed = { OR = { original_tag = NLF original_tag = VIN original_tag = RVN original_tag = USA } }
+		state_target = yes
+		targets = { 46 }
+		target_trigger = { FROM = { state = 46 } }
+		target_root_trigger = { country_exists = NLF }
+		on_map_mode = map_and_decisions_view
+		visible = {
+			country_exists = NLF
+			OR = { original_tag = NLF original_tag = VIN NLF = { controls_province = 1425 } }
+		}
+		available = { hidden_trigger = { always = no } }
+		cost = 0
+		ai_will_do = { base = 0 }
+	}
+
+	IC_base_area_47 = {
+		icon = generic_guerilla_base
+		allowed = { OR = { original_tag = NLF original_tag = VIN original_tag = RVN original_tag = USA } }
+		state_target = yes
+		targets = { 47 }
+		target_trigger = { FROM = { state = 47 } }
+		target_root_trigger = { country_exists = NLF }
+		on_map_mode = map_and_decisions_view
+		visible = {
+			country_exists = NLF
+			OR = { original_tag = NLF original_tag = VIN NLF = { controls_province = 1444 } }
+		}
+		available = { hidden_trigger = { always = no } }
+		cost = 0
+		ai_will_do = { base = 0 }
+	}
+
+	IC_base_area_48 = {
+		icon = generic_guerilla_base
+		allowed = { OR = { original_tag = NLF original_tag = VIN original_tag = RVN original_tag = USA } }
+		state_target = yes
+		targets = { 48 }
+		target_trigger = { FROM = { state = 48 } }
+		target_root_trigger = { country_exists = NLF }
+		on_map_mode = map_and_decisions_view
+		visible = {
+			country_exists = NLF
+			OR = { original_tag = NLF original_tag = VIN NLF = { controls_province = 1479 } }
+		}
+		available = { hidden_trigger = { always = no } }
+		cost = 0
+		ai_will_do = { base = 0 }
+	}
+
+	IC_base_area_49 = {
+		icon = generic_guerilla_base
+		allowed = { OR = { original_tag = NLF original_tag = VIN original_tag = RVN original_tag = USA } }
+		state_target = yes
+		targets = { 49 }
+		target_trigger = { FROM = { state = 49 } }
+		target_root_trigger = { country_exists = NLF }
+		on_map_mode = map_and_decisions_view
+		visible = {
+			country_exists = NLF
+			OR = { original_tag = NLF original_tag = VIN NLF = { controls_province = 1500 } }
+		}
+		available = { hidden_trigger = { always = no } }
+		cost = 0
+		ai_will_do = { base = 0 }
+	}
+
+	IC_base_area_50 = {
+		icon = generic_guerilla_base
+		allowed = { OR = { original_tag = NLF original_tag = VIN original_tag = RVN original_tag = USA } }
+		state_target = yes
+		targets = { 50 }
+		target_trigger = { FROM = { state = 50 } }
+		target_root_trigger = { country_exists = NLF }
+		on_map_mode = map_and_decisions_view
+		visible = {
+			country_exists = NLF
+			OR = { original_tag = NLF original_tag = VIN NLF = { controls_province = 1522 } }
+		}
+		available = { hidden_trigger = { always = no } }
+		cost = 0
+		ai_will_do = { base = 0 }
+	}
+
+	IC_base_area_51 = {
+		icon = generic_guerilla_base
+		allowed = { OR = { original_tag = NLF original_tag = VIN original_tag = RVN original_tag = USA } }
+		state_target = yes
+		targets = { 51 }
+		target_trigger = { FROM = { state = 51 } }
+		target_root_trigger = { country_exists = NLF }
+		on_map_mode = map_and_decisions_view
+		visible = {
+			country_exists = NLF
+			OR = { original_tag = NLF original_tag = VIN NLF = { controls_province = 1537 } }
+		}
+		available = { hidden_trigger = { always = no } }
+		cost = 0
+		ai_will_do = { base = 0 }
+	}
+
+	IC_base_area_54 = {
+		icon = generic_guerilla_base
+		allowed = { OR = { original_tag = NLF original_tag = VIN original_tag = RVN original_tag = USA } }
+		state_target = yes
+		targets = { 54 }
+		target_trigger = { FROM = { state = 54 } }
+		target_root_trigger = { country_exists = NLF }
+		on_map_mode = map_and_decisions_view
+		visible = {
+			country_exists = NLF
+			OR = { original_tag = NLF original_tag = VIN NLF = { controls_province = 1588 } }
+		}
+		available = { hidden_trigger = { always = no } }
+		cost = 0
+		ai_will_do = { base = 0 }
+	}
+
+	IC_base_area_57 = {
+		icon = generic_guerilla_base
+		allowed = { OR = { original_tag = NLF original_tag = VIN original_tag = RVN original_tag = USA } }
+		state_target = yes
+		targets = { 57 }
+		target_trigger = { FROM = { state = 57 } }
+		target_root_trigger = { country_exists = NLF }
+		on_map_mode = map_and_decisions_view
+		visible = {
+			country_exists = NLF
+			OR = { original_tag = NLF original_tag = VIN NLF = { controls_province = 1625 } }
+		}
+		available = { hidden_trigger = { always = no } }
+		cost = 0
+		ai_will_do = { base = 0 }
+	}
+
+	IC_base_area_59 = {
+		icon = generic_guerilla_base
+		allowed = { OR = { original_tag = NLF original_tag = VIN original_tag = RVN original_tag = USA } }
+		state_target = yes
+		targets = { 59 }
+		target_trigger = { FROM = { state = 59 } }
+		target_root_trigger = { country_exists = NLF }
+		on_map_mode = map_and_decisions_view
+		visible = {
+			country_exists = NLF
+			OR = { original_tag = NLF original_tag = VIN NLF = { controls_province = 1668 } }
+		}
+		available = { hidden_trigger = { always = no } }
+		cost = 0
+		ai_will_do = { base = 0 }
+	}
+
+	IC_base_area_60 = {
+		icon = generic_guerilla_base
+		allowed = { OR = { original_tag = NLF original_tag = VIN original_tag = RVN original_tag = USA } }
+		state_target = yes
+		targets = { 60 }
+		target_trigger = { FROM = { state = 60 } }
+		target_root_trigger = { country_exists = NLF }
+		on_map_mode = map_and_decisions_view
+		visible = {
+			country_exists = NLF
+			OR = { original_tag = NLF original_tag = VIN NLF = { controls_province = 1682 } }
+		}
+		available = { hidden_trigger = { always = no } }
+		cost = 0
+		ai_will_do = { base = 0 }
+	}
+
+	IC_base_area_64 = {
+		icon = generic_guerilla_base
+		allowed = { OR = { original_tag = NLF original_tag = VIN original_tag = RVN original_tag = USA } }
+		state_target = yes
+		targets = { 64 }
+		target_trigger = { FROM = { state = 64 } }
+		target_root_trigger = { country_exists = NLF }
+		on_map_mode = map_and_decisions_view
+		visible = {
+			country_exists = NLF
+			OR = { original_tag = NLF original_tag = VIN NLF = { controls_province = 1735 } }
+		}
+		available = { hidden_trigger = { always = no } }
+		cost = 0
+		ai_will_do = { base = 0 }
+	}
+
+}
+
