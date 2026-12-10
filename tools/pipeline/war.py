@@ -14,7 +14,7 @@ import ideology
 from war_data import (LAWS, NLF_START_MANPOWER, RULE_TAGS, RULE_OF, USA_EXTRA_OPTIONS, AID_PAIRS, AID_AMOUNTS, AID_PP_COST, AID_START,
                       AID_HISTORY, AID_NAMES, AID_IDEA_TEXT, US_BUILDUP, WITHDRAWAL_STATES, WITHDRAWAL_DAYS, VIETNAMIZATION_GIFT, ELECTIONS,
                       US_WAR_WEARINESS, US_BOMBING_WEARINESS, PTL_SUPPORT, SIHANOUK_TRAIL, CATEGORIES, RULE_TEXT, BATTALION_MANPOWER,
-                      NUMBER_WORDS)
+                      NUMBER_WORDS, FREE_WORLD, FREE_WORLD_CLOSED)
 LEADER_IDEOLOGY = {k: v[1] for k, v in LEADER_CHARS.items()}   # character: sub-ideology of its leader role
 
 YEAR = {D54: "1954", D63: "1963", D68: "1968"}
@@ -144,7 +144,45 @@ def build(c):
               "\tenable = { country_exists = RVN OR = { has_war_with = NLF has_war_with = VIN } }", "\tabort_when_not_enabled = yes",
               "\tai_strategy = { type = front_unit_request tag = NLF value = 60 }",
               "\tai_strategy = { type = front_unit_request tag = VIN value = 40 }", "}", ""]
+    # The Free World Forces (the American faction, see FREE_WORLD below) take in South Vietnam and Thailand by decision
+    # only: the AI does not invite the region's other countries or ask to join, which would bring them into the war.
+    cobras = done("IC_sia_send_the_cobras")
+    strat += ["# The Free World Forces are joined by decision only: the AI neither invites nor asks.",
+              "IC_usa_free_world_closed = {", "\tallowed = { original_tag = USA }", "\tenable = { always = yes }"]
+    strat += [f"\tai_strategy = {{ type = alliance id = {t} value = -200 }}" for t in FREE_WORLD_CLOSED]
+    strat += ["}", "", "IC_usa_free_world_closed_sia = {", "\tallowed = { original_tag = USA }",
+              f"\tenable = {{ NOT = {{ has_global_flag = {cobras} }} }}", "\tabort_when_not_enabled = yes",
+              "\tai_strategy = { type = alliance id = SIA value = -200 }", "}", ""]
+    for t in FREE_WORLD_CLOSED:
+        strat += [f"IC_{t.lower()}_free_world_stay_out = {{", f"\tallowed = {{ original_tag = {t} }}", "\tenable = { always = yes }",
+                  "\tai_strategy = { type = alliance id = USA value = -200 }", "}", ""]
+    strat += ["IC_sia_free_world_stay_out = {", "\tallowed = { original_tag = SIA }", f"\tenable = {{ NOT = {{ has_global_flag = {cobras} }} }}",
+              "\tabort_when_not_enabled = yes", "\tai_strategy = { type = alliance id = USA value = -200 }", "}", ""]
     files["common/ai_strategy/indochina_ai_strategy.txt"] = "\n".join(strat) + "\n"
+
+    # =========================================================================================== the Free World Forces
+    # The faction's template (no goals, no rules: it is there for the alliance) and its manifest, which only the Deeper
+    # Factions DLC shows: the share of South Vietnam's states the faction holds, with no modifiers.
+    fw = FREE_WORLD
+    files["common/factions/templates/indochina_factions.txt"] = "\n".join([
+        "# The Free World Forces (war.py; war_data.FREE_WORLD): the United States and South Vietnam, and Thailand once it sends troops.",
+        "# Created by script only (IC_free_world_form), dismantled when the United States leaves the war.",
+        f"{fw['template']} = {{", "\tname = IC_free_world_faction", f"\tmanifest = {fw['manifest']}", f"\ticon = {fw['icon']}",
+        "\tvisible = {", "\t\talways = no", "\t}", "\tgoals = {", "\t}", "\tdefault_rules = {", "\t}", "}"]) + "\n"
+    files["common/factions/goals/indochina_faction_goals.txt"] = "\n".join([
+        "# The manifest of the Free World Forces (war.py): the share of South Vietnam's states held by the faction. No modifiers.",
+        f"{fw['manifest']} = {{", f"\tname = {fw['manifest']}_name", f"\tdescription = {fw['manifest']}_desc", "\tis_manifest = yes",
+        "\tratio_progress = {",
+        "\t\ttotal_amount_collection = {", "\t\t\tinput = game:all_states", "\t\t\toperators = {", "\t\t\t\tlimit = { is_core_of = RVN }", "\t\t\t}",
+        "\t\t\tname = IC_COLLECTION_SOUTH_VIETNAM", "\t\t}",
+        "\t\tcompleted_amount_collection = {", "\t\t\tinput = game:scope", "\t\t\toperators = {", "\t\t\t\tfaction_members", "\t\t\t\tcontrolled_states",
+        "\t\t\t\tlimit = { is_core_of = RVN }", "\t\t\t}", "\t\t\tname = IC_COLLECTION_SOUTH_VIETNAM_HELD", "\t\t}",
+        "\t}", "}"]) + "\n"
+    loc("IC_free_world_faction", fw["name"])
+    loc(f"{fw['manifest']}_name", fw["manifest_name"])
+    loc(f"{fw['manifest']}_desc", fw["manifest_desc"])
+    loc("IC_COLLECTION_SOUTH_VIETNAM", "States of South Vietnam")
+    loc("IC_COLLECTION_SOUTH_VIETNAM_HELD", f"States of South Vietnam held by the {fw['name']}")
 
     # =========================================================================================== national spirits
     ideas = {}     # key: (picture, modifiers dict, name, desc)
@@ -327,10 +365,43 @@ def build(c):
         effects += install(tok)
     effects += install("RVN_nguyen_van_thieu", role="authoritarian")   # chairman of the generals' National Leadership Council
 
+    # the Free World Forces (war_data.FREE_WORLD): the American faction that lets American and Thai units be created in, and
+    # moved to, South Vietnam. Global flags: IC_free_world (formed by these effects, and not since dissolved; a player who
+    # dismantles it by hand is not overruled by the monthly check), IC_free_world_created (the faction is the mod's own, not
+    # one the United States already led), IC_free_world_sia (Thailand was added).
+    tpl = FREE_WORLD["template"]
+    effects += fmt([
+        "# The United States and South Vietnam form the Free World Forces (scope: the United States). The game creates, loads and",
+        "# teleports units only into provinces held by their owner or an ally (same faction, or overlord and subject).",
+        "IC_free_world_form = {",
+        "if = {",
+        "limit = {", "country_exists = RVN", "NOT = { is_in_faction_with = RVN }", "RVN = { is_in_faction = no }",
+        "OR = { is_in_faction = no is_faction_leader = yes }", "}",
+        "if = {", "limit = { is_in_faction = no }", f"create_faction_from_template = {tpl}", "set_global_flag = IC_free_world_created", "}",
+        "add_to_faction = RVN", log("the United States and South Vietnam form the Free World Forces"), "}",
+        "if = { limit = { country_exists = RVN is_in_faction_with = RVN } set_global_flag = IC_free_world }", "}", "",
+        "# Thailand joins the Free World Forces once it fights beside them (scope: the United States, leading them with South Vietnam)",
+        "IC_free_world_add_SIA = {",
+        "if = {",
+        "limit = {", "country_exists = SIA", "is_faction_leader = yes", "is_in_faction_with = RVN",
+        "SIA = { is_in_faction = no OR = { has_war_with = NLF has_war_with = VIN } }", "}",
+        "add_to_faction = SIA", "set_global_flag = IC_free_world_sia", log("Thailand joins the Free World Forces"), "}", "}", "",
+        "# The United States leaves the war: the Free World Forces are dismantled (scope: the United States)",
+        "IC_free_world_dissolve = {",
+        "if = {", "limit = { has_global_flag = IC_free_world_created is_faction_leader = yes }", "dismantle_faction = yes", "}",
+        "else_if = {", "limit = { is_faction_leader = yes }",
+        "if = { limit = { has_global_flag = IC_free_world country_exists = RVN is_in_faction_with = RVN } remove_from_faction = RVN }",
+        "if = { limit = { has_global_flag = IC_free_world_sia country_exists = SIA is_in_faction_with = SIA } remove_from_faction = SIA }", "}",
+        "else_if = {", "limit = { has_global_flag = IC_free_world country_exists = RVN is_in_faction_with = RVN }", "leave_faction = yes", "}",
+        "if = { limit = { has_global_flag = IC_free_world } " + log("the Free World Forces are dissolved") + " }",
+        "clr_global_flag = IC_free_world", "clr_global_flag = IC_free_world_created", "clr_global_flag = IC_free_world_sia", "}"]) + [""]
+
     # the United States (and Thailand, if the AI runs it) leave the war: peace with every communist enemy, troops home
     effects += fmt([
         "# The United States leaves the war in Vietnam (Paris accords or a unilateral withdrawal). Thailand goes too unless a player runs it.",
+        "# The Free World Forces are dismantled first, so the peace and the journey home concern the United States alone.",
         "IC_us_leave_the_war = {",
+        "if = { limit = { country_exists = USA } USA = { IC_free_world_dissolve = yes } }",
         "every_country = {", "limit = {", "has_war_with = USA", "OR = { original_tag = VIN original_tag = NLF original_tag = PTL original_tag = KHR }", "}",
         "white_peace = { tag = USA }", "}",
         "if = { limit = { country_exists = SIA SIA = { is_ai = yes } }",
@@ -399,30 +470,33 @@ def build(c):
         o += ["units = {"] + c.units_text(tag, "war", units, ok, used, name) + ["}", ""]
         c.w(f"history/units/{name}.txt", "\n".join(o), crlf=True)
         oobs[name] = sum(manpower(tag, u[1]) for u in units)
-    def spawn(tag, units, hosts=("RVN", "USA"), fallback=None):
+    def spawn(tag, units, fallback=None):
         """Effect lines (in the scope of tag) that create the units when the effect runs, each in the state of its historical
-        position if one of the hosts holds it, else in Saigon, else in any state they hold. A load_oob places units in fixed
-        provinces, and the game drops a unit placed in enemy territory: in a 1963 game the 1965 build-up landed in Viet Cong
-        provinces and never appeared (December 2026). Returns (lines, manpower)."""
+        position if the owner or one of its allies holds it, else in Saigon, else in any South Vietnamese state they hold,
+        else at home (the capital). A load_oob places units in fixed provinces, and the game drops a unit placed in enemy
+        territory: in a 1963 game the 1965 build-up landed in Viet Cong provinces and never appeared (December 2026). And
+        create_unit takes only a province whose controller is the owner or an ally (the same faction, or overlord and
+        subject): holding the state with military access is not enough (see FREE_WORLD). Returns (lines, manpower)."""
         fallback = fallback or SAIGON
         units = split_units(tag, units)
         out = []
         for tn in dict.fromkeys(u[1] for u in units):
             out += [f'if = {{ limit = {{ NOT = {{ has_template = "{tn}" }} }}'] + [x for x in c.template_text(tag, tn) if x] + ["}"]
-        held = "OR = { " + " ".join(f"is_controlled_by = {h}" for h in hosts) + " }"
+        held = f"controller = {{ OR = {{ tag = {tag} is_in_faction_with = {tag} }} }}"
         for nm, tn, la, lo in units:
             st = c.state_at(la, lo)
             cu = (f'create_unit = {{ division = "name = \\"{nm}\\" division_template = \\"{tn}\\" start_experience_factor = {c.xp[tag]} '
                   f'start_equipment_factor = 1.0" owner = {tag} allow_spawning_on_enemy_provs = no }}')
             out += [f"if = {{ limit = {{ {st} = {{ {held} }} }} {st} = {{ {cu} }} }}",
                     f"else_if = {{ limit = {{ {fallback} = {{ {held} }} }} {fallback} = {{ {cu} }} }}",
-                    f"else = {{ random_state = {{ limit = {{ {held} }} {cu} }} }}"]
+                    f"else_if = {{ limit = {{ any_state = {{ is_core_of = RVN {held} }} }} random_state = {{ limit = {{ is_core_of = RVN {held} }} {cu} }} }}",
+                    f"else = {{ capital_scope = {{ {cu} }} }}"]
         return out, sum(manpower(tag, u[1]) for u in units)
     spawns = {}
     for k, (dt, units) in enumerate(US_BUILDUP, start=1):
         spawns[f"USA_buildup_{k}"] = spawn("USA", units)
-    spawns["SIA_cobras"] = spawn("SIA", [("Queen's Cobras Regiment", "RTA Volunteer Regiment", 10.95, 107.00)], hosts=("RVN", "USA", "SIA"))
-    spawns["SIA_black_panthers"] = spawn("SIA", [("Black Panther Division", "RTA Volunteer Division", 10.95, 107.00)], hosts=("RVN", "USA", "SIA"))
+    spawns["SIA_cobras"] = spawn("SIA", [("Queen's Cobras Regiment", "RTA Volunteer Regiment", 10.95, 107.00)])
+    spawns["SIA_black_panthers"] = spawn("SIA", [("Black Panther Division", "RTA Volunteer Division", 10.95, 107.00)])
     xk = S("Xieng Khouang")
     oob("LAO", "LAO_secret_war", [("Vang Pao's Special Guerrilla Units", "Special Guerrilla Unit", 19.11, 102.92),
                                   ("Sam Thong Special Guerrilla Unit", "Special Guerrilla Unit", 19.05, 103.05)],
@@ -479,13 +553,15 @@ def build(c):
       effect=["add_war_support = 0.1", "news_event = { id = indochina.44 hours = 6 }"],
       ai_base=1, ai=["factor = 3 RVN = { surrender_progress > 0.05 }", "factor = 5 IC_USA_hawk = yes", "factor = 0.2 IC_USA_dove = yes"])
     D("IC_usa_commit_combat_forces", "USA", W, "generic_military", "Commit U.S. Combat Forces",
-      "Advisers are no longer enough. Send American combat troops to fight for South Vietnam: the forces at the Pacific bases land at Saigon.",
+      "Advisers are no longer enough. Send American combat troops to fight for South Vietnam: Washington and Saigon form the "
+      "Free World Forces, and the forces at the Pacific bases land at Saigon.",
       visible=["country_exists = RVN", "NOT = { has_war_with = NLF }", "NOT = { has_war_with = VIN }", "NOT = { has_global_flag = IC_us_left_war }"],
       available=["IC_south_at_war = yes", f"OR = {{ has_global_flag = {done('IC_usa_tonkin_resolution')} has_war_support > 0.5 }}"],
       cost=50, hist="1965.3.8",
       effect=["RVN = { give_military_access = USA }",
               "if = { limit = { country_exists = NLF RVN = { has_war_with = NLF } } add_to_war = { targeted_alliance = RVN enemy = NLF hostility_reason = asked_to_join } }",
               "else = { add_to_war = { targeted_alliance = RVN enemy = VIN hostility_reason = asked_to_join } }",
+              "IC_free_world_form = yes",
               f"{ISLAND_STATE} = {{ teleport_armies = {{ to_state = {SAIGON} limit = {{ original_tag = USA }} }} }}"],
       ai_base=0.2, ai=["factor = 5 RVN = { surrender_progress > 0.1 }", "factor = 3 RVN = { has_stability < 0.3 }", "factor = 10 IC_USA_hawk = yes",
                        "factor = 0 IC_USA_dove = yes NOT = { RVN = { surrender_progress > 0.4 } }"])
@@ -564,7 +640,7 @@ def build(c):
       effect=["set_country_flag = { flag = IC_accords_offered days = 60 value = 1 }", "VIN = { country_event = { id = indochina.40 } }"],
       ai_base=0.3, ai=["factor = 10 has_war_support < 0.3", "factor = 10 IC_USA_dove = yes", "factor = 0.1 IC_USA_hawk = yes"])
     D("IC_usa_bring_the_boys_home", "USA", W, "generic_break_treaty", "Bring the Boys Home",
-      "Leave now, without a treaty. The troops come home, the war is Saigon's alone, and America's word will count for less.",
+      "Leave now, without a treaty. The troops come home, the Free World Forces are dissolved, the war is Saigon's alone, and America's word will count for less.",
       visible=[us_war, "NOT = { has_global_flag = IC_us_left_war }"], available=["OR = { has_war_support < 0.25 IC_USA_dove = yes }"], cost=0,
       effect=["IC_us_leave_the_war = yes", "add_war_support = 0.05", "add_stability = -0.05",
               "if = { limit = { country_exists = RVN } RVN = { add_stability = -0.15 add_war_support = -0.1 } }",
@@ -573,12 +649,13 @@ def build(c):
       ai_base=0.2, ai=["factor = 0 has_war_support > 0.15 NOT = { IC_USA_dove = yes }", "factor = 10 IC_USA_dove = yes has_war_support < 0.3",
                        "factor = 0 IC_USA_hawk = yes"])
     D("IC_usa_return_to_vietnam", "USA", W, "generic_military", "Return to Vietnam",
-      "Saigon is falling. Break the promise to stay out and send the troops back in.",
+      "Saigon is falling. Break the promise to stay out and send the troops back in: the Free World Forces are formed again.",
       visible=["has_global_flag = IC_us_left_war", "IC_south_at_war = yes"], available=["OR = { has_war_support > 0.4 AND = { IC_USA_hawk = yes has_war_support > 0.3 } }"],
       cost=100, repeat=180, once=False,
       effect=["clr_global_flag = IC_us_left_war",
               "if = { limit = { RVN = { has_war_with = VIN } } add_to_war = { targeted_alliance = RVN enemy = VIN hostility_reason = asked_to_join } }",
               "else = { add_to_war = { targeted_alliance = RVN enemy = NLF hostility_reason = asked_to_join } }",
+              "IC_free_world_form = yes", "IC_free_world_add_SIA = yes",
               f"{ISLAND_STATE} = {{ teleport_armies = {{ to_state = {SAIGON} limit = {{ original_tag = USA }} }} }}", "add_war_support = -0.05"],
       ai_base=0.2, ai=["factor = 0 NOT = { RVN = { surrender_progress > 0.5 } } NOT = { IC_USA_hawk = yes }",
                        "factor = 10 IC_USA_hawk = yes RVN = { surrender_progress > 0.25 }", "factor = 0 IC_USA_dove = yes"])
@@ -664,19 +741,21 @@ def build(c):
       ai_base=10)
     # ---------------------------------------------------------------- Thailand
     D("IC_sia_send_the_cobras", "SIA", W, "generic_military", "Send the Queen's Cobras",
-      "Send a volunteer regiment to fight beside the Americans in South Vietnam, paid for by Washington.",
+      "Send a volunteer regiment to fight beside the Americans in South Vietnam, paid for by Washington. Thailand joins the Free World Forces.",
       visible=["IC_south_at_war = yes"], available=["country_exists = USA", "USA = { IC_usa_fighting_in_vietnam = yes }"], cost=50, hist="1967.9.20",
       effect=["RVN = { give_military_access = SIA }",
               "if = { limit = { NOT = { has_war_with = VIN } NOT = { has_war_with = NLF } }",
               "if = { limit = { RVN = { has_war_with = VIN } } add_to_war = { targeted_alliance = RVN enemy = VIN hostility_reason = asked_to_join } }",
               "else = { add_to_war = { targeted_alliance = RVN enemy = NLF hostility_reason = asked_to_join } }", "}",
+              "if = { limit = { country_exists = USA } USA = { IC_free_world_add_SIA = yes } }",
               ] + spawns["SIA_cobras"][0],
       ai_base=0.5, ai=["factor = 3 country_exists = USA USA = { check_variable = { IC_aid_SIA > 1 } }"])
     D("IC_sia_black_panthers", "SIA", W, "generic_military", "The Black Panther Division",
       "Replace the Cobras with a full volunteer division.",
       visible=[f"has_global_flag = {done('IC_sia_send_the_cobras')}", "NOT = { has_global_flag = IC_us_left_war }"],
       available=["OR = { has_war_with = VIN has_war_with = NLF }"], hist="1968.7.15",
-      effect=['delete_units = { division_template = "RTA Volunteer Regiment" disband = yes }'] + spawns["SIA_black_panthers"][0])   # the Cobras and the division at home (its regiments)
+      effect=['delete_units = { division_template = "RTA Volunteer Regiment" disband = yes }',
+              "if = { limit = { country_exists = USA } USA = { IC_free_world_add_SIA = yes } }"] + spawns["SIA_black_panthers"][0])   # the Cobras and the division at home (its regiments)
 
     # ---------------------------------------------------------------- South Vietnam
     D("IC_rvn_break_the_sects", "RVN", SG, "generic_police_action", "Break the Sects",
@@ -941,11 +1020,17 @@ def build(c):
     for t_ in ("RVN", "USA"):
         on_add(f"on_monthly_{t_}", fmt(["# the note on the Viet Cong base areas goes once the Viet Cong are gone", "if = {",
                                         "limit = { has_idea = IC_vc_base_areas NOT = { country_exists = NLF } }", "remove_ideas = IC_vc_base_areas", "}"]))
+    on_add("on_monthly_USA", fmt(["# fighting in Vietnam without the Free World Forces (a game saved before they existed, or a war entered without",
+                                  "# committing the forces): form them once. A player who dismantles them later is left to it (the flag stays).",
+                                  "if = {", "limit = {", us_war, "NOT = { has_global_flag = IC_us_left_war }", "NOT = { has_global_flag = IC_free_world }",
+                                  "IC_south_at_war = yes", "}", "IC_free_world_form = yes", "IC_free_world_add_SIA = yes", "}"]))
     on_add("on_monthly_USA", fmt(["# while the AI fights in Vietnam, the divisions it raises at the Pacific bases (its capital) land at Saigon:",
-                                  "# the island is off the map, and the AI left its new divisions there (December 2026)",
+                                  "# the island is off the map, and the AI left its new divisions there (December 2026). The teleport needs",
+                                  "# the Free World Forces: the game moves units only to provinces held by their owner or an ally.",
                                   "if = {", "limit = {", "is_ai = yes", us_war, "NOT = { has_global_flag = IC_us_withdrawing }",
                                   "NOT = { has_global_flag = IC_us_left_war }", f"divisions_in_state = {{ state = {ISLAND_STATE} size > 0 }}",
-                                  f"{SAIGON} = {{ OR = {{ is_controlled_by = RVN is_controlled_by = USA }} }}", "}",
+                                  "country_exists = RVN", "is_in_faction_with = RVN",
+                                  f"{SAIGON} = {{ controller = {{ OR = {{ tag = USA is_in_faction_with = USA }} }} }}", "}",
                                   f"{ISLAND_STATE} = {{ teleport_armies = {{ to_state = {SAIGON} limit = {{ original_tag = USA }} }} }}",
                                   log("[Root.GetName]: new divisions from the Pacific bases land at Saigon"), "}"]))
     on_add("on_monthly_USA", fmt(["# war weariness", "if = {", f"limit = {{ {us_war} }}", f"add_war_support = -{US_WAR_WEARINESS:g}",

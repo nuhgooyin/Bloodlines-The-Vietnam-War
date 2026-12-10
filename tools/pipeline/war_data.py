@@ -111,6 +111,18 @@ USA_PRESIDENTS = ["USA_dwight_d_eisenhower", "USA_john_f_kennedy", "USA_lyndon_b
 US_WAR_WEARINESS = 0.003      # war support lost each month while American troops fight in Vietnam
 US_BOMBING_WEARINESS = 0.0015  # and while the North is being bombed
 
+# ------------------------------------------------------------------ the Free World Forces (the American faction)
+# The game puts a created, loaded or teleported unit only in a province held by its owner or an ally: the same faction,
+# or overlord and subject (1.20.1, create_unit and teleport_armies). Military access and fighting the same war do not
+# count, so without a faction the American build-up never appeared and the troops sent from the Pacific bases went back
+# to them (December 2026). The United States forms the faction with South Vietnam when it commits its forces (and at the
+# 1968 start); Thailand joins with its volunteers; it is dismantled when the United States leaves the war.
+FREE_WORLD = dict(template="IC_faction_template_free_world", name="Free World Forces", manifest="IC_free_world_manifest",
+                  manifest_name="Hold the South",
+                  manifest_desc="Keep the states of South Vietnam in the hands of the Republic and its allies.",
+                  icon="GFX_faction_logo_generic_democratic")
+FREE_WORLD_CLOSED = ("LAO", "CAM")   # never invited and never asking (the AI): Laos and Cambodia stay out of the faction
+
 # ------------------------------------------------------------------ the Pathet Lao's support from Hanoi (monthly)
 PTL_SUPPORT = dict(manpower_war=600, equipment_war=200, manpower_peace=200, equipment_peace=50)
 SIHANOUK_TRAIL = dict(equipment=300, artillery=20)   # extra each month to the Viet Cong while Cambodia lets supplies through

@@ -20,3 +20,37 @@ IC_sia_fight_in_vietnam = {
 	ai_strategy = { type = front_unit_request tag = VIN value = 40 }
 }
 
+# The Free World Forces are joined by decision only: the AI neither invites nor asks.
+IC_usa_free_world_closed = {
+	allowed = { original_tag = USA }
+	enable = { always = yes }
+	ai_strategy = { type = alliance id = LAO value = -200 }
+	ai_strategy = { type = alliance id = CAM value = -200 }
+}
+
+IC_usa_free_world_closed_sia = {
+	allowed = { original_tag = USA }
+	enable = { NOT = { has_global_flag = IC_done_sia_send_the_cobras } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = alliance id = SIA value = -200 }
+}
+
+IC_lao_free_world_stay_out = {
+	allowed = { original_tag = LAO }
+	enable = { always = yes }
+	ai_strategy = { type = alliance id = USA value = -200 }
+}
+
+IC_cam_free_world_stay_out = {
+	allowed = { original_tag = CAM }
+	enable = { always = yes }
+	ai_strategy = { type = alliance id = USA value = -200 }
+}
+
+IC_sia_free_world_stay_out = {
+	allowed = { original_tag = SIA }
+	enable = { NOT = { has_global_flag = IC_done_sia_send_the_cobras } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = alliance id = USA value = -200 }
+}
+

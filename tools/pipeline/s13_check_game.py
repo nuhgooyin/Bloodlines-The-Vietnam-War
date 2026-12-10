@@ -546,8 +546,45 @@ def check(mod, game_root):
                     for kk, _, x in v:
                         if kk == "tag" and x not in tags:
                             err(f"{os.path.relpath(fn, mod)}: {sk}: tag {x} is not a country of the mod")
+                        if kk == "id" and isinstance(x, str) and re.fullmatch(r"[A-Z][A-Z0-9]{2}", R.uq(x)) and R.uq(x) not in tags:
+                            err(f"{os.path.relpath(fn, mod)}: {sk}: id {x} is not a country of the mod")
     if files(mod, "common/ai_strategy/*.txt") and not strat_types:
         warn("AI strategies: the game's common/ai_strategy/_documentation.md was not found, types not checked")
+    # factions (the Free World Forces): the templates the script creates exist, and their manifest, goals, rules and icon
+    fac = {}
+    for part in ("templates", "goals", "rules"):
+        fac[part] = Game.top_keys(files(game_root, f"common/factions/{part}/*.txt") + files(mod, f"common/factions/{part}/*.txt"))
+        fac[part] -= {"faction_icon_pool"}
+    for fn in files(mod, "common/factions/templates/*.txt"):
+        for tk, _, tv in parse_file(fn):
+            if not isinstance(tv, list):
+                continue
+            where = f"{os.path.relpath(fn, mod)}: {tk}"
+            for m in values(tv, "manifest"):
+                if m not in fac["goals"]:
+                    err(f"{where}: manifest {m} is not a faction goal")
+            for b in blocks(tv, "goals"):
+                for g, _, _ in b:
+                    if g and g not in fac["goals"]:
+                        err(f"{where}: goal {g} is not a faction goal")
+            for b in blocks(tv, "default_rules"):
+                for r_, _, _ in b:
+                    if r_ and r_ not in fac["rules"]:
+                        err(f"{where}: rule {r_} is not a faction rule")
+            for ic in values(tv, "icon"):
+                if R.uq(ic) not in sprites:
+                    err(f"{where}: icon {ic} is not a sprite")
+    n_fac = 0
+    for fn in script_files:
+        def fct(k, op, v, p_, fn=fn):
+            nonlocal n_fac
+            if low(k) == "create_faction_from_template":
+                t_ = R.uq(v) if isinstance(v, str) else next((R.uq(x) for kk, _, x in v if kk == "template"), None)
+                n_fac += 1
+                if t_ not in fac["templates"]:
+                    err(f"{os.path.relpath(fn, mod)}: create_faction_from_template {t_}: no such faction template")
+        walk(parse_file(fn), fct)
+    notes.append(f"factions: {n_fac} created from templates ({len(fac['templates'])} templates, {len(fac['goals'])} goals known)")
     # the AI templates: each for one of the mod's countries, each role once per country (the game's rule)
     seen_roles = set()
     for fn in files(mod, "common/ai_templates/*.txt"):

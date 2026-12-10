@@ -12,7 +12,7 @@ from scipy import ndimage as ndi
 import cfg  # noqa: E402
 import ideology  # noqa: E402
 from cfg import MOD as BUILT_MOD  # noqa: E402
-from war_data import VANILLA_LAWS, HOSTS  # noqa: E402
+from war_data import VANILLA_LAWS, HOSTS, FREE_WORLD  # noqa: E402
 MOD = sys.argv[1] if len(sys.argv) > 1 else BUILT_MOD
 errors, warnings, notes = [], [], []
 
@@ -1336,6 +1336,77 @@ def main():
             err(f"base area {key}: the tooltip of {ba_key} does not show its status")
     n_icons = len(set(re.findall(r"^\tIC_base_area_(\d+) = ", dec_text, flags=re.M)))
     notes.append(f"base areas on the map: {n_ba} areas, {n_icons} state icons")
+
+    # ---- the Free World Forces: units created in, loaded into or teleported to the provinces of another country --------
+    # The game puts such a unit only in a province held by its owner or an ally (same faction, or overlord and subject):
+    # military access and a shared war are not enough (1.20.1; the American build-up never appeared and the troops sent
+    # from the Pacific bases went back to them, December 2026). So every create_unit is guarded by an allied-controller
+    # check (is_in_faction_with) or goes to the owner's capital, every teleport to a state comes after the faction is
+    # formed (or is guarded likewise), the 1968 start forms it before the American and Thai armies are loaded, and the
+    # United States dismantles it before making peace.
+    def fw_parse(sub):
+        return parse("\n".join(open(f, encoding="utf-8").read() for f in sorted(glob.glob(os.path.join(MOD, *sub)))))
+    tpl = one(fw_parse(("common", "factions", "templates", "*.txt")), FREE_WORLD["template"])
+    man = one(fw_parse(("common", "factions", "goals", "*.txt")), FREE_WORLD["manifest"])
+    if not isinstance(tpl, list):
+        err(f"the faction template {FREE_WORLD['template']} is not defined (common/factions/templates)")
+    else:
+        if one(tpl, "manifest") != FREE_WORLD["manifest"]:
+            err(f"{FREE_WORLD['template']}: manifest {one(tpl, 'manifest')}, expected {FREE_WORLD['manifest']}")
+        if one(tpl, "name") not in loc_all:
+            err(f"{FREE_WORLD['template']}: its name {one(tpl, 'name')} is not localised")
+    if not isinstance(man, list):
+        err(f"the faction manifest {FREE_WORLD['manifest']} is not defined (common/factions/goals)")
+    else:
+        if one(man, "is_manifest") != "yes" or not one(man, "ratio_progress"):
+            err(f"{FREE_WORLD['manifest']}: a manifest needs is_manifest = yes and a ratio_progress (the game rejects it otherwise)")
+        for k in ("name", "description"):
+            if one(man, k) not in loc_all:
+                err(f"{FREE_WORLD['manifest']}: its {k} {one(man, k)} is not localised")
+    if "create_faction_from_template = " + FREE_WORLD["template"] not in eff_text:
+        err(f"no script creates the faction {FREE_WORLD['template']}")
+
+    def has_key(items, key):
+        return any(k == key or (isinstance(v, list) and has_key(v, key)) for k, _, v in items)
+    fw_count = collections.Counter()
+
+    def walk_fw(items, where, formed, scope):
+        for k, _, v in items:
+            if k in ("IC_free_world_form", "IC_free_world_add_SIA"):
+                formed = True
+            elif k == "teleport_armies" and isinstance(v, list) and (one(v, "to_state") or one(v, "to_province")):
+                fw_count["teleports"] += 1
+                if not formed:
+                    err(f"{where}: teleport_armies to {one(v, 'to_state') or one(v, 'to_province')} before the Free World Forces are formed "
+                        "(the units would go back to their capital)")
+            elif k == "create_unit":
+                fw_count["created units"] += 1
+                if not formed:
+                    err(f"{where}: create_unit in a state not checked for an allied controller (is_in_faction_with) nor the capital")
+            elif k == "load_oob" and scope in ("USA", "SIA"):
+                fw_count["start-up armies"] += 1
+                if not formed:
+                    err(f"{where}: {scope} loads {v} before the Free World Forces are formed")
+            if isinstance(v, list) and k != "limit":
+                lim = one(v, "limit")
+                guard = formed or k == "capital_scope" or (isinstance(lim, list) and has_key(lim, "is_in_faction_with"))
+                walk_fw(v, where, guard, k if k and re.fullmatch(r"[A-Z]{3}", k) else scope)
+                if k not in ("if", "else_if", "else") and has_key(v, "IC_free_world_form"):
+                    formed = True
+    for sub in (("common", "scripted_effects", "*.txt"), ("common", "decisions", "*.txt"), ("common", "on_actions", "*.txt"), ("events", "*.txt")):
+        for fn in sorted(glob.glob(os.path.join(MOD, *sub))):
+            for k, _, v in parse(open(fn, encoding="utf-8").read()):
+                if isinstance(v, list):
+                    walk_fw(v, f"{os.path.relpath(fn, MOD)}: {k}", False, None)
+    leave = one(parse(eff_text), "IC_us_leave_the_war")
+    if not isinstance(leave, list):
+        err("IC_us_leave_the_war is not defined")
+    else:
+        idx = [i for i, (k, _, v) in enumerate(leave) if k == "IC_free_world_dissolve" or (isinstance(v, list) and has_key(v, "IC_free_world_dissolve"))]
+        wp = [i for i, (k, _, v) in enumerate(leave) if k == "white_peace" or (isinstance(v, list) and has_key(v, "white_peace"))]
+        if not idx or (wp and idx[0] > wp[0]):
+            err("IC_us_leave_the_war: the Free World Forces must be dismantled before the peace")
+    notes.append("Free World Forces: " + ", ".join(f"{n} {k}" for k, n in sorted(fw_count.items())) + " placed only where an ally holds")
 
     # ---- starting-technology markers and the shipped retime_tech.py ---------------------------------------------
     check_retime()

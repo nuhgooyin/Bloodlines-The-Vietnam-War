@@ -1,0 +1,24 @@
+# The manifest of the Free World Forces (war.py): the share of South Vietnam's states held by the faction. No modifiers.
+IC_free_world_manifest = {
+	name = IC_free_world_manifest_name
+	description = IC_free_world_manifest_desc
+	is_manifest = yes
+	ratio_progress = {
+		total_amount_collection = {
+			input = game:all_states
+			operators = {
+				limit = { is_core_of = RVN }
+			}
+			name = IC_COLLECTION_SOUTH_VIETNAM
+		}
+		completed_amount_collection = {
+			input = game:scope
+			operators = {
+				faction_members
+				controlled_states
+				limit = { is_core_of = RVN }
+			}
+			name = IC_COLLECTION_SOUTH_VIETNAM_HELD
+		}
+	}
+}

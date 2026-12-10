@@ -782,7 +782,10 @@ type={{
     s68 = ["set_global_flag = indochina_nlf_founded", access("RVN", "USA", "SIA"), access("LAO", "USA", "SIA"), access("SIA", "USA"),
            access("NLF", "VIN"), access("PTL", "VIN", "NLF"), access("CAM", "VIN", "NLF"), access("VIN", "NLF", "PTL"),
            "VIN = { declare_war_on = { target = RVN type = annex_everything } }",
-           join("NLF", "VIN", "RVN"), join("PTL", "VIN", "RVN"), join("USA", "RVN", "VIN"), join("SIA", "RVN", "VIN"), join("LAO", "RVN", "VIN")
+           join("NLF", "VIN", "RVN"), join("PTL", "VIN", "RVN"), join("USA", "RVN", "VIN"), join("SIA", "RVN", "VIN"), join("LAO", "RVN", "VIN"),
+           # the Free World Forces before the armies are loaded: the game places units only where their owner or an ally
+           # (same faction) holds the province, and the American and Thai divisions stand in South Vietnam (war.py)
+           "USA = { IC_free_world_form = yes IC_free_world_add_SIA = yes }"
            ] + control(D68) + corridor(D68) + loads(D68)
     # =============================== the war layer (war.py): rules, aid, decisions, events, start-up state ==============
     wzc, umf = sid("War Zone C"), sid("U Minh Forest")
@@ -1512,8 +1515,11 @@ HOW IT IS SET UP (for when you extend it)
   * Wars, occupied states, military access and the troops standing in other countries' territory
     are created once at game start by common/on_actions/00_on_actions.txt. History files cannot
     declare these because the wars do not exist yet when the history is read.
-  * Alliances are co-belligerence plus military access, not factions: factions now go through
-    the 1.17+ faction templates, which this build leaves to the base game.
+  * The United States fights in a faction of the mod's own, the Free World Forces (common/factions), formed by
+    script when it commits its combat forces (and at the 1968 start), joined by Thailand with its volunteers
+    and dismantled when the United States leaves the war. The game creates and moves units only into
+    provinces held by their owner or an ally (same faction, or overlord and subject); military access and
+    fighting the same war are not enough. Every other alliance is co-belligerence plus military access.
   * The war layer is written by the pipeline's war.py: decisions in common/decisions/indochina_war.txt
     (each calls a scripted effect IC_do_<name> in common/scripted_effects/indochina_war_effects.txt,
     which on_weekly_<TAG> also calls for an AI country in historical mode), events in
