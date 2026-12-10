@@ -2,7 +2,7 @@ state={
 	id=230
 	name="STATE_230"
 	manpower = 4275300
-	state_category = large_city
+	state_category = metropolis
 	resources={
 		steel=6
 	}
@@ -14,17 +14,24 @@ state={
 		victory_points = { 2526 1 }
 		buildings = {
 			infrastructure = 3
-			industrial_complex = 3
-			arms_factory = 1
+			industrial_complex = 4
+			arms_factory = 2
 			dockyard = 1
 			air_base = 3
+			anti_air_building = 1
 			2527 = { naval_base = 5 }
 		}
 		1963.10.1 = {
 			buildings = {
-				industrial_complex = 4
-				arms_factory = 2
+				industrial_complex = 5
 				air_base = 4
+				anti_air_building = 2
+			}
+		}
+		1968.1.1 = {
+			buildings = {
+				industrial_complex = 6
+				arms_factory = 3
 			}
 		}
 	}

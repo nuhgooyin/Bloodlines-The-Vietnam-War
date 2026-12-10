@@ -1,7 +1,7 @@
 state={
 	id=248
 	name="STATE_248"
-	manpower = 3000000
+	manpower = 20000000
 	state_category = us_offmap
 	resources={
 		oil=120

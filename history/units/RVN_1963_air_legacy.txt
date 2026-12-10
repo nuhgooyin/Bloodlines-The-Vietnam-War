@@ -1,0 +1,8 @@
+air_wings = {
+	49 = {   # Bien Hoa
+		CAS_equipment_2 = { owner = "RVN" amount = 50 }   # A-1 Skyraider
+	}
+	31 = {   # Da Nang
+		CAS_equipment_1 = { owner = "RVN" amount = 25 }   # T-28 Trojan
+	}
+}

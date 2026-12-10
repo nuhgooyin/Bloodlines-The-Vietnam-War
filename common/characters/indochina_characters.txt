@@ -269,6 +269,114 @@ characters = {
 			id = -1
 		}
 	}
+	USA_richard_nixon = {
+		name = USA_richard_nixon
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/USA_richard_nixon.png"
+				small = "gfx/advisors/indochina/USA_richard_nixon.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/USA_richard_nixon.png"
+				small = "gfx/advisors/indochina/USA_richard_nixon.png"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "1990.1.1.1"
+			id = -1
+		}
+	}
+	USA_barry_goldwater = {
+		name = USA_barry_goldwater
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/unknown_civilian.png"
+				small = "gfx/advisors/indochina/unknown_civilian.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/unknown_army.png"
+				small = "gfx/advisors/indochina/unknown_army.png"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "1990.1.1.1"
+			id = -1
+		}
+	}
+	USA_hubert_humphrey = {
+		name = USA_hubert_humphrey
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/unknown_civilian.png"
+				small = "gfx/advisors/indochina/unknown_civilian.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/unknown_army.png"
+				small = "gfx/advisors/indochina/unknown_army.png"
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			expire = "1990.1.1.1"
+			id = -1
+		}
+	}
+	USA_george_mcgovern = {
+		name = USA_george_mcgovern
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/unknown_civilian.png"
+				small = "gfx/advisors/indochina/unknown_civilian.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/unknown_army.png"
+				small = "gfx/advisors/indochina/unknown_army.png"
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			expire = "1990.1.1.1"
+			id = -1
+		}
+	}
+	USA_gerald_ford = {
+		name = USA_gerald_ford
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/unknown_civilian.png"
+				small = "gfx/advisors/indochina/unknown_civilian.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/unknown_army.png"
+				small = "gfx/advisors/indochina/unknown_army.png"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "1990.1.1.1"
+			id = -1
+		}
+	}
+	VIN_le_duan = {
+		name = VIN_le_duan
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/unknown_civilian.png"
+				small = "gfx/advisors/indochina/unknown_civilian.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/unknown_army.png"
+				small = "gfx/advisors/indochina/unknown_army.png"
+			}
+		}
+		country_leader = {
+			ideology = leninism
+			expire = "1990.1.1.1"
+			id = -1
+		}
+	}
 	VIN_vo_nguyen_giap = {
 		name = VIN_vo_nguyen_giap
 		portraits = {

@@ -1,0 +1,8 @@
+air_wings = {
+	174 = {   # Bangkok Metropolis
+		fighter_equipment_1 = { owner = "SIA" amount = 25 }   # F-86 Sabre
+	}
+	160 = {   # Nakhon Ratchasima
+		CAS_equipment_1 = { owner = "SIA" amount = 20 }   # T-28 Trojan
+	}
+}

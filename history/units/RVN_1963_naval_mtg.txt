@@ -1,0 +1,16 @@
+units = {
+	fleet = {
+		name = "Vietnamese Navy"
+		naval_base = 458
+		task_force = {
+			name = "Sea Force"
+			location = 458
+			ship = { name = "RVNS Chi Lang" pride_of_the_fleet = yes definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = RVN version_name = "Patrol Escort" } } }
+			ship = { name = "RVNS Van Kiep" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = RVN version_name = "Patrol Escort" } } }
+			ship = { name = "RVNS Ky Hoa" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = RVN version_name = "Patrol Escort" } } }
+			ship = { name = "RVNS Dong Da" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = RVN version_name = "Patrol Escort" } } }
+			ship = { name = "RVNS Ngoc Hoi" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = RVN version_name = "Patrol Escort" } } }
+			ship = { name = "RVNS Chi Linh" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = RVN version_name = "Patrol Escort" } } }
+		}
+	}
+}

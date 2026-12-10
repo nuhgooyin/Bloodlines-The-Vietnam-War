@@ -1,0 +1,14 @@
+units = {
+	fleet = {
+		name = "Royal Thai Navy"
+		naval_base = 1794
+		task_force = {
+			name = "Royal Fleet"
+			location = 1794
+			ship = { name = "HTMS Tachin" pride_of_the_fleet = yes definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SIA version_name = "Patrol Escort" } } }
+			ship = { name = "HTMS Prasae" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SIA version_name = "Patrol Escort" } } }
+			ship = { name = "HTMS Maeklong" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SIA version_name = "Patrol Escort" } } }
+			ship = { name = "HTMS Phuket" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SIA version_name = "Patrol Escort" } } }
+		}
+	}
+}

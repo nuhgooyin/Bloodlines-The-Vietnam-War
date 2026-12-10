@@ -1,0 +1,89 @@
+# Historical mode, per country: true when the country's game rule says historical, or says default and the game's
+# Historical Focus setting is on.
+
+IC_hist_USA = {
+	OR = {
+		has_game_rule = { rule = IC_USA_ai option = HISTORICAL }
+		AND = { has_game_rule = { rule = IC_USA_ai option = DEFAULT } is_historical_focus_on = yes }
+	}
+}
+IC_hist_VIN = {
+	OR = {
+		has_game_rule = { rule = IC_VIN_ai option = HISTORICAL }
+		AND = { has_game_rule = { rule = IC_VIN_ai option = DEFAULT } is_historical_focus_on = yes }
+	}
+}
+IC_hist_RVN = {
+	OR = {
+		has_game_rule = { rule = IC_RVN_ai option = HISTORICAL }
+		AND = { has_game_rule = { rule = IC_RVN_ai option = DEFAULT } is_historical_focus_on = yes }
+	}
+}
+IC_hist_PRC = {
+	OR = {
+		has_game_rule = { rule = IC_PRC_ai option = HISTORICAL }
+		AND = { has_game_rule = { rule = IC_PRC_ai option = DEFAULT } is_historical_focus_on = yes }
+	}
+}
+IC_hist_CAM = {
+	OR = {
+		has_game_rule = { rule = IC_CAM_ai option = HISTORICAL }
+		AND = { has_game_rule = { rule = IC_CAM_ai option = DEFAULT } is_historical_focus_on = yes }
+	}
+}
+IC_hist_LAO = {
+	OR = {
+		has_game_rule = { rule = IC_LAO_ai option = HISTORICAL }
+		AND = { has_game_rule = { rule = IC_LAO_ai option = DEFAULT } is_historical_focus_on = yes }
+	}
+}
+IC_hist_SIA = {
+	OR = {
+		has_game_rule = { rule = IC_SIA_ai option = HISTORICAL }
+		AND = { has_game_rule = { rule = IC_SIA_ai option = DEFAULT } is_historical_focus_on = yes }
+	}
+}
+IC_hist_NLF = {
+	IC_hist_VIN = yes
+}
+IC_hist_PTL = {
+	IC_hist_VIN = yes
+}
+IC_hist_KHR = {
+	IC_hist_PRC = yes
+}
+IC_USA_hawk = {
+	has_game_rule = { rule = IC_USA_ai option = HAWK }
+}
+IC_USA_dove = {
+	has_game_rule = { rule = IC_USA_ai option = DOVE }
+}
+
+# the United States is fighting in Vietnam (country scope: USA)
+IC_usa_fighting_in_vietnam = {
+	OR = {
+		has_war_with = NLF
+		has_war_with = VIN
+	}
+}
+# South Vietnam is at war with the communists (any scope)
+IC_south_at_war = {
+	country_exists = RVN
+	RVN = {
+		OR = {
+			has_war_with = NLF
+			has_war_with = VIN
+		}
+	}
+}
+# American bombers over the North (any scope)
+IC_north_bombed = {
+	country_exists = VIN
+	VIN = {
+		OR = {
+			has_idea = IC_under_the_bombs
+			has_idea = IC_christmas_bombing
+		}
+	}
+}
+

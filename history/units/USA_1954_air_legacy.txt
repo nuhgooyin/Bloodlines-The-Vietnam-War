@@ -1,0 +1,8 @@
+air_wings = {
+	248 = {   # U.S. Pacific Bases
+		fighter_equipment_1 = { owner = "USA" amount = 100 }   # F-86 Sabre
+		CAS_equipment_1 = { owner = "USA" amount = 50 }   # AD Skyraider
+		tac_bomber_equipment_1 = { owner = "USA" amount = 50 }   # B-26 Invader
+		strat_bomber_equipment_1 = { owner = "USA" amount = 30 }   # B-29 Superfortress
+	}
+}

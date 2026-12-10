@@ -26,6 +26,13 @@ LEADER_CHARS = {
     "USA_lyndon_b_johnson": ("Lyndon B. Johnson", "liberalism"),
     "NLF_nguyen_huu_tho": ("Nguyen Huu Tho", "marxism"),
     "KHR_pol_pot": ("Pol Pot", "stalinism"),
+    # leaders the war's events can bring in (elections, deaths, Watergate)
+    "USA_richard_nixon": ("Richard Nixon", "conservatism"),
+    "USA_barry_goldwater": ("Barry Goldwater", "conservatism"),
+    "USA_hubert_humphrey": ("Hubert Humphrey", "liberalism"),
+    "USA_george_mcgovern": ("George McGovern", "liberalism"),
+    "USA_gerald_ford": ("Gerald Ford", "conservatism"),
+    "VIN_le_duan": ("Le Duan", "leninism"),
 }
 LEADERS = {
     "VIN": {D54: "VIN_ho_chi_minh", D63: "VIN_ho_chi_minh", D68: "VIN_ho_chi_minh"},
@@ -188,7 +195,8 @@ T54 = ["infantry_weapons", "infantry_weapons1", "tech_support", "tech_engineers"
 T63 = T54 + ["infantry_weapons2", "support_weapons", "interwar_artillery"]
 T68 = T63 + ["improved_infantry_weapons", "artillery1"]
 TECH = {d: t for d, t in ((D54, T54), (D63, T63), (D68, T68))}
-TECH_USA = {D54: T63 + ["motorised_infantry"], D63: T68 + ["motorised_infantry"], D68: T68 + ["motorised_infantry", "artillery2"]}
+US_SUPPORT = ["motorised_infantry", "marines", "paratroopers", "tech_field_hospital", "tech_logistics_company"]
+TECH_USA = {D54: T63 + US_SUPPORT, D63: T68 + US_SUPPORT, D68: T68 + US_SUPPORT + ["artillery2"]}
 
 # ---- technology calendar (retime_tech.py, shipped with the mod) ------------------------------------------------------
 # The base game's tech tree runs 1918-1946. retime_tech.py re-dates the installed game's files onto this mod's calendar:
@@ -239,20 +247,38 @@ KINDS = {
     "g2": ([["ic_guerrilla"] * 2], []),
     "g2i2": ([["ic_guerrilla"] * 2, ["infantry"] * 2], []),
     "i6g3": ([["infantry"] * 3, ["infantry"] * 3, ["ic_guerrilla"] * 3], ["recon"]),
+    # 0.4.3: designs per army. A US division was 15-20,000 men with several times the guns of its enemies; a PAVN
+    # division was lighter; ARVN divisions had two artillery battalions.
+    "us_div": ([["infantry"] * 3] * 3 + [["artillery_brigade"] * 3], ["engineer", "recon", "artillery", "field_hospital", "logistics_company"]),
+    "us_mar": ([["marine"] * 3] * 3 + [["artillery_brigade"] * 3], ["engineer", "recon", "artillery", "field_hospital", "logistics_company"]),
+    "us_abn": ([["paratrooper"] * 3] * 3 + [["artillery_brigade"] * 2], ["engineer", "recon", "artillery", "field_hospital"]),
+    "us_bde": ([["infantry"] * 3, ["artillery_brigade"]], ["engineer", "recon", "artillery"]),
+    "us_abn_bde": ([["paratrooper"] * 3, ["artillery_brigade"]], ["engineer", "recon"]),
+    "us_mar_rgt": ([["marine"] * 3, ["artillery_brigade"]], ["engineer", "recon"]),
+    "us_acr": ([["motorized"] * 3], ["recon", "artillery", "engineer"]),
+    "allied_div": ([["infantry"] * 3] * 3 + [["artillery_brigade"] * 2], ["engineer", "recon", "artillery"]),
+    "allied_bde": ([["infantry"] * 3, ["artillery_brigade"]], ["engineer", "recon"]),
+    "allied_mar_bde": ([["marine"] * 3, ["artillery_brigade"]], ["engineer", "recon"]),
+    "arvn_div": ([["infantry"] * 3] * 3 + [["artillery_brigade"] * 2], ["engineer", "recon"]),
+    "pavn_div": ([["infantry"] * 3] * 3 + [["artillery_brigade"]], ["engineer"]),
+    "fr_gm": ([["infantry"] * 3, ["artillery_brigade"]], ["recon"]),
 }
 TEMPLATES = {
-    "VIN": {"PAVN Infantry Division": "inf9a", "PAVN Heavy Division": "heavy", "PAVN Regiment": "inf3"},
+    "VIN": {"PAVN Infantry Division": "pavn_div", "PAVN Heavy Division": "heavy", "PAVN Regiment": "inf3"},
     "NLF": {"Main Force Division": "i6g3", "Main Force Regiment": "g2i2", "Main Force Battalion": "g2", "Local Force Battalion": "g1"},
-    "RVN": {"VNA Mobile Group": "inf3a", "VNA Light Group": "inf2", "ARVN Infantry Division": "inf9a", "ARVN Airborne Division": "inf9",
-            "ARVN Airborne Brigade": "inf3a", "ARVN Marine Brigade": "inf3a", "ARVN Ranger Group": "inf3"},
+    "RVN": {"VNA Mobile Group": "inf3a", "VNA Light Group": "inf2", "ARVN Infantry Division": "arvn_div", "ARVN Airborne Division": "inf9",
+            "ARVN Airborne Brigade": "inf3a", "ARVN Marine Brigade": "inf3a", "ARVN Ranger Group": "inf3",
+            "French Mobile Group": "fr_gm", "Sect Army": "inf2"},
     "LAO": {"Lao National Army Group": "inf3", "FAR Mobile Group": "inf3a", "Neutralist Battalion Group": "inf3", "Special Guerrilla Unit": "inf3"},
     "PTL": {"Pathet Lao Battalion Group": "inf3", "Neutralist Battalion Group": "inf3"},
     "KHR": {"Khmer Rouge Battalion Group": "inf3"},
     "CAM": {"FARK Infantry Brigade": "inf3a"},
     "SIA": {"RTA Infantry Division": "inf9a", "RTA Cavalry Division": "cav6", "RTA Regiment": "inf3a", "RTA Volunteer Regiment": "inf3a", "RTA Volunteer Division": "inf9a"},
     "PRC": {"PLA Infantry Division": "inf9a", "PLA Border Regiment": "inf3"},
-    "USA": {"Infantry Division": "inf9a", "Marine Division": "inf9a", "Airmobile Division": "inf9a", "Airborne Division": "inf9", "Infantry Brigade": "inf3a",
-            "Airborne Brigade": "inf3a", "Marine Regiment": "inf3a", "Armored Cavalry Regiment": "mot3"},
+    "USA": {"Infantry Division": "us_div", "Marine Division": "us_mar", "Airmobile Division": "us_div", "Airborne Division": "us_abn",
+            "Infantry Brigade": "us_bde", "Airborne Brigade": "us_abn_bde", "Marine Regiment": "us_mar_rgt", "Armored Cavalry Regiment": "us_acr",
+            # the allied contingents the United States paid for and supplied: run as American units
+            "ROK Infantry Division": "allied_div", "ROK Marine Brigade": "allied_mar_bde", "Australian Task Force": "allied_bde"},
 }
 
 
@@ -304,7 +330,13 @@ OOB = {
                         u("My Tho Mobile Group", "VNA Mobile Group", 10.36, 106.36), u("Can Tho Mobile Group", "VNA Mobile Group", 10.03, 105.78),
                         u("Hue Mobile Group", "VNA Mobile Group", 16.46, 107.59), u("Da Nang Mobile Group", "VNA Mobile Group", 16.07, 108.21),
                         u("Quang Tri Mobile Group", "VNA Mobile Group", 16.75, 107.19), u("Ban Me Thuot Mobile Group", "VNA Mobile Group", 12.67, 108.04),
-                        u("Nha Trang Light Group", "VNA Light Group", 12.25, 109.19), u("Dalat Light Group", "VNA Light Group", 11.94, 108.44)],
+                        u("Nha Trang Light Group", "VNA Light Group", 12.25, 109.19), u("Dalat Light Group", "VNA Light Group", 11.94, 108.44),
+                        # the French Expeditionary Corps, still in the South until April 1956 (an event sends it home)
+                        u("French Union Forces, Saigon", "French Mobile Group", 10.80, 106.68), u("French Union Forces, Hue", "French Mobile Group", 16.40, 107.60),
+                        u("French Union Forces, Highlands", "French Mobile Group", 12.70, 108.05), u("French Union Forces, Delta", "French Mobile Group", 10.05, 105.75),
+                        # the sect armies, nominally on the government's side in 1954 (a decision breaks or buys them)
+                        u("Binh Xuyen Forces", "Sect Army", 10.75, 106.66), u("Hoa Hao Army", "Sect Army", 10.38, 105.42),
+                        u("Cao Dai Army", "Sect Army", 11.31, 106.10)],
                   stock=dict(inf=2000, art=200, sup=100)),
         D63: dict(home=[u("1st Infantry Division", AD, 16.46, 107.59), u("2nd Infantry Division", AD, 15.57, 108.47), u("25th Infantry Division", AD, 14.42, 109.00),
                         u("22nd Infantry Division", AD, 14.35, 108.00), u("23rd Infantry Division", AD, 12.67, 108.04), u("9th Infantry Division", AD, 10.30, 105.76),
@@ -403,8 +435,7 @@ OOB = {
                   stock=dict(inf=20000, art=2000, sup=1500, mot=1000)),
         D63: dict(home=[u("1st Cavalry Division", "Infantry Division", ISLAND, 0), u("7th Infantry Division", "Infantry Division", ISLAND, 0),
                         u("25th Infantry Division", "Infantry Division", ISLAND, 0), u("1st Marine Division", "Marine Division", ISLAND, 0),
-                        u("3rd Marine Division", "Marine Division", ISLAND, 0), u("101st Airborne Division", "Airborne Division", ISLAND, 0),
-                        u("173rd Airborne Brigade", "Airborne Brigade", ISLAND, 0)],
+                        u("3rd Marine Division", "Marine Division", ISLAND, 0), u("173rd Airborne Brigade", "Airborne Brigade", ISLAND, 0)],
                   stock=dict(inf=25000, art=2500, sup=2000, mot=1500)),
         D68: dict(home=[u("2nd Infantry Division", "Infantry Division", ISLAND, 0), u("7th Infantry Division", "Infantry Division", ISLAND, 0),
                         u("82nd Airborne Division", "Airborne Division", ISLAND, 0), u("5th Marine Division", "Marine Division", ISLAND, 0)],
@@ -414,7 +445,9 @@ OOB = {
                          u("173rd Airborne Brigade", "Airborne Brigade", 14.65, 107.83), u("1st Infantry Division", "Infantry Division", 11.30, 106.62),
                          u("25th Infantry Division", "Infantry Division", 11.00, 106.50), u("101st Airborne Division", "Airborne Division", 11.25, 106.80),
                          u("199th Light Infantry Brigade", "Infantry Brigade", 10.93, 106.88), u("11th Armored Cavalry Regiment", "Armored Cavalry Regiment", 10.93, 107.24),
-                         u("9th Infantry Division", "Infantry Division", 10.33, 106.27)],
+                         u("9th Infantry Division", "Infantry Division", 10.33, 106.27),
+                         u("ROK Capital Division", "ROK Infantry Division", 13.85, 109.10), u("ROK 9th Infantry Division", "ROK Infantry Division", 12.55, 109.10),
+                         u("ROK 2nd Marine Brigade", "ROK Marine Brigade", 15.88, 108.30), u("1st Australian Task Force", "Australian Task Force", 10.60, 107.22)],
                   field_ok=["RVN"], stock=dict(inf=40000, art=4000, sup=3000, mot=3000)),
     },
 }
@@ -475,15 +508,7 @@ OTHER_DESC = {D54: "Also on the map: the Pathet Lao. Burma, Malaya, Hong Kong an
 KHR_UPRISING_OOB = [u("Northeast Zone Battalion Group", "Khmer Rouge Battalion Group", 13.75, 107.00),
                     u("Ratanakiri Battalion Group", "Khmer Rouge Battalion Group", 13.60, 107.30),
                     u("Lomphat Battalion Group", "Khmer Rouge Battalion Group", 13.50, 106.95)]
-DECISION_TEXT = {
-    "IC_cambodia_category": ("Cambodia", "The Khmer Rouge uprising and the end of Sihanouk's neutrality."),
-    "IC_prc_back_khmer_rouge": ("Back the Khmer Rouge Uprising",
-                                "Pol Pot's Communist Party of Kampuchea is ready to take up arms against Sihanouk. Give it Beijing's blessing and "
-                                "weapons, and the Khmer Rouge rise in the northeastern hills."),
-    "IC_cam_lon_nol_coup": ("Lon Nol's Coup",
-                            "While Sihanouk is abroad, the National Assembly deposes him and General Lon Nol takes power. Cambodia becomes the "
-                            "Khmer Republic, closes its border to the North Vietnamese and opens it to American and South Vietnamese troops."),
-}
+# (the decisions' texts are in war.py)
 
 # ------------------------------------------------------------------ Viet Cong base areas (pockets inside South Vietnam)
 # (key, name, circles [(lat, lon, radius km)], start dates or FOUNDING). A pocket is every South Vietnamese province whose
@@ -541,8 +566,3 @@ IDEA_TEXT = {
 }
 UNIT_TEXT = {"ic_guerrilla": ("Guerrillas", "Lightly armed fighters who need little supply and are at their best defending jungle, "
                               "marsh and hills, and at their worst in open country.")}
-DECISION_TEXT_VIETNAM = {
-    "IC_usa_interdict_the_trail": ("Bomb the Ho Chi Minh Trail",
-                                   "Send the bombers against the trail through Laos. For three months the Viet Cong receive half "
-                                   "the men and weapons the North sends them."),
-}

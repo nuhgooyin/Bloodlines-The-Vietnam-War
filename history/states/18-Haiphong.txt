@@ -15,6 +15,16 @@ state={
 			air_base = 3
 			169 = { naval_base = 5 }
 		}
+		1963.10.1 = {
+			buildings = {
+				anti_air_building = 1
+			}
+		}
+		1968.1.1 = {
+			buildings = {
+				anti_air_building = 4
+			}
+		}
 	}
 	provinces={
 		169 170 171 

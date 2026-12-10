@@ -15,7 +15,9 @@ state={
 		}
 		1963.10.1 = {
 			buildings = {
+				industrial_complex = 1
 				air_base = 3
+				anti_air_building = 1
 				2732 = { naval_base = 4 }
 			}
 		}

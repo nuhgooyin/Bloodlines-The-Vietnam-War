@@ -1,14 +1,55 @@
 IC_vietnam_war_category = {
+	icon = generic_political_actions
 	allowed = {
 		OR = {
 			original_tag = USA
 			original_tag = VIN
+			original_tag = PRC
+			original_tag = SIA
 		}
 	}
 	priority = 100
 }
 
+IC_aid_category = {
+	icon = generic_arms_trade
+	allowed = {
+		OR = {
+			original_tag = USA
+			original_tag = PRC
+			original_tag = RVN
+			original_tag = LAO
+			original_tag = SIA
+			original_tag = CAM
+			original_tag = VIN
+		}
+	}
+	priority = 90
+}
+
+IC_saigon_category = {
+	icon = power_struggle
+	allowed = {
+		OR = {
+			original_tag = RVN
+		}
+	}
+	priority = 90
+}
+
+IC_laos_category = {
+	icon = generic_foreign_policy
+	allowed = {
+		OR = {
+			original_tag = LAO
+			original_tag = PTL
+		}
+	}
+	priority = 90
+}
+
 IC_cambodia_category = {
+	icon = generic_foreign_policy
 	allowed = {
 		OR = {
 			original_tag = PRC
@@ -17,3 +58,4 @@ IC_cambodia_category = {
 	}
 	priority = 90
 }
+

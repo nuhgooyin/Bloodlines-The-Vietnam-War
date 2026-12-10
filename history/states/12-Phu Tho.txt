@@ -17,6 +17,11 @@ state={
 				industrial_complex = 1
 			}
 		}
+		1968.1.1 = {
+			buildings = {
+				anti_air_building = 2
+			}
+		}
 	}
 	provinces={
 		117 118 119 120 121 

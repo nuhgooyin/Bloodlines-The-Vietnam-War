@@ -45,7 +45,7 @@ SPEC = json.loads(r"""
 {
  "mod_name": "bloodlinesthevietnamwar",
  "mod_title": "Bloodlines: The Vietnam War",
- "version": "0.4.2",
+ "version": "0.4.3",
  "anchors": [[1918, 1945], [1936, 1950], [1946, 1975]],
  "pace": 2.5,
  "lags": {
@@ -106,7 +106,7 @@ SPEC = json.loads(r"""
   "PRC 1954": ["infantry_weapons", "infantry_weapons1", "tech_support", "tech_engineers", "tech_recon", "gw_artillery"],
   "PRC 1963": ["infantry_weapons2", "support_weapons", "interwar_artillery"],
   "PRC 1968": ["improved_infantry_weapons", "artillery1"],
-  "USA 1954": ["infantry_weapons", "infantry_weapons1", "tech_support", "tech_engineers", "tech_recon", "gw_artillery", "infantry_weapons2", "support_weapons", "interwar_artillery", "motorised_infantry"],
+  "USA 1954": ["infantry_weapons", "infantry_weapons1", "tech_support", "tech_engineers", "tech_recon", "gw_artillery", "infantry_weapons2", "support_weapons", "interwar_artillery", "motorised_infantry", "marines", "paratroopers", "tech_field_hospital", "tech_logistics_company"],
   "USA 1963": ["improved_infantry_weapons", "artillery1"],
   "USA 1968": ["artillery2"],
   "NLF 1954": ["infantry_weapons", "infantry_weapons1", "tech_support", "tech_engineers", "tech_recon", "gw_artillery"],

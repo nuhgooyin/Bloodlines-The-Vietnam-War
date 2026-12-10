@@ -1,0 +1,70 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_IC_event_aid_prc"
+		texturefile = "gfx/event_pictures/report_event_prcmilitaryaide1.dds"
+	}
+	spriteType = {
+		name = "GFX_IC_event_aid_usa"
+		texturefile = "gfx/event_pictures/report_event_usmilitaryaide1.dds"
+	}
+	spriteType = {
+		name = "GFX_IC_event_buddhists"
+		texturefile = "gfx/event_pictures/report_event_VIN_buddhistcrackdown.dds"
+	}
+	spriteType = {
+		name = "GFX_IC_event_coup"
+		texturefile = "gfx/event_pictures/report_event_1963_southcoup.dds"
+	}
+	spriteType = {
+		name = "GFX_IC_event_election"
+		texturefile = "gfx/event_pictures/report_event_1960_uselection.dds"
+	}
+	spriteType = {
+		name = "GFX_IC_event_election_nixon"
+		texturefile = "gfx/event_pictures/report_event_USA_RichardNixonElection.dds"
+	}
+	spriteType = {
+		name = "GFX_IC_event_french_leave"
+		texturefile = "gfx/event_pictures/report_event_soldiers_marching.dds"
+	}
+	spriteType = {
+		name = "GFX_IC_event_funeral"
+		texturefile = "gfx/event_pictures/report_event_generic_funeral.dds"
+	}
+	spriteType = {
+		name = "GFX_IC_event_funeral_asia"
+		texturefile = "gfx/event_pictures/report_event_tonducthangleader.dds"
+	}
+	spriteType = {
+		name = "GFX_IC_event_funeral_usa"
+		texturefile = "gfx/event_pictures/report_event_jfk_assasinated.dds"
+	}
+	spriteType = {
+		name = "GFX_IC_event_nlf_losses"
+		texturefile = "gfx/event_pictures/report_event_peoplesarmy.dds"
+	}
+	spriteType = {
+		name = "GFX_IC_event_protest"
+		texturefile = "gfx/event_pictures/report_event_uncle_sam.dds"
+	}
+	spriteType = {
+		name = "GFX_IC_event_rvn_rally"
+		texturefile = "gfx/event_pictures/report_event_VIN_generalstaff.dds"
+	}
+	spriteType = {
+		name = "GFX_IC_event_scandal"
+		texturefile = "gfx/event_pictures/report_event_journalists_speech.dds"
+	}
+	spriteType = {
+		name = "GFX_IC_event_talks"
+		texturefile = "gfx/event_pictures/report_event_parispeaceaccords.dds"
+	}
+	spriteType = {
+		name = "GFX_IC_event_tet_usa"
+		texturefile = "gfx/event_pictures/report_event_us_embassy_attack_tet.dds"
+	}
+	spriteType = {
+		name = "GFX_IC_event_war_goes_on"
+		texturefile = "gfx/event_pictures/report_event_warcontinues1.dds"
+	}
+}

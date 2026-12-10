@@ -165,7 +165,7 @@ instant_effect = {
 			type = infantry_equipment_1
 			creator = "PRC"
 		}
-		requested_factories = 2
+		requested_factories = 4
 		progress = 0.5
 		efficiency = 50
 	}
@@ -174,7 +174,7 @@ instant_effect = {
 			type = artillery_equipment_1
 			creator = "PRC"
 		}
-		requested_factories = 1
+		requested_factories = 2
 		progress = 0.5
 		efficiency = 50
 	}

@@ -9,10 +9,13 @@ from cfg import *
 from scen_data import *
 from s06_scenario import island_coords
 import retime
+import war
+import forces
+from war_data import LAWS
 
-VERSION = "0.4.2"
+VERSION = "0.4.3"
 MOD_TITLE = "Indochina Map (Vietnam War)"
-BUILDING_KEYS = ("industrial_complex", "arms_factory", "dockyard", "air_base")
+BUILDING_KEYS = ("industrial_complex", "arms_factory", "dockyard", "air_base", "anti_air_building")
 rng = np.random.default_rng(1965)
 
 
@@ -635,6 +638,9 @@ type={{
             h.append("set_cosmetic_tag = RVN_SOV")
         if tag == "NLF":
             h.append("add_ideas = { IC_peoples_war IC_ho_chi_minh_trail }")
+        if tag in LAWS:
+            h.append(f"add_ideas = {{ {' '.join(LAWS[tag][D54])} }}   # conscription and economy laws")
+        h += forces.history_lines(tag, D54)
         h.append("")
         prev = D54
         for d_ in (D63, D68):
@@ -654,6 +660,9 @@ type={{
                     b.append(f"\tretire_character = {tok}")
             if tag == "RVN" and d_ == D63:
                 b.append("\tdrop_cosmetic_tag = yes")
+            if tag in LAWS and LAWS[tag][d_] != LAWS[tag][prev]:
+                b.append(f"\tadd_ideas = {{ {' '.join(x for x, y in zip(LAWS[tag][d_], LAWS[tag][prev]) if x != y)} }}")
+            b += ["\t" + x for x in forces.history_lines(tag, d_)]
             h += [f"{d_} = {{"] + b + ["}", ""]
             prev = d_
         w(f"history/countries/{tag} - {d['name']}.txt", "\n".join(h), crlf=True)
@@ -712,17 +721,56 @@ type={{
            "VIN = { declare_war_on = { target = RVN type = annex_everything } }",
            join("NLF", "VIN", "RVN"), join("PTL", "VIN", "RVN"), join("USA", "RVN", "VIN"), join("SIA", "RVN", "VIN"), join("LAO", "RVN", "VIN")
            ] + control(D68) + corridor(D68) + loads(D68)
+    # =============================== the war layer (war.py): rules, aid, decisions, events, start-up state ==============
+    wzc, umf = sid("War Zone C"), sid("U Minh Forest")
+    found_ids = sorted(pk_prov[FOUNDING])
+    found_control = ["NLF = { " + " ".join(f"set_province_controller = {x}" for x in found_ids[i:i + 10]) + " }" for i in range(0, len(found_ids), 10)]
+    rk = sid("Ratanakiri")
+    lon_nol = ["set_global_flag = indochina_lon_nol_coup", "set_cosmetic_tag = CAM_KHR",
+               "add_country_leader_role = { character = CAM_lon_nol promote_leader = yes country_leader = { ideology = despotism expire = \"1990.1.1.1\" traits = { } } }",
+               "if = { limit = { has_character = CAM_norodom_sihanouk } retire_character = CAM_norodom_sihanouk }"]
+    lon_nol += [f"if = {{ limit = {{ NOT = {{ has_character = {g} }} }} recruit_character = {g} }}" for g in COUP_GENERALS]
+    lon_nol += ["set_party_name = { ideology = neutrality long_name = CAM_neutrality_party_1970_long name = CAM_neutrality_party_1970 }",
+                "add_stability = -0.1", "add_war_support = 0.15",
+                "if = { limit = { country_exists = USA } give_military_access = USA }", "if = { limit = { country_exists = RVN } give_military_access = RVN }",
+                "# the Khmer Rouge rise now if they have not already",
+                f"if = {{ limit = {{ NOT = {{ has_global_flag = indochina_khmer_rouge_rose }} NOT = {{ country_exists = KHR }} owns_state = {rk} }} indochina_khmer_rouge_uprising = yes }}",
+                "# Cambodia joins South Vietnam's war",
+                "if = { limit = { country_exists = VIN country_exists = RVN RVN = { has_war_with = VIN } } add_to_war = { targeted_alliance = RVN enemy = VIN hostility_reason = asked_to_join } }",
+                "else_if = { limit = { country_exists = NLF country_exists = RVN RVN = { has_war_with = NLF } } add_to_war = { targeted_alliance = RVN enemy = NLF hostility_reason = asked_to_join } }"]
+
+    def owner_is(pid, tag, d_):
+        return owner_at[P[pid - 1]["state"]][d_] == tag
+
+    def safe_for(tag):
+        """Provinces a country holds at every bookmark it exists in (outside the Viet Cong base areas): for runtime orders of battle."""
+        return lambda pid: all(owner_is(pid, tag, d_) and pctrl(d_, pid) == tag for d_ in DATES) and P[pid - 1]["type"] == "land"
+    from types import SimpleNamespace
+    ctx = SimpleNamespace(sid=sid, pockets=POCKETS, w=w, template_text=template_text, units_text=units_text, found_control=found_control,
+                          lon_nol_effect=lon_nol, state_of=lambda pid: P[pid - 1]["state"], rvn_safe=safe_for("RVN"), lao_safe=safe_for("LAO"),
+                          vin_safe=safe_for("VIN"))
+    WAR = war.build(ctx)
+
+    def naval_base(state_id, d_):
+        """The province of a state's naval base on a date (the biggest)."""
+        lv = [(v[DATES.index(d_)], int(pid)) for pid, v in st_by_id[state_id]["naval"].items()]
+        best = max(lv)
+        assert best[0] > 0, (state_id, d_)
+        return best[1]
+    AIRNAVAL = forces.write(w, sid, naval_base)
+    setup_lines = {d_: ["\t\t\t\t\t" + x for x in WAR["setup"][d_]] for d_ in DATES}
+
     oa = ["on_actions = {", "\ton_startup = {", "\t\teffect = {", "\t\t\tif = {", "\t\t\t\tlimit = { NOT = { has_global_flag = indochina_scenario_set_up } }",
           "\t\t\t\tset_global_flag = indochina_scenario_set_up",
           "\t\t\t\t# 22 July 1954: peace everywhere; the United States can move troops through its friends",
-          "\t\t\t\tif = {", "\t\t\t\t\tlimit = { date < 1963.9.30 }", "\t\t\t\t\t" + access("RVN", "USA"), "\t\t\t\t\t" + access("SIA", "USA"), "\t\t\t\t}",
+          "\t\t\t\tif = {", "\t\t\t\t\tlimit = { date < 1963.9.30 }", "\t\t\t\t\t" + access("RVN", "USA"), "\t\t\t\t\t" + access("SIA", "USA")] + setup_lines[D54] + ["\t\t\t\t}",
           "\t\t\t\t# 1 October 1963: the Viet Cong at war with Saigon, the Pathet Lao with Vientiane",
           "\t\t\t\tif = {", "\t\t\t\t\tlimit = { date > 1963.9.30 date < 1967.12.31 country_exists = NLF }"] + ["\t\t\t\t\t" + x for x in s63] + ["\t\t\t\t}",
           "\t\t\t\t# 1 January 1968: one war from the Mekong delta to the Plain of Jars",
           "\t\t\t\tif = {", "\t\t\t\t\tlimit = { date > 1967.12.31 country_exists = NLF }"] + ["\t\t\t\t\t" + x for x in s68] + ["\t\t\t\t}",
           "\t\t\t\t# population: the state files hold July 1954; later bookmarks add the growth to each state (census tables)",
-          "\t\t\t\tif = {", "\t\t\t\t\tlimit = { date > 1963.9.30 date < 1967.12.31 }"] + ["\t\t\t\t\t" + x for x in growth(D63)] + ["\t\t\t\t}",
-          "\t\t\t\tif = {", "\t\t\t\t\tlimit = { date > 1967.12.31 }"] + ["\t\t\t\t\t" + x for x in growth(D68)] + ["\t\t\t\t}",
+          "\t\t\t\tif = {", "\t\t\t\t\tlimit = { date > 1963.9.30 date < 1967.12.31 }"] + ["\t\t\t\t\t" + x for x in growth(D63)] + setup_lines[D63] + ["\t\t\t\t}",
+          "\t\t\t\tif = {", "\t\t\t\t\tlimit = { date > 1967.12.31 }"] + ["\t\t\t\t\t" + x for x in growth(D68)] + setup_lines[D68] + ["\t\t\t\t}",
           "\t\t\t}", "\t\t}", "\t}"]
     mp, eq = TRAIL["manpower"], TRAIL["equipment"]
     mpi, eqi = int(mp * TRAIL_INTERDICTED), int(eq * TRAIL_INTERDICTED)
@@ -746,7 +794,11 @@ type={{
                 f"\t\tadd_manpower = -{RECRUIT['manpower']}",
                 f"\t\tset_country_flag = {{ flag = IC_recruited_{pk['key']} days = {RECRUIT['cooldown_days']} value = 1 }}", "\t}"]
     mon.append("}")
-    oa += ["\ton_monthly_NLF = {", "\t\teffect = {"] + ["\t\t\t" + x for x in mon] + ["\t\t}", "\t}", "}"]
+    mon += WAR["on_actions"].pop("on_monthly_NLF", [])
+    oa += ["\ton_monthly_NLF = {", "\t\teffect = {"] + ["\t\t\t" + x for x in mon] + ["\t\t}", "\t}"]
+    for name_, lines_ in sorted(WAR["on_actions"].items()):
+        oa += [f"\t{name_} = {{", "\t\teffect = {"] + ["\t\t\t" + x for x in lines_] + ["\t\t}", "\t}"]
+    oa.append("}")
     w("common/on_actions/00_on_actions.txt", "\n".join(oa) + "\n", crlf=True)
     for pk in POCKETS.values():
         w(f"history/units/NLF_recruit_{pk['key']}.txt", "\n".join([
@@ -754,159 +806,7 @@ type={{
             '\t\tdivision_template = "Local Force Battalion"', "\t\tstart_experience_factor = 0.1", "\t\tstart_equipment_factor = 1.0",
             "\t}", "}", ""]), crlf=True)
 
-    # =============================== decisions ===========================================================
-    dec_cat = '''IC_vietnam_war_category = {
-	allowed = {
-		OR = {
-			original_tag = USA
-			original_tag = VIN
-		}
-	}
-	priority = 100
-}
-
-IC_cambodia_category = {
-	allowed = {
-		OR = {
-			original_tag = PRC
-			original_tag = CAM
-		}
-	}
-	priority = 90
-}
-'''
-    w("common/decisions/categories/indochina_categories.txt", dec_cat, crlf=True)
-    wzc, umf = sid("War Zone C"), sid("U Minh Forest")
-    found_ids = sorted(pk_prov[FOUNDING])
-    found_control = "\n".join("\t\t\tNLF = { " + " ".join(f"set_province_controller = {x}" for x in found_ids[i:i + 10]) + " }"
-                               for i in range(0, len(found_ids), 10))
-    dec = f'''IC_vietnam_war_category = {{
-
-	# North Vietnam, 1954 bookmark: start the insurgency in the South
-	IC_vin_found_the_nlf = {{
-		icon = generic_military
-		allowed = {{ original_tag = VIN }}
-		visible = {{
-			NOT = {{ has_global_flag = indochina_nlf_founded }}
-			NOT = {{ country_exists = NLF }}
-			country_exists = RVN
-			RVN = {{ owns_state = {wzc} owns_state = {umf} }}
-		}}
-		available = {{
-			date > 1959.5.1
-		}}
-		cost = 25
-		fire_only_once = yes
-		complete_effect = {{
-			set_global_flag = indochina_nlf_founded
-			RVN = {{ release = NLF }}
-			NLF = {{ declare_war_on = {{ target = RVN type = annex_everything }} }}
-{found_control}
-			NLF = {{ give_military_access = ROOT }}
-			ROOT = {{ give_military_access = NLF }}
-			NLF = {{
-				if = {{ limit = {{ NOT = {{ has_idea = IC_peoples_war }} }} add_ideas = IC_peoples_war }}
-				if = {{ limit = {{ NOT = {{ has_idea = IC_ho_chi_minh_trail }} }} add_ideas = IC_ho_chi_minh_trail }}
-			}}
-			NLF = {{ load_oob = "NLF_founding" }}
-		}}
-		ai_will_do = {{
-			factor = 10
-			modifier = {{
-				factor = 0
-				date < 1960.12.20
-			}}
-		}}
-	}}
-
-	# North Vietnam: send the army south
-	IC_vin_open_southern_front = {{
-		icon = generic_military
-		allowed = {{ original_tag = VIN }}
-		visible = {{
-			country_exists = NLF
-			country_exists = RVN
-			NOT = {{ has_war_with = RVN }}
-		}}
-		available = {{
-			NLF = {{ has_war_with = RVN }}
-		}}
-		cost = 25
-		fire_only_once = yes
-		complete_effect = {{
-			add_to_war = {{ targeted_alliance = NLF enemy = RVN hostility_reason = asked_to_join }}
-		}}
-		ai_will_do = {{
-			factor = 10
-			modifier = {{
-				factor = 0
-				date < 1964.8.2
-			}}
-		}}
-	}}
-
-	# United States: commit combat forces to South Vietnam
-	IC_usa_commit_combat_forces = {{
-		icon = generic_military
-		allowed = {{ original_tag = USA }}
-		visible = {{
-			country_exists = RVN
-			NOT = {{ has_war_with = NLF }}
-			NOT = {{ has_war_with = VIN }}
-		}}
-		available = {{
-			OR = {{
-				RVN = {{ has_war_with = NLF }}
-				RVN = {{ has_war_with = VIN }}
-			}}
-		}}
-		cost = 25
-		fire_only_once = yes
-		complete_effect = {{
-			RVN = {{ give_military_access = ROOT }}
-			if = {{
-				limit = {{ RVN = {{ has_war_with = NLF }} }}
-				add_to_war = {{ targeted_alliance = RVN enemy = NLF hostility_reason = asked_to_join }}
-			}}
-			else = {{
-				add_to_war = {{ targeted_alliance = RVN enemy = VIN hostility_reason = asked_to_join }}
-			}}
-		}}
-		ai_will_do = {{
-			factor = 10
-			modifier = {{
-				factor = 0
-				date < 1965.3.8
-			}}
-		}}
-	}}
-
-	# United States: bomb the Ho Chi Minh Trail (halves what the Viet Cong receive for 90 days)
-	IC_usa_interdict_the_trail = {{
-		icon = generic_military
-		allowed = {{ original_tag = USA }}
-		visible = {{
-			country_exists = NLF
-		}}
-		available = {{
-			OR = {{
-				has_war_with = NLF
-				has_war_with = VIN
-			}}
-			NLF = {{ NOT = {{ has_country_flag = IC_trail_interdicted }} }}
-		}}
-		cost = 25
-		days_re_enable = 90
-		complete_effect = {{
-			NLF = {{ set_country_flag = {{ flag = IC_trail_interdicted days = 90 value = 1 }} }}
-		}}
-		ai_will_do = {{
-			factor = 5
-		}}
-	}}
-}}
-'''
-    w("common/decisions/indochina_decisions.txt", dec, crlf=True)
+    # =============================== orders of battle for the decisions (the decisions themselves are in war.py) =========
     # the Viet Cong of the 1954 bookmark's decision: two regiments in their base areas
     o = []
     for tn in ("Main Force Regiment", "Main Force Battalion", "Local Force Battalion"):
@@ -921,9 +821,7 @@ IC_cambodia_category = {
     o += ["instant_effect = {", "\tadd_equipment_to_stockpile = { type = infantry_equipment_1 amount = 800 producer = NLF }", "}", ""]
     w("history/units/NLF_founding.txt", "\n".join(o), crlf=True)
 
-    # ---- Cambodia: the Khmer Rouge rise (China's decision, January 1968) and Lon Nol's coup (Cambodia's, March 1970) ----
-    rk = sid("Ratanakiri")
-    coup_generals = "".join(f"\t\t\trecruit_character = {g}\n" for g in COUP_GENERALS)   # the Khmer Republic's generals
+    # ---- Cambodia: the Khmer Rouge rise (China's decision, January 1968, or Lon Nol's coup, March 1970) -----------
     w("common/scripted_effects/zz_indochina_effects.txt", f'''# The Khmer Rouge rise in Ratanakiri and go to war with Cambodia. Used by China's decision and, if nobody
 # has set it off by then, by Lon Nol's coup. Runs once (the flag).
 indochina_khmer_rouge_uprising = {{
@@ -938,110 +836,6 @@ indochina_khmer_rouge_uprising = {{
 	}}
 }}
 ''', crlf=True)
-    cam_dec = f'''IC_cambodia_category = {{
-
-	# China: give the Khmer Rouge uprising Beijing's blessing (their first offensive was on 17 January 1968)
-	IC_prc_back_khmer_rouge = {{
-		icon = generic_military
-		allowed = {{ original_tag = PRC }}
-		visible = {{
-			NOT = {{ has_global_flag = indochina_khmer_rouge_rose }}
-			NOT = {{ country_exists = KHR }}
-			country_exists = CAM
-			CAM = {{ owns_state = {rk} }}
-		}}
-		available = {{
-			date > 1968.1.16
-		}}
-		cost = 25
-		fire_only_once = yes
-		complete_effect = {{
-			indochina_khmer_rouge_uprising = yes
-			KHR = {{ add_equipment_to_stockpile = {{ type = infantry_equipment_1 amount = 1000 producer = PRC }} }}
-		}}
-		ai_will_do = {{
-			factor = 10
-			modifier = {{
-				factor = 0
-				date < 1968.1.17
-			}}
-		}}
-	}}
-
-	# Cambodia: Lon Nol deposes Sihanouk (18 March 1970) and the kingdom becomes the Khmer Republic
-	IC_cam_lon_nol_coup = {{
-		icon = generic_military
-		allowed = {{ original_tag = CAM }}
-		visible = {{
-			NOT = {{ has_global_flag = indochina_lon_nol_coup }}
-		}}
-		available = {{
-			date > 1970.3.17
-		}}
-		cost = 25
-		fire_only_once = yes
-		complete_effect = {{
-			set_global_flag = indochina_lon_nol_coup
-			set_cosmetic_tag = CAM_KHR
-			add_country_leader_role = {{
-				character = CAM_lon_nol
-				promote_leader = yes
-				country_leader = {{
-					ideology = despotism
-					expire = "1990.1.1.1"
-					traits = {{ }}
-				}}
-			}}
-			retire_character = CAM_norodom_sihanouk
-{coup_generals}			set_party_name = {{ ideology = neutrality long_name = CAM_neutrality_party_1970_long name = CAM_neutrality_party_1970 }}
-			add_stability = -0.1
-			add_war_support = 0.15
-			if = {{
-				limit = {{ country_exists = USA }}
-				give_military_access = USA
-			}}
-			if = {{
-				limit = {{ country_exists = RVN }}
-				give_military_access = RVN
-			}}
-			# the Khmer Rouge rise now if they have not already
-			if = {{
-				limit = {{
-					NOT = {{ has_global_flag = indochina_khmer_rouge_rose }}
-					NOT = {{ country_exists = KHR }}
-					owns_state = {rk}
-				}}
-				indochina_khmer_rouge_uprising = yes
-			}}
-			# Cambodia joins South Vietnam's war
-			if = {{
-				limit = {{
-					country_exists = VIN
-					country_exists = RVN
-					RVN = {{ has_war_with = VIN }}
-				}}
-				add_to_war = {{ targeted_alliance = RVN enemy = VIN hostility_reason = asked_to_join }}
-			}}
-			else_if = {{
-				limit = {{
-					country_exists = NLF
-					country_exists = RVN
-					RVN = {{ has_war_with = NLF }}
-				}}
-				add_to_war = {{ targeted_alliance = RVN enemy = NLF hostility_reason = asked_to_join }}
-			}}
-		}}
-		ai_will_do = {{
-			factor = 10
-			modifier = {{
-				factor = 0
-				date < 1970.3.18
-			}}
-		}}
-	}}
-}}
-'''
-    w("common/decisions/indochina_cambodia.txt", cam_dec, crlf=True)
     o = []
     for tn in TEMPLATES["KHR"]:
         o += template_text("KHR", tn)
@@ -1303,7 +1097,9 @@ end
     country_loc("CAM_KHR", "Khmer Republic", "the Khmer Republic", "Khmer")
     loc("CAM_neutrality_party_1970", COUP_PARTY[0])
     loc("CAM_neutrality_party_1970_long", COUP_PARTY[1])
-    for k, (nm, ds) in list(DECISION_TEXT.items()) + list(DECISION_TEXT_VIETNAM.items()) + list(IDEA_TEXT.items()) + list(UNIT_TEXT.items()):
+    for k, v in WAR["loc"]:   # the war layer's rules, decisions, spirits and events
+        loc(k, v)
+    for k, (nm, ds) in list(IDEA_TEXT.items()) + list(UNIT_TEXT.items()):
         loc(k, nm)
         loc(k + "_desc", ds)
     for tag in TAGS:
@@ -1325,14 +1121,6 @@ end
         for t_, txt in COUNTRY_DESC[d_].items():
             loc(f"{t_}_{YEAR[d_]}_DESC", txt)
         loc(f"OTHER_{YEAR[d_]}_DESC", OTHER_DESC[d_])
-    loc("IC_vietnam_war_category", "The War in Vietnam")
-    loc("IC_vietnam_war_category_desc", "Decide when to commit your own army to the fighting in South Vietnam.")
-    loc("IC_vin_found_the_nlf", "Found the National Liberation Front")
-    loc("IC_vin_found_the_nlf_desc", "The 1956 elections never came. Arm the southern cadres and launch the insurgency from War Zone C and the U Minh forest.")
-    loc("IC_vin_open_southern_front", "Open the Southern Front")
-    loc("IC_vin_open_southern_front_desc", "Send the People's Army of Vietnam down the trail and enter the war in the South alongside the Viet Cong.")
-    loc("IC_usa_commit_combat_forces", "Commit U.S. Combat Forces")
-    loc("IC_usa_commit_combat_forces_desc", "Advisers are no longer enough. Send American combat troops to fight for South Vietnam.")
     loc("us_offmap", "Off-map Bases")
     for k, v in (("IC_army_effort", "Army Effort"), ("IC_political_effort", "Political Effort"), ("IC_air_effort", "Air Effort"), ("IC_naval_effort", "Naval Effort"), ("IC_national_unity", "National Unity")):
         loc(k, v)
@@ -1485,26 +1273,23 @@ THE MAP
 THE THREE BOOKMARKS
   Geneva, 22 July 1954        Peace. Vietnam divided at the 17th parallel; the State of Vietnam
                               (South Vietnam under its 1954 name) led by Ngo Dinh Diem; the Pathet Lao
-                              in Phongsaly and Sam Neua. North Vietnam has a decision to found the
-                              National Liberation Front (from May 1959; the AI takes it in December 1960).
+                              in Phongsaly and Sam Neua; the French Expeditionary Corps and the sect
+                              armies still in the South. The whole war lies ahead (see THE WAR).
   Fall of Diem, 1 Oct 1963    The Viet Cong (own country, tag NLF) hold War Zone C and the U Minh forest
                               and {len(active_pockets(D63))} base areas ({len(pk_prov[D63])} provinces) scattered across the South;
                               they are at war with South Vietnam.
                               The Pathet Lao, holding the Plain of Jars and the trail, are at war with Laos.
                               North Vietnam and the United States are not at war yet: each has a decision
-                              to enter (the AI takes them after August 1964 and March 1965).
+                              to enter. The Buddhist crisis is at its height and the generals are plotting.
   Vietnamization, 1 Jan 1968  One war: North Vietnam, the Viet Cong and the Pathet Lao against South Vietnam,
                               the United States, Thailand and Laos. Cambodia stays neutral but lets the
                               North Vietnamese through. American, Thai and North Vietnamese divisions
                               stand where they were deployed (Khe Sanh, the DMZ, the Central Highlands,
                               III Corps, the Delta, the base areas in Laos and Cambodia).
-  Cambodia, any bookmark      China has a decision, from 17 January 1968 (the Khmer Rouge's first offensive),
-                              to back the Khmer Rouge uprising: they appear as their own country (tag KHR)
-                              in Ratanakiri, at war with Cambodia. The AI takes it on that date. Cambodia has
-                              a decision from 18 March 1970, Lon Nol's coup: the kingdom becomes the Khmer
-                              Republic under Lon Nol, opens its border to the Americans and South Vietnamese
-                              and joins South Vietnam's war. The AI takes it on that date. If the Khmer Rouge
-                              have not risen by then, they rise with the coup.
+  Cambodia, any bookmark      China has a decision to back the Khmer Rouge uprising (their own country, tag
+                              KHR, in Ratanakiri, at war with Cambodia); Cambodia has Lon Nol's coup, which
+                              makes it the Khmer Republic and takes it into South Vietnam's war (the Khmer
+                              Rouge rise with it if they have not already).
   Viet Cong base areas        Pockets of Viet Cong-held provinces inside South Vietnam, after period maps of
                               their war zones and base areas: {len(active_pockets(D63))} in 1963, {len(active_pockets(D68))} in 1968 ({len(pk_prov[D68])} provinces), and the
                               first {len(active_pockets(FOUNDING))} when North Vietnam founds the NLF in the 1954 game. Each starts with one
@@ -1530,7 +1315,67 @@ THE THREE BOOKMARKS
   The Khmer Rouge KHR exist only once their uprising starts.
   All are playable; the bookmark screen lists seven per date, the others can be picked on the map.
   Leaders per date (Diem, Thieu; Eisenhower, Kennedy, Johnson; Phibun, Sarit, Thanom; Ho, Mao,
-  Souvanna Phouma, Souphanouvong, Sihanouk, Nguyen Huu Tho) and a few generals per country.
+  Souvanna Phouma, Souphanouvong, Sihanouk, Nguyen Huu Tho) and a few generals per country; events
+  bring in the rest (Duong Van Minh, Nixon, Goldwater, Humphrey, McGovern, Ford, Le Duan, Lon Nol).
+  Laws per country and date (conscription and economy: North Vietnam on extensive conscription from
+  1954 and service by requirement and a war economy by 1968, South Vietnam from limited conscription
+  to extensive, the Viet Cong and Khmer Rouge all-out, Cambodia and Laos on volunteers at first).
+
+THE WAR: HISTORICAL MODE, DECISIONS AND EVENTS
+  Each bookmark starts as history had it. From then on the war's big choices are decisions, open to
+  whoever plays the country. With historical mode on, the AI makes them at their historical dates, so
+  a game watched in observer mode plays out much as the war did; a player's own choices change what
+  follows (the AI only takes a historical decision once it could really be taken).
+  Historical mode is the game's own "Historical Focus" setting (game rules screen). The "Vietnam War"
+  rules override it per country: Historical, Free, or follow the setting; the United States also has
+  Hawk and Dove. Every decision and event writes a line to game.log, so a run can be checked.
+  Foreign aid      The United States aids South Vietnam, Laos, Thailand and Cambodia, China aids North
+                   Vietnam, each at a level of 0-3 (a national spirit on the receiver): equipment every
+                   month, paid for in political power. Donors raise or cut it with decisions,
+                   receivers ask for more (the donor gets an event). In historical mode an AI donor
+                   follows the historical levels (American aid to Saigon cut in 1974-75, Cambodia's
+                   refusal in 1963 and the return after Lon Nol's coup, China's increase in 1965).
+  United States    Operation Momentum (1961), green-light the generals or stand by Diem (1963), the
+                   Gulf of Tonkin Resolution (1964), commit combat forces (1965: the Pacific bases'
+                   divisions land at Saigon), send more troops (four waves, 1965-67, with the Korean
+                   and Australian contingents), Rolling Thunder (1965) and the bombing halt (1968),
+                   bomb the trail, Vietnamization (1969: a state's American units go home every two
+                   months, the delta first), the Cambodian incursion (1970), Linebacker and Linebacker II
+                   (1972), terms in Paris (1973: the Americans leave the war); and, off history's path,
+                   bring the boys home without a treaty, or go back in when Saigon is falling.
+                   War weariness costs war support every month while Americans fight, more while the
+                   North is bombed. Presidential elections in 1960, 1964, 1968 and 1972 (events; in
+                   historical mode Kennedy, Johnson, Nixon twice); Kennedy's assassination and Nixon's
+                   resignation in historical mode.
+  North Vietnam    Found the NLF (1960), open the southern front (1964), the Tet general offensive
+                   (1968: offensive spirits for 60 days, the Viet Cong raise more battalions, then pay for
+                   it; the Americans lose heart, Saigon rallies), talks in Paris (1968), the Easter
+                   offensive (1972) and the Ho Chi Minh Campaign (1975; South Vietnam collapses faster if
+                   American aid has been cut). Ho Chi Minh dies in 1969 and Le Duan leads. The bombing
+                   damages a factory or a railway every month; Chinese support troops (1965-70) help
+                   with the repairs and the anti-aircraft guns.
+  South Vietnam    Break the sects or buy them (1955), proclaim the Republic (1955), send the French
+                   home (1956, by 1957 at the latest), reconcile with the Buddhists (off history's path),
+                   the generals' coup (an event after the Americans' green light, or on its own if Diem's
+                   regime is collapsing), the National Leadership Council (Thieu, 1965), general
+                   mobilization (1968), Land to the Tiller (1970).
+  China            Support troops for the North (1965) and their withdrawal (1970), the Khmer Rouge
+                   uprising (1968), and, off history's path, entering the war if American or South
+                   Vietnamese troops occupy North Vietnamese territory.
+  Laos, Cambodia, Thailand
+                   The Pathet Lao take up arms again (1959) and leave the coalition (1963); Laos accepts
+                   neutralisation at Geneva (1962); Cambodia renounces American aid (1963), opens the
+                   Sihanouk trail (1966) and gets Lon Nol's coup (1970); Thailand sends the Queen's Cobras
+                   (1967) and the Black Panther Division (1968). The Pathet Lao get men and weapons from
+                   Hanoi every month.
+
+AIR FORCES AND NAVIES
+  Planes and ships per country (1954, 1963, 1968):
+{chr(10).join("    " + r for r in forces.summary())}
+  With By Blood Alone the planes are designs (F-86, F-100, F-4, A-1, A-4, B-52; MiG-15, -17 and -21,
+  Il-28; by the United States and China); without it the base game's plane types of the same era.
+  With Man the Guns the ships are hull designs (Essex, Gearing, Cleveland, Tang ...), without it the
+  base game's ship types. American air and naval forces start at the Pacific bases.
 
 HOW IT IS SET UP (for when you extend it)
   * Owners change by date in history/states (dated blocks); leaders, politics, technology and
@@ -1543,22 +1388,29 @@ HOW IT IS SET UP (for when you extend it)
     declare these because the wars do not exist yet when the history is read.
   * Alliances are co-belligerence plus military access, not factions: factions now go through
     the 1.17+ faction templates, which this build leaves to the base game.
-  * Decisions are in common/decisions/indochina_decisions.txt (Vietnam) and indochina_cambodia.txt
-    (Cambodia); the Khmer Rouge uprising itself is a scripted effect in
-    common/scripted_effects/zz_indochina_effects.txt, shared by both Cambodia decisions.
+  * The war layer is written by the pipeline's war.py: decisions in common/decisions/indochina_war.txt
+    (each calls a scripted effect IC_do_<name> in common/scripted_effects/indochina_war_effects.txt,
+    which on_weekly_<TAG> also calls for an AI country in historical mode), events in
+    events/indochina_war.txt (namespace indochina), game rules in common/game_rules, historical-mode
+    triggers (IC_hist_<TAG>) in common/scripted_triggers, the war's national spirits in
+    common/ideas/indochina_war_ideas.txt and the start-up state of each bookmark in
+    IC_war_setup_<year>. The Khmer Rouge uprising is the scripted effect in zz_indochina_effects.txt.
+  * Air forces and navies (forces.py): the history files pick the DLC branch with has_dlc; designs
+    are created in the history of the country that builds them.
   * The Khmer Rouge fly the red flag with the yellow Angkor Wat that they adopted in 1976, so they
     can be told apart from the kingdom (in 1968 they still used the royal flag). The Khmer Republic
     uses its October 1970 flag from the day of the coup.
 
 KNOWN LIMITS OF THIS BUILD
-  * Land forces only: no navies or air forces yet.
+  * The war layer has not been played through yet: dates, costs and AI weights are first guesses.
+  * The Soviet Union is not on the map: China is North Vietnam's only supplier.
+  * Carriers start without aircraft on board; the planes are land-based at the Pacific bases.
   * Division names and locations are historical where known; Chinese divisions are named after
-    their garrison towns because their 1950s-60s locations are approximate. Allied contingents
-    from South Korea, Australia and New Zealand are not modelled (they have no country on this map).
+    their garrison towns because their 1950s-60s locations are approximate. The South Korean and
+    Australian contingents are American units (the United States paid for and supplied them).
   * Resources and state categories are single values for all three dates (population, factories,
     infrastructure and air and naval bases change by bookmark).
-  * No events (the Diem coup of November 1963, the Gulf of Tonkin, Tet), no focus trees beyond a
-    five-focus placeholder.
+  * No focus trees beyond a five-focus placeholder: the war is driven by decisions and events.
   * Technology is the base game's tree under its own names: retime_tech.py moves the dates, so
     Infantry Equipment I, II and III stay, just in later years. No new technologies yet.
   * Unit speed and air range follow the real map scale (MAP_SCALE_PIXEL_TO_KM in

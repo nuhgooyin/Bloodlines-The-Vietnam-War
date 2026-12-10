@@ -10,17 +10,20 @@ state={
 		victory_points = { 473 3 }
 		buildings = {
 			infrastructure = 1
+			air_base = 1
 			473 = { naval_base = 2 }
 		}
 		1963.10.1 = {
 			add_core_of = NLF
 			buildings = {
+				air_base = 2
 				473 = { naval_base = 3 }
 			}
 		}
 		1968.1.1 = {
 			buildings = {
 				infrastructure = 2
+				air_base = 3
 				473 = { naval_base = 4 }
 			}
 		}

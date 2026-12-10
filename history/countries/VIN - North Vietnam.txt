@@ -34,6 +34,7 @@ recruit_character = VIN_ho_chi_minh
 recruit_character = VIN_vo_nguyen_giap
 recruit_character = VIN_van_tien_dung
 recruit_character = VIN_hoang_van_thai
+add_ideas = { extensive_conscription low_economic_mobilisation }   # conscription and economy laws
 
 1963.10.1 = {
 	oob = "VIN_1963"
@@ -60,6 +61,39 @@ recruit_character = VIN_hoang_van_thai
 		fascism = 0
 	}
 	recruit_character = VIN_nguyen_huu_an
+	add_ideas = { partial_economic_mobilisation }
+	# navy: hulls and designs with Man the Guns, the old ship types without
+	if = {
+		limit = { has_dlc = "Man the Guns" }
+		set_technology = {
+			basic_battery = 1
+			basic_torpedo = 1
+			early_ship_hull_light = 1
+			electronic_mechanical_engineering = 1
+		}
+		create_equipment_variant = {
+			name = "P-4 Torpedo Boat"
+			type = ship_hull_light_1
+			parent_version = 0
+			modules = {
+				fixed_ship_battery_slot = ship_light_battery_1
+				fixed_ship_anti_air_slot = empty
+				fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+				fixed_ship_radar_slot = empty
+				fixed_ship_engine_slot = light_ship_engine_1
+				fixed_ship_torpedo_slot = ship_torpedo_1
+				mid_1_custom_slot = empty
+				rear_1_custom_slot = empty
+			}
+		}
+		set_naval_oob = "VIN_1963_naval_mtg"
+	}
+	else = {
+		set_technology = {
+			early_destroyer = 1
+		}
+		set_naval_oob = "VIN_1963_naval_legacy"
+	}
 }
 
 1968.1.1 = {
@@ -84,5 +118,31 @@ recruit_character = VIN_hoang_van_thai
 		neutrality = 10
 		democratic = 5
 		fascism = 0
+	}
+	add_ideas = { service_by_requirement war_economy }
+	# navy: hulls and designs with Man the Guns, the old ship types without
+	if = {
+		limit = { has_dlc = "Man the Guns" }
+		set_technology = {
+			basic_battery = 1
+			basic_torpedo = 1
+			early_ship_hull_light = 1
+			electronic_mechanical_engineering = 1
+		}
+		set_naval_oob = "VIN_1968_naval_mtg"
+	}
+	else = {
+		set_technology = {
+			early_destroyer = 1
+		}
+		set_naval_oob = "VIN_1968_naval_legacy"
+	}
+	# air force: airframes and designs with By Blood Alone, the old plane types without
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		set_air_oob = "VIN_1968_air_bba"
+	}
+	else = {
+		set_air_oob = "VIN_1968_air_legacy"
 	}
 }

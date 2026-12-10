@@ -1,0 +1,27 @@
+units = {
+	fleet = {
+		name = "Seventh Fleet"
+		naval_base = 2775
+		task_force = {
+			name = "Task Force 77"
+			location = 2775
+			ship = { name = "USS Essex" pride_of_the_fleet = yes definition = carrier equipment = { carrier_2 = { amount = 1 owner = USA } } }
+			ship = { name = "USS Boxer" definition = carrier equipment = { carrier_2 = { amount = 1 owner = USA } } }
+			ship = { name = "USS Helena" definition = heavy_cruiser equipment = { heavy_cruiser_2 = { amount = 1 owner = USA } } }
+			ship = { name = "USS Maddox" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = USA } } }
+			ship = { name = "USS Turner Joy" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = USA } } }
+			ship = { name = "USS Mason" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = USA } } }
+			ship = { name = "USS Ingersoll" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = USA } } }
+			ship = { name = "USS Morton" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = USA } } }
+			ship = { name = "USS Edson" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = USA } } }
+		}
+		task_force = {
+			name = "Submarine Force, Pacific"
+			location = 2775
+			ship = { name = "USS Tang" definition = submarine equipment = { submarine_2 = { amount = 1 owner = USA } } }
+			ship = { name = "USS Trigger" definition = submarine equipment = { submarine_2 = { amount = 1 owner = USA } } }
+			ship = { name = "USS Wahoo" definition = submarine equipment = { submarine_2 = { amount = 1 owner = USA } } }
+			ship = { name = "USS Trout" definition = submarine equipment = { submarine_2 = { amount = 1 owner = USA } } }
+		}
+	}
+}

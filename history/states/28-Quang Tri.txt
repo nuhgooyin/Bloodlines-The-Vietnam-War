@@ -15,10 +15,15 @@ state={
 		}
 		1963.10.1 = {
 			add_core_of = NLF
+			buildings = {
+				air_base = 1
+			}
 		}
 		1968.1.1 = {
 			buildings = {
 				infrastructure = 2
+				air_base = 3
+				259 = { naval_base = 2 }
 			}
 		}
 	}

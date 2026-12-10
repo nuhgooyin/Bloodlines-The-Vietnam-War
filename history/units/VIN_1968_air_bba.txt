@@ -1,0 +1,8 @@
+air_wings = {
+	15 = {   # Hanoi
+		small_plane_airframe_2 = { owner = "VIN" amount = 40 creator = "PRC" version_name = "MiG-17" }
+	}
+	11 = {   # Bac Giang
+		small_plane_airframe_3 = { owner = "VIN" amount = 20 creator = "PRC" version_name = "MiG-21" }
+	}
+}

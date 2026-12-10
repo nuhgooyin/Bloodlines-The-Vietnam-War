@@ -1,0 +1,22 @@
+units = {
+	fleet = {
+		name = "South Sea Fleet"
+		naval_base = 2732
+		task_force = {
+			name = "Destroyer Flotilla"
+			location = 2732
+			ship = { name = "Anshan" pride_of_the_fleet = yes definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = PRC } } }
+			ship = { name = "Fushun" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = PRC } } }
+			ship = { name = "Changchun" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = PRC } } }
+			ship = { name = "Taiyuan" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = PRC } } }
+		}
+		task_force = {
+			name = "Submarine Flotilla"
+			location = 2732
+			ship = { name = "New China 11" definition = submarine equipment = { submarine_2 = { amount = 1 owner = PRC } } }
+			ship = { name = "New China 12" definition = submarine equipment = { submarine_2 = { amount = 1 owner = PRC } } }
+			ship = { name = "New China 13" definition = submarine equipment = { submarine_2 = { amount = 1 owner = PRC } } }
+			ship = { name = "New China 14" definition = submarine equipment = { submarine_2 = { amount = 1 owner = PRC } } }
+		}
+	}
+}

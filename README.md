@@ -1,6 +1,6 @@
 # Bloodlines: The Vietnam War
 
-A Hearts of Iron IV (1.20.*) total conversion of the Vietnam War, version 0.4.2, on the Indochina map:
+A Hearts of Iron IV (1.20.*) total conversion of the Vietnam War, version 0.4.3, on the Indochina map:
 a regional map of mainland Southeast Asia at about 25 km per province, three bookmarks (22 July 1954, 1 October 1963,
 1 January 1968), Viet Cong base areas inside South Vietnam, the Khmer Rouge and the Khmer Republic as decisions, and
 the technology tree moved onto 1945-1975.
@@ -91,26 +91,23 @@ THE MAP
 THE THREE BOOKMARKS
   Geneva, 22 July 1954        Peace. Vietnam divided at the 17th parallel; the State of Vietnam
                               (South Vietnam under its 1954 name) led by Ngo Dinh Diem; the Pathet Lao
-                              in Phongsaly and Sam Neua. North Vietnam has a decision to found the
-                              National Liberation Front (from May 1959; the AI takes it in December 1960).
+                              in Phongsaly and Sam Neua; the French Expeditionary Corps and the sect
+                              armies still in the South. The whole war lies ahead (see THE WAR).
   Fall of Diem, 1 Oct 1963    The Viet Cong (own country, tag NLF) hold War Zone C and the U Minh forest
                               and 22 base areas (48 provinces) scattered across the South;
                               they are at war with South Vietnam.
                               The Pathet Lao, holding the Plain of Jars and the trail, are at war with Laos.
                               North Vietnam and the United States are not at war yet: each has a decision
-                              to enter (the AI takes them after August 1964 and March 1965).
+                              to enter. The Buddhist crisis is at its height and the generals are plotting.
   Vietnamization, 1 Jan 1968  One war: North Vietnam, the Viet Cong and the Pathet Lao against South Vietnam,
                               the United States, Thailand and Laos. Cambodia stays neutral but lets the
                               North Vietnamese through. American, Thai and North Vietnamese divisions
                               stand where they were deployed (Khe Sanh, the DMZ, the Central Highlands,
                               III Corps, the Delta, the base areas in Laos and Cambodia).
-  Cambodia, any bookmark      China has a decision, from 17 January 1968 (the Khmer Rouge's first offensive),
-                              to back the Khmer Rouge uprising: they appear as their own country (tag KHR)
-                              in Ratanakiri, at war with Cambodia. The AI takes it on that date. Cambodia has
-                              a decision from 18 March 1970, Lon Nol's coup: the kingdom becomes the Khmer
-                              Republic under Lon Nol, opens its border to the Americans and South Vietnamese
-                              and joins South Vietnam's war. The AI takes it on that date. If the Khmer Rouge
-                              have not risen by then, they rise with the coup.
+  Cambodia, any bookmark      China has a decision to back the Khmer Rouge uprising (their own country, tag
+                              KHR, in Ratanakiri, at war with Cambodia); Cambodia has Lon Nol's coup, which
+                              makes it the Khmer Republic and takes it into South Vietnam's war (the Khmer
+                              Rouge rise with it if they have not already).
   Viet Cong base areas        Pockets of Viet Cong-held provinces inside South Vietnam, after period maps of
                               their war zones and base areas: 22 in 1963, 26 in 1968 (56 provinces), and the
                               first 5 when North Vietnam founds the NLF in the 1954 game. Each starts with one
@@ -128,7 +125,7 @@ THE THREE BOOKMARKS
                                 how pockets replace losses;
                               - more state supply in the countryside (shared by everyone in a state,
                                 split by who holds its provinces).
-  Divisions on the map: 59 (1954), 121 (1963), 154 (1968). The full list, with locations,
+  Divisions on the map: 66 (1954), 120 (1963), 158 (1968). The full list, with locations,
   is in order_of_battle.csv next to this file.
 
   Countries: North Vietnam VIN, South Vietnam RVN, Viet Cong NLF, Laos LAO, Pathet Lao PTL,
@@ -136,7 +133,73 @@ THE THREE BOOKMARKS
   The Khmer Rouge KHR exist only once their uprising starts.
   All are playable; the bookmark screen lists seven per date, the others can be picked on the map.
   Leaders per date (Diem, Thieu; Eisenhower, Kennedy, Johnson; Phibun, Sarit, Thanom; Ho, Mao,
-  Souvanna Phouma, Souphanouvong, Sihanouk, Nguyen Huu Tho) and a few generals per country.
+  Souvanna Phouma, Souphanouvong, Sihanouk, Nguyen Huu Tho) and a few generals per country; events
+  bring in the rest (Duong Van Minh, Nixon, Goldwater, Humphrey, McGovern, Ford, Le Duan, Lon Nol).
+  Laws per country and date (conscription and economy: North Vietnam on extensive conscription from
+  1954 and service by requirement and a war economy by 1968, South Vietnam from limited conscription
+  to extensive, the Viet Cong and Khmer Rouge all-out, Cambodia and Laos on volunteers at first).
+
+THE WAR: HISTORICAL MODE, DECISIONS AND EVENTS
+  Each bookmark starts as history had it. From then on the war's big choices are decisions, open to
+  whoever plays the country. With historical mode on, the AI makes them at their historical dates, so
+  a game watched in observer mode plays out much as the war did; a player's own choices change what
+  follows (the AI only takes a historical decision once it could really be taken).
+  Historical mode is the game's own "Historical Focus" setting (game rules screen). The "Vietnam War"
+  rules override it per country: Historical, Free, or follow the setting; the United States also has
+  Hawk and Dove. Every decision and event writes a line to game.log, so a run can be checked.
+  Foreign aid      The United States aids South Vietnam, Laos, Thailand and Cambodia, China aids North
+                   Vietnam, each at a level of 0-3 (a national spirit on the receiver): equipment every
+                   month, paid for in political power. Donors raise or cut it with decisions,
+                   receivers ask for more (the donor gets an event). In historical mode an AI donor
+                   follows the historical levels (American aid to Saigon cut in 1974-75, Cambodia's
+                   refusal in 1963 and the return after Lon Nol's coup, China's increase in 1965).
+  United States    Operation Momentum (1961), green-light the generals or stand by Diem (1963), the
+                   Gulf of Tonkin Resolution (1964), commit combat forces (1965: the Pacific bases'
+                   divisions land at Saigon), send more troops (four waves, 1965-67, with the Korean
+                   and Australian contingents), Rolling Thunder (1965) and the bombing halt (1968),
+                   bomb the trail, Vietnamization (1969: a state's American units go home every two
+                   months, the delta first), the Cambodian incursion (1970), Linebacker and Linebacker II
+                   (1972), terms in Paris (1973: the Americans leave the war); and, off history's path,
+                   bring the boys home without a treaty, or go back in when Saigon is falling.
+                   War weariness costs war support every month while Americans fight, more while the
+                   North is bombed. Presidential elections in 1960, 1964, 1968 and 1972 (events; in
+                   historical mode Kennedy, Johnson, Nixon twice); Kennedy's assassination and Nixon's
+                   resignation in historical mode.
+  North Vietnam    Found the NLF (1960), open the southern front (1964), the Tet general offensive
+                   (1968: offensive spirits for 60 days, the Viet Cong raise more battalions, then pay for
+                   it; the Americans lose heart, Saigon rallies), talks in Paris (1968), the Easter
+                   offensive (1972) and the Ho Chi Minh Campaign (1975; South Vietnam collapses faster if
+                   American aid has been cut). Ho Chi Minh dies in 1969 and Le Duan leads. The bombing
+                   damages a factory or a railway every month; Chinese support troops (1965-70) help
+                   with the repairs and the anti-aircraft guns.
+  South Vietnam    Break the sects or buy them (1955), proclaim the Republic (1955), send the French
+                   home (1956, by 1957 at the latest), reconcile with the Buddhists (off history's path),
+                   the generals' coup (an event after the Americans' green light, or on its own if Diem's
+                   regime is collapsing), the National Leadership Council (Thieu, 1965), general
+                   mobilization (1968), Land to the Tiller (1970).
+  China            Support troops for the North (1965) and their withdrawal (1970), the Khmer Rouge
+                   uprising (1968), and, off history's path, entering the war if American or South
+                   Vietnamese troops occupy North Vietnamese territory.
+  Laos, Cambodia, Thailand
+                   The Pathet Lao take up arms again (1959) and leave the coalition (1963); Laos accepts
+                   neutralisation at Geneva (1962); Cambodia renounces American aid (1963), opens the
+                   Sihanouk trail (1966) and gets Lon Nol's coup (1970); Thailand sends the Queen's Cobras
+                   (1967) and the Black Panther Division (1968). The Pathet Lao get men and weapons from
+                   Hanoi every month.
+
+AIR FORCES AND NAVIES
+  Planes and ships per country (1954, 1963, 1968):
+    USA   230 planes  13 ships    315 planes  19 ships    660 planes  31 ships
+    RVN    10 planes   3 ships     75 planes   6 ships    120 planes  10 ships
+    VIN     0 planes   0 ships      0 planes   4 ships     60 planes   6 ships
+    PRC   130 planes   6 ships    200 planes   8 ships    260 planes  12 ships
+    SIA    40 planes   4 ships     45 planes   5 ships     55 planes   6 ships
+    LAO     0 planes   0 ships      6 planes   0 ships     25 planes   0 ships
+    CAM     0 planes   0 ships     10 planes   0 ships     20 planes   2 ships
+  With By Blood Alone the planes are designs (F-86, F-100, F-4, A-1, A-4, B-52; MiG-15, -17 and -21,
+  Il-28; by the United States and China); without it the base game's plane types of the same era.
+  With Man the Guns the ships are hull designs (Essex, Gearing, Cleveland, Tang ...), without it the
+  base game's ship types. American air and naval forces start at the Pacific bases.
 
 HOW IT IS SET UP (for when you extend it)
   * Owners change by date in history/states (dated blocks); leaders, politics, technology and
@@ -149,22 +212,29 @@ HOW IT IS SET UP (for when you extend it)
     declare these because the wars do not exist yet when the history is read.
   * Alliances are co-belligerence plus military access, not factions: factions now go through
     the 1.17+ faction templates, which this build leaves to the base game.
-  * Decisions are in common/decisions/indochina_decisions.txt (Vietnam) and indochina_cambodia.txt
-    (Cambodia); the Khmer Rouge uprising itself is a scripted effect in
-    common/scripted_effects/zz_indochina_effects.txt, shared by both Cambodia decisions.
+  * The war layer is written by the pipeline's war.py: decisions in common/decisions/indochina_war.txt
+    (each calls a scripted effect IC_do_<name> in common/scripted_effects/indochina_war_effects.txt,
+    which on_weekly_<TAG> also calls for an AI country in historical mode), events in
+    events/indochina_war.txt (namespace indochina), game rules in common/game_rules, historical-mode
+    triggers (IC_hist_<TAG>) in common/scripted_triggers, the war's national spirits in
+    common/ideas/indochina_war_ideas.txt and the start-up state of each bookmark in
+    IC_war_setup_<year>. The Khmer Rouge uprising is the scripted effect in zz_indochina_effects.txt.
+  * Air forces and navies (forces.py): the history files pick the DLC branch with has_dlc; designs
+    are created in the history of the country that builds them.
   * The Khmer Rouge fly the red flag with the yellow Angkor Wat that they adopted in 1976, so they
     can be told apart from the kingdom (in 1968 they still used the royal flag). The Khmer Republic
     uses its October 1970 flag from the day of the coup.
 
 KNOWN LIMITS OF THIS BUILD
-  * Land forces only: no navies or air forces yet.
+  * The war layer has not been played through yet: dates, costs and AI weights are first guesses.
+  * The Soviet Union is not on the map: China is North Vietnam's only supplier.
+  * Carriers start without aircraft on board; the planes are land-based at the Pacific bases.
   * Division names and locations are historical where known; Chinese divisions are named after
-    their garrison towns because their 1950s-60s locations are approximate. Allied contingents
-    from South Korea, Australia and New Zealand are not modelled (they have no country on this map).
+    their garrison towns because their 1950s-60s locations are approximate. The South Korean and
+    Australian contingents are American units (the United States paid for and supplied them).
   * Resources and state categories are single values for all three dates (population, factories,
     infrastructure and air and naval bases change by bookmark).
-  * No events (the Diem coup of November 1963, the Gulf of Tonkin, Tet), no focus trees beyond a
-    five-focus placeholder.
+  * No focus trees beyond a five-focus placeholder: the war is driven by decisions and events.
   * Technology is the base game's tree under its own names: retime_tech.py moves the dates, so
     Infantry Equipment I, II and III stay, just in later years. No new technologies yet.
   * Unit speed and air range follow the real map scale (MAP_SCALE_PIXEL_TO_KM in

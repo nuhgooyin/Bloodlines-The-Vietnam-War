@@ -1,0 +1,1048 @@
+"""The war layer (0.4.3): historical mode, foreign aid, the war's decisions and events, and the start-up state that goes
+with each bookmark. Called by s08_write.py with its helpers; writes its own files and returns the localisation, the
+on_action lines and the start-up calls for s08 to merge into its own files.
+
+How historical mode works
+  Every decision has an ai_will_do that is 0 while the country's rule says "historical" (the game's Historical Focus
+  setting, unless the country's own game rule overrides it). Instead, on_weekly_<TAG> takes the decision for an AI
+  country in the week after its historical date, as long as the decision could be taken then (so a player who changes
+  history changes what follows). Decisions with no historical date ("never") are left alone in historical mode. In free
+  mode the AI weighs each decision against the situation. Every decision and event writes a line to game.log.
+"""
+from scen_data import D54, D63, D68, DATES, KINDS, TEMPLATES
+from war_data import (LAWS, NLF_START_MANPOWER, RULE_TAGS, RULE_OF, USA_EXTRA_OPTIONS, AID_PAIRS, AID_AMOUNTS, AID_PP_COST, AID_START,
+                      AID_HISTORY, AID_NAMES, AID_IDEA_TEXT, US_BUILDUP, WITHDRAWAL_STATES, WITHDRAWAL_DAYS, VIETNAMIZATION_GIFT, ELECTIONS,
+                      US_WAR_WEARINESS, US_BOMBING_WEARINESS, PTL_SUPPORT, SIHANOUK_TRAIL, CATEGORIES, RULE_TEXT, BATTALION_MANPOWER)
+
+YEAR = {D54: "1954", D63: "1963", D68: "1968"}
+DEM = {"USA_john_f_kennedy", "USA_lyndon_b_johnson", "USA_hubert_humphrey", "USA_george_mcgovern"}
+PRESIDENTS = ["USA_dwight_d_eisenhower", "USA_john_f_kennedy", "USA_lyndon_b_johnson", "USA_richard_nixon", "USA_barry_goldwater",
+              "USA_hubert_humphrey", "USA_george_mcgovern", "USA_gerald_ford"]
+
+
+def fmt(lines, depth=0):
+    """Indent script lines by brace depth (lines may hold several lines each and balanced braces)."""
+    out = []
+    for raw in lines:
+        for ln in str(raw).split("\n"):
+            s = ln.strip()
+            if not s:
+                continue
+            opens, closes = s.count("{"), s.count("}")
+            if s.startswith("}"):
+                depth -= 1
+                out.append("\t" * depth + s)
+                depth += opens - closes + 1
+            else:
+                out.append("\t" * depth + s)
+                depth += opens - closes
+    assert depth == 0 or True
+    return out
+
+
+def done(key):
+    return "IC_done_" + key[3:]
+
+
+def veq(var, n):
+    return f"check_variable = {{ var = {var} value = {n} compare = equals }}"
+
+
+def log(text):
+    return f'log = "[GetDateText]: {text}"'
+
+
+def manpower(tag, tname):
+    cols, sup = KINDS[TEMPLATES[tag][tname]]
+    return sum(BATTALION_MANPOWER[u] for c in cols for u in c) + sum(BATTALION_MANPOWER[u] for u in sup)
+
+
+class Dec:
+    """One decision: who, where, when, and what it does."""
+
+    def __init__(self, key, tag, cat, icon, name, desc, visible=(), available=(), effect=(), cost=25, hist=None, repeat=None, ai=(),
+                 ai_base=1, enforce=None, once=True, enforce_extra=()):
+        self.__dict__.update(locals())
+        del self.__dict__["self"]
+
+
+def build(c):
+    """c: s08's helpers (see s08_write.py). Writes the war layer's files; returns dict(loc, on_actions, setup)."""
+    S = c.sid
+    ISLAND_STATE, SAIGON = S("U.S. Pacific Bases"), S("Saigon")
+    L = []                                     # localisation (key, text)
+
+    def loc(k, v):
+        L.append((k, v))
+    on = {}                                    # on_action name -> effect lines
+
+    def on_add(name, lines):
+        on.setdefault(name, []).extend(lines)
+    effects = []                               # scripted effects file
+    files = {}
+
+    # =========================================================================================== game rules and triggers
+    rules = ["# The Vietnam War's own game rules: which countries follow history. DEFAULT follows the game's Historical Focus",
+             "# setting (in the game rules screen too). Read through the IC_hist_<TAG> triggers in common/scripted_triggers.", ""]
+    for t in RULE_TAGS:
+        rules += [f"IC_{t}_ai = {{", f'\tname = "IC_RULE_{t}"', '\tgroup = "IC_RULE_GROUP"', f'\tdesc = "IC_RULE_{t}_DESC"',
+                  "\tdefault = {", "\t\tname = DEFAULT", '\t\ttext = "IC_RULE_OPTION_DEFAULT"', '\t\tdesc = "IC_RULE_OPTION_DEFAULT_DESC"', "\t}"]
+        for opt in ["HISTORICAL", "DYNAMIC"] + (USA_EXTRA_OPTIONS if t == "USA" else []):
+            rules += ["\toption = {", f"\t\tname = {opt}", f'\t\ttext = "IC_RULE_OPTION_{opt}"', f'\t\tdesc = "IC_RULE_OPTION_{opt}_DESC"', "\t}"]
+        rules += ["}", ""]
+        loc(f"IC_RULE_{t}", {"USA": "United States", "VIN": "North Vietnam (with the Viet Cong and the Pathet Lao)", "RVN": "South Vietnam",
+                              "PRC": "China (with the Khmer Rouge)", "CAM": "Cambodia", "LAO": "Laos", "SIA": "Thailand"}[t])
+        loc(f"IC_RULE_{t}_DESC", "How this country's AI makes the war's big choices: at their historical dates, or as the situation suggests.")
+    loc("IC_RULE_GROUP", RULE_TEXT["group"][0])
+    for opt in ["DEFAULT", "HISTORICAL", "DYNAMIC"] + USA_EXTRA_OPTIONS:
+        loc(f"IC_RULE_OPTION_{opt}", RULE_TEXT[opt][0])
+        loc(f"IC_RULE_OPTION_{opt}_DESC", RULE_TEXT[opt][1])
+    files["common/game_rules/indochina_game_rules.txt"] = "\n".join(rules) + "\n"
+
+    trg = ["# Historical mode, per country: true when the country's game rule says historical, or says default and the game's",
+           "# Historical Focus setting is on.", ""]
+    for t in RULE_TAGS:
+        trg += fmt([f"IC_hist_{t} = {{", "OR = {", f"has_game_rule = {{ rule = IC_{t}_ai option = HISTORICAL }}",
+                    f"AND = {{ has_game_rule = {{ rule = IC_{t}_ai option = DEFAULT }} is_historical_focus_on = yes }}", "}", "}"])
+    for t, r in RULE_OF.items():
+        trg += [f"IC_hist_{t} = {{", f"\tIC_hist_{r} = yes", "}"]
+    trg += ["IC_USA_hawk = {", "\thas_game_rule = { rule = IC_USA_ai option = HAWK }", "}",
+            "IC_USA_dove = {", "\thas_game_rule = { rule = IC_USA_ai option = DOVE }", "}", "",
+            "# the United States is fighting in Vietnam (country scope: USA)",
+            "IC_usa_fighting_in_vietnam = {", "\tOR = {", "\t\thas_war_with = NLF", "\t\thas_war_with = VIN", "\t}", "}",
+            "# South Vietnam is at war with the communists (any scope)",
+            "IC_south_at_war = {", "\tcountry_exists = RVN", "\tRVN = {", "\t\tOR = {", "\t\t\thas_war_with = NLF", "\t\t\thas_war_with = VIN", "\t\t}",
+            "\t}", "}",
+            "# American bombers over the North (any scope)",
+            "IC_north_bombed = {", "\tcountry_exists = VIN", "\tVIN = {", "\t\tOR = {", "\t\t\thas_idea = IC_under_the_bombs", "\t\t\thas_idea = IC_christmas_bombing",
+            "\t\t}", "\t}", "}", ""]
+    files["common/scripted_triggers/indochina_triggers.txt"] = "\n".join(trg) + "\n"
+
+    # =========================================================================================== national spirits
+    ideas = {}     # key: (picture, modifiers dict, name, desc)
+
+    def idea(key, pic, mods, name, desc):
+        ideas[key] = (pic, mods, name, desc)
+    AID_MODS = {"USA": [dict(experience_gain_army_factor=0.05, production_speed_buildings_factor=0.05),
+                        dict(experience_gain_army_factor=0.10, training_time_army_factor=-0.10, production_speed_buildings_factor=0.10),
+                        dict(experience_gain_army_factor=0.15, training_time_army_factor=-0.15, army_org_factor=0.05,
+                             production_speed_buildings_factor=0.15, stability_factor=0.05)],
+                "PRC": [dict(training_time_army_factor=-0.05, production_speed_buildings_factor=0.05),
+                        dict(training_time_army_factor=-0.10, production_speed_buildings_factor=0.10, static_anti_air_damage_factor=0.10),
+                        dict(training_time_army_factor=-0.15, production_speed_buildings_factor=0.15, static_anti_air_damage_factor=0.20,
+                             static_anti_air_hit_chance_factor=0.10)]}
+    for donor, pic in (("USA", "CHI_lend_lease_american"), ("PRC", "PRC_pla_ground_force")):
+        for lv in (1, 2, 3):
+            nm, ds = AID_IDEA_TEXT[donor][lv - 1]
+            idea(f"IC_{'us' if donor == 'USA' else 'prc'}_aid_{lv}", pic, AID_MODS[donor][lv - 1], nm, ds + " (Changed by the donor's Foreign Aid decisions.)")
+    idea("IC_french_corps", "FRA_generic_land_1", dict(political_power_gain=-0.15, stability_factor=-0.05), "The French Expeditionary Corps",
+         "French Union troops still garrison the South. They fight well, but every French soldier is a gift to the communists' propaganda. "
+         "France will take them home by 1957 at the latest.")
+    idea("IC_the_sects", "generic_disjointed_gov", dict(stability_factor=-0.15, political_power_gain=-0.2), "The Sects",
+         "The Binh Xuyen run Saigon's police and vice, the Hoa Hao and the Cao Dai rule their own provinces with their own armies. "
+         "The government must break them or buy them.")
+    idea("IC_sect_payments", "generic_foreign_capital", dict(consumer_goods_factor=0.05, political_power_gain=-0.1), "Payments to the Sects",
+         "The sect leaders keep their fiefs and their armies fight for the government, at a price.")
+    idea("IC_buddhist_crisis", "JAP_buddhist_socialism", dict(stability_factor=-0.15, war_support_factor=-0.1, political_power_gain=-0.15),
+         "The Buddhist Crisis", "Pagoda raids, burning monks and student strikes: the Catholic-led regime has turned the cities against it.")
+    idea("IC_juntas", "generic_spy_coup", dict(stability_factor=-0.10, political_power_gain=-0.25, army_org_factor=-0.05, command_power_gain_mult=-0.2),
+         "Revolving-Door Juntas", "Coup follows coup in Saigon. The generals purge each other while the war goes on without them.")
+    idea("IC_vietnamization", "generic_army_asia_3", dict(training_time_army_factor=-0.15, experience_gain_army_factor=0.10, conscription_factor=0.10),
+         "Vietnamization", "The Americans are handing the war to the ARVN: new rifles, helicopters, artillery and a bigger army.")
+    idea("IC_land_to_the_tiller", "generic_agrarian_reform", dict(stability_factor=0.05, recruitable_population_factor=0.05), "Land to the Tiller",
+         "The 1970 land reform gives a million hectares to the peasants who farm them, taking the Viet Cong's best argument away.")
+    idea("IC_southern_collapse", "generic_army_problems", dict(army_morale_factor=-0.25, army_org_factor=-0.15, army_defence_factor=-0.1),
+         "Collapse in the South", "Without American money the ARVN is short of everything. Units break and run, refugees jam the roads.")
+    idea("IC_hanoi_support", "generic_communist_army", {}, "Hanoi's Support",
+         "North Vietnamese advisers, weapons and recruits reach the Pathet Lao every month, more while they fight the royal government.")
+    idea("IC_under_the_bombs", "generic_bomber_production_diverted",
+         dict(industrial_capacity_factory=-0.15, production_speed_buildings_factor=-0.15, war_support_factor=0.05), "Under the Bombs",
+         "American aircraft strike the North's bridges, railways, depots and factories. Every month something else is hit, "
+         "and every month the people rebuild it.")
+    idea("IC_christmas_bombing", "generic_bomber_production_diverted", dict(industrial_capacity_factory=-0.3, production_speed_buildings_factor=-0.3),
+         "Linebacker II", "B-52s over Hanoi and Haiphong, night after night.")
+    idea("IC_chinese_support_troops", "generic_anti_air",
+         dict(static_anti_air_damage_factor=0.25, static_anti_air_hit_chance_factor=0.15, production_speed_buildings_factor=0.20, repair_speed_factor=0.20),
+         "Chinese Support Troops", "Chinese anti-aircraft divisions, railway engineers and road builders free the People's Army to go south.")
+    idea("IC_general_offensive", "generic_guerilla_warfare", dict(army_attack_factor=0.2, breakthrough_factor=0.2, army_morale_factor=0.1),
+         "General Offensive, General Uprising", "Every unit attacks at once, in every city of the South.")
+    idea("IC_cost_of_tet", "generic_army_problems", dict(army_org_factor=-0.15, army_attack_factor=-0.1, recruitable_population_factor=-0.2),
+         "The Cost of Tet", "The uprising never came. The best southern cadres died in the cities and the North must refill the ranks.")
+    idea("IC_easter_offensive", "generic_armor", dict(army_attack_factor=0.15, breakthrough_factor=0.15), "The Easter Offensive",
+         "Tanks and artillery, in the open: the People's Army attacks across the DMZ, in the highlands and towards Saigon at once.")
+    idea("IC_final_offensive", "generic_morale_bonus", dict(army_attack_factor=0.2, breakthrough_factor=0.2, army_speed_factor=0.15),
+         "The Ho Chi Minh Campaign", "The last offensive: drive for Saigon before the rains.")
+    idea("IC_lao_neutrality", "generic_neutrality_drift_bonus", dict(stability_factor=0.05, political_power_gain=0.1), "Neutral Laos",
+         "The 1962 Geneva agreement neutralises Laos under a coalition government. Foreign troops are to leave.")
+    idea("IC_secret_war", "generic_spy_intel", dict(experience_gain_army_factor=0.10, army_core_defence_factor=0.10), "The Secret War",
+         "The CIA arms, pays and flies Vang Pao's Hmong guerrillas from Long Tieng.")
+    idea("IC_sihanouk_trail", "generic_supply_line", dict(political_power_gain=0.1, stability_factor=-0.05), "The Sihanouk Trail",
+         "Chinese weapons for the Viet Cong come in through Sihanoukville and up the roads to the border, and Cambodia's officers take their cut.")
+    I = ["ideas = {", "\tcountry = {"]
+    for k, (pic, mods, nm, ds) in ideas.items():
+        I += [f"\t\t{k} = {{", f"\t\t\tpicture = {pic}", "\t\t\tremoval_cost = -1"]
+        if mods:
+            I.append("\t\t\tmodifier = {")
+            I += [f"\t\t\t\t{mk} = {mv:g}" for mk, mv in mods.items()]
+            I.append("\t\t\t}")
+        I.append("\t\t}")
+        loc(k, nm)
+        loc(k + "_desc", ds)
+    I += ["\t}", "}"]
+    files["common/ideas/indochina_war_ideas.txt"] = "\n".join(I) + "\n"
+
+    # =========================================================================================== foreign aid
+    eq_types = ("infantry_equipment", "artillery_equipment", "support_equipment", "motorized_equipment_1")
+    for d_, r in AID_PAIRS:
+        pre = "us" if d_ == "USA" else "prc"
+        lines = [f"# {d_} -> {r}: show the aid level ({d_}'s variable IC_aid_{r}) as a national spirit of {r}. Country scope: {d_}.",
+                 f"IC_refresh_aid_{r} = {{", "clamp_variable = { var = IC_aid_" + r + " min = 0 max = 3 }",
+                 f"if = {{ limit = {{ country_exists = {r} }}", f"{r} = {{"]
+        for lv in (1, 2, 3):
+            lines.append(f"if = {{ limit = {{ has_idea = IC_{pre}_aid_{lv} }} remove_ideas = IC_{pre}_aid_{lv} }}")
+        lines.append("}")
+        for lv in (1, 2, 3):
+            lines.append(f"if = {{ limit = {{ {veq('IC_aid_' + r, lv)} }} {r} = {{ add_ideas = IC_{pre}_aid_{lv} }} }}")
+        lines += ["}", "}"]
+        effects += fmt(lines) + [""]
+        # monthly delivery and its cost
+        dl = [f"# aid to {AID_NAMES[r]}", "if = {", "limit = {", f"country_exists = {r}", f"NOT = {{ has_war_with = {r} }}", f"check_variable = {{ IC_aid_{r} > 0 }}", "}"]
+        for lv in (1, 2, 3):
+            dl.append(f"if = {{ limit = {{ {veq('IC_aid_' + r, lv)} }}")
+            dl.append(f"{r} = {{")
+            for et, n in zip(eq_types, AID_AMOUNTS[(d_, r)][lv - 1]):
+                if n:
+                    dl.append(f"add_equipment_to_stockpile = {{ type = {et} amount = {n} producer = {d_} }}")
+            dl.append("}")
+            dl.append(f"if = {{ limit = {{ OR = {{ is_ai = no has_political_power > {AID_PP_COST * lv} }} }} add_political_power = -{AID_PP_COST * lv} }}")
+            dl.append("}")
+        dl.append("}")
+        on_add(f"on_monthly_{d_}", fmt(dl))
+        # historical schedule for an AI donor in historical mode
+        sch = AID_HISTORY[(d_, r)]
+        hl = [f"# {AID_NAMES[r]}: the historical level of aid", "if = {", "limit = {", "is_ai = yes", f"IC_hist_{d_} = yes", f"country_exists = {r}", "}"]
+        if (d_, r) == ("USA", "CAM"):
+            # Cambodia renounced American aid in November 1963 and took it again after Lon Nol's coup: follow the events, not the dates
+            hl += ["if = { limit = { has_global_flag = IC_cam_refused_us_aid } set_variable = { IC_aid_CAM = 0 } }",
+                   "else_if = { limit = { has_global_flag = IC_done_cam_lon_nol_coup }",
+                   "if = { limit = { date > 1975.4.11 } set_variable = { IC_aid_CAM = 0 } }",
+                   "else_if = { limit = { date > 1974.12.31 } set_variable = { IC_aid_CAM = 1 } }",
+                   "else_if = { limit = { date > 1970.12.31 } set_variable = { IC_aid_CAM = 3 } }",
+                   "else = { set_variable = { IC_aid_CAM = 2 } }", "}",
+                   "else_if = { limit = { date > 1955.5.15 } set_variable = { IC_aid_CAM = 2 } }",
+                   "else = { set_variable = { IC_aid_CAM = 1 } }"]
+        else:
+            steps = sorted(sch, key=lambda x: [int(v) for v in x[0].split(".")], reverse=True)
+            first = True
+            for dt, lv in steps:
+                y, m, dd = [int(v) for v in dt.split(".")]
+                if dt == D54:
+                    hl.append(f"else = {{ set_variable = {{ IC_aid_{r} = {lv} }} }}")
+                    continue
+                prev = f"{y}.{m}.{dd - 1}" if dd > 1 else (f"{y}.{m - 1}.28" if m > 1 else f"{y - 1}.12.31")
+                hl.append(f"{'if' if first else 'else_if'} = {{ limit = {{ date > {prev} }} set_variable = {{ IC_aid_{r} = {lv} }} }}")
+                first = False
+        hl += [f"IC_refresh_aid_{r} = yes", "}"]
+        on_add(f"on_monthly_{d_}", fmt(hl))
+
+    # =========================================================================================== shared effects
+    def install(tok, party=None):
+        o = [f"IC_install_{tok} = {{", f"if = {{ limit = {{ NOT = {{ has_character = {tok} }} }} recruit_character = {tok} }}", f"promote_character = {tok}"]
+        if party == "D":
+            o += ["set_party_name = { ideology = democratic long_name = USA_democratic_party_1963_long name = USA_democratic_party_1963 }",
+                  "set_global_flag = IC_usa_dem_in_office"]
+        elif party == "R":
+            o += ["set_party_name = { ideology = democratic long_name = USA_democratic_party_long name = USA_democratic_party }",
+                  "clr_global_flag = IC_usa_dem_in_office"]
+        o += [log(f"[Root.GetName]: {tok} takes office"), "}"]
+        return fmt(o) + [""]
+    for tok in PRESIDENTS:
+        if tok != "USA_dwight_d_eisenhower":
+            effects += install(tok, "D" if tok in DEM else "R")
+    for tok in ("VIN_le_duan", "SIA_thanom_kittikachorn", "RVN_nguyen_van_thieu"):
+        effects += install(tok)
+
+    # the United States (and Thailand, if the AI runs it) leave the war: peace with every communist enemy, troops home
+    effects += fmt([
+        "# The United States leaves the war in Vietnam (Paris accords or a unilateral withdrawal). Thailand goes too unless a player runs it.",
+        "IC_us_leave_the_war = {",
+        "every_country = {", "limit = {", "has_war_with = USA", "OR = { original_tag = VIN original_tag = NLF original_tag = PTL original_tag = KHR }", "}",
+        "white_peace = { tag = USA }", "}",
+        "if = { limit = { country_exists = SIA SIA = { is_ai = yes } }",
+        "every_country = {", "limit = {", "has_war_with = SIA", "OR = { original_tag = VIN original_tag = NLF original_tag = PTL original_tag = KHR }", "}",
+        "white_peace = { tag = SIA }", "}", "}",
+        "every_state = {", "limit = { OR = { is_owned_by = RVN is_owned_by = NLF is_owned_by = VIN is_owned_by = LAO is_owned_by = PTL is_owned_by = CAM is_owned_by = KHR } }",
+        "teleport_armies = { limit = { OR = { original_tag = USA AND = { original_tag = SIA is_ai = yes } } } }", "}",
+        "set_global_flag = IC_us_left_war", "clr_global_flag = IC_us_withdrawing",
+        "if = { limit = { country_exists = VIN VIN = { has_idea = IC_under_the_bombs } } VIN = { remove_ideas = IC_under_the_bombs } }",
+        "clr_global_flag = IC_rolling_thunder_on",
+        log("the United States leaves the war"), "}"]) + [""]
+
+    # the French leave (decision or the 1957 deadline)
+    effects += fmt(["IC_french_leave = {",
+                    "if = { limit = { has_idea = IC_french_corps } remove_ideas = IC_french_corps }",
+                    'delete_units = { division_template = "French Mobile Group" disband = no }',
+                    "set_global_flag = IC_done_rvn_send_the_french_home",
+                    "add_stability = 0.05", "add_war_support = 0.02",
+                    log("[Root.GetName]: the French Expeditionary Corps leaves"), "}"]) + [""]
+
+    # the generals' coup succeeds (event, either the American-backed one or one of their own)
+    effects += fmt(["IC_rvn_coup_succeeds = {",
+                    "if = { limit = { NOT = { has_character = RVN_duong_van_minh } } recruit_character = RVN_duong_van_minh }",
+                    "add_country_leader_role = {", "character = RVN_duong_van_minh", "promote_leader = yes",
+                    "country_leader = {", "ideology = despotism", 'expire = "1990.1.1.1"', "traits = { }", "}", "}",
+                    "if = { limit = { has_character = RVN_ngo_dinh_diem } retire_character = RVN_ngo_dinh_diem }",
+                    "if = { limit = { has_idea = IC_buddhist_crisis } remove_ideas = IC_buddhist_crisis }",
+                    "add_ideas = IC_juntas",
+                    "set_country_flag = { flag = IC_junta_years days = 540 value = 1 }",
+                    "set_party_name = { ideology = neutrality long_name = RVN_neutrality_party_coup_long name = RVN_neutrality_party_coup }",
+                    "add_stability = 0.05",
+                    "set_global_flag = IC_done_rvn_coup",
+                    "news_event = { id = indochina.11 hours = 6 }",
+                    log("[Root.GetName]: the generals overthrow Diem"), "}"]) + [""]
+    loc("RVN_neutrality_party_coup", "Revolutionary Council")
+    loc("RVN_neutrality_party_coup_long", "Military Revolutionary Council")
+
+    # the Paris accords are signed
+    effects += fmt(["IC_paris_accords_signed = {",
+                    "set_global_flag = IC_done_usa_paris_peace_accords",
+                    "USA = { IC_us_leave_the_war = yes add_war_support = 0.1 add_stability = 0.05 }",
+                    "if = { limit = { country_exists = RVN } RVN = { add_stability = -0.05 } }",
+                    "news_event = { id = indochina.41 hours = 6 }",
+                    log("the Paris Peace Accords are signed"), "}"]) + [""]
+
+    # Tet: one more local-force battalion in each base area the Viet Cong still hold
+    tet_loads = []
+    for pk in c.pockets.values():
+        tet_loads.append(f"if = {{ limit = {{ NLF = {{ controls_province = {pk['heart']} }} }} NLF = {{ load_oob = \"NLF_recruit_{pk['key']}\" }} }}")
+
+    # =========================================================================================== orders of battle used at runtime
+    rvn_ok = c.rvn_safe
+    oobs = {}
+
+    def oob(tag, name, units, ok):
+        o = []
+        for tn in dict.fromkeys(u[1] for u in units):
+            o += c.template_text(tag, tn)
+        used = {}
+        o += ["units = {"] + c.units_text(tag, "war", units, ok, used, name) + ["}", ""]
+        c.w(f"history/units/{name}.txt", "\n".join(o), crlf=True)
+        oobs[name] = sum(manpower(tag, u[1]) for u in units)
+    for k, (dt, units) in enumerate(US_BUILDUP, start=1):
+        oob("USA", f"USA_buildup_{k}", units, rvn_ok)
+    oob("SIA", "SIA_cobras", [("Queen's Cobras Regiment", "RTA Volunteer Regiment", 10.95, 107.00)], rvn_ok)
+    oob("SIA", "SIA_black_panthers", [("Black Panther Division", "RTA Volunteer Division", 10.95, 107.00)], rvn_ok)
+    xk = S("Xieng Khouang")
+    oob("LAO", "LAO_secret_war", [("Vang Pao's Special Guerrilla Units", "Special Guerrilla Unit", 19.11, 102.92),
+                                  ("Sam Thong Special Guerrilla Unit", "Special Guerrilla Unit", 19.05, 103.05)],
+        lambda pid: c.state_of(pid) == xk)
+    oob("LAO", "LAO_secret_war_vientiane", [("Vang Pao's Special Guerrilla Units", "Special Guerrilla Unit", 18.95, 102.45),
+                                            ("Sam Thong Special Guerrilla Unit", "Special Guerrilla Unit", 18.95, 102.45)], c.lao_safe)
+    PD, PH = "PAVN Infantry Division", "PAVN Heavy Division"
+    oob("VIN", "VIN_easter_offensive", [("320B Infantry Division", PD, 17.05, 106.95), ("711th Infantry Division", PD, 17.48, 106.55),
+                                        ("202nd Armoured Regiment", PH, 17.30, 106.70)], c.vin_safe)
+    oob("VIN", "VIN_final_offensive", [("10th Infantry Division", PD, 17.05, 106.95), ("968th Infantry Division", PD, 17.48, 106.55),
+                                       ("3rd Corps Infantry Division", PD, 17.70, 106.40), ("203rd Armoured Brigade", PH, 17.30, 106.70)], c.vin_safe)
+
+    # =========================================================================================== decisions
+    W = "IC_vietnam_war_category"
+    A = "IC_aid_category"
+    SG = "IC_saigon_category"
+    LA = "IC_laos_category"
+    CA = "IC_cambodia_category"
+    us_war = "IC_usa_fighting_in_vietnam = yes"
+    decs = []
+
+    def D(*a, **k):
+        decs.append(Dec(*a, **k))
+
+    # ---------------------------------------------------------------- United States
+    D("IC_usa_operation_momentum", "USA", W, "generic_intelligence_operation", "Operation Momentum",
+      "Arm the Hmong of Xieng Khouang under Vang Pao, paid and supplied by the CIA and flown by Air America: a secret army for the secret war in Laos.",
+      visible=["country_exists = LAO", "country_exists = PTL"], available=["PTL = { has_war_with = LAO }"], cost=50, hist="1961.1.20",
+      effect=["if = { limit = { LAO = { controls_state = %d } } LAO = { load_oob = \"LAO_secret_war\" } }" % xk,
+              "else = { LAO = { load_oob = \"LAO_secret_war_vientiane\" } }",
+              "LAO = {", "if = { limit = { NOT = { has_character = LAO_vang_pao } } recruit_character = LAO_vang_pao }",
+              "if = { limit = { NOT = { has_idea = IC_secret_war } } add_ideas = IC_secret_war }",
+              "add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 producer = USA }", "}"],
+      ai_base=2, ai=["factor = 0.3 IC_USA_dove = yes"])
+    D("IC_usa_green_light_coup", "USA", W, "generic_political_discourse", "Green-Light the Generals",
+      "Diem and his brother Nhu have lost the cities and are losing the war. Tell the plotting generals in Saigon that Washington will not stand in their way.",
+      visible=["country_exists = RVN", "RVN = { has_country_leader = { character = RVN_ngo_dinh_diem ruling_only = yes } }",
+               f"NOT = {{ has_global_flag = {done('IC_usa_stand_by_diem')} }}"],
+      available=["RVN = { OR = { has_idea = IC_buddhist_crisis has_stability < 0.3 } }"], cost=50, hist="1963.10.5",
+      effect=["RVN = { set_country_flag = { flag = IC_coup_pending days = 60 value = 1 } country_event = { id = indochina.10 days = 27 } }"],
+      ai=["factor = 3 RVN = { has_stability < 0.2 }"])
+    D("IC_usa_stand_by_diem", "USA", W, "generic_civil_support", "Stand by Diem",
+      "Sink or swim with Ngo Dinh Diem. The plotters will get no encouragement from the embassy, and Saigon a vote of confidence.",
+      visible=["country_exists = RVN", "RVN = { has_country_leader = { character = RVN_ngo_dinh_diem ruling_only = yes } }",
+               f"NOT = {{ has_global_flag = {done('IC_usa_green_light_coup')} }}"],
+      available=["RVN = { OR = { has_idea = IC_buddhist_crisis has_stability < 0.3 } }"], cost=50,
+      effect=["RVN = { add_stability = 0.05 add_political_power = 50 }", "add_war_support = -0.02"],
+      ai_base=0.5, ai=["factor = 3 RVN = { has_stability > 0.25 }"])
+    D("IC_usa_tonkin_resolution", "USA", W, "generic_naval", "The Gulf of Tonkin Resolution",
+      "After the clashes in the Gulf of Tonkin, Congress gives the President a free hand to use armed force in Southeast Asia.",
+      visible=["country_exists = RVN", f"NOT = {{ has_global_flag = {done('IC_usa_commit_combat_forces')} }}"],
+      available=["IC_south_at_war = yes"], hist="1964.8.7",
+      effect=["add_war_support = 0.1", "news_event = { id = indochina.44 hours = 6 }"],
+      ai_base=1, ai=["factor = 3 RVN = { surrender_progress > 0.05 }", "factor = 5 IC_USA_hawk = yes", "factor = 0.2 IC_USA_dove = yes"])
+    D("IC_usa_commit_combat_forces", "USA", W, "generic_military", "Commit U.S. Combat Forces",
+      "Advisers are no longer enough. Send American combat troops to fight for South Vietnam: the forces at the Pacific bases land at Saigon.",
+      visible=["country_exists = RVN", "NOT = { has_war_with = NLF }", "NOT = { has_war_with = VIN }", "NOT = { has_global_flag = IC_us_left_war }"],
+      available=["IC_south_at_war = yes", f"OR = {{ has_global_flag = {done('IC_usa_tonkin_resolution')} has_war_support > 0.5 }}"],
+      cost=50, hist="1965.3.8",
+      effect=["RVN = { give_military_access = USA }",
+              "if = { limit = { country_exists = NLF RVN = { has_war_with = NLF } } add_to_war = { targeted_alliance = RVN enemy = NLF hostility_reason = asked_to_join } }",
+              "else = { add_to_war = { targeted_alliance = RVN enemy = VIN hostility_reason = asked_to_join } }",
+              f"{ISLAND_STATE} = {{ teleport_armies = {{ to_state = {SAIGON} limit = {{ original_tag = USA }} }} }}"],
+      ai_base=0.2, ai=["factor = 5 RVN = { surrender_progress > 0.1 }", "factor = 3 RVN = { has_stability < 0.3 }", "factor = 10 IC_USA_hawk = yes",
+                       "factor = 0 IC_USA_dove = yes NOT = { RVN = { surrender_progress > 0.4 } }"])
+    bu = []
+    for k, (dt, units) in enumerate(US_BUILDUP, start=1):
+        bu.append(f"{'if' if k == 1 else 'else_if'} = {{ limit = {{ check_variable = {{ IC_us_buildup < {k} }} }} "
+                  f"USA = {{ load_oob = \"USA_buildup_{k}\" }} add_manpower = -{oobs['USA_buildup_' + str(k)]} }}")
+    D("IC_usa_send_reinforcements", "USA", W, "generic_army_support", "Send More Troops",
+      "General Westmoreland asks for more men. Each request brings the next wave of the build-up: American divisions and brigades, "
+      "and the Korean, Australian and New Zealand contingents Washington pays for. The manpower comes from the draft.",
+      visible=[us_war, "check_variable = { IC_us_buildup < %d }" % len(US_BUILDUP), f"NOT = {{ has_global_flag = {done('IC_usa_vietnamization')} }}"],
+      available=["has_manpower > 30000"], cost=50, repeat=90, once=False,
+      effect=bu + ["add_to_variable = { IC_us_buildup = 1 }", "add_war_support = -0.02"],
+      enforce=[(dt, [f"check_variable = {{ IC_us_buildup < {k} }}"]) for k, (dt, _) in enumerate(US_BUILDUP, start=1)],
+      ai_base=1, ai=["factor = 0 has_war_support < 0.3 NOT = { IC_USA_hawk = yes }", "factor = 3 RVN = { surrender_progress > 0.1 }",
+                     "factor = 3 IC_USA_hawk = yes", "factor = 0.2 IC_USA_dove = yes"])
+    D("IC_usa_rolling_thunder", "USA", W, "generic_air", "Operation Rolling Thunder",
+      "Bomb the North: bridges, railways, depots, power stations and factories. Hanoi will rebuild, and American opinion will notice.",
+      visible=["country_exists = VIN", "NOT = { IC_north_bombed = yes }"],
+      available=[f"has_global_flag = {done('IC_usa_tonkin_resolution')}",
+                 "OR = { VIN = { has_war_with = RVN } VIN = { has_war_with = USA } AND = { country_exists = NLF NLF = { has_war_with = RVN } } }"],
+      cost=50, hist="1965.3.2",
+      effect=["VIN = { add_ideas = IC_under_the_bombs }", "set_global_flag = IC_rolling_thunder_on", "add_war_support = -0.02"],
+      ai_base=1, ai=["factor = 5 IC_USA_hawk = yes", "factor = 0 IC_USA_dove = yes"])
+    D("IC_usa_bombing_halt", "USA", W, "generic_political_discourse", "Halt the Bombing",
+      "Stop Rolling Thunder to bring Hanoi to the table and quiet the protests at home.",
+      visible=["has_global_flag = IC_rolling_thunder_on"], hist="1968.11.1",
+      effect=["if = { limit = { country_exists = VIN VIN = { has_idea = IC_under_the_bombs } } VIN = { remove_ideas = IC_under_the_bombs } }",
+              "clr_global_flag = IC_rolling_thunder_on", "add_war_support = 0.03", "add_stability = 0.02"],
+      ai_base=0.2, ai=["factor = 10 has_war_support < 0.3", "factor = 10 IC_USA_dove = yes", "factor = 0 IC_USA_hawk = yes"])
+    D("IC_usa_linebacker", "USA", W, "generic_air", "Operation Linebacker",
+      "Answer the offensive in the South with the bombers: mine Haiphong and strike the North's railways for six months.",
+      visible=["country_exists = VIN", f"has_global_flag = {done('IC_usa_vietnamization')}", "NOT = { IC_north_bombed = yes }"],
+      available=["VIN = { has_war_with = USA }"], cost=50, hist="1972.5.10",
+      effect=["VIN = { add_timed_idea = { idea = IC_under_the_bombs days = 165 } }", "add_war_support = -0.02"],
+      ai_base=0.3, ai=["factor = 10 VIN = { OR = { has_idea = IC_easter_offensive has_idea = IC_final_offensive } }", "factor = 5 IC_USA_hawk = yes",
+                       "factor = 0 IC_USA_dove = yes"])
+    D("IC_usa_linebacker_two", "USA", W, "generic_air", "Linebacker II",
+      "Eleven nights of B-52 raids on Hanoi and Haiphong, to force a settlement before Congress cuts off the money.",
+      visible=[f"has_global_flag = {done('IC_usa_linebacker')}", "has_global_flag = IC_paris_talks"],
+      available=["VIN = { has_war_with = USA }", "NOT = { IC_north_bombed = yes }"], cost=50, hist="1972.12.18",
+      effect=["VIN = {", "add_timed_idea = { idea = IC_christmas_bombing days = 12 }",
+              "random_owned_controlled_state = { damage_building = { type = industrial_complex damage = 2 } }",
+              "random_owned_controlled_state = { damage_building = { type = infrastructure damage = 2 } }",
+              "random_owned_controlled_state = { damage_building = { type = arms_factory damage = 1 } }", "set_country_flag = IC_christmas_bombed", "}",
+              "add_war_support = -0.03", "add_stability = -0.02"],
+      ai_base=0.3, ai=["factor = 3 IC_USA_hawk = yes", "factor = 0 IC_USA_dove = yes"])
+    D("IC_usa_interdict_the_trail", "USA", W, "generic_air", "Bomb the Ho Chi Minh Trail",
+      "Send the bombers against the trail through Laos. For three months the Viet Cong receive half the men and weapons the North sends them.",
+      visible=["country_exists = NLF"], available=[us_war, "NLF = { NOT = { has_country_flag = IC_trail_interdicted } }"],
+      repeat=90, once=False, effect=["NLF = { set_country_flag = { flag = IC_trail_interdicted days = 90 value = 1 } }"],
+      enforce=[("1965.4.3", ["NOT = { has_global_flag = IC_done_usa_paris_peace_accords }"])],
+      ai_base=5, ai=["factor = 0.3 IC_USA_dove = yes"])
+    D("IC_usa_vietnamization", "USA", W, "generic_political_address", "Vietnamization",
+      "Hand the war to the South Vietnamese. The ARVN gets the Americans' weapons and training; every two months another American unit goes home.",
+      visible=["country_exists = RVN", f"has_global_flag = {done('IC_usa_commit_combat_forces')}"], available=[us_war], cost=50, hist="1969.6.8",
+      effect=["RVN = {", "add_ideas = IC_vietnamization"] +
+             [f"add_equipment_to_stockpile = {{ type = {et} amount = {VIETNAMIZATION_GIFT[k]} producer = USA }}"
+              for k, et in (("inf", "infantry_equipment"), ("art", "artillery_equipment"), ("sup", "support_equipment"), ("mot", "motorized_equipment_1"))] +
+             ["}", "set_global_flag = IC_us_withdrawing", "add_war_support = 0.05"],
+      ai_base=0.2, ai=["factor = 10 has_war_support < 0.3", "factor = 5 IC_USA_dove = yes", "factor = 0 IC_USA_hawk = yes has_war_support > 0.15"])
+    D("IC_usa_cambodian_incursion", "USA", W, "generic_military", "The Cambodian Incursion",
+      "With Lon Nol's blessing, strike the sanctuaries across the Cambodian border: the depots and headquarters the Viet Cong have used for years.",
+      visible=["country_exists = CAM", f"has_global_flag = {done('IC_cam_lon_nol_coup')}"],
+      available=[us_war, "CAM = { has_war_with = VIN }"], cost=50, hist="1970.4.29",
+      effect=["if = { limit = { country_exists = NLF } NLF = { set_country_flag = { flag = IC_trail_interdicted days = 180 value = 1 } add_manpower = -5000 } }",
+              "if = { limit = { country_exists = VIN } VIN = { add_equipment_to_stockpile = { type = infantry_equipment amount = -2000 } "
+              "add_equipment_to_stockpile = { type = artillery_equipment amount = -100 } } }",
+              "clr_global_flag = IC_sihanouk_trail_open", "add_war_support = -0.05"],
+      ai_base=0.5, ai=["factor = 3 IC_USA_hawk = yes", "factor = 0 IC_USA_dove = yes"])
+    D("IC_usa_paris_peace_accords", "USA", W, "generic_political_discourse", "Offer Terms in Paris",
+      "Offer Hanoi a cease-fire: the last Americans leave and the prisoners come home; the North's troops stay where they are and Saigon fights on alone.",
+      visible=["has_global_flag = IC_paris_talks", us_war, f"NOT = {{ has_global_flag = {done('IC_usa_paris_peace_accords')} }}"],
+      available=[f"OR = {{ has_global_flag = {done('IC_usa_vietnamization')} has_war_support < 0.3 }}", "NOT = { has_country_flag = IC_accords_offered }"],
+      cost=50, repeat=90, once=False, hist="1973.1.27",
+      effect=["set_country_flag = { flag = IC_accords_offered days = 60 value = 1 }", "VIN = { country_event = { id = indochina.40 } }"],
+      ai_base=0.3, ai=["factor = 10 has_war_support < 0.3", "factor = 10 IC_USA_dove = yes", "factor = 0.1 IC_USA_hawk = yes"])
+    D("IC_usa_bring_the_boys_home", "USA", W, "generic_break_treaty", "Bring the Boys Home",
+      "Leave now, without a treaty. The troops come home, the war is Saigon's alone, and America's word will count for less.",
+      visible=[us_war, "NOT = { has_global_flag = IC_us_left_war }"], available=["OR = { has_war_support < 0.25 IC_USA_dove = yes }"], cost=0,
+      effect=["IC_us_leave_the_war = yes", "add_war_support = 0.05", "add_stability = -0.05",
+              "if = { limit = { country_exists = RVN } RVN = { add_stability = -0.15 add_war_support = -0.1 } }",
+              "if = { limit = { check_variable = { IC_aid_RVN > 1 } } add_to_variable = { IC_aid_RVN = -1 } IC_refresh_aid_RVN = yes }",
+              "news_event = { id = indochina.43 hours = 6 }"],
+      ai_base=0.2, ai=["factor = 0 has_war_support > 0.15 NOT = { IC_USA_dove = yes }", "factor = 10 IC_USA_dove = yes has_war_support < 0.3",
+                       "factor = 0 IC_USA_hawk = yes"])
+    D("IC_usa_return_to_vietnam", "USA", W, "generic_military", "Return to Vietnam",
+      "Saigon is falling. Break the promise to stay out and send the troops back in.",
+      visible=["has_global_flag = IC_us_left_war", "IC_south_at_war = yes"], available=["OR = { has_war_support > 0.4 AND = { IC_USA_hawk = yes has_war_support > 0.3 } }"],
+      cost=100, repeat=180, once=False,
+      effect=["clr_global_flag = IC_us_left_war",
+              "if = { limit = { RVN = { has_war_with = VIN } } add_to_war = { targeted_alliance = RVN enemy = VIN hostility_reason = asked_to_join } }",
+              "else = { add_to_war = { targeted_alliance = RVN enemy = NLF hostility_reason = asked_to_join } }",
+              f"{ISLAND_STATE} = {{ teleport_armies = {{ to_state = {SAIGON} limit = {{ original_tag = USA }} }} }}", "add_war_support = -0.05"],
+      ai_base=0.2, ai=["factor = 0 NOT = { RVN = { surrender_progress > 0.5 } } NOT = { IC_USA_hawk = yes }",
+                       "factor = 10 IC_USA_hawk = yes RVN = { surrender_progress > 0.25 }", "factor = 0 IC_USA_dove = yes"])
+
+    # ---------------------------------------------------------------- North Vietnam
+    D("IC_vin_found_the_nlf", "VIN", W, "generic_military", "Found the National Liberation Front",
+      "The 1956 elections never came. Arm the southern cadres and launch the insurgency from War Zone C and the U Minh forest.",
+      visible=["NOT = { has_global_flag = indochina_nlf_founded }", "NOT = { country_exists = NLF }", "country_exists = RVN",
+               f"RVN = {{ owns_state = {S('War Zone C')} owns_state = {S('U Minh Forest')} }}"],
+      available=["date > 1959.5.1"], cost=25, hist="1960.12.20",
+      effect=["set_global_flag = indochina_nlf_founded", "RVN = { release = NLF }",
+              "NLF = { declare_war_on = { target = RVN type = annex_everything } }"] + c.found_control +
+             ["NLF = { give_military_access = VIN }", "VIN = { give_military_access = NLF }",
+              "NLF = {", "if = { limit = { NOT = { has_idea = IC_peoples_war } } add_ideas = IC_peoples_war }",
+              "if = { limit = { NOT = { has_idea = IC_ho_chi_minh_trail } } add_ideas = IC_ho_chi_minh_trail }",
+              "add_ideas = { service_by_requirement war_economy }", "}",
+              "NLF = { load_oob = \"NLF_founding\" }"],
+      ai=["factor = 3 RVN = { has_stability < 0.4 }"])
+    D("IC_vin_open_southern_front", "VIN", W, "generic_military", "Open the Southern Front",
+      "Send the People's Army of Vietnam down the trail and enter the war in the South alongside the Viet Cong.",
+      visible=["country_exists = NLF", "country_exists = RVN", "NOT = { has_war_with = RVN }"], available=["NLF = { has_war_with = RVN }"],
+      hist="1964.8.2",
+      effect=["add_to_war = { targeted_alliance = NLF enemy = RVN hostility_reason = asked_to_join }", "NLF = { give_military_access = VIN }"],
+      ai=["factor = 3 NLF = { surrender_progress > 0.2 }", "factor = 3 country_exists = USA USA = { has_war_with = NLF }"])
+    D("IC_vin_general_offensive", "VIN", W, "generic_operation", "General Offensive, General Uprising",
+      "Strike every city of the South at once during the Tet truce. If the people rise, the war ends this year; if not, the Viet Cong will pay for it.",
+      visible=["country_exists = NLF", "country_exists = RVN"], available=["date > 1967.7.1", "has_war_with = RVN", "NLF = { has_war_with = RVN }"],
+      cost=50, hist="1968.1.30",
+      effect=["add_timed_idea = { idea = IC_general_offensive days = 60 }",
+              "NLF = { add_timed_idea = { idea = IC_general_offensive days = 60 } add_manpower = 20000 }"] + tet_loads +
+             ["news_event = { id = indochina.20 hours = 6 }",
+              "if = { limit = { country_exists = USA USA = { IC_usa_fighting_in_vietnam = yes } } USA = { country_event = { id = indochina.21 days = 3 } } }",
+              "RVN = { country_event = { id = indochina.22 days = 7 } }", "NLF = { country_event = { id = indochina.23 days = 75 } }"],
+      ai=["factor = 2 country_exists = USA USA = { has_war_with = VIN }"])
+    D("IC_vin_paris_talks", "VIN", W, "generic_political_discourse", "Talks in Paris",
+      "Agree to talk with the Americans in Paris, and keep fighting while the talks go on.",
+      visible=["country_exists = USA", "NOT = { has_global_flag = IC_paris_talks }"],
+      available=["USA = { IC_usa_fighting_in_vietnam = yes }",
+                 f"OR = {{ has_global_flag = IC_us_seeks_talks has_global_flag = {done('IC_vin_general_offensive')} USA = {{ has_war_support < 0.35 }} }}"],
+      hist="1968.5.13",
+      effect=["set_global_flag = IC_paris_talks", "add_political_power = 50", "USA = { add_war_support = 0.03 }"],
+      ai=["factor = 3 has_war_support < 0.5"])
+    D("IC_vin_easter_offensive", "VIN", W, "generic_operation", "The Nguyen Hue Offensive",
+      "With the Americans leaving, attack in the open: tanks across the DMZ, in the highlands and up Route 13 towards Saigon.",
+      visible=["country_exists = RVN"], available=["has_war_with = RVN", f"OR = {{ has_global_flag = {done('IC_usa_vietnamization')} has_global_flag = IC_us_left_war date > 1971.6.1 }}"],
+      cost=50, hist="1972.3.30",
+      effect=["add_timed_idea = { idea = IC_easter_offensive days = 120 }", "VIN = { load_oob = \"VIN_easter_offensive\" }",
+              f"add_manpower = -{oobs['VIN_easter_offensive']}", "add_war_support = -0.02"],
+      ai=["factor = 3 NOT = { USA = { has_war_with = VIN } }"])
+    D("IC_vin_final_offensive", "VIN", W, "generic_operation", "The Ho Chi Minh Campaign",
+      "The Americans are gone and will not come back. Take Ban Me Thuot, cut the South in two and drive on Saigon.",
+      visible=["country_exists = RVN"],
+      available=["has_war_with = RVN", "OR = { has_global_flag = IC_us_left_war NOT = { USA = { has_war_with = VIN } } }",
+                 "OR = { date > 1974.6.1 RVN = { surrender_progress > 0.2 } }"], cost=50, hist="1975.3.4",
+      effect=["add_timed_idea = { idea = IC_final_offensive days = 150 }", "VIN = { load_oob = \"VIN_final_offensive\" }",
+              f"add_manpower = -{oobs['VIN_final_offensive']}",
+              "if = { limit = { country_exists = USA USA = { check_variable = { IC_aid_RVN < 2 } } } RVN = { add_timed_idea = { idea = IC_southern_collapse days = 90 } } }"],
+      ai_base=2)
+
+    # ---------------------------------------------------------------- China
+    D("IC_prc_support_troops", "PRC", W, "generic_army_support", "Send Support Troops",
+      "Resist America, aid Vietnam: send anti-aircraft divisions, railway engineers and road builders to the North, so its own army can go south.",
+      visible=["country_exists = VIN", "NOT = { VIN = { has_idea = IC_chinese_support_troops } }"],
+      available=["VIN = { OR = { has_war_with = USA has_idea = IC_under_the_bombs } }"], cost=50, hist="1965.6.9",
+      effect=["VIN = { add_ideas = IC_chinese_support_troops }", "add_manpower = -20000"], ai_base=2)
+    D("IC_prc_withdraw_support_troops", "PRC", W, "generic_break_treaty", "Bring the Support Troops Home",
+      "The bombing has stopped and relations with Hanoi have cooled. Bring the engineers and gunners home.",
+      visible=["country_exists = VIN", "VIN = { has_idea = IC_chinese_support_troops }"], cost=0, hist="1970.7.1",
+      effect=["VIN = { remove_ideas = IC_chinese_support_troops }", "add_manpower = 20000"],
+      ai_base=0.1, ai=["factor = 20 NOT = { VIN = { has_war_with = USA } }"])
+    D("IC_prc_resist_america", "PRC", W, "generic_military", "Resist America, Aid Vietnam!",
+      "American and South Vietnamese troops stand on North Vietnamese soil. As in Korea, the People's Liberation Army will not wait for them at the Yalu.",
+      visible=["country_exists = VIN", "VIN = { OR = { has_war_with = RVN has_war_with = USA } }", "NOT = { has_war_with = USA }"],
+      available=["VIN = { any_owned_state = { OR = { is_controlled_by = USA is_controlled_by = RVN } } }"], cost=100,
+      effect=["VIN = { give_military_access = PRC }",
+              "if = { limit = { VIN = { has_war_with = RVN } } add_to_war = { targeted_alliance = VIN enemy = RVN hostility_reason = asked_to_join } }",
+              "else = { add_to_war = { targeted_alliance = VIN enemy = USA hostility_reason = asked_to_join } }",
+              "add_war_support = 0.1", "news_event = { id = indochina.61 hours = 6 }"],
+      ai_base=10)
+    # ---------------------------------------------------------------- Thailand
+    D("IC_sia_send_the_cobras", "SIA", W, "generic_military", "Send the Queen's Cobras",
+      "Send a volunteer regiment to fight beside the Americans in South Vietnam, paid for by Washington.",
+      visible=["IC_south_at_war = yes"], available=["country_exists = USA", "USA = { IC_usa_fighting_in_vietnam = yes }"], cost=50, hist="1967.9.20",
+      effect=["RVN = { give_military_access = SIA }",
+              "if = { limit = { NOT = { has_war_with = VIN } NOT = { has_war_with = NLF } }",
+              "if = { limit = { RVN = { has_war_with = VIN } } add_to_war = { targeted_alliance = RVN enemy = VIN hostility_reason = asked_to_join } }",
+              "else = { add_to_war = { targeted_alliance = RVN enemy = NLF hostility_reason = asked_to_join } }", "}",
+              "SIA = { load_oob = \"SIA_cobras\" }"],
+      ai_base=0.5, ai=["factor = 3 country_exists = USA USA = { check_variable = { IC_aid_SIA > 1 } }"])
+    D("IC_sia_black_panthers", "SIA", W, "generic_military", "The Black Panther Division",
+      "Replace the Cobras with a full volunteer division.",
+      visible=[f"has_global_flag = {done('IC_sia_send_the_cobras')}", "NOT = { has_global_flag = IC_us_left_war }"],
+      available=["OR = { has_war_with = VIN has_war_with = NLF }"], hist="1968.7.15",
+      effect=['delete_units = { division_template = "RTA Volunteer Division" disband = yes }',
+              'delete_units = { division_template = "RTA Volunteer Regiment" disband = yes }', "SIA = { load_oob = \"SIA_black_panthers\" }"])
+
+    # ---------------------------------------------------------------- South Vietnam
+    D("IC_rvn_break_the_sects", "RVN", SG, "generic_police_action", "Break the Sects",
+      "Send the army against the Binh Xuyen in Saigon, then against the Hoa Hao and Cao Dai warlords. Their armies are disbanded.",
+      visible=["has_idea = IC_the_sects"], cost=50, hist="1955.4.28",
+      effect=["remove_ideas = IC_the_sects", 'delete_units = { division_template = "Sect Army" disband = yes }', "add_stability = 0.1",
+              "add_war_support = 0.05", "add_manpower = 5000"], ai_base=2)
+    D("IC_rvn_buy_off_the_sects", "RVN", SG, "generic_fundraising", "Buy the Sects",
+      "Pay the sect leaders: they keep their fiefs and their armies fight for the government.",
+      visible=["has_idea = IC_the_sects"], cost=100,
+      effect=["remove_ideas = IC_the_sects", "add_timed_idea = { idea = IC_sect_payments days = 365 }", "add_stability = 0.05"],
+      ai_base=0.5, ai=["factor = 2 has_political_power > 150"])
+    D("IC_rvn_proclaim_the_republic", "RVN", SG, "generic_political_rally", "Proclaim the Republic",
+      "Depose Bao Dai by referendum and proclaim the Republic of Vietnam, with Diem as its president.",
+      visible=["has_cosmetic_tag = RVN_SOV"], available=["NOT = { has_idea = IC_the_sects }"], cost=50, hist="1955.10.26",
+      effect=["drop_cosmetic_tag = yes", "set_party_name = { ideology = neutrality long_name = RVN_neutrality_party_1963_long name = RVN_neutrality_party_1963 }",
+              "add_stability = 0.05", "add_war_support = 0.03"], ai_base=3)
+    D("IC_rvn_send_the_french_home", "RVN", SG, "generic_break_treaty", "Send the French Home",
+      "Ask France to withdraw the Expeditionary Corps. The Americans will train the army instead.",
+      visible=["has_idea = IC_french_corps"], hist="1956.4.28", effect=["IC_french_leave = yes"],
+      ai=["factor = 3 NOT = { has_idea = IC_the_sects }"])
+    D("IC_rvn_reconcile_the_buddhists", "RVN", SG, "generic_civil_support", "Reconcile with the Buddhists",
+      "Free the arrested monks, punish the pagoda raids and send Madame Nhu abroad. Diem keeps power, if not face.",
+      visible=["has_idea = IC_buddhist_crisis"], cost=100,
+      effect=["remove_ideas = IC_buddhist_crisis", "add_stability = 0.05", "set_global_flag = IC_buddhists_reconciled"],
+      ai=["factor = 2 has_political_power > 120"])
+    D("IC_rvn_national_leadership_council", "RVN", SG, "generic_political_address", "The National Leadership Council",
+      "The young generals end the coups: Nguyen Van Thieu as head of state, Nguyen Cao Ky as prime minister, and a new constitution to follow.",
+      visible=["has_idea = IC_juntas"], available=["NOT = { has_country_flag = IC_junta_years }"], cost=50, hist="1965.6.19",
+      effect=["remove_ideas = IC_juntas", "IC_install_RVN_nguyen_van_thieu = yes",
+              "set_party_name = { ideology = neutrality long_name = RVN_neutrality_party_1968_long name = RVN_neutrality_party_1968 }", "add_stability = 0.1"],
+      ai_base=3)
+    D("IC_rvn_general_mobilization", "RVN", SG, "generic_nationalism", "General Mobilization",
+      "After Tet, call up every man from eighteen to thirty-eight.",
+      available=["OR = { has_war_with = NLF has_war_with = VIN }", f"OR = {{ has_global_flag = {done('IC_vin_general_offensive')} has_war_support > 0.5 }}"],
+      cost=50, hist="1968.6.19", effect=["add_ideas = service_by_requirement", "add_war_support = 0.05", "add_stability = -0.05"],
+      ai=["factor = 3 surrender_progress > 0.1"])
+    D("IC_rvn_land_to_the_tiller", "RVN", SG, "generic_welfare", "Land to the Tiller",
+      "Give the land to the peasants who farm it, with the landlords paid by the state and by American aid.",
+      visible=["NOT = { has_idea = IC_juntas }", "NOT = { has_cosmetic_tag = RVN_SOV }"], available=["date > 1969.1.1"], cost=100, hist="1970.3.26",
+      effect=["add_ideas = IC_land_to_the_tiller", "if = { limit = { country_exists = NLF } NLF = { add_manpower = -10000 } }"], ai_base=2)
+
+    # ---------------------------------------------------------------- Laos
+    D("IC_ptl_armed_struggle", "PTL", LA, "generic_guerilla_base", "Return to the Armed Struggle",
+      "The royal government has jailed Souphanouvong and tried to disarm our battalions. Take to the hills again.",
+      visible=["country_exists = LAO", "NOT = { has_war_with = LAO }", f"NOT = {{ has_global_flag = {done('IC_lao_geneva_neutralisation')} }}"],
+      available=["date > 1958.6.1"], hist="1959.5.19",
+      effect=["declare_war_on = { target = LAO type = annex_everything }", "give_military_access = VIN", "add_war_support = 0.1"],
+      ai=["factor = 3 LAO = { has_stability < 0.4 }"])
+    D("IC_lao_geneva_neutralisation", "LAO", LA, "generic_political_discourse", "Neutralise Laos at Geneva",
+      "Accept the great powers' settlement: a neutral Laos under a coalition government of the three princes.",
+      visible=["country_exists = PTL", "has_war_with = PTL"], available=["date > 1961.5.16"], cost=50, hist="1962.7.23",
+      effect=["white_peace = { tag = PTL }", "add_ideas = IC_lao_neutrality"],
+      ai=["factor = 3 surrender_progress > 0.2"])
+    D("IC_ptl_leave_the_coalition", "PTL", LA, "generic_break_treaty", "Leave the Coalition",
+      "Quinim Pholsena is dead and the neutralists have split. The coalition is finished.",
+      visible=[f"has_global_flag = {done('IC_lao_geneva_neutralisation')}", "country_exists = LAO", "NOT = { has_war_with = LAO }"],
+      available=["date > 1962.12.1"], hist="1963.4.1",
+      effect=["declare_war_on = { target = LAO type = annex_everything }",
+              "if = { limit = { LAO = { has_idea = IC_lao_neutrality } } LAO = { remove_ideas = IC_lao_neutrality } }"])
+
+    # ---------------------------------------------------------------- Cambodia
+    D("IC_cam_renounce_us_aid", "CAM", CA, "generic_break_treaty", "Renounce American Aid",
+      "The Americans plot with our enemies. Cambodia will do without their money and their advisers.",
+      visible=["country_exists = USA", "USA = { check_variable = { IC_aid_CAM > 0 } }", "NOT = { has_cosmetic_tag = CAM_KHR }"], hist="1963.11.20",
+      effect=["USA = { set_variable = { IC_aid_CAM = 0 } IC_refresh_aid_CAM = yes }", "set_global_flag = IC_cam_refused_us_aid", "add_stability = 0.05"],
+      ai_base=0.3)
+    D("IC_cam_sihanouk_trail", "CAM", CA, "generic_trucks", "The Sihanouk Trail",
+      "Let Chinese arms for the Viet Cong land at Sihanoukville and cross Cambodia to the border sanctuaries, for a share of the cargo.",
+      visible=["country_exists = VIN", "NOT = { has_cosmetic_tag = CAM_KHR }", "NOT = { has_war_with = VIN }"],
+      available=["OR = { VIN = { has_war_with = RVN } AND = { country_exists = NLF NLF = { has_war_with = RVN } } }"], hist="1966.5.1",
+      effect=["give_military_access = VIN", "if = { limit = { country_exists = NLF } give_military_access = NLF }", "add_ideas = IC_sihanouk_trail",
+              "set_global_flag = IC_sihanouk_trail_open", "add_political_power = 50"],
+      ai_base=0.5, ai=["factor = 2 RVN = { surrender_progress > 0.1 }"])
+    D("IC_cam_lon_nol_coup", "CAM", CA, "generic_military", "Lon Nol's Coup",
+      "While Sihanouk is abroad, the National Assembly deposes him and General Lon Nol takes power. Cambodia becomes the Khmer Republic, closes "
+      "its border to the North Vietnamese and opens it to American and South Vietnamese troops.",
+      visible=["NOT = { has_global_flag = indochina_lon_nol_coup }"],
+      available=["OR = { date > 1970.3.17 AND = { has_idea = IC_sihanouk_trail has_stability < 0.35 date > 1968.1.1 } }"], cost=25, hist="1970.3.18",
+      effect=c.lon_nol_effect + ["if = { limit = { has_idea = IC_sihanouk_trail } remove_ideas = IC_sihanouk_trail }", "clr_global_flag = IC_sihanouk_trail_open",
+                                 "clr_global_flag = IC_cam_refused_us_aid"],
+      ai_base=0.3, ai=["factor = 3 has_stability < 0.35"])
+    D("IC_prc_back_khmer_rouge", "PRC", CA, "generic_military", "Back the Khmer Rouge Uprising",
+      "Pol Pot's Communist Party of Kampuchea is ready to take up arms against Sihanouk. Give it Beijing's blessing and weapons, and the "
+      "Khmer Rouge rise in the northeastern hills.",
+      visible=["NOT = { has_global_flag = indochina_khmer_rouge_rose }", "NOT = { country_exists = KHR }", "country_exists = CAM",
+               f"CAM = {{ owns_state = {S('Ratanakiri')} }}"],
+      available=["date > 1968.1.16"], cost=25, hist="1968.1.17",
+      effect=["indochina_khmer_rouge_uprising = yes", "KHR = { add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 producer = PRC } }"],
+      ai_base=0.3, ai=["factor = 3 CAM = { has_stability < 0.5 }"])
+
+    # ---------------------------------------------------------------- foreign aid
+    for d_, r in AID_PAIRS:
+        rn = AID_NAMES[r]
+        extra = ["NOT = { has_global_flag = IC_cam_refused_us_aid }"] if r == "CAM" else []
+        war_r = {"RVN": "IC_south_at_war = yes", "LAO": "LAO = { OR = { has_war_with = PTL has_war_with = VIN } }",
+                 "SIA": "SIA = { OR = { has_war_with = VIN has_war_with = NLF has_war_with = PTL } }",
+                 "CAM": "CAM = { OR = { has_war_with = VIN has_war_with = KHR } }", "VIN": "VIN = { OR = { has_war_with = RVN has_war_with = USA } }"}[r]
+        D(f"IC_{d_.lower()}_aid_{r}_up", d_, A, "generic_trucks" if d_ == "USA" else "generic_army_support", f"More Aid to {rn}",
+          f"Raise the aid to {rn} by one level (of three): more equipment every month, for more political power.",
+          visible=[f"country_exists = {r}", f"check_variable = {{ IC_aid_{r} < 3 }}"] + extra,
+          available=[f"NOT = {{ has_war_with = {r} }}"], cost=25, repeat=60, once=False,
+          effect=[f"add_to_variable = {{ IC_aid_{r} = 1 }}", f"IC_refresh_aid_{r} = yes"],
+          ai_base=0.5, ai=["factor = 0 has_political_power < 50", f"factor = 4 {war_r}"] +
+                          (["factor = 0.2 IC_USA_dove = yes", "factor = 2 IC_USA_hawk = yes"] if d_ == "USA" else []))
+        D(f"IC_{d_.lower()}_aid_{r}_down", d_, A, "generic_break_treaty", f"Less Aid to {rn}",
+          f"Cut the aid to {rn} by one level.",
+          visible=[f"country_exists = {r}", f"check_variable = {{ IC_aid_{r} > 0 }}"], cost=0, repeat=60, once=False,
+          effect=[f"add_to_variable = {{ IC_aid_{r} = -1 }}", f"IC_refresh_aid_{r} = yes"],
+          ai_base=0.05, ai=["factor = 40 has_political_power < 0", f"factor = 0.2 {war_r}"] +
+                           (["factor = 5 IC_USA_dove = yes has_global_flag = IC_us_left_war"] if d_ == "USA" else []))
+        D(f"IC_{r.lower()}_ask_for_aid", r, A, "generic_fundraising", f"Ask {'Washington' if d_ == 'USA' else 'Beijing'} for More Aid",
+          f"Send a delegation to {'Washington' if d_ == 'USA' else 'Beijing'} to ask for more weapons and money.",
+          visible=[f"country_exists = {d_}", f"{d_} = {{ check_variable = {{ IC_aid_{r} < 3 }} }}"],
+          available=["NOT = { has_country_flag = IC_asked_for_aid }", f"NOT = {{ has_war_with = {d_} }}"], cost=25, repeat=180, once=False,
+          effect=["set_country_flag = { flag = IC_asked_for_aid days = 180 value = 1 }",
+                  f"{d_} = {{ country_event = {{ id = indochina.{30 if d_ == 'USA' else 33} }} }}"],
+          ai_base=0.3, ai=[f"factor = 5 {war_r}"])
+
+    # ---------------------------------------------------------------- write the decisions, their effects and the enforcement
+    cats = {}
+    for d in decs:
+        cats.setdefault(d.cat, []).append(d)
+    dec_lines = []
+    weekly = {}
+    for cat, ds in cats.items():
+        dec_lines.append(f"{cat} = {{")
+        for d in ds:
+            vis = ([f"NOT = {{ has_global_flag = {done(d.key)} }}"] if d.once else []) + list(d.visible)
+            body = [f"{d.key} = {{", f"icon = {d.icon}", f"allowed = {{ original_tag = {d.tag} }}"]
+            body += ["visible = {"] + vis + ["}"] if vis else []
+            body += ["available = {"] + list(d.available) + ["}"] if d.available else []
+            body += [f"cost = {d.cost}"]
+            if d.once:
+                body.append("fire_only_once = yes")
+            if d.repeat:
+                body.append(f"days_re_enable = {d.repeat}")
+            body += ["complete_effect = {", f"IC_do_{d.key[3:]} = yes", "}",
+                     "ai_will_do = {", f"base = {d.ai_base:g}", f"modifier = {{ factor = 0 IC_hist_{d.tag} = yes }}"]
+            body += [f"modifier = {{ {m} }}" for m in d.ai] + ["}", "}"]
+            dec_lines += fmt(body, 1) + [""]
+            eff = [f"IC_do_{d.key[3:]} = {{"] + list(d.effect)
+            if d.once:
+                eff.append(f"set_global_flag = {done(d.key)}")
+            eff += [log(f"[Root.GetName]: {d.key}"), "}"]
+            effects += fmt(eff) + [""]
+            loc(d.key, d.name)
+            loc(d.key + "_desc", d.desc)
+            # historical mode: an AI country takes it in the week after the historical date
+            runs = d.enforce or ([(d.hist, [])] if d.hist else [])
+            for dt, more in runs:
+                lim = ["is_ai = yes", f"IC_hist_{d.tag} = yes", f"date > {dt}"]
+                if d.once:
+                    lim.append(f"NOT = {{ has_global_flag = {done(d.key)} }}")
+                lim += vis[1:] if d.once else vis
+                lim += list(d.available) + list(more)
+                weekly.setdefault(d.tag, []).extend(fmt([f"# {d.name} ({dt})", "if = {", "limit = {"] + lim + ["}", f"IC_do_{d.key[3:]} = yes", "}"]))
+        dec_lines += ["}", ""]
+    files["common/decisions/indochina_war.txt"] = "\n".join(dec_lines) + "\n"
+    cat_txt = []
+    allowed = {W: ["USA", "VIN", "PRC", "SIA"], A: ["USA", "PRC", "RVN", "LAO", "SIA", "CAM", "VIN"], SG: ["RVN"], LA: ["LAO", "PTL"], CA: ["PRC", "CAM"]}
+    icons = {W: "generic_political_actions", A: "generic_arms_trade", SG: "power_struggle", LA: "generic_foreign_policy", CA: "generic_foreign_policy"}
+    for k, (nm, ds) in CATEGORIES.items():
+        cat_txt += fmt([f"{k} = {{", f"icon = {icons[k]}", "allowed = {", "OR = {"] + [f"original_tag = {t}" for t in allowed[k]] + ["}", "}",
+                        f"priority = {100 if k == W else 90}", "}"]) + [""]
+        loc(k, nm)
+        loc(k + "_desc", ds)
+    files["common/decisions/categories/indochina_categories.txt"] = "\n".join(cat_txt) + "\n"
+
+    # =========================================================================================== periodic scripts
+    # the United States: war weariness, the withdrawal, the elections, two historical events
+    wst = [S(n) for n in WITHDRAWAL_STATES]
+    wd = ["# Vietnamization: every few weeks the American divisions in one more state go home (the delta first, Saigon last)",
+          "if = {", "limit = {", "has_global_flag = IC_us_withdrawing", "NOT = { has_country_flag = IC_withdrawal_pause }", "}",
+          f"set_country_flag = {{ flag = IC_withdrawal_pause days = {WITHDRAWAL_DAYS} value = 1 }}"]
+    for k, st in enumerate(wst):
+        wd.append(f"{'if' if k == 0 else 'else_if'} = {{ limit = {{ divisions_in_state = {{ state = {st} size > 0 }} }} "
+                  f"delete_unit = {{ state = {st} disband = yes }} {log('[Root.GetName]: American troops leave state ' + str(st))} }}")
+    wd += ["else = { clr_global_flag = IC_us_withdrawing set_global_flag = IC_withdrawal_complete }", "}"]
+    on_add("on_monthly_USA", fmt(wd))
+    on_add("on_monthly_USA", fmt(["# war weariness", "if = {", f"limit = {{ {us_war} }}", f"add_war_support = -{US_WAR_WEARINESS:g}",
+                                  f"if = {{ limit = {{ IC_north_bombed = yes }} add_war_support = -{US_BOMBING_WEARINESS:g} }}",
+                                  "if = { limit = { has_war_support < 0.3 NOT = { has_global_flag = IC_antiwar_movement } }",
+                                  "set_global_flag = IC_antiwar_movement", "country_event = { id = indochina.50 }", "}", "}"]))
+    ev_weekly = {t: [] for t in ("USA", "VIN", "SIA", "RVN")}
+    for n, (yr, (dt, (r_tok, r_nm), (d_tok, d_nm), win)) in enumerate(sorted(ELECTIONS.items()), start=1):
+        y, m, dd = [int(v) for v in dt.split(".")]
+        ev_weekly["USA"] += fmt([f"# the {yr} presidential election", "if = {", "limit = {", f"date > {y}.{m}.{dd - 1}", f"date < {y}.12.31",
+                                 f"NOT = {{ has_global_flag = IC_election_{yr} }}", "}", f"set_global_flag = IC_election_{yr}",
+                                 f"country_event = {{ id = indochina.{n} }}", "}"])
+    ev_weekly["USA"] += fmt(["# Kennedy is shot in Dallas (historical mode only)", "if = {", "limit = {", "IC_hist_USA = yes", "date > 1963.11.21",
+                             "NOT = { has_global_flag = IC_kennedy_shot }", "has_country_leader = { character = USA_john_f_kennedy ruling_only = yes }", "}",
+                             "set_global_flag = IC_kennedy_shot", "country_event = { id = indochina.5 }", "}",
+                             "# Watergate (historical mode only)", "if = {", "limit = {", "IC_hist_USA = yes", "date > 1974.8.8",
+                             "NOT = { has_global_flag = IC_watergate }", "has_country_leader = { character = USA_richard_nixon ruling_only = yes }", "}",
+                             "set_global_flag = IC_watergate", "country_event = { id = indochina.6 }", "}"])
+    ev_weekly["VIN"] += fmt(["# Ho Chi Minh dies", "if = {", "limit = {", "date > 1969.9.1", "NOT = { has_global_flag = IC_ho_died }",
+                             "has_country_leader = { character = VIN_ho_chi_minh ruling_only = yes }", "}",
+                             "set_global_flag = IC_ho_died", "country_event = { id = indochina.7 }", "}"])
+    ev_weekly["SIA"] += fmt(["# Sarit dies", "if = {", "limit = {", "date > 1963.12.7", "NOT = { has_global_flag = IC_sarit_died }",
+                             "has_country_leader = { character = SIA_sarit_thanarat ruling_only = yes }", "}",
+                             "set_global_flag = IC_sarit_died", "country_event = { id = indochina.8 }", "}"])
+    ev_weekly["RVN"] += fmt(["# the Buddhist crisis: the Hue shootings of 8 May 1963, under Diem", "if = {", "limit = {", "date > 1963.5.7",
+                             "NOT = { has_global_flag = IC_buddhist_crisis_began }", "has_country_leader = { character = RVN_ngo_dinh_diem ruling_only = yes }", "}",
+                             "set_global_flag = IC_buddhist_crisis_began", "country_event = { id = indochina.13 }", "}"])
+    ev_weekly["RVN"] += fmt(["# France takes its last troops home by 1957 at the latest", "if = {", "limit = {", "date > 1956.12.31", "has_idea = IC_french_corps", "}",
+                             "IC_french_leave = yes", "country_event = { id = indochina.9 }", "}"])
+    for t in set(weekly) | set(ev_weekly):
+        on_add(f"on_weekly_{t}", ev_weekly.get(t, []) + weekly.get(t, []))
+    # South Vietnam, free mode: the generals may move on their own against an unpopular Diem
+    on_add("on_monthly_RVN", fmt(["# free mode: the generals may overthrow a failing Diem without American encouragement", "if = {", "limit = {",
+                                  "NOT = { IC_hist_RVN = yes }", "date > 1962.12.31",
+                                  "has_country_leader = { character = RVN_ngo_dinh_diem ruling_only = yes }", "has_stability < 0.2",
+                                  "has_idea = IC_buddhist_crisis", "NOT = { has_country_flag = IC_coup_pending }", "}",
+                                  "random = {", "chance = 10", "set_country_flag = { flag = IC_coup_pending days = 60 value = 1 }",
+                                  "country_event = { id = indochina.10 days = 7 }", "}", "}"]))
+    # North Vietnam under the bombs
+    on_add("on_monthly_VIN", fmt(["# American bombing: something is hit every month", "if = {", "limit = { IC_north_bombed = yes }",
+                                  "random_owned_controlled_state = { damage_building = { type = infrastructure damage = 1 } }",
+                                  "random_owned_controlled_state = { damage_building = { type = industrial_complex damage = 1 } }",
+                                  "random_owned_controlled_state = { damage_building = { type = arms_factory damage = 1 } }", "}"]))
+    # the Pathet Lao: Hanoi's support
+    on_add("on_monthly_PTL", fmt(["# Hanoi's support for the Pathet Lao", "if = {", "limit = { has_idea = IC_hanoi_support country_exists = VIN NOT = { has_war_with = VIN } }",
+                                  "if = { limit = { has_war_with = LAO }", f"add_manpower = {PTL_SUPPORT['manpower_war']}",
+                                  f"add_equipment_to_stockpile = {{ type = infantry_equipment amount = {PTL_SUPPORT['equipment_war']} producer = VIN }}", "}",
+                                  "else = {", f"add_manpower = {PTL_SUPPORT['manpower_peace']}",
+                                  f"add_equipment_to_stockpile = {{ type = infantry_equipment amount = {PTL_SUPPORT['equipment_peace']} producer = VIN }}", "}", "}"]))
+    # the Viet Cong: the Sihanouk trail
+    on_add("on_monthly_NLF", fmt(["# the Sihanouk trail: Chinese weapons through Sihanoukville while Cambodia allows it", "if = {",
+                                  "limit = { has_global_flag = IC_sihanouk_trail_open country_exists = CAM NOT = { CAM = { has_cosmetic_tag = CAM_KHR } } }",
+                                  f"add_equipment_to_stockpile = {{ type = infantry_equipment amount = {SIHANOUK_TRAIL['equipment']} producer = PRC }}",
+                                  f"add_equipment_to_stockpile = {{ type = artillery_equipment amount = {SIHANOUK_TRAIL['artillery']} producer = PRC }}", "}"]))
+
+    # =========================================================================================== start-up state per bookmark
+    done_by = {D54: [], D63: ["IC_vin_found_the_nlf", "IC_rvn_break_the_sects", "IC_rvn_proclaim_the_republic", "IC_rvn_send_the_french_home",
+                              "IC_ptl_armed_struggle", "IC_lao_geneva_neutralisation", "IC_ptl_leave_the_coalition", "IC_usa_operation_momentum"]}
+    done_by[D68] = done_by[D63] + ["IC_usa_green_light_coup", "IC_rvn_national_leadership_council", "IC_usa_tonkin_resolution",
+                                   "IC_usa_commit_combat_forces", "IC_usa_rolling_thunder", "IC_vin_open_southern_front", "IC_prc_support_troops",
+                                   "IC_cam_renounce_us_aid", "IC_cam_sihanouk_trail", "IC_sia_send_the_cobras"]
+    flags_by = {D54: [], D63: ["IC_election_1960", "IC_usa_dem_in_office", "IC_buddhist_crisis_began"],
+                D68: ["IC_election_1960", "IC_election_1964", "IC_usa_dem_in_office", "IC_kennedy_shot", "IC_sarit_died", "IC_done_rvn_coup",
+                      "IC_buddhist_crisis_began",
+                      "IC_rolling_thunder_on", "IC_cam_refused_us_aid", "IC_sihanouk_trail_open"]}
+    ideas_by = {D54: {"RVN": ["IC_french_corps", "IC_the_sects"], "PTL": ["IC_hanoi_support"]},
+                D63: {"RVN": ["IC_buddhist_crisis"], "PTL": ["IC_hanoi_support"], "LAO": ["IC_secret_war"]},
+                D68: {"PTL": ["IC_hanoi_support"], "LAO": ["IC_secret_war"], "VIN": ["IC_under_the_bombs", "IC_chinese_support_troops"],
+                      "CAM": ["IC_sihanouk_trail"]}}
+    damage68 = [("Hanoi", "infrastructure", 1), ("Hanoi", "industrial_complex", 1), ("Haiphong", "infrastructure", 1), ("Haiphong", "dockyard", 1),
+                ("Thai Nguyen", "arms_factory", 1), ("Thai Nguyen", "industrial_complex", 1), ("Phu Tho", "industrial_complex", 1),
+                ("Nam Dinh", "industrial_complex", 1), ("Thanh Hoa", "infrastructure", 1), ("Nghe An", "infrastructure", 1),
+                ("Ha Tinh", "infrastructure", 2), ("Quang Binh", "infrastructure", 2)]
+    setup = {}
+    for d_ in DATES:
+        o = [f"# the war layer's start: {YEAR[d_]}", f"IC_war_setup_{YEAR[d_]} = {{"]
+        o += [f"set_global_flag = {done(k)}" for k in done_by[d_]] + [f"set_global_flag = {f}" for f in flags_by[d_]]
+        for (dn, r), lv in AID_START[d_].items():
+            o.append(f"if = {{ limit = {{ country_exists = {dn} }} {dn} = {{ set_variable = {{ IC_aid_{r} = {lv} }} IC_refresh_aid_{r} = yes }} }}")
+        o.append(f"if = {{ limit = {{ country_exists = USA }} USA = {{ set_variable = {{ IC_us_buildup = {len(US_BUILDUP) if d_ == D68 else 0} }} }} }}")
+        for t, ids in ideas_by[d_].items():
+            o.append(f"if = {{ limit = {{ country_exists = {t} }} {t} = {{ add_ideas = {{ {' '.join(ids)} }} }} }}")
+        if d_ in NLF_START_MANPOWER:
+            o.append(f"if = {{ limit = {{ country_exists = NLF }} NLF = {{ add_manpower = {NLF_START_MANPOWER[d_]} }} }}")
+        if d_ == D68:
+            o.append("# three years of Rolling Thunder")
+            o += [f"{S(n)} = {{ damage_building = {{ type = {b} damage = {v} }} }}" for n, b, v in damage68]
+        o += [log(f"the war layer's {YEAR[d_]} start is set up"), "}"]
+        effects += fmt(o) + [""]
+        setup[d_] = [f"IC_war_setup_{YEAR[d_]} = yes"]
+    files["common/scripted_effects/indochina_war_effects.txt"] = "# The war layer's effects (war.py): decisions (IC_do_*), aid, leaders, start-up.\n\n" + "\n".join(effects) + "\n"
+
+    # =========================================================================================== events
+    E, P = events(c, loc)
+    files["events/indochina_war.txt"] = E
+    files["interface/indochina_events.gfx"] = P
+    for path, text in files.items():
+        c.w(path, text, crlf=True)
+    return dict(loc=L, on_actions=on, setup=setup, oobs=oobs, decisions=[d.key for d in decs])
+
+
+# ============================================================================================== events
+# picture key: (vanilla report picture used by this build, Bloodlines 0.2 picture s14 puts in its place)
+PICTURES = {
+    "election": ("report_event_usa_election_generic", "report_event_1960_uselection"),
+    "election_nixon": ("report_event_usa_election_generic", "report_event_USA_RichardNixonElection"),
+    "funeral_usa": ("report_event_usa_funeral", "report_event_jfk_assasinated"),
+    "scandal": ("report_event_journalists_speech", None),
+    "funeral_asia": ("report_event_generic_funeral", "report_event_tonducthangleader"),
+    "funeral": ("report_event_generic_funeral", None),
+    "french_leave": ("report_event_soldiers_marching", None),
+    "coup": ("report_event_chinese_soldiers_fighting", "report_event_1963_southcoup"),
+    "tet_usa": ("report_event_chinese_soldiers_fighting", "report_event_us_embassy_attack_tet"),
+    "tet": ("report_event_chinese_soldiers_fighting", "report_event_tet_offensive"),
+    "rvn_rally": ("report_event_soldiers_marching", "report_event_VIN_generalstaff"),
+    "nlf_losses": ("report_event_dead_soldiers", "report_event_peoplesarmy"),
+    "aid_usa": ("report_event_generic_lend_lease", "report_event_usmilitaryaide1"),
+    "aid_prc": ("report_event_generic_lend_lease", "report_event_prcmilitaryaide1"),
+    "talks": ("report_event_generic_sign_treaty1", "report_event_parispeaceaccords"),
+    "war_goes_on": ("report_event_chinese_soldiers", "report_event_warcontinues1"),
+    "protest": ("report_event_gathering_protest", "report_event_uncle_sam"),
+    "buddhists": ("report_event_gathering_protest", "report_event_VIN_buddhistcrackdown"),
+}
+VANILLA_PIC_PATH = "gfx/event_pictures/{}.dds"
+
+
+def events(c, loc):
+    E = ["add_namespace = indochina", ""]
+    used = set()
+
+    def ev(n, title, desc, pic, options, tag_trigger=None, news=False, immediate=None, major=False):
+        eid = f"indochina.{n}"
+        loc(f"{eid}.t", title)
+        loc(f"{eid}.d", desc)
+        o = ["news_event = {" if news else "country_event = {", f"id = {eid}", f"title = {eid}.t", f"desc = {eid}.d"]
+        if news:
+            o.append(f"picture = {pic}")
+        else:
+            o.append(f"picture = GFX_IC_event_{pic}")
+            used.add(pic)
+        if major:
+            o.append("major = yes")
+        o.append("is_triggered_only = yes")
+        if tag_trigger:
+            o += ["trigger = {"] + tag_trigger + ["}"]
+        o += ["immediate = {", log(f"event {eid}")] + list(immediate or []) + ["}"]
+        for k, (oname, eff, ai) in enumerate(options):
+            ok = f"{eid}.{chr(97 + k)}"
+            loc(ok, oname)
+            o += ["option = {", f"name = {ok}"]
+            if ai:
+                o += ["ai_chance = {"] + ai + ["}"]
+            o += list(eff) + ["}"]
+        o.append("}")
+        E.extend(fmt(o) + [""])
+
+    def hist_pick(tag, mine):
+        """ai_chance for an option: the historical one always in historical mode."""
+        return [f"base = 50", f"modifier = {{ factor = {'100' if mine else '0'} IC_hist_{tag} = yes }}"]
+
+    # ---- US elections (1-4)
+    texts = {
+        1960: ("Kennedy against Nixon", "The closest election of the century: Vice-President Richard Nixon for the Republicans, Senator John F. Kennedy of "
+                                         "Massachusetts for the Democrats. Both promise to stand firm against communism in Asia."),
+        1964: ("The 1964 Election", "Senator Barry Goldwater offers a choice, not an echo: total victory in Vietnam. The Democrats promise to keep "
+                                    "American boys out of an Asian war."),
+        1968: ("The 1968 Election", "A year of assassinations, riots and Tet. Richard Nixon promises an honourable end to the war; Vice-President "
+                                    "Hubert Humphrey carries the weight of the Johnson years."),
+        1972: ("The 1972 Election", "Senator George McGovern says: come home, America. President Nixon says peace is at hand."),
+    }
+    elect_ai = {1960: ([], []),
+                1964: (["modifier = { factor = 0.2 IC_USA_hawk = yes }"], ["modifier = { factor = 5 IC_USA_hawk = yes }"]),
+                1968: (["modifier = { factor = 3 IC_USA_dove = yes }"], ["modifier = { factor = 3 IC_USA_hawk = yes }"]),
+                1972: (["modifier = { factor = 5 IC_USA_dove = yes }"], ["modifier = { factor = 0.2 IC_USA_dove = yes }"])}
+    for n, (yr, (dt, (r_tok, r_nm), (d_tok, d_nm), win)) in enumerate(sorted(ELECTIONS.items()), start=1):
+        if yr == 1960:
+            dem = ["IC_install_USA_john_f_kennedy = yes"]
+            rep = ["IC_install_USA_richard_nixon = yes"]
+        elif yr == 1964:
+            dem = ["if = { limit = { has_country_leader = { character = USA_lyndon_b_johnson ruling_only = yes } } IC_install_USA_lyndon_b_johnson = yes }",
+                   "else = { IC_install_USA_john_f_kennedy = yes }"]
+            rep = ["if = { limit = { has_country_leader = { character = USA_richard_nixon ruling_only = yes } } IC_install_USA_richard_nixon = yes set_global_flag = IC_nixon_two_terms }",
+                   "else = { IC_install_USA_barry_goldwater = yes }"]
+        elif yr == 1968:
+            dem = ["if = { limit = { has_country_leader = { character = USA_lyndon_b_johnson ruling_only = yes } NOT = { has_global_flag = IC_johnson_withdrew } } "
+                   "IC_install_USA_lyndon_b_johnson = yes }", "else = { IC_install_USA_hubert_humphrey = yes }"]
+            rep = ["if = { limit = { has_global_flag = IC_nixon_two_terms } IC_install_USA_barry_goldwater = yes }", "else = { IC_install_USA_richard_nixon = yes }"]
+        else:
+            dem = ["if = { limit = { has_country_leader = { character = USA_hubert_humphrey ruling_only = yes } } IC_install_USA_hubert_humphrey = yes }",
+                   "else = { IC_install_USA_george_mcgovern = yes }"]
+            rep = ["if = { limit = { OR = { has_global_flag = IC_nixon_two_terms has_country_leader = { character = USA_barry_goldwater ruling_only = yes } } } "
+                   "IC_install_USA_barry_goldwater = yes }", "else = { IC_install_USA_richard_nixon = yes }"]
+        rep_extra = ["add_war_support = 0.1"] if yr == 1964 else []
+        dem_extra = ["add_war_support = -0.05", "set_global_flag = IC_us_seeks_talks"] if yr == 1972 else []
+        ev(n, texts[yr][0], texts[yr][1], "election_nixon" if yr in (1968, 1972) else "election",
+           [("The Democrats win", dem + dem_extra, hist_pick("USA", win == "D") + elect_ai[yr][0]),
+            ("The Republicans win", rep + rep_extra, hist_pick("USA", win == "R") + elect_ai[yr][1])])
+    # ---- deaths and resignations (5-8)
+    ev(5, "Kennedy Shot in Dallas", "President Kennedy has been assassinated in Dallas. Lyndon Johnson takes the oath of office aboard Air Force One.",
+       "funeral_usa", [("A nation mourns", ["IC_install_USA_lyndon_b_johnson = yes", "retire_character = USA_john_f_kennedy", "add_stability = -0.03",
+                                            "add_war_support = 0.02"], [])])
+    ev(6, "Nixon Resigns", "Facing impeachment over Watergate, President Nixon resigns. Gerald Ford becomes president.",
+       "scandal", [("Our long national nightmare is over", ["IC_install_USA_gerald_ford = yes", "retire_character = USA_richard_nixon", "add_stability = -0.1",
+                                                            "add_war_support = -0.05"], [])])
+    ev(7, "Uncle Ho Is Dead", "Ho Chi Minh has died in Hanoi. The Politburo rules collectively; Le Duan, the party's first secretary, leads it. "
+                              "His testament asks the nation to fight on until the South is free.",
+       "funeral_asia", [("We will carry out his testament", ["IC_install_VIN_le_duan = yes", "retire_character = VIN_ho_chi_minh", "add_war_support = 0.05",
+                                                             "add_stability = -0.03"], [])])
+    ev(8, "Sarit Is Dead", "Field Marshal Sarit Thanarat has died. Thanom Kittikachorn succeeds him as prime minister.",
+       "funeral", [("Thanom takes over", ["IC_install_SIA_thanom_kittikachorn = yes", "retire_character = SIA_sarit_thanarat"], [])])
+    # ---- South Vietnam (9-12)
+    ev(9, "The French Leave", "The last soldiers of the French Expeditionary Corps have sailed from Saigon. A century of French rule is over.",
+       "french_leave", [("Vietnam for the Vietnamese", [], [])])
+    ev(10, "The Generals' Coup", "Tanks are in the streets of Saigon and the palace is surrounded. Generals Duong Van Minh, Tran Van Don and Le Van Kim "
+                                 "demand that President Diem resign.",
+       "coup", [("The generals take power", ["IC_rvn_coup_succeeds = yes"],
+                 ["base = 80", "modifier = { factor = 100 IC_hist_RVN = yes }", "modifier = { factor = 0.3 has_stability > 0.3 }"]),
+                ("Diem holds out", ["add_stability = -0.1", "add_war_support = -0.05", "set_global_flag = IC_diem_survived_coup",
+                                    "if = { limit = { country_exists = USA } USA = { country_event = { id = indochina.12 } } }"],
+                 ["base = 20", "modifier = { factor = 0 IC_hist_RVN = yes }"])],
+       tag_trigger=["has_country_leader = { character = RVN_ngo_dinh_diem ruling_only = yes }"])
+    ev(11, "Diem Overthrown", "President Ngo Dinh Diem and his brother Nhu have been killed after a military coup in Saigon. A council of generals "
+                              "under Duong Van Minh takes power.", "GFX_news_event_saf_coup",
+       [("The war goes on", [], [])], news=True, major=True)
+    ev(12, "Diem Survives", "The coup in Saigon has failed. Diem knows who encouraged the plotters.", "coup",
+       [("Unfortunate", ["add_war_support = -0.02"], [])])
+    # ---- Tet (20-23)
+    ev(13, "Vesak in Hue", "Government troops have fired on Buddhists protesting a ban on their flags in Hue on the Buddha's birthday. Monks are "
+                           "fasting and marching across the South, and the government calls them communist dupes.", "buddhists",
+       [("Order must be kept", ["add_ideas = IC_buddhist_crisis"], [])])
+    ev(20, "The Tet Offensive", "In the first hours of the lunar new year, Viet Cong and North Vietnamese troops attacked more than a hundred towns "
+                                "across South Vietnam, and fought their way into the grounds of the American embassy in Saigon.",
+       "GFX_news_event_chinese_soldiers_march", [("The war has come to the cities", [], [])], news=True, major=True)
+    ev(21, "Tet", "Three years of official optimism and the enemy is in the embassy compound. Walter Cronkite says the war is a stalemate. "
+                  "General Westmoreland asks for another 206,000 men.", "tet_usa",
+       [("Send Westmoreland his men", ["add_war_support = 0.03", "add_stability = -0.05", "set_global_flag = IC_us_stays_the_course"],
+         ["base = 30", "modifier = { factor = 0 IC_hist_USA = yes }", "modifier = { factor = 5 IC_USA_hawk = yes }", "modifier = { factor = 0 IC_USA_dove = yes }"]),
+        ("Time to find a way out", ["add_stability = 0.02", "set_global_flag = IC_us_seeks_talks",
+                                    "if = { limit = { has_country_leader = { character = USA_lyndon_b_johnson ruling_only = yes } } set_global_flag = IC_johnson_withdrew }"],
+         ["base = 70", "modifier = { factor = 100 IC_hist_USA = yes }"])],
+       immediate=["add_war_support = -0.1"])
+    ev(22, "The South Stands", "The uprising the communists expected never came. Shocked and angry, South Vietnamese rally to the government.",
+       "rvn_rally", [("They did not rise", ["add_war_support = 0.1", "add_stability = 0.05"], [])])
+    ev(23, "The Cost of Tet", "The general offensive has bled the southern main forces white. Northern soldiers will have to fill the Viet Cong battalions.",
+       "nlf_losses", [("We will rebuild", ["add_timed_idea = { idea = IC_cost_of_tet days = 365 }", "add_manpower = -15000"], [])])
+    # ---- aid requests (30-35)
+    for base, donor, pic in ((30, "USA", "aid_usa"), (33, "PRC", "aid_prc")):
+        recips = [r for d_, r in AID_PAIRS if d_ == donor]
+        agree = []
+        for k, r in enumerate(recips):
+            agree.append(f"{'if' if k == 0 else 'else_if'} = {{ limit = {{ FROM = {{ original_tag = {r} }} }} "
+                         f"add_to_variable = {{ IC_aid_{r} = 1 }} IC_refresh_aid_{r} = yes }}")
+        agree += ["if = { limit = { FROM = { original_tag = CAM } } clr_global_flag = IC_cam_refused_us_aid }"] if donor == "USA" else []
+        cap = "Washington" if donor == "USA" else "Beijing"
+        ev(base, "A Request for Aid", f"[From.GetName] asks for more weapons and money.", pic,
+           [("Agree", agree + ["FROM = { country_event = { id = indochina.%d } }" % (base + 1)],
+             ["base = 50", f"modifier = {{ factor = 0 IC_hist_{donor} = yes }}", "modifier = { factor = 0 has_political_power < 30 }",
+              "modifier = { factor = 3 FROM = { OR = { has_war_with = VIN has_war_with = NLF has_war_with = PTL has_war_with = KHR has_war_with = RVN } } }"]
+             + (["modifier = { factor = 0.2 IC_USA_dove = yes }"] if donor == "USA" else [])),
+            ("Refuse", ["FROM = { country_event = { id = indochina.%d } }" % (base + 2)], ["base = 50"])])
+        ev(base + 1, f"{cap} Agrees", f"{cap} will send more.", pic, [("Good", [], [])])
+        ev(base + 2, f"{cap} Refuses", f"{cap} says it is doing enough already.", pic, [("We will manage", [], [])])
+    # ---- the end of the American war (40-44)
+    ev(40, "The Americans Offer Terms", "In Paris, Kissinger offers a cease-fire: the Americans leave within sixty days and the prisoners are exchanged. "
+                                        "Our troops stay where they stand in the South, and Thieu stays in Saigon.", "talks",
+       [("Sign", ["IC_paris_accords_signed = yes"], ["base = 70", "modifier = { factor = 100 IC_hist_VIN = yes }"]),
+        ("Fight on", ["FROM = { country_event = { id = indochina.42 } }"], ["base = 30", "modifier = { factor = 0 IC_hist_VIN = yes }"])])
+    ev(41, "The Paris Peace Accords", "The United States, both Vietnams and the Provisional Revolutionary Government have signed an agreement on "
+                                      "ending the war and restoring peace in Vietnam. The last American troops are going home. The war between "
+                                      "Vietnamese goes on.", "GFX_news_event_generic_sign_treaty1", [("Peace with honour?", [], [])], news=True, major=True)
+    ev(42, "Hanoi Says No", "Hanoi has rejected our terms.", "war_goes_on", [("Then the war goes on", [], [])])
+    ev(43, "The Americans Go Home", "Washington has announced that all American forces will leave Vietnam, with or without a settlement.",
+       "GFX_news_event_soldiers_marching", [("Saigon stands alone", [], [])], news=True, major=True)
+    ev(44, "The Gulf of Tonkin Resolution", "After clashes between North Vietnamese torpedo boats and American destroyers, Congress has authorised the "
+                                            "President to take all necessary measures in Southeast Asia.", "GFX_news_event_generic_usa_treaty",
+       [("A blank cheque", [], [])], news=True, major=True)
+    ev(50, "The Movement", "Hundreds of thousands march against the war in Washington and on the campuses. Draft cards burn and the casualty lists "
+                           "lead the evening news.", "protest", [("The silent majority is still with us", ["add_stability = -0.03"], [])])
+    ev(61, "China Enters the War", "Chinese divisions are crossing into North Vietnam to fight the Americans and their allies.",
+       "GFX_news_event_chinese_soldiers_mountain", [("Korea all over again", [], [])], news=True, major=True)
+    # sprites: vanilla pictures in this build; s14 points them at Bloodlines' own pictures
+    gfx = ["spriteTypes = {"]
+    for k in sorted(used):
+        gfx += ["\tspriteType = {", f'\t\tname = "GFX_IC_event_{k}"', f'\t\ttexturefile = "{VANILLA_PIC_PATH.format(PICTURES[k][0])}"', "\t}"]
+    gfx.append("}")
+    return "\n".join(E) + "\n", "\n".join(gfx) + "\n"

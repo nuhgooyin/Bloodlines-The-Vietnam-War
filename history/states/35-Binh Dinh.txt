@@ -10,6 +10,7 @@ state={
 		victory_points = { 318 5 }
 		buildings = {
 			infrastructure = 1
+			air_base = 1
 			318 = { naval_base = 1 }
 		}
 		1963.10.1 = {
@@ -21,6 +22,7 @@ state={
 		1968.1.1 = {
 			buildings = {
 				infrastructure = 2
+				air_base = 4
 				318 = { naval_base = 4 }
 			}
 		}

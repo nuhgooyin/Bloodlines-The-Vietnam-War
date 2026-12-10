@@ -17,6 +17,10 @@ set_technology = {
 	support_weapons = 1
 	interwar_artillery = 1
 	motorised_infantry = 1
+	marines = 1
+	paratroopers = 1
+	tech_field_hospital = 1
+	tech_logistics_company = 1
 }
 # <<< IC_ERA_TECHS USA 1954
 
@@ -36,6 +40,166 @@ set_popularities = {
 }
 recruit_character = USA_dwight_d_eisenhower
 recruit_character = USA_matthew_ridgway
+add_ideas = { limited_conscription low_economic_mobilisation }   # conscription and economy laws
+# navy: hulls and designs with Man the Guns, the old ship types without
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	set_technology = {
+		basic_depth_charges = 1
+		basic_dp_light_battery = 1
+		basic_heavy_armor_scheme = 1
+		basic_heavy_battery = 1
+		basic_ship_hull_carrier = 1
+		basic_ship_hull_cruiser = 1
+		basic_ship_hull_light = 1
+		basic_ship_hull_submarine = 1
+		basic_torpedo = 1
+		electronic_mechanical_engineering = 1
+		gw_artillery = 1
+		improved_ship_hull_carrier = 1
+		improved_ship_torpedo_launcher = 1
+		interwar_antiair = 1
+		sonar = 1
+	}
+	create_equipment_variant = {
+		name = "Essex Class"
+		type = ship_hull_carrier_2
+		parent_version = 0
+		modules = {
+			fixed_ship_deck_slot_1 = ship_deck_space
+			fixed_ship_deck_slot_2 = ship_deck_space
+			fixed_ship_anti_air_slot = ship_anti_air_2
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = carrier_ship_engine_2
+			fixed_ship_secondaries_slot = dp_ship_secondaries_1
+			front_1_custom_slot = ship_deck_space
+			mid_1_custom_slot = ship_deck_space
+		}
+	}
+	create_equipment_variant = {
+		name = "Baltimore Class"
+		type = ship_hull_cruiser_2
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_medium_battery_2
+			fixed_ship_anti_air_slot = ship_anti_air_1
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = cruiser_ship_engine_2
+			fixed_ship_armor_slot = ship_armor_cruiser_3
+			fixed_ship_secondaries_slot = dp_ship_secondaries_1
+			mid_1_custom_slot = ship_anti_air_1
+			mid_2_custom_slot = ship_anti_air_1
+			rear_1_custom_slot = ship_medium_battery_2
+		}
+	}
+	create_equipment_variant = {
+		name = "Fletcher Class"
+		type = ship_hull_light_2
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = dp_light_battery_2
+			fixed_ship_anti_air_slot = ship_anti_air_1
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = ship_sonar_1
+			fixed_ship_engine_slot = light_ship_engine_2
+			fixed_ship_torpedo_slot = ship_torpedo_1
+			mid_1_custom_slot = ship_torpedo_1
+			rear_1_custom_slot = ship_depth_charge_1
+		}
+	}
+	create_equipment_variant = {
+		name = "Balao Class"
+		type = ship_hull_submarine_2
+		parent_version = 0
+		modules = {
+			fixed_ship_torpedo_slot = ship_torpedo_sub_2
+			fixed_ship_engine_slot = sub_ship_engine_2
+			rear_1_custom_slot = ship_torpedo_sub_2
+		}
+	}
+	set_naval_oob = "USA_1954_naval_mtg"
+}
+else = {
+	set_technology = {
+		basic_carrier = 1
+		basic_destroyer = 1
+		basic_heavy_cruiser = 1
+		basic_submarine = 1
+	}
+	set_naval_oob = "USA_1954_naval_legacy"
+}
+# air force: airframes and designs with By Blood Alone, the old plane types without
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+	set_technology = {
+		iw_small_airframe = 1
+		basic_small_airframe = 1
+		iw_medium_airframe = 1
+		basic_medium_airframe = 1
+		iw_large_airframe = 1
+		basic_large_airframe = 1
+		early_bombs = 1
+		aa_lmg = 1
+		aa_hmg = 1
+		engines_1 = 1
+		engines_2 = 1
+	}
+	create_equipment_variant = {
+		name = "F-86 Sabre"
+		type = small_plane_airframe_1
+		modules = {
+			fixed_main_weapon_slot = heavy_mg_4x
+			engine_type_slot = engine_2_1x
+		}
+	}
+	create_equipment_variant = {
+		name = "AD Skyraider"
+		type = small_plane_cas_airframe_1
+		modules = {
+			fixed_main_weapon_slot = bomb_locks
+			fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
+			engine_type_slot = engine_2_1x
+		}
+	}
+	create_equipment_variant = {
+		name = "T-28 Trojan"
+		type = small_plane_cas_airframe_1
+		modules = {
+			fixed_main_weapon_slot = bomb_locks
+			fixed_auxiliary_weapon_slot_1 = light_mg_2x
+			engine_type_slot = engine_1_1x
+		}
+	}
+	create_equipment_variant = {
+		name = "B-26 Invader"
+		type = medium_plane_airframe_1
+		modules = {
+			fixed_main_weapon_slot = medium_bomb_bay
+			engine_type_slot = engine_2_2x
+		}
+	}
+	create_equipment_variant = {
+		name = "B-29 Superfortress"
+		type = large_plane_airframe_1
+		modules = {
+			fixed_main_weapon_slot = large_bomb_bay
+			engine_type_slot = engine_2_4x
+		}
+	}
+	set_air_oob = "USA_1954_air_bba"
+}
+else = {
+	set_technology = {
+		early_fighter = 1
+		fighter1 = 1
+		CAS1 = 1
+		early_bomber = 1
+		tactical_bomber1 = 1
+		strategic_bomber1 = 1
+	}
+	set_air_oob = "USA_1954_air_legacy"
+}
 
 1963.10.1 = {
 	oob = "USA_1963"
@@ -65,6 +229,151 @@ recruit_character = USA_matthew_ridgway
 	recruit_character = USA_john_f_kennedy
 	retire_character = USA_matthew_ridgway
 	recruit_character = USA_paul_d_harkins
+	# navy: hulls and designs with Man the Guns, the old ship types without
+	if = {
+		limit = { has_dlc = "Man the Guns" }
+		set_technology = {
+			basic_cruiser_armor_scheme = 1
+			basic_dp_light_battery = 1
+			basic_fire_control_system = 1
+			basic_light_battery = 1
+			basic_ship_hull_carrier = 1
+			basic_ship_hull_cruiser = 1
+			basic_ship_hull_light = 1
+			basic_ship_hull_submarine = 1
+			basic_torpedo = 1
+			electronic_mechanical_engineering = 1
+			gw_artillery = 1
+			improved_depth_charges = 1
+			improved_ship_hull_carrier = 1
+			improved_ship_hull_cruiser = 1
+			improved_ship_hull_light = 1
+			improved_ship_hull_submarine = 1
+			improved_ship_torpedo_launcher = 1
+			improved_sonar = 1
+			interwar_antiair = 1
+		}
+		create_equipment_variant = {
+			name = "Cleveland Class"
+			type = ship_hull_cruiser_3
+			parent_version = 0
+			modules = {
+				fixed_ship_battery_slot = ship_light_medium_battery_2
+				fixed_ship_anti_air_slot = ship_anti_air_1
+				fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+				fixed_ship_radar_slot = empty
+				fixed_ship_engine_slot = cruiser_ship_engine_2
+				fixed_ship_armor_slot = ship_armor_cruiser_2
+				front_1_custom_slot = ship_anti_air_1
+				mid_1_custom_slot = ship_torpedo_1
+				mid_2_custom_slot = dp_ship_secondaries_2
+				rear_1_custom_slot = ship_light_medium_battery_2
+				rear_2_custom_slot = ship_anti_air_1
+			}
+		}
+		create_equipment_variant = {
+			name = "Gearing Class"
+			type = ship_hull_light_3
+			parent_version = 0
+			modules = {
+				fixed_ship_battery_slot = dp_light_battery_2
+				fixed_ship_anti_air_slot = ship_anti_air_1
+				fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+				fixed_ship_radar_slot = ship_sonar_2
+				fixed_ship_engine_slot = light_ship_engine_2
+				fixed_ship_torpedo_slot = ship_torpedo_1
+				front_1_custom_slot = empty
+				mid_1_custom_slot = ship_torpedo_2
+				rear_1_custom_slot = ship_depth_charge_2
+			}
+		}
+		create_equipment_variant = {
+			name = "Tang Class"
+			type = ship_hull_submarine_3
+			parent_version = 0
+			modules = {
+				fixed_ship_torpedo_slot = ship_torpedo_sub_2
+				fixed_ship_engine_slot = sub_ship_engine_3
+				front_1_custom_slot = empty
+				rear_1_custom_slot = ship_torpedo_sub_2
+			}
+		}
+		set_naval_oob = "USA_1963_naval_mtg"
+	}
+	else = {
+		set_technology = {
+			basic_carrier = 1
+			improved_destroyer = 1
+			improved_light_cruiser = 1
+			improved_submarine = 1
+		}
+		set_naval_oob = "USA_1963_naval_legacy"
+	}
+	# air force: airframes and designs with By Blood Alone, the old plane types without
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		set_technology = {
+			improved_small_airframe = 1
+			improved_medium_airframe = 1
+			improved_large_airframe = 1
+			aa_cannon_1 = 1
+			engines_3 = 1
+		}
+		create_equipment_variant = {
+			name = "F-100 Super Sabre"
+			type = small_plane_airframe_2
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
+				engine_type_slot = engine_3_1x
+			}
+		}
+		create_equipment_variant = {
+			name = "F-5 Freedom Fighter"
+			type = small_plane_airframe_2
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				engine_type_slot = engine_3_1x
+			}
+		}
+		create_equipment_variant = {
+			name = "A-1 Skyraider"
+			type = small_plane_cas_airframe_2
+			modules = {
+				fixed_main_weapon_slot = bomb_locks
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
+				fixed_auxiliary_weapon_slot_2 = bomb_locks
+				engine_type_slot = engine_3_1x
+			}
+		}
+		create_equipment_variant = {
+			name = "B-57 Canberra"
+			type = medium_plane_airframe_2
+			modules = {
+				fixed_main_weapon_slot = medium_bomb_bay
+				engine_type_slot = engine_3_2x
+			}
+		}
+		create_equipment_variant = {
+			name = "B-52 Stratofortress"
+			type = large_plane_airframe_2
+			modules = {
+				fixed_main_weapon_slot = large_bomb_bay
+				fixed_auxiliary_weapon_slot_1 = large_bomb_bay
+				engine_type_slot = engine_3_4x
+			}
+		}
+		set_air_oob = "USA_1963_air_bba"
+	}
+	else = {
+		set_technology = {
+			fighter2 = 1
+			CAS2 = 1
+			tactical_bomber2 = 1
+			strategic_bomber2 = 1
+		}
+		set_air_oob = "USA_1963_air_legacy"
+	}
 }
 
 1968.1.1 = {
@@ -98,4 +407,84 @@ recruit_character = USA_matthew_ridgway
 	recruit_character = USA_robert_e_cushman
 	recruit_character = USA_frederick_weyand
 	recruit_character = USA_william_rosson
+	add_ideas = { partial_economic_mobilisation }
+	# navy: hulls and designs with Man the Guns, the old ship types without
+	if = {
+		limit = { has_dlc = "Man the Guns" }
+		set_technology = {
+			basic_cruiser_armor_scheme = 1
+			basic_dp_light_battery = 1
+			basic_fire_control_system = 1
+			basic_light_battery = 1
+			basic_ship_hull_carrier = 1
+			basic_ship_hull_cruiser = 1
+			basic_ship_hull_light = 1
+			basic_ship_hull_submarine = 1
+			basic_torpedo = 1
+			electronic_mechanical_engineering = 1
+			gw_artillery = 1
+			improved_depth_charges = 1
+			improved_ship_hull_carrier = 1
+			improved_ship_hull_cruiser = 1
+			improved_ship_hull_light = 1
+			improved_ship_hull_submarine = 1
+			improved_ship_torpedo_launcher = 1
+			improved_sonar = 1
+			interwar_antiair = 1
+		}
+		set_naval_oob = "USA_1968_naval_mtg"
+	}
+	else = {
+		set_technology = {
+			basic_carrier = 1
+			improved_destroyer = 1
+			improved_light_cruiser = 1
+			improved_submarine = 1
+		}
+		set_naval_oob = "USA_1968_naval_legacy"
+	}
+	# air force: airframes and designs with By Blood Alone, the old plane types without
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		set_technology = {
+			advanced_small_airframe = 1
+			engines_4 = 1
+		}
+		create_equipment_variant = {
+			name = "F-4 Phantom II"
+			type = small_plane_airframe_3
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+				engine_type_slot = engine_4_1x
+			}
+		}
+		create_equipment_variant = {
+			name = "A-4 Skyhawk"
+			type = small_plane_cas_airframe_3
+			modules = {
+				fixed_main_weapon_slot = bomb_locks
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_2 = bomb_locks
+				engine_type_slot = engine_4_1x
+			}
+		}
+		create_equipment_variant = {
+			name = "F-105 Thunderchief"
+			type = medium_plane_airframe_2
+			modules = {
+				fixed_main_weapon_slot = medium_bomb_bay
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_2x
+				engine_type_slot = engine_4_2x
+			}
+		}
+		set_air_oob = "USA_1968_air_bba"
+	}
+	else = {
+		set_technology = {
+			fighter3 = 1
+			CAS3 = 1
+		}
+		set_air_oob = "USA_1968_air_legacy"
+	}
 }

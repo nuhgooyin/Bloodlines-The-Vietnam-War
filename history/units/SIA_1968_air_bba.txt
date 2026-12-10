@@ -1,0 +1,8 @@
+air_wings = {
+	174 = {   # Bangkok Metropolis
+		small_plane_airframe_2 = { owner = "SIA" amount = 25 creator = "USA" version_name = "F-5 Freedom Fighter" }
+	}
+	131 = {   # Udon Thani
+		small_plane_cas_airframe_1 = { owner = "SIA" amount = 30 creator = "USA" version_name = "T-28 Trojan" }
+	}
+}

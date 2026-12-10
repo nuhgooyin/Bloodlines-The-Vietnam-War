@@ -1,0 +1,26 @@
+units = {
+	fleet = {
+		name = "South Sea Fleet"
+		naval_base = 2732
+		task_force = {
+			name = "Destroyer Flotilla"
+			location = 2732
+			ship = { name = "Anshan" pride_of_the_fleet = yes definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = PRC version_name = "Gordy Class" } } }
+			ship = { name = "Fushun" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = PRC version_name = "Gordy Class" } } }
+			ship = { name = "Changchun" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = PRC version_name = "Gordy Class" } } }
+			ship = { name = "Taiyuan" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = PRC version_name = "Gordy Class" } } }
+			ship = { name = "Jinan" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = PRC version_name = "Gordy Class" } } }
+			ship = { name = "Xining" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = PRC version_name = "Gordy Class" } } }
+		}
+		task_force = {
+			name = "Submarine Flotilla"
+			location = 2732
+			ship = { name = "New China 11" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = PRC version_name = "Whiskey Class" } } }
+			ship = { name = "New China 12" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = PRC version_name = "Whiskey Class" } } }
+			ship = { name = "New China 13" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = PRC version_name = "Whiskey Class" } } }
+			ship = { name = "New China 14" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = PRC version_name = "Whiskey Class" } } }
+			ship = { name = "New China 15" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = PRC version_name = "Whiskey Class" } } }
+			ship = { name = "New China 16" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = PRC version_name = "Whiskey Class" } } }
+		}
+	}
+}

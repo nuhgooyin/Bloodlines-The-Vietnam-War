@@ -9,6 +9,7 @@ state={
 		victory_points = { 977 5 }
 		buildings = {
 			infrastructure = 1
+			air_base = 1
 		}
 	}
 	provinces={

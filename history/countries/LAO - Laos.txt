@@ -31,6 +31,7 @@ set_popularities = {
 	fascism = 0
 }
 recruit_character = LAO_souvanna_phouma
+add_ideas = { volunteer_only civilian_economy }   # conscription and economy laws
 
 1963.10.1 = {
 	oob = "LAO_1963"
@@ -59,6 +60,15 @@ recruit_character = LAO_souvanna_phouma
 	recruit_character = LAO_phoumi_nosavan
 	recruit_character = LAO_kong_le
 	recruit_character = LAO_vang_pao
+	add_ideas = { limited_conscription low_economic_mobilisation }
+	# air force: airframes and designs with By Blood Alone, the old plane types without
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		set_air_oob = "LAO_1963_air_bba"
+	}
+	else = {
+		set_air_oob = "LAO_1963_air_legacy"
+	}
 }
 
 1968.1.1 = {
@@ -87,4 +97,13 @@ recruit_character = LAO_souvanna_phouma
 	retire_character = LAO_phoumi_nosavan
 	retire_character = LAO_kong_le
 	recruit_character = LAO_ouane_rattikone
+	add_ideas = { extensive_conscription }
+	# air force: airframes and designs with By Blood Alone, the old plane types without
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		set_air_oob = "LAO_1968_air_bba"
+	}
+	else = {
+		set_air_oob = "LAO_1968_air_legacy"
+	}
 }

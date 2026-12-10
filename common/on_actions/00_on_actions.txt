@@ -9,6 +9,7 @@ on_actions = {
 					limit = { date < 1963.9.30 }
 					RVN = { give_military_access = USA }
 					SIA = { give_military_access = USA }
+					IC_war_setup_1954 = yes
 				}
 				# 1 October 1963: the Viet Cong at war with Saigon, the Pathet Lao with Vientiane
 				if = {
@@ -103,6 +104,7 @@ on_actions = {
 					230 = { add_manpower = 811500 } 231 = { add_manpower = 124900 } 232 = { add_manpower = 122200 } 233 = { add_manpower = 523000 } 234 = { add_manpower = 81100 } 235 = { add_manpower = 69300 }
 					236 = { add_manpower = 94600 } 237 = { add_manpower = 633600 } 238 = { add_manpower = 67700 } 239 = { add_manpower = 70800 } 240 = { add_manpower = 725800 } 241 = { add_manpower = 34900 }
 					242 = { add_manpower = 151900 } 243 = { add_manpower = 615400 } 244 = { add_manpower = 298100 } 245 = { add_manpower = 107400 } 246 = { add_manpower = 99400 }
+					IC_war_setup_1963 = yes
 				}
 				if = {
 					limit = { date > 1967.12.31 }
@@ -147,6 +149,7 @@ on_actions = {
 					230 = { add_manpower = 1221800 } 231 = { add_manpower = 230500 } 232 = { add_manpower = 404100 } 233 = { add_manpower = 787400 } 234 = { add_manpower = 149700 } 235 = { add_manpower = 127900 }
 					236 = { add_manpower = 312900 } 237 = { add_manpower = 953900 } 238 = { add_manpower = 224000 } 239 = { add_manpower = 234200 } 240 = { add_manpower = 1092800 } 241 = { add_manpower = 64300 }
 					242 = { add_manpower = 280300 } 243 = { add_manpower = 926600 } 244 = { add_manpower = 448900 } 245 = { add_manpower = 161600 } 246 = { add_manpower = 149700 }
+					IC_war_setup_1968 = yes
 				}
 			}
 		}
@@ -452,6 +455,1015 @@ on_actions = {
 					add_manpower = -1000
 					set_country_flag = { flag = IC_recruited_binh_long days = 90 value = 1 }
 				}
+			}
+			# the Sihanouk trail: Chinese weapons through Sihanoukville while Cambodia allows it
+			if = {
+				limit = { has_global_flag = IC_sihanouk_trail_open country_exists = CAM NOT = { CAM = { has_cosmetic_tag = CAM_KHR } } }
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 300 producer = PRC }
+				add_equipment_to_stockpile = { type = artillery_equipment amount = 20 producer = PRC }
+			}
+		}
+	}
+	on_monthly_PRC = {
+		effect = {
+			# aid to North Vietnam
+			if = {
+				limit = {
+					country_exists = VIN
+					NOT = { has_war_with = VIN }
+					check_variable = { IC_aid_VIN > 0 }
+				}
+				if = { limit = { check_variable = { var = IC_aid_VIN value = 1 compare = equals } }
+					VIN = {
+						add_equipment_to_stockpile = { type = infantry_equipment amount = 600 producer = PRC }
+						add_equipment_to_stockpile = { type = artillery_equipment amount = 30 producer = PRC }
+						add_equipment_to_stockpile = { type = support_equipment amount = 20 producer = PRC }
+					}
+					if = { limit = { OR = { is_ai = no has_political_power > 2 } } add_political_power = -2 }
+				}
+				if = { limit = { check_variable = { var = IC_aid_VIN value = 2 compare = equals } }
+					VIN = {
+						add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 producer = PRC }
+						add_equipment_to_stockpile = { type = artillery_equipment amount = 80 producer = PRC }
+						add_equipment_to_stockpile = { type = support_equipment amount = 50 producer = PRC }
+						add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 10 producer = PRC }
+					}
+					if = { limit = { OR = { is_ai = no has_political_power > 4 } } add_political_power = -4 }
+				}
+				if = { limit = { check_variable = { var = IC_aid_VIN value = 3 compare = equals } }
+					VIN = {
+						add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = PRC }
+						add_equipment_to_stockpile = { type = artillery_equipment amount = 150 producer = PRC }
+						add_equipment_to_stockpile = { type = support_equipment amount = 100 producer = PRC }
+						add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 20 producer = PRC }
+					}
+					if = { limit = { OR = { is_ai = no has_political_power > 6 } } add_political_power = -6 }
+				}
+			}
+			# North Vietnam: the historical level of aid
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_PRC = yes
+					country_exists = VIN
+				}
+				if = { limit = { date > 1965.3.28 } set_variable = { IC_aid_VIN = 3 } }
+				else = { set_variable = { IC_aid_VIN = 2 } }
+				IC_refresh_aid_VIN = yes
+			}
+		}
+	}
+	on_monthly_PTL = {
+		effect = {
+			# Hanoi's support for the Pathet Lao
+			if = {
+				limit = { has_idea = IC_hanoi_support country_exists = VIN NOT = { has_war_with = VIN } }
+				if = { limit = { has_war_with = LAO }
+					add_manpower = 600
+					add_equipment_to_stockpile = { type = infantry_equipment amount = 200 producer = VIN }
+				}
+				else = {
+					add_manpower = 200
+					add_equipment_to_stockpile = { type = infantry_equipment amount = 50 producer = VIN }
+				}
+			}
+		}
+	}
+	on_monthly_RVN = {
+		effect = {
+			# free mode: the generals may overthrow a failing Diem without American encouragement
+			if = {
+				limit = {
+					NOT = { IC_hist_RVN = yes }
+					date > 1962.12.31
+					has_country_leader = { character = RVN_ngo_dinh_diem ruling_only = yes }
+					has_stability < 0.2
+					has_idea = IC_buddhist_crisis
+					NOT = { has_country_flag = IC_coup_pending }
+				}
+				random = {
+					chance = 10
+					set_country_flag = { flag = IC_coup_pending days = 60 value = 1 }
+					country_event = { id = indochina.10 days = 7 }
+				}
+			}
+		}
+	}
+	on_monthly_USA = {
+		effect = {
+			# aid to South Vietnam
+			if = {
+				limit = {
+					country_exists = RVN
+					NOT = { has_war_with = RVN }
+					check_variable = { IC_aid_RVN > 0 }
+				}
+				if = { limit = { check_variable = { var = IC_aid_RVN value = 1 compare = equals } }
+					RVN = {
+						add_equipment_to_stockpile = { type = infantry_equipment amount = 400 producer = USA }
+						add_equipment_to_stockpile = { type = artillery_equipment amount = 20 producer = USA }
+						add_equipment_to_stockpile = { type = support_equipment amount = 20 producer = USA }
+					}
+					if = { limit = { OR = { is_ai = no has_political_power > 2 } } add_political_power = -2 }
+				}
+				if = { limit = { check_variable = { var = IC_aid_RVN value = 2 compare = equals } }
+					RVN = {
+						add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 producer = USA }
+						add_equipment_to_stockpile = { type = artillery_equipment amount = 60 producer = USA }
+						add_equipment_to_stockpile = { type = support_equipment amount = 50 producer = USA }
+						add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 20 producer = USA }
+					}
+					if = { limit = { OR = { is_ai = no has_political_power > 4 } } add_political_power = -4 }
+				}
+				if = { limit = { check_variable = { var = IC_aid_RVN value = 3 compare = equals } }
+					RVN = {
+						add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 producer = USA }
+						add_equipment_to_stockpile = { type = artillery_equipment amount = 120 producer = USA }
+						add_equipment_to_stockpile = { type = support_equipment amount = 100 producer = USA }
+						add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 50 producer = USA }
+					}
+					if = { limit = { OR = { is_ai = no has_political_power > 6 } } add_political_power = -6 }
+				}
+			}
+			# South Vietnam: the historical level of aid
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_USA = yes
+					country_exists = RVN
+				}
+				if = { limit = { date > 1975.4.9 } set_variable = { IC_aid_RVN = 0 } }
+				else_if = { limit = { date > 1974.12.31 } set_variable = { IC_aid_RVN = 1 } }
+				else_if = { limit = { date > 1974.7.28 } set_variable = { IC_aid_RVN = 2 } }
+				else_if = { limit = { date > 1961.11.14 } set_variable = { IC_aid_RVN = 3 } }
+				else_if = { limit = { date > 1955.2.11 } set_variable = { IC_aid_RVN = 2 } }
+				else = { set_variable = { IC_aid_RVN = 1 } }
+				IC_refresh_aid_RVN = yes
+			}
+			# aid to Laos
+			if = {
+				limit = {
+					country_exists = LAO
+					NOT = { has_war_with = LAO }
+					check_variable = { IC_aid_LAO > 0 }
+				}
+				if = { limit = { check_variable = { var = IC_aid_LAO value = 1 compare = equals } }
+					LAO = {
+						add_equipment_to_stockpile = { type = infantry_equipment amount = 150 producer = USA }
+						add_equipment_to_stockpile = { type = artillery_equipment amount = 10 producer = USA }
+						add_equipment_to_stockpile = { type = support_equipment amount = 5 producer = USA }
+					}
+					if = { limit = { OR = { is_ai = no has_political_power > 2 } } add_political_power = -2 }
+				}
+				if = { limit = { check_variable = { var = IC_aid_LAO value = 2 compare = equals } }
+					LAO = {
+						add_equipment_to_stockpile = { type = infantry_equipment amount = 400 producer = USA }
+						add_equipment_to_stockpile = { type = artillery_equipment amount = 25 producer = USA }
+						add_equipment_to_stockpile = { type = support_equipment amount = 15 producer = USA }
+					}
+					if = { limit = { OR = { is_ai = no has_political_power > 4 } } add_political_power = -4 }
+				}
+				if = { limit = { check_variable = { var = IC_aid_LAO value = 3 compare = equals } }
+					LAO = {
+						add_equipment_to_stockpile = { type = infantry_equipment amount = 800 producer = USA }
+						add_equipment_to_stockpile = { type = artillery_equipment amount = 50 producer = USA }
+						add_equipment_to_stockpile = { type = support_equipment amount = 30 producer = USA }
+						add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 10 producer = USA }
+					}
+					if = { limit = { OR = { is_ai = no has_political_power > 6 } } add_political_power = -6 }
+				}
+			}
+			# Laos: the historical level of aid
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_USA = yes
+					country_exists = LAO
+				}
+				if = { limit = { date > 1975.5.28 } set_variable = { IC_aid_LAO = 0 } }
+				else_if = { limit = { date > 1974.6.3 } set_variable = { IC_aid_LAO = 1 } }
+				else_if = { limit = { date > 1973.2.20 } set_variable = { IC_aid_LAO = 2 } }
+				else_if = { limit = { date > 1964.5.16 } set_variable = { IC_aid_LAO = 3 } }
+				else_if = { limit = { date > 1955.12.12 } set_variable = { IC_aid_LAO = 2 } }
+				else = { set_variable = { IC_aid_LAO = 1 } }
+				IC_refresh_aid_LAO = yes
+			}
+			# aid to Thailand
+			if = {
+				limit = {
+					country_exists = SIA
+					NOT = { has_war_with = SIA }
+					check_variable = { IC_aid_SIA > 0 }
+				}
+				if = { limit = { check_variable = { var = IC_aid_SIA value = 1 compare = equals } }
+					SIA = {
+						add_equipment_to_stockpile = { type = infantry_equipment amount = 200 producer = USA }
+						add_equipment_to_stockpile = { type = artillery_equipment amount = 10 producer = USA }
+						add_equipment_to_stockpile = { type = support_equipment amount = 10 producer = USA }
+					}
+					if = { limit = { OR = { is_ai = no has_political_power > 2 } } add_political_power = -2 }
+				}
+				if = { limit = { check_variable = { var = IC_aid_SIA value = 2 compare = equals } }
+					SIA = {
+						add_equipment_to_stockpile = { type = infantry_equipment amount = 500 producer = USA }
+						add_equipment_to_stockpile = { type = artillery_equipment amount = 30 producer = USA }
+						add_equipment_to_stockpile = { type = support_equipment amount = 20 producer = USA }
+						add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 10 producer = USA }
+					}
+					if = { limit = { OR = { is_ai = no has_political_power > 4 } } add_political_power = -4 }
+				}
+				if = { limit = { check_variable = { var = IC_aid_SIA value = 3 compare = equals } }
+					SIA = {
+						add_equipment_to_stockpile = { type = infantry_equipment amount = 900 producer = USA }
+						add_equipment_to_stockpile = { type = artillery_equipment amount = 60 producer = USA }
+						add_equipment_to_stockpile = { type = support_equipment amount = 40 producer = USA }
+						add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 20 producer = USA }
+					}
+					if = { limit = { OR = { is_ai = no has_political_power > 6 } } add_political_power = -6 }
+				}
+			}
+			# Thailand: the historical level of aid
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_USA = yes
+					country_exists = SIA
+				}
+				if = { limit = { date > 1971.12.31 } set_variable = { IC_aid_SIA = 2 } }
+				else_if = { limit = { date > 1964.12.31 } set_variable = { IC_aid_SIA = 3 } }
+				else = { set_variable = { IC_aid_SIA = 2 } }
+				IC_refresh_aid_SIA = yes
+			}
+			# aid to Cambodia
+			if = {
+				limit = {
+					country_exists = CAM
+					NOT = { has_war_with = CAM }
+					check_variable = { IC_aid_CAM > 0 }
+				}
+				if = { limit = { check_variable = { var = IC_aid_CAM value = 1 compare = equals } }
+					CAM = {
+						add_equipment_to_stockpile = { type = infantry_equipment amount = 150 producer = USA }
+						add_equipment_to_stockpile = { type = artillery_equipment amount = 10 producer = USA }
+						add_equipment_to_stockpile = { type = support_equipment amount = 5 producer = USA }
+					}
+					if = { limit = { OR = { is_ai = no has_political_power > 2 } } add_political_power = -2 }
+				}
+				if = { limit = { check_variable = { var = IC_aid_CAM value = 2 compare = equals } }
+					CAM = {
+						add_equipment_to_stockpile = { type = infantry_equipment amount = 300 producer = USA }
+						add_equipment_to_stockpile = { type = artillery_equipment amount = 20 producer = USA }
+						add_equipment_to_stockpile = { type = support_equipment amount = 10 producer = USA }
+					}
+					if = { limit = { OR = { is_ai = no has_political_power > 4 } } add_political_power = -4 }
+				}
+				if = { limit = { check_variable = { var = IC_aid_CAM value = 3 compare = equals } }
+					CAM = {
+						add_equipment_to_stockpile = { type = infantry_equipment amount = 600 producer = USA }
+						add_equipment_to_stockpile = { type = artillery_equipment amount = 40 producer = USA }
+						add_equipment_to_stockpile = { type = support_equipment amount = 20 producer = USA }
+						add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 10 producer = USA }
+					}
+					if = { limit = { OR = { is_ai = no has_political_power > 6 } } add_political_power = -6 }
+				}
+			}
+			# Cambodia: the historical level of aid
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_USA = yes
+					country_exists = CAM
+				}
+				if = { limit = { has_global_flag = IC_cam_refused_us_aid } set_variable = { IC_aid_CAM = 0 } }
+				else_if = { limit = { has_global_flag = IC_done_cam_lon_nol_coup }
+					if = { limit = { date > 1975.4.11 } set_variable = { IC_aid_CAM = 0 } }
+					else_if = { limit = { date > 1974.12.31 } set_variable = { IC_aid_CAM = 1 } }
+					else_if = { limit = { date > 1970.12.31 } set_variable = { IC_aid_CAM = 3 } }
+					else = { set_variable = { IC_aid_CAM = 2 } }
+				}
+				else_if = { limit = { date > 1955.5.15 } set_variable = { IC_aid_CAM = 2 } }
+				else = { set_variable = { IC_aid_CAM = 1 } }
+				IC_refresh_aid_CAM = yes
+			}
+			# Vietnamization: every few weeks the American divisions in one more state go home (the delta first, Saigon last)
+			if = {
+				limit = {
+					has_global_flag = IC_us_withdrawing
+					NOT = { has_country_flag = IC_withdrawal_pause }
+				}
+				set_country_flag = { flag = IC_withdrawal_pause days = 60 value = 1 }
+				if = { limit = { divisions_in_state = { state = 55 size > 0 } } delete_unit = { state = 55 disband = yes } log = "[GetDateText]: [Root.GetName]: American troops leave state 55" }
+				else_if = { limit = { divisions_in_state = { state = 57 size > 0 } } delete_unit = { state = 57 disband = yes } log = "[GetDateText]: [Root.GetName]: American troops leave state 57" }
+				else_if = { limit = { divisions_in_state = { state = 51 size > 0 } } delete_unit = { state = 51 disband = yes } log = "[GetDateText]: [Root.GetName]: American troops leave state 51" }
+				else_if = { limit = { divisions_in_state = { state = 60 size > 0 } } delete_unit = { state = 60 disband = yes } log = "[GetDateText]: [Root.GetName]: American troops leave state 60" }
+				else_if = { limit = { divisions_in_state = { state = 52 size > 0 } } delete_unit = { state = 52 disband = yes } log = "[GetDateText]: [Root.GetName]: American troops leave state 52" }
+				else_if = { limit = { divisions_in_state = { state = 54 size > 0 } } delete_unit = { state = 54 disband = yes } log = "[GetDateText]: [Root.GetName]: American troops leave state 54" }
+				else_if = { limit = { divisions_in_state = { state = 56 size > 0 } } delete_unit = { state = 56 disband = yes } log = "[GetDateText]: [Root.GetName]: American troops leave state 56" }
+				else_if = { limit = { divisions_in_state = { state = 58 size > 0 } } delete_unit = { state = 58 disband = yes } log = "[GetDateText]: [Root.GetName]: American troops leave state 58" }
+				else_if = { limit = { divisions_in_state = { state = 59 size > 0 } } delete_unit = { state = 59 disband = yes } log = "[GetDateText]: [Root.GetName]: American troops leave state 59" }
+				else_if = { limit = { divisions_in_state = { state = 61 size > 0 } } delete_unit = { state = 61 disband = yes } log = "[GetDateText]: [Root.GetName]: American troops leave state 61" }
+				else_if = { limit = { divisions_in_state = { state = 63 size > 0 } } delete_unit = { state = 63 disband = yes } log = "[GetDateText]: [Root.GetName]: American troops leave state 63" }
+				else_if = { limit = { divisions_in_state = { state = 64 size > 0 } } delete_unit = { state = 64 disband = yes } log = "[GetDateText]: [Root.GetName]: American troops leave state 64" }
+				else_if = { limit = { divisions_in_state = { state = 62 size > 0 } } delete_unit = { state = 62 disband = yes } log = "[GetDateText]: [Root.GetName]: American troops leave state 62" }
+				else_if = { limit = { divisions_in_state = { state = 28 size > 0 } } delete_unit = { state = 28 disband = yes } log = "[GetDateText]: [Root.GetName]: American troops leave state 28" }
+				else_if = { limit = { divisions_in_state = { state = 47 size > 0 } } delete_unit = { state = 47 disband = yes } log = "[GetDateText]: [Root.GetName]: American troops leave state 47" }
+				else_if = { limit = { divisions_in_state = { state = 36 size > 0 } } delete_unit = { state = 36 disband = yes } log = "[GetDateText]: [Root.GetName]: American troops leave state 36" }
+				else_if = { limit = { divisions_in_state = { state = 34 size > 0 } } delete_unit = { state = 34 disband = yes } log = "[GetDateText]: [Root.GetName]: American troops leave state 34" }
+				else_if = { limit = { divisions_in_state = { state = 37 size > 0 } } delete_unit = { state = 37 disband = yes } log = "[GetDateText]: [Root.GetName]: American troops leave state 37" }
+				else_if = { limit = { divisions_in_state = { state = 39 size > 0 } } delete_unit = { state = 39 disband = yes } log = "[GetDateText]: [Root.GetName]: American troops leave state 39" }
+				else_if = { limit = { divisions_in_state = { state = 41 size > 0 } } delete_unit = { state = 41 disband = yes } log = "[GetDateText]: [Root.GetName]: American troops leave state 41" }
+				else_if = { limit = { divisions_in_state = { state = 46 size > 0 } } delete_unit = { state = 46 disband = yes } log = "[GetDateText]: [Root.GetName]: American troops leave state 46" }
+				else_if = { limit = { divisions_in_state = { state = 45 size > 0 } } delete_unit = { state = 45 disband = yes } log = "[GetDateText]: [Root.GetName]: American troops leave state 45" }
+				else_if = { limit = { divisions_in_state = { state = 32 size > 0 } } delete_unit = { state = 32 disband = yes } log = "[GetDateText]: [Root.GetName]: American troops leave state 32" }
+				else_if = { limit = { divisions_in_state = { state = 31 size > 0 } } delete_unit = { state = 31 disband = yes } log = "[GetDateText]: [Root.GetName]: American troops leave state 31" }
+				else_if = { limit = { divisions_in_state = { state = 49 size > 0 } } delete_unit = { state = 49 disband = yes } log = "[GetDateText]: [Root.GetName]: American troops leave state 49" }
+				else_if = { limit = { divisions_in_state = { state = 42 size > 0 } } delete_unit = { state = 42 disband = yes } log = "[GetDateText]: [Root.GetName]: American troops leave state 42" }
+				else_if = { limit = { divisions_in_state = { state = 35 size > 0 } } delete_unit = { state = 35 disband = yes } log = "[GetDateText]: [Root.GetName]: American troops leave state 35" }
+				else_if = { limit = { divisions_in_state = { state = 53 size > 0 } } delete_unit = { state = 53 disband = yes } log = "[GetDateText]: [Root.GetName]: American troops leave state 53" }
+				else_if = { limit = { divisions_in_state = { state = 33 size > 0 } } delete_unit = { state = 33 disband = yes } log = "[GetDateText]: [Root.GetName]: American troops leave state 33" }
+				else_if = { limit = { divisions_in_state = { state = 30 size > 0 } } delete_unit = { state = 30 disband = yes } log = "[GetDateText]: [Root.GetName]: American troops leave state 30" }
+				else_if = { limit = { divisions_in_state = { state = 38 size > 0 } } delete_unit = { state = 38 disband = yes } log = "[GetDateText]: [Root.GetName]: American troops leave state 38" }
+				else_if = { limit = { divisions_in_state = { state = 40 size > 0 } } delete_unit = { state = 40 disband = yes } log = "[GetDateText]: [Root.GetName]: American troops leave state 40" }
+				else_if = { limit = { divisions_in_state = { state = 43 size > 0 } } delete_unit = { state = 43 disband = yes } log = "[GetDateText]: [Root.GetName]: American troops leave state 43" }
+				else_if = { limit = { divisions_in_state = { state = 44 size > 0 } } delete_unit = { state = 44 disband = yes } log = "[GetDateText]: [Root.GetName]: American troops leave state 44" }
+				else_if = { limit = { divisions_in_state = { state = 48 size > 0 } } delete_unit = { state = 48 disband = yes } log = "[GetDateText]: [Root.GetName]: American troops leave state 48" }
+				else_if = { limit = { divisions_in_state = { state = 50 size > 0 } } delete_unit = { state = 50 disband = yes } log = "[GetDateText]: [Root.GetName]: American troops leave state 50" }
+				else = { clr_global_flag = IC_us_withdrawing set_global_flag = IC_withdrawal_complete }
+			}
+			# war weariness
+			if = {
+				limit = { IC_usa_fighting_in_vietnam = yes }
+				add_war_support = -0.003
+				if = { limit = { IC_north_bombed = yes } add_war_support = -0.0015 }
+				if = { limit = { has_war_support < 0.3 NOT = { has_global_flag = IC_antiwar_movement } }
+					set_global_flag = IC_antiwar_movement
+					country_event = { id = indochina.50 }
+				}
+			}
+		}
+	}
+	on_monthly_VIN = {
+		effect = {
+			# American bombing: something is hit every month
+			if = {
+				limit = { IC_north_bombed = yes }
+				random_owned_controlled_state = { damage_building = { type = infrastructure damage = 1 } }
+				random_owned_controlled_state = { damage_building = { type = industrial_complex damage = 1 } }
+				random_owned_controlled_state = { damage_building = { type = arms_factory damage = 1 } }
+			}
+		}
+	}
+	on_weekly_CAM = {
+		effect = {
+			# Renounce American Aid (1963.11.20)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_CAM = yes
+					date > 1963.11.20
+					NOT = { has_global_flag = IC_done_cam_renounce_us_aid }
+					country_exists = USA
+					USA = { check_variable = { IC_aid_CAM > 0 } }
+					NOT = { has_cosmetic_tag = CAM_KHR }
+				}
+				IC_do_cam_renounce_us_aid = yes
+			}
+			# The Sihanouk Trail (1966.5.1)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_CAM = yes
+					date > 1966.5.1
+					NOT = { has_global_flag = IC_done_cam_sihanouk_trail }
+					country_exists = VIN
+					NOT = { has_cosmetic_tag = CAM_KHR }
+					NOT = { has_war_with = VIN }
+					OR = { VIN = { has_war_with = RVN } AND = { country_exists = NLF NLF = { has_war_with = RVN } } }
+				}
+				IC_do_cam_sihanouk_trail = yes
+			}
+			# Lon Nol's Coup (1970.3.18)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_CAM = yes
+					date > 1970.3.18
+					NOT = { has_global_flag = IC_done_cam_lon_nol_coup }
+					NOT = { has_global_flag = indochina_lon_nol_coup }
+					OR = { date > 1970.3.17 AND = { has_idea = IC_sihanouk_trail has_stability < 0.35 date > 1968.1.1 } }
+				}
+				IC_do_cam_lon_nol_coup = yes
+			}
+		}
+	}
+	on_weekly_LAO = {
+		effect = {
+			# Neutralise Laos at Geneva (1962.7.23)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_LAO = yes
+					date > 1962.7.23
+					NOT = { has_global_flag = IC_done_lao_geneva_neutralisation }
+					country_exists = PTL
+					has_war_with = PTL
+					date > 1961.5.16
+				}
+				IC_do_lao_geneva_neutralisation = yes
+			}
+		}
+	}
+	on_weekly_PRC = {
+		effect = {
+			# Send Support Troops (1965.6.9)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_PRC = yes
+					date > 1965.6.9
+					NOT = { has_global_flag = IC_done_prc_support_troops }
+					country_exists = VIN
+					NOT = { VIN = { has_idea = IC_chinese_support_troops } }
+					VIN = { OR = { has_war_with = USA has_idea = IC_under_the_bombs } }
+				}
+				IC_do_prc_support_troops = yes
+			}
+			# Bring the Support Troops Home (1970.7.1)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_PRC = yes
+					date > 1970.7.1
+					NOT = { has_global_flag = IC_done_prc_withdraw_support_troops }
+					country_exists = VIN
+					VIN = { has_idea = IC_chinese_support_troops }
+				}
+				IC_do_prc_withdraw_support_troops = yes
+			}
+			# Back the Khmer Rouge Uprising (1968.1.17)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_PRC = yes
+					date > 1968.1.17
+					NOT = { has_global_flag = IC_done_prc_back_khmer_rouge }
+					NOT = { has_global_flag = indochina_khmer_rouge_rose }
+					NOT = { country_exists = KHR }
+					country_exists = CAM
+					CAM = { owns_state = 97 }
+					date > 1968.1.16
+				}
+				IC_do_prc_back_khmer_rouge = yes
+			}
+		}
+	}
+	on_weekly_PTL = {
+		effect = {
+			# Return to the Armed Struggle (1959.5.19)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_PTL = yes
+					date > 1959.5.19
+					NOT = { has_global_flag = IC_done_ptl_armed_struggle }
+					country_exists = LAO
+					NOT = { has_war_with = LAO }
+					NOT = { has_global_flag = IC_done_lao_geneva_neutralisation }
+					date > 1958.6.1
+				}
+				IC_do_ptl_armed_struggle = yes
+			}
+			# Leave the Coalition (1963.4.1)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_PTL = yes
+					date > 1963.4.1
+					NOT = { has_global_flag = IC_done_ptl_leave_the_coalition }
+					has_global_flag = IC_done_lao_geneva_neutralisation
+					country_exists = LAO
+					NOT = { has_war_with = LAO }
+					date > 1962.12.1
+				}
+				IC_do_ptl_leave_the_coalition = yes
+			}
+		}
+	}
+	on_weekly_RVN = {
+		effect = {
+			# the Buddhist crisis: the Hue shootings of 8 May 1963, under Diem
+			if = {
+				limit = {
+					date > 1963.5.7
+					NOT = { has_global_flag = IC_buddhist_crisis_began }
+					has_country_leader = { character = RVN_ngo_dinh_diem ruling_only = yes }
+				}
+				set_global_flag = IC_buddhist_crisis_began
+				country_event = { id = indochina.13 }
+			}
+			# France takes its last troops home by 1957 at the latest
+			if = {
+				limit = {
+					date > 1956.12.31
+					has_idea = IC_french_corps
+				}
+				IC_french_leave = yes
+				country_event = { id = indochina.9 }
+			}
+			# Break the Sects (1955.4.28)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_RVN = yes
+					date > 1955.4.28
+					NOT = { has_global_flag = IC_done_rvn_break_the_sects }
+					has_idea = IC_the_sects
+				}
+				IC_do_rvn_break_the_sects = yes
+			}
+			# Proclaim the Republic (1955.10.26)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_RVN = yes
+					date > 1955.10.26
+					NOT = { has_global_flag = IC_done_rvn_proclaim_the_republic }
+					has_cosmetic_tag = RVN_SOV
+					NOT = { has_idea = IC_the_sects }
+				}
+				IC_do_rvn_proclaim_the_republic = yes
+			}
+			# Send the French Home (1956.4.28)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_RVN = yes
+					date > 1956.4.28
+					NOT = { has_global_flag = IC_done_rvn_send_the_french_home }
+					has_idea = IC_french_corps
+				}
+				IC_do_rvn_send_the_french_home = yes
+			}
+			# The National Leadership Council (1965.6.19)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_RVN = yes
+					date > 1965.6.19
+					NOT = { has_global_flag = IC_done_rvn_national_leadership_council }
+					has_idea = IC_juntas
+					NOT = { has_country_flag = IC_junta_years }
+				}
+				IC_do_rvn_national_leadership_council = yes
+			}
+			# General Mobilization (1968.6.19)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_RVN = yes
+					date > 1968.6.19
+					NOT = { has_global_flag = IC_done_rvn_general_mobilization }
+					OR = { has_war_with = NLF has_war_with = VIN }
+					OR = { has_global_flag = IC_done_vin_general_offensive has_war_support > 0.5 }
+				}
+				IC_do_rvn_general_mobilization = yes
+			}
+			# Land to the Tiller (1970.3.26)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_RVN = yes
+					date > 1970.3.26
+					NOT = { has_global_flag = IC_done_rvn_land_to_the_tiller }
+					NOT = { has_idea = IC_juntas }
+					NOT = { has_cosmetic_tag = RVN_SOV }
+					date > 1969.1.1
+				}
+				IC_do_rvn_land_to_the_tiller = yes
+			}
+		}
+	}
+	on_weekly_SIA = {
+		effect = {
+			# Sarit dies
+			if = {
+				limit = {
+					date > 1963.12.7
+					NOT = { has_global_flag = IC_sarit_died }
+					has_country_leader = { character = SIA_sarit_thanarat ruling_only = yes }
+				}
+				set_global_flag = IC_sarit_died
+				country_event = { id = indochina.8 }
+			}
+			# Send the Queen's Cobras (1967.9.20)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_SIA = yes
+					date > 1967.9.20
+					NOT = { has_global_flag = IC_done_sia_send_the_cobras }
+					IC_south_at_war = yes
+					country_exists = USA
+					USA = { IC_usa_fighting_in_vietnam = yes }
+				}
+				IC_do_sia_send_the_cobras = yes
+			}
+			# The Black Panther Division (1968.7.15)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_SIA = yes
+					date > 1968.7.15
+					NOT = { has_global_flag = IC_done_sia_black_panthers }
+					has_global_flag = IC_done_sia_send_the_cobras
+					NOT = { has_global_flag = IC_us_left_war }
+					OR = { has_war_with = VIN has_war_with = NLF }
+				}
+				IC_do_sia_black_panthers = yes
+			}
+		}
+	}
+	on_weekly_USA = {
+		effect = {
+			# the 1960 presidential election
+			if = {
+				limit = {
+					date > 1960.11.7
+					date < 1960.12.31
+					NOT = { has_global_flag = IC_election_1960 }
+				}
+				set_global_flag = IC_election_1960
+				country_event = { id = indochina.1 }
+			}
+			# the 1964 presidential election
+			if = {
+				limit = {
+					date > 1964.11.2
+					date < 1964.12.31
+					NOT = { has_global_flag = IC_election_1964 }
+				}
+				set_global_flag = IC_election_1964
+				country_event = { id = indochina.2 }
+			}
+			# the 1968 presidential election
+			if = {
+				limit = {
+					date > 1968.11.4
+					date < 1968.12.31
+					NOT = { has_global_flag = IC_election_1968 }
+				}
+				set_global_flag = IC_election_1968
+				country_event = { id = indochina.3 }
+			}
+			# the 1972 presidential election
+			if = {
+				limit = {
+					date > 1972.11.6
+					date < 1972.12.31
+					NOT = { has_global_flag = IC_election_1972 }
+				}
+				set_global_flag = IC_election_1972
+				country_event = { id = indochina.4 }
+			}
+			# Kennedy is shot in Dallas (historical mode only)
+			if = {
+				limit = {
+					IC_hist_USA = yes
+					date > 1963.11.21
+					NOT = { has_global_flag = IC_kennedy_shot }
+					has_country_leader = { character = USA_john_f_kennedy ruling_only = yes }
+				}
+				set_global_flag = IC_kennedy_shot
+				country_event = { id = indochina.5 }
+			}
+			# Watergate (historical mode only)
+			if = {
+				limit = {
+					IC_hist_USA = yes
+					date > 1974.8.8
+					NOT = { has_global_flag = IC_watergate }
+					has_country_leader = { character = USA_richard_nixon ruling_only = yes }
+				}
+				set_global_flag = IC_watergate
+				country_event = { id = indochina.6 }
+			}
+			# Operation Momentum (1961.1.20)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_USA = yes
+					date > 1961.1.20
+					NOT = { has_global_flag = IC_done_usa_operation_momentum }
+					country_exists = LAO
+					country_exists = PTL
+					PTL = { has_war_with = LAO }
+				}
+				IC_do_usa_operation_momentum = yes
+			}
+			# Green-Light the Generals (1963.10.5)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_USA = yes
+					date > 1963.10.5
+					NOT = { has_global_flag = IC_done_usa_green_light_coup }
+					country_exists = RVN
+					RVN = { has_country_leader = { character = RVN_ngo_dinh_diem ruling_only = yes } }
+					NOT = { has_global_flag = IC_done_usa_stand_by_diem }
+					RVN = { OR = { has_idea = IC_buddhist_crisis has_stability < 0.3 } }
+				}
+				IC_do_usa_green_light_coup = yes
+			}
+			# The Gulf of Tonkin Resolution (1964.8.7)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_USA = yes
+					date > 1964.8.7
+					NOT = { has_global_flag = IC_done_usa_tonkin_resolution }
+					country_exists = RVN
+					NOT = { has_global_flag = IC_done_usa_commit_combat_forces }
+					IC_south_at_war = yes
+				}
+				IC_do_usa_tonkin_resolution = yes
+			}
+			# Commit U.S. Combat Forces (1965.3.8)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_USA = yes
+					date > 1965.3.8
+					NOT = { has_global_flag = IC_done_usa_commit_combat_forces }
+					country_exists = RVN
+					NOT = { has_war_with = NLF }
+					NOT = { has_war_with = VIN }
+					NOT = { has_global_flag = IC_us_left_war }
+					IC_south_at_war = yes
+					OR = { has_global_flag = IC_done_usa_tonkin_resolution has_war_support > 0.5 }
+				}
+				IC_do_usa_commit_combat_forces = yes
+			}
+			# Send More Troops (1965.7.28)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_USA = yes
+					date > 1965.7.28
+					IC_usa_fighting_in_vietnam = yes
+					check_variable = { IC_us_buildup < 4 }
+					NOT = { has_global_flag = IC_done_usa_vietnamization }
+					has_manpower > 30000
+					check_variable = { IC_us_buildup < 1 }
+				}
+				IC_do_usa_send_reinforcements = yes
+			}
+			# Send More Troops (1966.3.1)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_USA = yes
+					date > 1966.3.1
+					IC_usa_fighting_in_vietnam = yes
+					check_variable = { IC_us_buildup < 4 }
+					NOT = { has_global_flag = IC_done_usa_vietnamization }
+					has_manpower > 30000
+					check_variable = { IC_us_buildup < 2 }
+				}
+				IC_do_usa_send_reinforcements = yes
+			}
+			# Send More Troops (1966.9.15)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_USA = yes
+					date > 1966.9.15
+					IC_usa_fighting_in_vietnam = yes
+					check_variable = { IC_us_buildup < 4 }
+					NOT = { has_global_flag = IC_done_usa_vietnamization }
+					has_manpower > 30000
+					check_variable = { IC_us_buildup < 3 }
+				}
+				IC_do_usa_send_reinforcements = yes
+			}
+			# Send More Troops (1967.9.25)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_USA = yes
+					date > 1967.9.25
+					IC_usa_fighting_in_vietnam = yes
+					check_variable = { IC_us_buildup < 4 }
+					NOT = { has_global_flag = IC_done_usa_vietnamization }
+					has_manpower > 30000
+					check_variable = { IC_us_buildup < 4 }
+				}
+				IC_do_usa_send_reinforcements = yes
+			}
+			# Operation Rolling Thunder (1965.3.2)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_USA = yes
+					date > 1965.3.2
+					NOT = { has_global_flag = IC_done_usa_rolling_thunder }
+					country_exists = VIN
+					NOT = { IC_north_bombed = yes }
+					has_global_flag = IC_done_usa_tonkin_resolution
+					OR = { VIN = { has_war_with = RVN } VIN = { has_war_with = USA } AND = { country_exists = NLF NLF = { has_war_with = RVN } } }
+				}
+				IC_do_usa_rolling_thunder = yes
+			}
+			# Halt the Bombing (1968.11.1)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_USA = yes
+					date > 1968.11.1
+					NOT = { has_global_flag = IC_done_usa_bombing_halt }
+					has_global_flag = IC_rolling_thunder_on
+				}
+				IC_do_usa_bombing_halt = yes
+			}
+			# Operation Linebacker (1972.5.10)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_USA = yes
+					date > 1972.5.10
+					NOT = { has_global_flag = IC_done_usa_linebacker }
+					country_exists = VIN
+					has_global_flag = IC_done_usa_vietnamization
+					NOT = { IC_north_bombed = yes }
+					VIN = { has_war_with = USA }
+				}
+				IC_do_usa_linebacker = yes
+			}
+			# Linebacker II (1972.12.18)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_USA = yes
+					date > 1972.12.18
+					NOT = { has_global_flag = IC_done_usa_linebacker_two }
+					has_global_flag = IC_done_usa_linebacker
+					has_global_flag = IC_paris_talks
+					VIN = { has_war_with = USA }
+					NOT = { IC_north_bombed = yes }
+				}
+				IC_do_usa_linebacker_two = yes
+			}
+			# Bomb the Ho Chi Minh Trail (1965.4.3)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_USA = yes
+					date > 1965.4.3
+					country_exists = NLF
+					IC_usa_fighting_in_vietnam = yes
+					NLF = { NOT = { has_country_flag = IC_trail_interdicted } }
+					NOT = { has_global_flag = IC_done_usa_paris_peace_accords }
+				}
+				IC_do_usa_interdict_the_trail = yes
+			}
+			# Vietnamization (1969.6.8)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_USA = yes
+					date > 1969.6.8
+					NOT = { has_global_flag = IC_done_usa_vietnamization }
+					country_exists = RVN
+					has_global_flag = IC_done_usa_commit_combat_forces
+					IC_usa_fighting_in_vietnam = yes
+				}
+				IC_do_usa_vietnamization = yes
+			}
+			# The Cambodian Incursion (1970.4.29)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_USA = yes
+					date > 1970.4.29
+					NOT = { has_global_flag = IC_done_usa_cambodian_incursion }
+					country_exists = CAM
+					has_global_flag = IC_done_cam_lon_nol_coup
+					IC_usa_fighting_in_vietnam = yes
+					CAM = { has_war_with = VIN }
+				}
+				IC_do_usa_cambodian_incursion = yes
+			}
+			# Offer Terms in Paris (1973.1.27)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_USA = yes
+					date > 1973.1.27
+					has_global_flag = IC_paris_talks
+					IC_usa_fighting_in_vietnam = yes
+					NOT = { has_global_flag = IC_done_usa_paris_peace_accords }
+					OR = { has_global_flag = IC_done_usa_vietnamization has_war_support < 0.3 }
+					NOT = { has_country_flag = IC_accords_offered }
+				}
+				IC_do_usa_paris_peace_accords = yes
+			}
+		}
+	}
+	on_weekly_VIN = {
+		effect = {
+			# Ho Chi Minh dies
+			if = {
+				limit = {
+					date > 1969.9.1
+					NOT = { has_global_flag = IC_ho_died }
+					has_country_leader = { character = VIN_ho_chi_minh ruling_only = yes }
+				}
+				set_global_flag = IC_ho_died
+				country_event = { id = indochina.7 }
+			}
+			# Found the National Liberation Front (1960.12.20)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_VIN = yes
+					date > 1960.12.20
+					NOT = { has_global_flag = IC_done_vin_found_the_nlf }
+					NOT = { has_global_flag = indochina_nlf_founded }
+					NOT = { country_exists = NLF }
+					country_exists = RVN
+					RVN = { owns_state = 45 owns_state = 62 }
+					date > 1959.5.1
+				}
+				IC_do_vin_found_the_nlf = yes
+			}
+			# Open the Southern Front (1964.8.2)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_VIN = yes
+					date > 1964.8.2
+					NOT = { has_global_flag = IC_done_vin_open_southern_front }
+					country_exists = NLF
+					country_exists = RVN
+					NOT = { has_war_with = RVN }
+					NLF = { has_war_with = RVN }
+				}
+				IC_do_vin_open_southern_front = yes
+			}
+			# General Offensive, General Uprising (1968.1.30)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_VIN = yes
+					date > 1968.1.30
+					NOT = { has_global_flag = IC_done_vin_general_offensive }
+					country_exists = NLF
+					country_exists = RVN
+					date > 1967.7.1
+					has_war_with = RVN
+					NLF = { has_war_with = RVN }
+				}
+				IC_do_vin_general_offensive = yes
+			}
+			# Talks in Paris (1968.5.13)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_VIN = yes
+					date > 1968.5.13
+					NOT = { has_global_flag = IC_done_vin_paris_talks }
+					country_exists = USA
+					NOT = { has_global_flag = IC_paris_talks }
+					USA = { IC_usa_fighting_in_vietnam = yes }
+					OR = { has_global_flag = IC_us_seeks_talks has_global_flag = IC_done_vin_general_offensive USA = { has_war_support < 0.35 } }
+				}
+				IC_do_vin_paris_talks = yes
+			}
+			# The Nguyen Hue Offensive (1972.3.30)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_VIN = yes
+					date > 1972.3.30
+					NOT = { has_global_flag = IC_done_vin_easter_offensive }
+					country_exists = RVN
+					has_war_with = RVN
+					OR = { has_global_flag = IC_done_usa_vietnamization has_global_flag = IC_us_left_war date > 1971.6.1 }
+				}
+				IC_do_vin_easter_offensive = yes
+			}
+			# The Ho Chi Minh Campaign (1975.3.4)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_VIN = yes
+					date > 1975.3.4
+					NOT = { has_global_flag = IC_done_vin_final_offensive }
+					country_exists = RVN
+					has_war_with = RVN
+					OR = { has_global_flag = IC_us_left_war NOT = { USA = { has_war_with = VIN } } }
+					OR = { date > 1974.6.1 RVN = { surrender_progress > 0.2 } }
+				}
+				IC_do_vin_final_offensive = yes
 			}
 		}
 	}

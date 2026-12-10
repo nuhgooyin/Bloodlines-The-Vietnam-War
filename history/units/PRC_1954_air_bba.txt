@@ -1,0 +1,8 @@
+air_wings = {
+	230 = {   # Canton
+		small_plane_airframe_1 = { owner = "PRC" amount = 100 creator = "PRC" version_name = "MiG-15" }
+	}
+	205 = {   # Kunming
+		medium_plane_airframe_1 = { owner = "PRC" amount = 30 creator = "PRC" version_name = "Il-28" }
+	}
+}

@@ -85,6 +85,7 @@ MOCK = {
         tech("night_vision_a", 1941, "infantry_folder"),
         tech("night_vision_b", 1941, "infantry_folder"),
         tech("paratroopers", 1936, "infantry_folder", [], "\n\t\tallow = { NOT = { has_country_flag = no_paras } }"),
+        tech("marines", 1936, "infantry_folder"),
     ), "bom-crlf"),
     "common/technologies/support.txt": (techfile(
         tech("tech_support", 1936, "support_folder", ["tech_engineers", "tech_recon"]),
@@ -92,6 +93,8 @@ MOCK = {
         tech("tech_engineers2", 1939, "support_folder"),
         tech("tech_recon", 1936, "support_folder", ["tech_recon2", "ranger_training"]),
         tech("tech_recon2", 1939, "support_folder"),
+        tech("tech_field_hospital", 1936, "support_folder"),
+        tech("tech_logistics_company", 1936, "support_folder"),
     ), ""),
     "common/technologies/artillery.txt": (techfile(
         tech("gw_artillery", 1918, "artillery_folder", ["interwar_artillery"]),

@@ -18,11 +18,13 @@ state={
 			buildings = {
 				industrial_complex = 2
 				arms_factory = 1
+				anti_air_building = 1
 			}
 		}
 		1968.1.1 = {
 			buildings = {
 				air_base = 6
+				anti_air_building = 5
 			}
 		}
 	}

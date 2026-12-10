@@ -1,0 +1,5 @@
+air_wings = {
+	50 = {   # Saigon
+		small_plane_cas_airframe_1 = { owner = "RVN" amount = 10 creator = "USA" version_name = "T-28 Trojan" }
+	}
+}

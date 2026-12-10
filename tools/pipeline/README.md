@@ -1,4 +1,4 @@
-# Indochina map pipeline (v0.4.2)
+# Indochina map pipeline (v0.4.3)
 
 The Python that builds this mod's map, states, history, armies, characters and the two tools in `tools/` from open
 geographic data. The game never reads this folder.
@@ -18,9 +18,9 @@ None of these are in the repository: stages 1-7 need the data below, stages 8-14
 | 5 | s05_attributes.py | terrain, adjacency, colours, province table |
 | 6 | s06_scenario.py | strategic regions, countries, population and buildings per date, victory points, base areas, railways and supply hubs, straits, owners per date |
 | 7 | s07_heightmap.py | 8-bit heightmap |
-| 8 | s08_write.py | every text file of the mod: map data, history for the three bookmarks, characters, decisions, start-up script |
+| 8 | s08_write.py | every text file of the mod: map data, history for the three bookmarks, characters, start-up script; calls `war.py` (decisions, events, game rules, aid) and `forces.py` (air forces and navies) |
 | 9 | s09_gfx.py | bitmaps, colour maps, flags |
-| 10 | s10_validate.py | reads the mod back and cross-checks it, date by date (including that every supply hub reaches its capital by rail or sea) |
+| 10 | s10_validate.py | reads the mod back and cross-checks it, date by date (including that every supply hub reaches its capital by rail or sea, and that every decision, event and game rule has its texts) |
 | 11 | s11_preview.py | preview images, one political map per start date |
 | 12 | s12_test_retime.py | runs `retime_tech.py` against a mock installation and checks what it writes |
 | 13 | s13_check_game.py | checks the mod against a copy of the game's files (`HOI4_GAME`, or `game/` folder as 2nd argument) |
@@ -38,16 +38,24 @@ Main settings:
   towns placed where they are) and interpolates them to 22 Jul 1954, 1 Oct 1963 and 1 Jan 1968. The state files
   carry 1954; the start-up script adds the growth on the later bookmarks.
 - `scen_data.py`: leaders, generals (with traits), politics, party names, technology (starting lists, the 1945-1975
-  calendar, research pace, lags per country), division templates, orders of battle, bookmark texts, the Cambodia
-  decisions, the Viet Cong base areas (BASE_AREAS, POCKET_RADIUS_SCALE) and the rules that keep them alive.
+  calendar, research pace, lags per country), division templates, orders of battle, bookmark texts, the Viet Cong
+  base areas (BASE_AREAS, POCKET_RADIUS_SCALE) and the rules that keep them alive.
+- `war_data.py` and `war.py`: the war layer. Laws per country and date, foreign aid (levels, amounts, the historical
+  schedule), the American build-up and withdrawal, elections, and the decisions and events themselves with their
+  texts. Historical mode: each decision's AI weight is 0 while the country follows history (the game's Historical
+  Focus setting or the country's own game rule); `on_weekly_<TAG>` takes it for an AI country after its historical
+  date instead. Decisions call `IC_do_<name>` scripted effects; every bookmark's start-up calls `IC_war_setup_<year>`.
+- `forces.py`: air forces and navies per country and date, the plane and ship designs (By Blood Alone and Man the
+  Guns) and the base-game types used without those DLC, and the technologies the designs need.
 - `portraits.py` becomes `tools/add_portraits.py`; `retime.py` becomes `tools/retime_tech.py` with this build's
   settings written into it.
 
 ## Checking against the game
 
 `HOI4_GAME="/path/to/Hearts of Iron IV" python3 s13_check_game.py <mod folder>` cross-checks everything the mod names
-(technologies, units, equipment, sprites, traits, ideologies, buildings, terrain, defines, map files, name lists, and
-every effect and trigger against the game's own documentation). A copy of the game's text files is enough: `common`,
+(technologies, units, equipment, sprites, traits, ideologies, buildings, terrain, defines, map files, name lists, plane
+and ship designs and their modules, the equipment of every air wing and ship, game rules, the events fired, and every
+effect and trigger against the game's own documentation). A copy of the game's text files is enough: `common`,
 `interface`, `documentation`, `events`, `history`, `localisation/english`, the text files of `map` and `music`, and
 `launcher-settings.json`.
 

@@ -1,0 +1,8 @@
+air_wings = {
+	248 = {   # U.S. Pacific Bases
+		small_plane_airframe_1 = { owner = "USA" amount = 100 creator = "USA" version_name = "F-86 Sabre" }
+		small_plane_cas_airframe_1 = { owner = "USA" amount = 50 creator = "USA" version_name = "AD Skyraider" }
+		medium_plane_airframe_1 = { owner = "USA" amount = 50 creator = "USA" version_name = "B-26 Invader" }
+		large_plane_airframe_1 = { owner = "USA" amount = 30 creator = "USA" version_name = "B-29 Superfortress" }
+	}
+}

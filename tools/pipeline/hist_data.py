@@ -280,6 +280,13 @@ AIR_BASES = [
     (20.02, 110.35, (2, 3, 3), "Haikou"), (21.40, 110.20, (2, 3, 3), "Zhanjiang"), (23.40, 103.33, (1, 2, 2), "Mengzi"),
     (18.30, 109.41, (1, 2, 2), "Sanya"), (25.22, 110.04, (1, 2, 2), "Guilin"), (24.21, 109.39, (1, 2, 2), "Liuzhou"),
     (22.13, 107.07, (0, 0, 3), "Ningming"),
+    # added in 0.4.3: fields in states that had none although they mattered (II and I Corps, the delta, the North's MiG bases)
+    (14.00, 109.05, (0, 0, 4), "Phu Cat"), (13.76, 109.22, (1, 1, 2), "Qui Nhon"), (13.95, 108.65, (0, 0, 3), "An Khe"),
+    (16.65, 106.73, (0, 1, 2), "Khe Sanh"), (16.82, 107.10, (0, 1, 3), "Dong Ha"), (14.35, 108.00, (1, 1, 2), "Kontum"),
+    (11.33, 106.10, (0, 1, 2), "Tay Ninh"), (11.27, 106.62, (0, 0, 2), "Lai Khe"), (10.37, 107.09, (1, 2, 3), "Vung Tau"),
+    (9.60, 105.97, (1, 2, 3), "Soc Trang"), (15.12, 108.80, (1, 1, 2), "Quang Ngai"),
+    (19.90, 105.38, (0, 1, 2), "Bai Thuong"), (21.70, 104.88, (0, 0, 2), "Yen Bai"), (21.07, 105.52, (0, 0, 2), "Hoa Lac"),
+    (17.52, 106.59, (1, 1, 1), "Dong Hoi"), (13.41, 103.81, (1, 1, 1), "Siem Reap"),
     (None, None, (10, 10, 10), "U.S. Pacific Bases"),
 ]
 # (name, lat, lon, (1954, 1963, 1968) level)
@@ -292,6 +299,8 @@ NAVAL_BASES = [
     ("Phuket", 7.88, 98.40, (1, 1, 1)),
     ("Canton", 23.08, 113.42, (5, 5, 5)), ("Zhanjiang", 21.20, 110.40, (3, 4, 4)), ("Haikou", 20.04, 110.33, (2, 2, 2)), ("Yulin", 18.23, 109.53, (3, 3, 3)),
     ("Beihai", 21.48, 109.10, (2, 2, 2)), ("Pattle Island", 16.53, 111.61, (1, 1, 1)), ("Woody Island", 16.83, 112.34, (1, 1, 1)),
+    # the Marines' supply ports in northern I Corps, built from 1967
+    ("Cua Viet", 16.90, 107.18, (0, 0, 2)), ("Tan My", 16.55, 107.63, (0, 0, 2)),
     ("Subic Bay", None, None, (10, 10, 10)),
 ]
 # town -> ((civilian, military, dockyard) in 1954, 1963, 1968)
@@ -301,8 +310,18 @@ INDUSTRY = {
     "Saigon": ((2, 1, 1), (3, 1, 1), (3, 1, 1)), "Bien Hoa": ((0, 0, 0), (0, 0, 0), (1, 0, 0)), "Da Nang": ((0, 0, 0), (0, 0, 0), (1, 0, 0)),
     "Bangkok": ((3, 1, 1), (4, 2, 1), (5, 2, 1)), "Nakhon Ratchasima": ((0, 0, 0), (1, 0, 0), (1, 0, 0)), "Chiang Mai": ((0, 0, 0), (1, 0, 0), (1, 0, 0)),
     "Phnom Penh": ((1, 0, 0), (1, 0, 0), (1, 0, 0)), "Vientiane": ((0, 0, 0), (1, 0, 0), (1, 0, 0)),
-    "Canton": ((3, 1, 1), (4, 2, 1), (4, 2, 1)), "Kunming": ((1, 1, 0), (2, 1, 0), (2, 1, 0)), "Nanning": ((1, 0, 0), (1, 0, 0), (1, 0, 0)),
-    "Liuzhou": ((0, 0, 0), (1, 1, 0), (1, 1, 0)), "Zhanjiang": ((0, 0, 1), (0, 0, 1), (0, 0, 1)),
+    # south China, raised in 0.4.3 to at least the base game's 1936 level for the same ground (9 civilian, 4 military), then
+    # the first five-year plans (Liuzhou steel 1958, Gejiu tin, the Maoming refinery) and the Third Front (1964-)
+    "Canton": ((4, 2, 1), (5, 2, 1), (6, 3, 1)), "Kunming": ((3, 1, 0), (4, 2, 0), (4, 2, 0)), "Nanning": ((1, 0, 0), (2, 0, 0), (2, 1, 0)),
+    "Liuzhou": ((1, 0, 0), (2, 1, 0), (2, 2, 0)), "Guilin": ((1, 0, 0), (1, 0, 0), (1, 0, 0)), "Zhanjiang": ((0, 0, 1), (1, 0, 1), (1, 0, 1)),
+    "Gejiu": ((0, 0, 0), (1, 0, 0), (1, 0, 0)), "Maoming": ((0, 0, 0), (0, 0, 0), (1, 0, 0)),
+}
+# anti-aircraft defences (state building, levels 1-5) by town and bookmark: Hanoi's air defences were the densest in
+# the world by 1967 (guns, SA-2 sites, MiG bases); the bridges and railway yards of the panhandle were ringed with guns
+ANTI_AIR = {
+    "Hanoi": (0, 1, 5), "Haiphong": (0, 1, 4), "Thanh Hoa": (0, 0, 3), "Vinh": (0, 0, 3), "Dong Hoi": (0, 0, 2), "Thai Nguyen": (0, 0, 3),
+    "Viet Tri": (0, 0, 2), "Nam Dinh": (0, 0, 2), "Bac Giang": (0, 0, 2),
+    "Canton": (1, 2, 2), "Nanning": (0, 1, 2), "Kunming": (1, 1, 1), "Zhanjiang": (0, 1, 1), "Haikou": (0, 1, 1),
 }
 # infrastructure floor by state and bookmark, on top of the rule (capital 3; 2 above 250 people per km2 or with a factory)
 INFRA_MIN = {

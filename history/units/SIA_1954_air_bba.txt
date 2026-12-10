@@ -1,0 +1,6 @@
+air_wings = {
+	174 = {   # Bangkok Metropolis
+		small_plane_airframe_1 = { owner = "SIA" amount = 20 creator = "USA" version_name = "F-86 Sabre" }
+		small_plane_cas_airframe_1 = { owner = "SIA" amount = 20 creator = "USA" version_name = "T-28 Trojan" }
+	}
+}

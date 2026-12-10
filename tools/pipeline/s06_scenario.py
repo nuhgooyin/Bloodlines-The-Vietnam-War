@@ -84,7 +84,7 @@ CLIMATE = {
                  (7, 18, .82, .14, .04, .0), (3, 16, .90, .08, .02, .0)],
 }
 
-from hist_data import AIR_BASES, NAVAL_BASES, INDUSTRY, INFRA_MIN, TOWNS_1960, VP_TIERS
+from hist_data import AIR_BASES, NAVAL_BASES, INDUSTRY, INFRA_MIN, TOWNS_1960, VP_TIERS, ANTI_AIR
 import hist_data as HD
 import population as POP
 
@@ -106,7 +106,9 @@ VP_OVERRIDE = {"Hanoi": 40, "Saigon": 40, "Bangkok": 40, "Phnom Penh": 30, "Vien
 # air bases near a border: the country whose side they must be placed on
 AIR_TAG = {"Savannakhet": "LAO", "Pakse": "LAO", "Wattay": "LAO", "Luang Prabang": "LAO", "Long Tieng": "LAO", "Sam Neua": "PTL",
            "Nakhon Phanom": "SIA", "Udorn": "SIA", "Ubon": "SIA", "Dien Bien Phu": "VIN", "Kep": "VIN", "Ningming": "PRC", "Mengzi": "PRC",
-           "Battambang": "CAM", "Pochentong": "CAM", "Pleiku": "RVN", "Ban Me Thuot": "RVN"}
+           "Battambang": "CAM", "Pochentong": "CAM", "Pleiku": "RVN", "Ban Me Thuot": "RVN", "Khe Sanh": "RVN", "Tay Ninh": "RVN",
+           "Lai Khe": "RVN", "Dong Ha": "RVN", "Kontum": "RVN", "Siem Reap": "CAM", "Yen Bai": "VIN", "Hoa Lac": "VIN", "Bai Thuong": "VIN",
+           "Dong Hoi": "VIN"}
 # period spellings for victory points named after Natural Earth places
 VP_NAME = {"Play Ku": "Pleiku", "Kon Tum": "Kontum", "Buon Me Thuot": "Ban Me Thuot", "Pakxe": "Pakse", "Louangphrabang": "Luang Prabang",
            "Xam Nua": "Sam Neua", "Phongsali": "Phong Saly", "Attapu": "Attopeu", "Stoeng Treng": "Stung Treng", "Kracheh": "Kratie",
@@ -115,16 +117,18 @@ VP_NAME = {"Play Ku": "Pleiku", "Kon Tum": "Kontum", "Buon Me Thuot": "Ban Me Th
            "Krong Koh Kong": "Koh Kong", "Thu Dau Mot": "Phu Cuong"}
 
 # the off-map US base island stands in for the American war economy in the Pacific
-US_ISLAND_STATE = dict(category="us_offmap", infrastructure=5, air_base=10, manpower=3000000,
+# the island stands for the forces the United States could send to Asia: 20 million people give a draft pool of 500,000 under
+# limited conscription (the peacetime draft ran from 1948 to 1973)
+US_ISLAND_STATE = dict(category="us_offmap", infrastructure=5, air_base=10, manpower=20000000,
                        industry=dict(industrial_complex=20, arms_factory=24, dockyard=8),
                        resources=dict(oil=120, steel=120, aluminium=60, rubber=40, tungsten=30, chromium=30))
 RESOURCES = [  # lat, lon, resource, amount
-    (11.65, 106.60, "rubber", 8), (11.30, 106.10, "rubber", 5), (10.95, 107.24, "rubber", 6), (12.00, 105.45, "rubber", 9), (6.10, 100.40, "rubber", 12),
-    (5.80, 102.20, "rubber", 6), (7.00, 100.47, "rubber", 9), (8.40, 99.96, "rubber", 6), (6.50, 101.28, "rubber", 5), (12.60, 102.10, "rubber", 3),
+    (11.65, 106.60, "rubber", 8), (11.30, 106.10, "rubber", 5), (10.95, 107.24, "rubber", 6), (12.00, 105.45, "rubber", 9),
+    (7.00, 100.47, "rubber", 9), (8.40, 99.96, "rubber", 6), (6.50, 101.28, "rubber", 5), (12.60, 102.10, "rubber", 3),
     (21.59, 105.84, "steel", 6), (22.67, 106.26, "tungsten", 4), (25.00, 102.74, "steel", 8), (23.36, 103.15, "tungsten", 12), (24.31, 109.40, "steel", 6),
-    (23.13, 113.26, "steel", 6), (24.70, 113.60, "tungsten", 10), (19.30, 97.10, "tungsten", 8), (14.08, 98.20, "tungsten", 6), (7.90, 98.35, "tungsten", 5),
-    (8.10, 98.90, "tungsten", 3), (20.10, 96.20, "oil", 2), (19.20, 108.90, "steel", 4), (16.80, 96.16, "rubber", 2), (4.90, 100.70, "tungsten", 4),
-]
+    (23.13, 113.26, "steel", 6), (24.70, 113.60, "tungsten", 10), (7.90, 98.35, "tungsten", 5),
+    (8.10, 98.90, "tungsten", 3), (19.20, 108.90, "steel", 4),
+]   # the game has no tin: the Gejiu and southern Thai tin mines count as tungsten. Malaya and Burma are filler and have none.
 # railway chains: level, [(lat, lon), ...]; supply nodes are placed at the waypoints marked True in NODE_POINTS
 RAILWAYS = [
     (3, [(21.03, 105.85), (20.94, 106.33), (20.86, 106.68)]),                                             # Hanoi - Haiphong
@@ -446,6 +450,12 @@ def main():
         if pid and not fil_prov[pid]:
             sid = P[pid - 1]["state"]
             res_by_state[sid][res] = res_by_state[sid].get(res, 0) + amt
+    aa_by_state = collections.defaultdict(lambda: [0] * nd)
+    missing = [n for n in ANTI_AIR if n not in names_found]
+    assert not missing, f"anti-air towns not on the map: {missing}"
+    for pl in places:
+        if pl["name"] in ANTI_AIR and pl.get("state"):
+            aa_by_state[pl["state"]] = [max(a, b) for a, b in zip(aa_by_state[pl["state"]], ANTI_AIR[pl["name"]])]
     air_by_state = collections.defaultdict(lambda: [0] * nd)
     for la, lo, lv, nm in air_bases:
         pid = prov_at(la, lo, tag=AIR_TAG.get(nm))
@@ -479,7 +489,7 @@ def main():
             ind = dict(u["industry"])
             s.update(manpower=u["manpower"], pop={d: u["manpower"] for d in DATES}, category=u["category"], infrastructure=u["infrastructure"],
                      industry=ind, air_base=u["air_base"], resources=dict(u["resources"]), impassable=False,
-                     dated={d: dict(infrastructure=u["infrastructure"], air_base=u["air_base"], **ind) for d in DATES})
+                     dated={d: dict(infrastructure=u["infrastructure"], air_base=u["air_base"], anti_air_building=0, **ind) for d in DATES})
             continue
         s["impassable"] = False
         s["pop"] = {d: int(max(300, round(pop_state[s["id"]][d], -2))) for d in DATES}
@@ -505,7 +515,8 @@ def main():
             dens = s["pop"][d] / max(1, s["area"])
             inf = 1 if tiny else 3 if cap else 2 if (dens > 250 or sum(ind[k]) > 0) else 1
             inf = max(inf, INFRA_MIN.get(d, {}).get(s["name"], 0))
-            cur = dict(infrastructure=inf, industrial_complex=ind[k][0], arms_factory=ind[k][1], dockyard=ind[k][2], air_base=air[k])
+            cur = dict(infrastructure=inf, industrial_complex=ind[k][0], arms_factory=ind[k][1], dockyard=ind[k][2], air_base=air[k],
+                       anti_air_building=aa_by_state.get(s["id"], [0] * nd)[k])
             if prev:          # buildings never fall between bookmarks
                 cur = {b: max(v, prev[b]) for b, v in cur.items()}
             dated[d] = prev = cur

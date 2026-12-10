@@ -1,0 +1,160 @@
+# The Vietnam War's own game rules: which countries follow history. DEFAULT follows the game's Historical Focus
+# setting (in the game rules screen too). Read through the IC_hist_<TAG> triggers in common/scripted_triggers.
+
+IC_USA_ai = {
+	name = "IC_RULE_USA"
+	group = "IC_RULE_GROUP"
+	desc = "IC_RULE_USA_DESC"
+	default = {
+		name = DEFAULT
+		text = "IC_RULE_OPTION_DEFAULT"
+		desc = "IC_RULE_OPTION_DEFAULT_DESC"
+	}
+	option = {
+		name = HISTORICAL
+		text = "IC_RULE_OPTION_HISTORICAL"
+		desc = "IC_RULE_OPTION_HISTORICAL_DESC"
+	}
+	option = {
+		name = DYNAMIC
+		text = "IC_RULE_OPTION_DYNAMIC"
+		desc = "IC_RULE_OPTION_DYNAMIC_DESC"
+	}
+	option = {
+		name = HAWK
+		text = "IC_RULE_OPTION_HAWK"
+		desc = "IC_RULE_OPTION_HAWK_DESC"
+	}
+	option = {
+		name = DOVE
+		text = "IC_RULE_OPTION_DOVE"
+		desc = "IC_RULE_OPTION_DOVE_DESC"
+	}
+}
+
+IC_VIN_ai = {
+	name = "IC_RULE_VIN"
+	group = "IC_RULE_GROUP"
+	desc = "IC_RULE_VIN_DESC"
+	default = {
+		name = DEFAULT
+		text = "IC_RULE_OPTION_DEFAULT"
+		desc = "IC_RULE_OPTION_DEFAULT_DESC"
+	}
+	option = {
+		name = HISTORICAL
+		text = "IC_RULE_OPTION_HISTORICAL"
+		desc = "IC_RULE_OPTION_HISTORICAL_DESC"
+	}
+	option = {
+		name = DYNAMIC
+		text = "IC_RULE_OPTION_DYNAMIC"
+		desc = "IC_RULE_OPTION_DYNAMIC_DESC"
+	}
+}
+
+IC_RVN_ai = {
+	name = "IC_RULE_RVN"
+	group = "IC_RULE_GROUP"
+	desc = "IC_RULE_RVN_DESC"
+	default = {
+		name = DEFAULT
+		text = "IC_RULE_OPTION_DEFAULT"
+		desc = "IC_RULE_OPTION_DEFAULT_DESC"
+	}
+	option = {
+		name = HISTORICAL
+		text = "IC_RULE_OPTION_HISTORICAL"
+		desc = "IC_RULE_OPTION_HISTORICAL_DESC"
+	}
+	option = {
+		name = DYNAMIC
+		text = "IC_RULE_OPTION_DYNAMIC"
+		desc = "IC_RULE_OPTION_DYNAMIC_DESC"
+	}
+}
+
+IC_PRC_ai = {
+	name = "IC_RULE_PRC"
+	group = "IC_RULE_GROUP"
+	desc = "IC_RULE_PRC_DESC"
+	default = {
+		name = DEFAULT
+		text = "IC_RULE_OPTION_DEFAULT"
+		desc = "IC_RULE_OPTION_DEFAULT_DESC"
+	}
+	option = {
+		name = HISTORICAL
+		text = "IC_RULE_OPTION_HISTORICAL"
+		desc = "IC_RULE_OPTION_HISTORICAL_DESC"
+	}
+	option = {
+		name = DYNAMIC
+		text = "IC_RULE_OPTION_DYNAMIC"
+		desc = "IC_RULE_OPTION_DYNAMIC_DESC"
+	}
+}
+
+IC_CAM_ai = {
+	name = "IC_RULE_CAM"
+	group = "IC_RULE_GROUP"
+	desc = "IC_RULE_CAM_DESC"
+	default = {
+		name = DEFAULT
+		text = "IC_RULE_OPTION_DEFAULT"
+		desc = "IC_RULE_OPTION_DEFAULT_DESC"
+	}
+	option = {
+		name = HISTORICAL
+		text = "IC_RULE_OPTION_HISTORICAL"
+		desc = "IC_RULE_OPTION_HISTORICAL_DESC"
+	}
+	option = {
+		name = DYNAMIC
+		text = "IC_RULE_OPTION_DYNAMIC"
+		desc = "IC_RULE_OPTION_DYNAMIC_DESC"
+	}
+}
+
+IC_LAO_ai = {
+	name = "IC_RULE_LAO"
+	group = "IC_RULE_GROUP"
+	desc = "IC_RULE_LAO_DESC"
+	default = {
+		name = DEFAULT
+		text = "IC_RULE_OPTION_DEFAULT"
+		desc = "IC_RULE_OPTION_DEFAULT_DESC"
+	}
+	option = {
+		name = HISTORICAL
+		text = "IC_RULE_OPTION_HISTORICAL"
+		desc = "IC_RULE_OPTION_HISTORICAL_DESC"
+	}
+	option = {
+		name = DYNAMIC
+		text = "IC_RULE_OPTION_DYNAMIC"
+		desc = "IC_RULE_OPTION_DYNAMIC_DESC"
+	}
+}
+
+IC_SIA_ai = {
+	name = "IC_RULE_SIA"
+	group = "IC_RULE_GROUP"
+	desc = "IC_RULE_SIA_DESC"
+	default = {
+		name = DEFAULT
+		text = "IC_RULE_OPTION_DEFAULT"
+		desc = "IC_RULE_OPTION_DEFAULT_DESC"
+	}
+	option = {
+		name = HISTORICAL
+		text = "IC_RULE_OPTION_HISTORICAL"
+		desc = "IC_RULE_OPTION_HISTORICAL_DESC"
+	}
+	option = {
+		name = DYNAMIC
+		text = "IC_RULE_OPTION_DYNAMIC"
+		desc = "IC_RULE_OPTION_DYNAMIC_DESC"
+	}
+}
+

@@ -1,0 +1,5 @@
+air_wings = {
+	79 = {   # Vientiane
+		small_plane_cas_airframe_1 = { owner = "LAO" amount = 6 creator = "USA" version_name = "T-28 Trojan" }
+	}
+}

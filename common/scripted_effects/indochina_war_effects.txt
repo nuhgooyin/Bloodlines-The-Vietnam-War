@@ -1,0 +1,816 @@
+# The war layer's effects (war.py): decisions (IC_do_*), aid, leaders, start-up.
+
+# USA -> RVN: show the aid level (USA's variable IC_aid_RVN) as a national spirit of RVN. Country scope: USA.
+IC_refresh_aid_RVN = {
+	clamp_variable = { var = IC_aid_RVN min = 0 max = 3 }
+	if = { limit = { country_exists = RVN }
+		RVN = {
+			if = { limit = { has_idea = IC_us_aid_1 } remove_ideas = IC_us_aid_1 }
+			if = { limit = { has_idea = IC_us_aid_2 } remove_ideas = IC_us_aid_2 }
+			if = { limit = { has_idea = IC_us_aid_3 } remove_ideas = IC_us_aid_3 }
+		}
+		if = { limit = { check_variable = { var = IC_aid_RVN value = 1 compare = equals } } RVN = { add_ideas = IC_us_aid_1 } }
+		if = { limit = { check_variable = { var = IC_aid_RVN value = 2 compare = equals } } RVN = { add_ideas = IC_us_aid_2 } }
+		if = { limit = { check_variable = { var = IC_aid_RVN value = 3 compare = equals } } RVN = { add_ideas = IC_us_aid_3 } }
+	}
+}
+
+# USA -> LAO: show the aid level (USA's variable IC_aid_LAO) as a national spirit of LAO. Country scope: USA.
+IC_refresh_aid_LAO = {
+	clamp_variable = { var = IC_aid_LAO min = 0 max = 3 }
+	if = { limit = { country_exists = LAO }
+		LAO = {
+			if = { limit = { has_idea = IC_us_aid_1 } remove_ideas = IC_us_aid_1 }
+			if = { limit = { has_idea = IC_us_aid_2 } remove_ideas = IC_us_aid_2 }
+			if = { limit = { has_idea = IC_us_aid_3 } remove_ideas = IC_us_aid_3 }
+		}
+		if = { limit = { check_variable = { var = IC_aid_LAO value = 1 compare = equals } } LAO = { add_ideas = IC_us_aid_1 } }
+		if = { limit = { check_variable = { var = IC_aid_LAO value = 2 compare = equals } } LAO = { add_ideas = IC_us_aid_2 } }
+		if = { limit = { check_variable = { var = IC_aid_LAO value = 3 compare = equals } } LAO = { add_ideas = IC_us_aid_3 } }
+	}
+}
+
+# USA -> SIA: show the aid level (USA's variable IC_aid_SIA) as a national spirit of SIA. Country scope: USA.
+IC_refresh_aid_SIA = {
+	clamp_variable = { var = IC_aid_SIA min = 0 max = 3 }
+	if = { limit = { country_exists = SIA }
+		SIA = {
+			if = { limit = { has_idea = IC_us_aid_1 } remove_ideas = IC_us_aid_1 }
+			if = { limit = { has_idea = IC_us_aid_2 } remove_ideas = IC_us_aid_2 }
+			if = { limit = { has_idea = IC_us_aid_3 } remove_ideas = IC_us_aid_3 }
+		}
+		if = { limit = { check_variable = { var = IC_aid_SIA value = 1 compare = equals } } SIA = { add_ideas = IC_us_aid_1 } }
+		if = { limit = { check_variable = { var = IC_aid_SIA value = 2 compare = equals } } SIA = { add_ideas = IC_us_aid_2 } }
+		if = { limit = { check_variable = { var = IC_aid_SIA value = 3 compare = equals } } SIA = { add_ideas = IC_us_aid_3 } }
+	}
+}
+
+# USA -> CAM: show the aid level (USA's variable IC_aid_CAM) as a national spirit of CAM. Country scope: USA.
+IC_refresh_aid_CAM = {
+	clamp_variable = { var = IC_aid_CAM min = 0 max = 3 }
+	if = { limit = { country_exists = CAM }
+		CAM = {
+			if = { limit = { has_idea = IC_us_aid_1 } remove_ideas = IC_us_aid_1 }
+			if = { limit = { has_idea = IC_us_aid_2 } remove_ideas = IC_us_aid_2 }
+			if = { limit = { has_idea = IC_us_aid_3 } remove_ideas = IC_us_aid_3 }
+		}
+		if = { limit = { check_variable = { var = IC_aid_CAM value = 1 compare = equals } } CAM = { add_ideas = IC_us_aid_1 } }
+		if = { limit = { check_variable = { var = IC_aid_CAM value = 2 compare = equals } } CAM = { add_ideas = IC_us_aid_2 } }
+		if = { limit = { check_variable = { var = IC_aid_CAM value = 3 compare = equals } } CAM = { add_ideas = IC_us_aid_3 } }
+	}
+}
+
+# PRC -> VIN: show the aid level (PRC's variable IC_aid_VIN) as a national spirit of VIN. Country scope: PRC.
+IC_refresh_aid_VIN = {
+	clamp_variable = { var = IC_aid_VIN min = 0 max = 3 }
+	if = { limit = { country_exists = VIN }
+		VIN = {
+			if = { limit = { has_idea = IC_prc_aid_1 } remove_ideas = IC_prc_aid_1 }
+			if = { limit = { has_idea = IC_prc_aid_2 } remove_ideas = IC_prc_aid_2 }
+			if = { limit = { has_idea = IC_prc_aid_3 } remove_ideas = IC_prc_aid_3 }
+		}
+		if = { limit = { check_variable = { var = IC_aid_VIN value = 1 compare = equals } } VIN = { add_ideas = IC_prc_aid_1 } }
+		if = { limit = { check_variable = { var = IC_aid_VIN value = 2 compare = equals } } VIN = { add_ideas = IC_prc_aid_2 } }
+		if = { limit = { check_variable = { var = IC_aid_VIN value = 3 compare = equals } } VIN = { add_ideas = IC_prc_aid_3 } }
+	}
+}
+
+IC_install_USA_john_f_kennedy = {
+	if = { limit = { NOT = { has_character = USA_john_f_kennedy } } recruit_character = USA_john_f_kennedy }
+	promote_character = USA_john_f_kennedy
+	set_party_name = { ideology = democratic long_name = USA_democratic_party_1963_long name = USA_democratic_party_1963 }
+	set_global_flag = IC_usa_dem_in_office
+	log = "[GetDateText]: [Root.GetName]: USA_john_f_kennedy takes office"
+}
+
+IC_install_USA_lyndon_b_johnson = {
+	if = { limit = { NOT = { has_character = USA_lyndon_b_johnson } } recruit_character = USA_lyndon_b_johnson }
+	promote_character = USA_lyndon_b_johnson
+	set_party_name = { ideology = democratic long_name = USA_democratic_party_1963_long name = USA_democratic_party_1963 }
+	set_global_flag = IC_usa_dem_in_office
+	log = "[GetDateText]: [Root.GetName]: USA_lyndon_b_johnson takes office"
+}
+
+IC_install_USA_richard_nixon = {
+	if = { limit = { NOT = { has_character = USA_richard_nixon } } recruit_character = USA_richard_nixon }
+	promote_character = USA_richard_nixon
+	set_party_name = { ideology = democratic long_name = USA_democratic_party_long name = USA_democratic_party }
+	clr_global_flag = IC_usa_dem_in_office
+	log = "[GetDateText]: [Root.GetName]: USA_richard_nixon takes office"
+}
+
+IC_install_USA_barry_goldwater = {
+	if = { limit = { NOT = { has_character = USA_barry_goldwater } } recruit_character = USA_barry_goldwater }
+	promote_character = USA_barry_goldwater
+	set_party_name = { ideology = democratic long_name = USA_democratic_party_long name = USA_democratic_party }
+	clr_global_flag = IC_usa_dem_in_office
+	log = "[GetDateText]: [Root.GetName]: USA_barry_goldwater takes office"
+}
+
+IC_install_USA_hubert_humphrey = {
+	if = { limit = { NOT = { has_character = USA_hubert_humphrey } } recruit_character = USA_hubert_humphrey }
+	promote_character = USA_hubert_humphrey
+	set_party_name = { ideology = democratic long_name = USA_democratic_party_1963_long name = USA_democratic_party_1963 }
+	set_global_flag = IC_usa_dem_in_office
+	log = "[GetDateText]: [Root.GetName]: USA_hubert_humphrey takes office"
+}
+
+IC_install_USA_george_mcgovern = {
+	if = { limit = { NOT = { has_character = USA_george_mcgovern } } recruit_character = USA_george_mcgovern }
+	promote_character = USA_george_mcgovern
+	set_party_name = { ideology = democratic long_name = USA_democratic_party_1963_long name = USA_democratic_party_1963 }
+	set_global_flag = IC_usa_dem_in_office
+	log = "[GetDateText]: [Root.GetName]: USA_george_mcgovern takes office"
+}
+
+IC_install_USA_gerald_ford = {
+	if = { limit = { NOT = { has_character = USA_gerald_ford } } recruit_character = USA_gerald_ford }
+	promote_character = USA_gerald_ford
+	set_party_name = { ideology = democratic long_name = USA_democratic_party_long name = USA_democratic_party }
+	clr_global_flag = IC_usa_dem_in_office
+	log = "[GetDateText]: [Root.GetName]: USA_gerald_ford takes office"
+}
+
+IC_install_VIN_le_duan = {
+	if = { limit = { NOT = { has_character = VIN_le_duan } } recruit_character = VIN_le_duan }
+	promote_character = VIN_le_duan
+	log = "[GetDateText]: [Root.GetName]: VIN_le_duan takes office"
+}
+
+IC_install_SIA_thanom_kittikachorn = {
+	if = { limit = { NOT = { has_character = SIA_thanom_kittikachorn } } recruit_character = SIA_thanom_kittikachorn }
+	promote_character = SIA_thanom_kittikachorn
+	log = "[GetDateText]: [Root.GetName]: SIA_thanom_kittikachorn takes office"
+}
+
+IC_install_RVN_nguyen_van_thieu = {
+	if = { limit = { NOT = { has_character = RVN_nguyen_van_thieu } } recruit_character = RVN_nguyen_van_thieu }
+	promote_character = RVN_nguyen_van_thieu
+	log = "[GetDateText]: [Root.GetName]: RVN_nguyen_van_thieu takes office"
+}
+
+# The United States leaves the war in Vietnam (Paris accords or a unilateral withdrawal). Thailand goes too unless a player runs it.
+IC_us_leave_the_war = {
+	every_country = {
+		limit = {
+			has_war_with = USA
+			OR = { original_tag = VIN original_tag = NLF original_tag = PTL original_tag = KHR }
+		}
+		white_peace = { tag = USA }
+	}
+	if = { limit = { country_exists = SIA SIA = { is_ai = yes } }
+		every_country = {
+			limit = {
+				has_war_with = SIA
+				OR = { original_tag = VIN original_tag = NLF original_tag = PTL original_tag = KHR }
+			}
+			white_peace = { tag = SIA }
+		}
+	}
+	every_state = {
+		limit = { OR = { is_owned_by = RVN is_owned_by = NLF is_owned_by = VIN is_owned_by = LAO is_owned_by = PTL is_owned_by = CAM is_owned_by = KHR } }
+		teleport_armies = { limit = { OR = { original_tag = USA AND = { original_tag = SIA is_ai = yes } } } }
+	}
+	set_global_flag = IC_us_left_war
+	clr_global_flag = IC_us_withdrawing
+	if = { limit = { country_exists = VIN VIN = { has_idea = IC_under_the_bombs } } VIN = { remove_ideas = IC_under_the_bombs } }
+	clr_global_flag = IC_rolling_thunder_on
+	log = "[GetDateText]: the United States leaves the war"
+}
+
+IC_french_leave = {
+	if = { limit = { has_idea = IC_french_corps } remove_ideas = IC_french_corps }
+	delete_units = { division_template = "French Mobile Group" disband = no }
+	set_global_flag = IC_done_rvn_send_the_french_home
+	add_stability = 0.05
+	add_war_support = 0.02
+	log = "[GetDateText]: [Root.GetName]: the French Expeditionary Corps leaves"
+}
+
+IC_rvn_coup_succeeds = {
+	if = { limit = { NOT = { has_character = RVN_duong_van_minh } } recruit_character = RVN_duong_van_minh }
+	add_country_leader_role = {
+		character = RVN_duong_van_minh
+		promote_leader = yes
+		country_leader = {
+			ideology = despotism
+			expire = "1990.1.1.1"
+			traits = { }
+		}
+	}
+	if = { limit = { has_character = RVN_ngo_dinh_diem } retire_character = RVN_ngo_dinh_diem }
+	if = { limit = { has_idea = IC_buddhist_crisis } remove_ideas = IC_buddhist_crisis }
+	add_ideas = IC_juntas
+	set_country_flag = { flag = IC_junta_years days = 540 value = 1 }
+	set_party_name = { ideology = neutrality long_name = RVN_neutrality_party_coup_long name = RVN_neutrality_party_coup }
+	add_stability = 0.05
+	set_global_flag = IC_done_rvn_coup
+	news_event = { id = indochina.11 hours = 6 }
+	log = "[GetDateText]: [Root.GetName]: the generals overthrow Diem"
+}
+
+IC_paris_accords_signed = {
+	set_global_flag = IC_done_usa_paris_peace_accords
+	USA = { IC_us_leave_the_war = yes add_war_support = 0.1 add_stability = 0.05 }
+	if = { limit = { country_exists = RVN } RVN = { add_stability = -0.05 } }
+	news_event = { id = indochina.41 hours = 6 }
+	log = "[GetDateText]: the Paris Peace Accords are signed"
+}
+
+IC_do_usa_operation_momentum = {
+	if = { limit = { LAO = { controls_state = 72 } } LAO = { load_oob = "LAO_secret_war" } }
+	else = { LAO = { load_oob = "LAO_secret_war_vientiane" } }
+	LAO = {
+		if = { limit = { NOT = { has_character = LAO_vang_pao } } recruit_character = LAO_vang_pao }
+		if = { limit = { NOT = { has_idea = IC_secret_war } } add_ideas = IC_secret_war }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 producer = USA }
+	}
+	set_global_flag = IC_done_usa_operation_momentum
+	log = "[GetDateText]: [Root.GetName]: IC_usa_operation_momentum"
+}
+
+IC_do_usa_green_light_coup = {
+	RVN = { set_country_flag = { flag = IC_coup_pending days = 60 value = 1 } country_event = { id = indochina.10 days = 27 } }
+	set_global_flag = IC_done_usa_green_light_coup
+	log = "[GetDateText]: [Root.GetName]: IC_usa_green_light_coup"
+}
+
+IC_do_usa_stand_by_diem = {
+	RVN = { add_stability = 0.05 add_political_power = 50 }
+	add_war_support = -0.02
+	set_global_flag = IC_done_usa_stand_by_diem
+	log = "[GetDateText]: [Root.GetName]: IC_usa_stand_by_diem"
+}
+
+IC_do_usa_tonkin_resolution = {
+	add_war_support = 0.1
+	news_event = { id = indochina.44 hours = 6 }
+	set_global_flag = IC_done_usa_tonkin_resolution
+	log = "[GetDateText]: [Root.GetName]: IC_usa_tonkin_resolution"
+}
+
+IC_do_usa_commit_combat_forces = {
+	RVN = { give_military_access = USA }
+	if = { limit = { country_exists = NLF RVN = { has_war_with = NLF } } add_to_war = { targeted_alliance = RVN enemy = NLF hostility_reason = asked_to_join } }
+	else = { add_to_war = { targeted_alliance = RVN enemy = VIN hostility_reason = asked_to_join } }
+	248 = { teleport_armies = { to_state = 50 limit = { original_tag = USA } } }
+	set_global_flag = IC_done_usa_commit_combat_forces
+	log = "[GetDateText]: [Root.GetName]: IC_usa_commit_combat_forces"
+}
+
+IC_do_usa_send_reinforcements = {
+	if = { limit = { check_variable = { IC_us_buildup < 1 } } USA = { load_oob = "USA_buildup_1" } add_manpower = -28000 }
+	else_if = { limit = { check_variable = { IC_us_buildup < 2 } } USA = { load_oob = "USA_buildup_2" } add_manpower = -25800 }
+	else_if = { limit = { check_variable = { IC_us_buildup < 3 } } USA = { load_oob = "USA_buildup_3" } add_manpower = -33000 }
+	else_if = { limit = { check_variable = { IC_us_buildup < 4 } } USA = { load_oob = "USA_buildup_4" } add_manpower = -24200 }
+	add_to_variable = { IC_us_buildup = 1 }
+	add_war_support = -0.02
+	log = "[GetDateText]: [Root.GetName]: IC_usa_send_reinforcements"
+}
+
+IC_do_usa_rolling_thunder = {
+	VIN = { add_ideas = IC_under_the_bombs }
+	set_global_flag = IC_rolling_thunder_on
+	add_war_support = -0.02
+	set_global_flag = IC_done_usa_rolling_thunder
+	log = "[GetDateText]: [Root.GetName]: IC_usa_rolling_thunder"
+}
+
+IC_do_usa_bombing_halt = {
+	if = { limit = { country_exists = VIN VIN = { has_idea = IC_under_the_bombs } } VIN = { remove_ideas = IC_under_the_bombs } }
+	clr_global_flag = IC_rolling_thunder_on
+	add_war_support = 0.03
+	add_stability = 0.02
+	set_global_flag = IC_done_usa_bombing_halt
+	log = "[GetDateText]: [Root.GetName]: IC_usa_bombing_halt"
+}
+
+IC_do_usa_linebacker = {
+	VIN = { add_timed_idea = { idea = IC_under_the_bombs days = 165 } }
+	add_war_support = -0.02
+	set_global_flag = IC_done_usa_linebacker
+	log = "[GetDateText]: [Root.GetName]: IC_usa_linebacker"
+}
+
+IC_do_usa_linebacker_two = {
+	VIN = {
+		add_timed_idea = { idea = IC_christmas_bombing days = 12 }
+		random_owned_controlled_state = { damage_building = { type = industrial_complex damage = 2 } }
+		random_owned_controlled_state = { damage_building = { type = infrastructure damage = 2 } }
+		random_owned_controlled_state = { damage_building = { type = arms_factory damage = 1 } }
+		set_country_flag = IC_christmas_bombed
+	}
+	add_war_support = -0.03
+	add_stability = -0.02
+	set_global_flag = IC_done_usa_linebacker_two
+	log = "[GetDateText]: [Root.GetName]: IC_usa_linebacker_two"
+}
+
+IC_do_usa_interdict_the_trail = {
+	NLF = { set_country_flag = { flag = IC_trail_interdicted days = 90 value = 1 } }
+	log = "[GetDateText]: [Root.GetName]: IC_usa_interdict_the_trail"
+}
+
+IC_do_usa_vietnamization = {
+	RVN = {
+		add_ideas = IC_vietnamization
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 5000 producer = USA }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 300 producer = USA }
+		add_equipment_to_stockpile = { type = support_equipment amount = 200 producer = USA }
+		add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 100 producer = USA }
+	}
+	set_global_flag = IC_us_withdrawing
+	add_war_support = 0.05
+	set_global_flag = IC_done_usa_vietnamization
+	log = "[GetDateText]: [Root.GetName]: IC_usa_vietnamization"
+}
+
+IC_do_usa_cambodian_incursion = {
+	if = { limit = { country_exists = NLF } NLF = { set_country_flag = { flag = IC_trail_interdicted days = 180 value = 1 } add_manpower = -5000 } }
+	if = { limit = { country_exists = VIN } VIN = { add_equipment_to_stockpile = { type = infantry_equipment amount = -2000 } add_equipment_to_stockpile = { type = artillery_equipment amount = -100 } } }
+	clr_global_flag = IC_sihanouk_trail_open
+	add_war_support = -0.05
+	set_global_flag = IC_done_usa_cambodian_incursion
+	log = "[GetDateText]: [Root.GetName]: IC_usa_cambodian_incursion"
+}
+
+IC_do_usa_paris_peace_accords = {
+	set_country_flag = { flag = IC_accords_offered days = 60 value = 1 }
+	VIN = { country_event = { id = indochina.40 } }
+	log = "[GetDateText]: [Root.GetName]: IC_usa_paris_peace_accords"
+}
+
+IC_do_usa_bring_the_boys_home = {
+	IC_us_leave_the_war = yes
+	add_war_support = 0.05
+	add_stability = -0.05
+	if = { limit = { country_exists = RVN } RVN = { add_stability = -0.15 add_war_support = -0.1 } }
+	if = { limit = { check_variable = { IC_aid_RVN > 1 } } add_to_variable = { IC_aid_RVN = -1 } IC_refresh_aid_RVN = yes }
+	news_event = { id = indochina.43 hours = 6 }
+	set_global_flag = IC_done_usa_bring_the_boys_home
+	log = "[GetDateText]: [Root.GetName]: IC_usa_bring_the_boys_home"
+}
+
+IC_do_usa_return_to_vietnam = {
+	clr_global_flag = IC_us_left_war
+	if = { limit = { RVN = { has_war_with = VIN } } add_to_war = { targeted_alliance = RVN enemy = VIN hostility_reason = asked_to_join } }
+	else = { add_to_war = { targeted_alliance = RVN enemy = NLF hostility_reason = asked_to_join } }
+	248 = { teleport_armies = { to_state = 50 limit = { original_tag = USA } } }
+	add_war_support = -0.05
+	log = "[GetDateText]: [Root.GetName]: IC_usa_return_to_vietnam"
+}
+
+IC_do_vin_found_the_nlf = {
+	set_global_flag = indochina_nlf_founded
+	RVN = { release = NLF }
+	NLF = { declare_war_on = { target = RVN type = annex_everything } }
+	NLF = { set_province_controller = 275 set_province_controller = 295 set_province_controller = 307 set_province_controller = 401 set_province_controller = 432 set_province_controller = 448 set_province_controller = 456 set_province_controller = 460 set_province_controller = 461 set_province_controller = 463 }
+	NLF = { set_province_controller = 465 set_province_controller = 466 set_province_controller = 467 set_province_controller = 468 set_province_controller = 470 set_province_controller = 490 set_province_controller = 491 set_province_controller = 521 set_province_controller = 522 }
+	NLF = { give_military_access = VIN }
+	VIN = { give_military_access = NLF }
+	NLF = {
+		if = { limit = { NOT = { has_idea = IC_peoples_war } } add_ideas = IC_peoples_war }
+		if = { limit = { NOT = { has_idea = IC_ho_chi_minh_trail } } add_ideas = IC_ho_chi_minh_trail }
+		add_ideas = { service_by_requirement war_economy }
+	}
+	NLF = { load_oob = "NLF_founding" }
+	set_global_flag = IC_done_vin_found_the_nlf
+	log = "[GetDateText]: [Root.GetName]: IC_vin_found_the_nlf"
+}
+
+IC_do_vin_open_southern_front = {
+	add_to_war = { targeted_alliance = NLF enemy = RVN hostility_reason = asked_to_join }
+	NLF = { give_military_access = VIN }
+	set_global_flag = IC_done_vin_open_southern_front
+	log = "[GetDateText]: [Root.GetName]: IC_vin_open_southern_front"
+}
+
+IC_do_vin_general_offensive = {
+	add_timed_idea = { idea = IC_general_offensive days = 60 }
+	NLF = { add_timed_idea = { idea = IC_general_offensive days = 60 } add_manpower = 20000 }
+	if = { limit = { NLF = { controls_province = 432 } } NLF = { load_oob = "NLF_recruit_war_zone_d" } }
+	if = { limit = { NLF = { controls_province = 459 } } NLF = { load_oob = "NLF_recruit_iron_triangle" } }
+	if = { limit = { NLF = { controls_province = 430 } } NLF = { load_oob = "NLF_recruit_ho_bo" } }
+	if = { limit = { NLF = { controls_province = 449 } } NLF = { load_oob = "NLF_recruit_rung_sat" } }
+	if = { limit = { NLF = { controls_province = 443 } } NLF = { load_oob = "NLF_recruit_may_tao" } }
+	if = { limit = { NLF = { controls_province = 400 } } NLF = { load_oob = "NLF_recruit_phuoc_long" } }
+	if = { limit = { NLF = { controls_province = 465 } } NLF = { load_oob = "NLF_recruit_plain_of_reeds" } }
+	if = { limit = { NLF = { controls_province = 490 } } NLF = { load_oob = "NLF_recruit_ben_tre" } }
+	if = { limit = { NLF = { controls_province = 505 } } NLF = { load_oob = "NLF_recruit_tra_vinh" } }
+	if = { limit = { NLF = { controls_province = 522 } } NLF = { load_oob = "NLF_recruit_ca_mau" } }
+	if = { limit = { NLF = { controls_province = 503 } } NLF = { load_oob = "NLF_recruit_chuong_thien" } }
+	if = { limit = { NLF = { controls_province = 477 } } NLF = { load_oob = "NLF_recruit_seven_mountains" } }
+	if = { limit = { NLF = { controls_province = 317 } } NLF = { load_oob = "NLF_recruit_an_lao" } }
+	if = { limit = { NLF = { controls_province = 315 } } NLF = { load_oob = "NLF_recruit_kim_son" } }
+	if = { limit = { NLF = { controls_province = 331 } } NLF = { load_oob = "NLF_recruit_chu_pong" } }
+	if = { limit = { NLF = { controls_province = 310 } } NLF = { load_oob = "NLF_recruit_plei_trap" } }
+	if = { limit = { NLF = { controls_province = 295 } } NLF = { load_oob = "NLF_recruit_do_xa" } }
+	if = { limit = { NLF = { controls_province = 294 } } NLF = { load_oob = "NLF_recruit_batangan" } }
+	if = { limit = { NLF = { controls_province = 291 } } NLF = { load_oob = "NLF_recruit_song_ve" } }
+	if = { limit = { NLF = { controls_province = 289 } } NLF = { load_oob = "NLF_recruit_que_son" } }
+	if = { limit = { NLF = { controls_province = 278 } } NLF = { load_oob = "NLF_recruit_go_noi" } }
+	if = { limit = { NLF = { controls_province = 269 } } NLF = { load_oob = "NLF_recruit_a_shau" } }
+	if = { limit = { NLF = { controls_province = 256 } } NLF = { load_oob = "NLF_recruit_street_without_joy" } }
+	if = { limit = { NLF = { controls_province = 260 } } NLF = { load_oob = "NLF_recruit_ba_long" } }
+	if = { limit = { NLF = { controls_province = 288 } } NLF = { load_oob = "NLF_recruit_hiep_duc" } }
+	if = { limit = { NLF = { controls_province = 389 } } NLF = { load_oob = "NLF_recruit_quang_duc" } }
+	if = { limit = { NLF = { controls_province = 399 } } NLF = { load_oob = "NLF_recruit_binh_long" } }
+	news_event = { id = indochina.20 hours = 6 }
+	if = { limit = { country_exists = USA USA = { IC_usa_fighting_in_vietnam = yes } } USA = { country_event = { id = indochina.21 days = 3 } } }
+	RVN = { country_event = { id = indochina.22 days = 7 } }
+	NLF = { country_event = { id = indochina.23 days = 75 } }
+	set_global_flag = IC_done_vin_general_offensive
+	log = "[GetDateText]: [Root.GetName]: IC_vin_general_offensive"
+}
+
+IC_do_vin_paris_talks = {
+	set_global_flag = IC_paris_talks
+	add_political_power = 50
+	USA = { add_war_support = 0.03 }
+	set_global_flag = IC_done_vin_paris_talks
+	log = "[GetDateText]: [Root.GetName]: IC_vin_paris_talks"
+}
+
+IC_do_vin_easter_offensive = {
+	add_timed_idea = { idea = IC_easter_offensive days = 120 }
+	VIN = { load_oob = "VIN_easter_offensive" }
+	add_manpower = -23900
+	add_war_support = -0.02
+	set_global_flag = IC_done_vin_easter_offensive
+	log = "[GetDateText]: [Root.GetName]: IC_vin_easter_offensive"
+}
+
+IC_do_vin_final_offensive = {
+	add_timed_idea = { idea = IC_final_offensive days = 150 }
+	VIN = { load_oob = "VIN_final_offensive" }
+	add_manpower = -33700
+	if = { limit = { country_exists = USA USA = { check_variable = { IC_aid_RVN < 2 } } } RVN = { add_timed_idea = { idea = IC_southern_collapse days = 90 } } }
+	set_global_flag = IC_done_vin_final_offensive
+	log = "[GetDateText]: [Root.GetName]: IC_vin_final_offensive"
+}
+
+IC_do_prc_support_troops = {
+	VIN = { add_ideas = IC_chinese_support_troops }
+	add_manpower = -20000
+	set_global_flag = IC_done_prc_support_troops
+	log = "[GetDateText]: [Root.GetName]: IC_prc_support_troops"
+}
+
+IC_do_prc_withdraw_support_troops = {
+	VIN = { remove_ideas = IC_chinese_support_troops }
+	add_manpower = 20000
+	set_global_flag = IC_done_prc_withdraw_support_troops
+	log = "[GetDateText]: [Root.GetName]: IC_prc_withdraw_support_troops"
+}
+
+IC_do_prc_resist_america = {
+	VIN = { give_military_access = PRC }
+	if = { limit = { VIN = { has_war_with = RVN } } add_to_war = { targeted_alliance = VIN enemy = RVN hostility_reason = asked_to_join } }
+	else = { add_to_war = { targeted_alliance = VIN enemy = USA hostility_reason = asked_to_join } }
+	add_war_support = 0.1
+	news_event = { id = indochina.61 hours = 6 }
+	set_global_flag = IC_done_prc_resist_america
+	log = "[GetDateText]: [Root.GetName]: IC_prc_resist_america"
+}
+
+IC_do_sia_send_the_cobras = {
+	RVN = { give_military_access = SIA }
+	if = { limit = { NOT = { has_war_with = VIN } NOT = { has_war_with = NLF } }
+		if = { limit = { RVN = { has_war_with = VIN } } add_to_war = { targeted_alliance = RVN enemy = VIN hostility_reason = asked_to_join } }
+		else = { add_to_war = { targeted_alliance = RVN enemy = NLF hostility_reason = asked_to_join } }
+	}
+	SIA = { load_oob = "SIA_cobras" }
+	set_global_flag = IC_done_sia_send_the_cobras
+	log = "[GetDateText]: [Root.GetName]: IC_sia_send_the_cobras"
+}
+
+IC_do_sia_black_panthers = {
+	delete_units = { division_template = "RTA Volunteer Division" disband = yes }
+	delete_units = { division_template = "RTA Volunteer Regiment" disband = yes }
+	SIA = { load_oob = "SIA_black_panthers" }
+	set_global_flag = IC_done_sia_black_panthers
+	log = "[GetDateText]: [Root.GetName]: IC_sia_black_panthers"
+}
+
+IC_do_rvn_break_the_sects = {
+	remove_ideas = IC_the_sects
+	delete_units = { division_template = "Sect Army" disband = yes }
+	add_stability = 0.1
+	add_war_support = 0.05
+	add_manpower = 5000
+	set_global_flag = IC_done_rvn_break_the_sects
+	log = "[GetDateText]: [Root.GetName]: IC_rvn_break_the_sects"
+}
+
+IC_do_rvn_buy_off_the_sects = {
+	remove_ideas = IC_the_sects
+	add_timed_idea = { idea = IC_sect_payments days = 365 }
+	add_stability = 0.05
+	set_global_flag = IC_done_rvn_buy_off_the_sects
+	log = "[GetDateText]: [Root.GetName]: IC_rvn_buy_off_the_sects"
+}
+
+IC_do_rvn_proclaim_the_republic = {
+	drop_cosmetic_tag = yes
+	set_party_name = { ideology = neutrality long_name = RVN_neutrality_party_1963_long name = RVN_neutrality_party_1963 }
+	add_stability = 0.05
+	add_war_support = 0.03
+	set_global_flag = IC_done_rvn_proclaim_the_republic
+	log = "[GetDateText]: [Root.GetName]: IC_rvn_proclaim_the_republic"
+}
+
+IC_do_rvn_send_the_french_home = {
+	IC_french_leave = yes
+	set_global_flag = IC_done_rvn_send_the_french_home
+	log = "[GetDateText]: [Root.GetName]: IC_rvn_send_the_french_home"
+}
+
+IC_do_rvn_reconcile_the_buddhists = {
+	remove_ideas = IC_buddhist_crisis
+	add_stability = 0.05
+	set_global_flag = IC_buddhists_reconciled
+	set_global_flag = IC_done_rvn_reconcile_the_buddhists
+	log = "[GetDateText]: [Root.GetName]: IC_rvn_reconcile_the_buddhists"
+}
+
+IC_do_rvn_national_leadership_council = {
+	remove_ideas = IC_juntas
+	IC_install_RVN_nguyen_van_thieu = yes
+	set_party_name = { ideology = neutrality long_name = RVN_neutrality_party_1968_long name = RVN_neutrality_party_1968 }
+	add_stability = 0.1
+	set_global_flag = IC_done_rvn_national_leadership_council
+	log = "[GetDateText]: [Root.GetName]: IC_rvn_national_leadership_council"
+}
+
+IC_do_rvn_general_mobilization = {
+	add_ideas = service_by_requirement
+	add_war_support = 0.05
+	add_stability = -0.05
+	set_global_flag = IC_done_rvn_general_mobilization
+	log = "[GetDateText]: [Root.GetName]: IC_rvn_general_mobilization"
+}
+
+IC_do_rvn_land_to_the_tiller = {
+	add_ideas = IC_land_to_the_tiller
+	if = { limit = { country_exists = NLF } NLF = { add_manpower = -10000 } }
+	set_global_flag = IC_done_rvn_land_to_the_tiller
+	log = "[GetDateText]: [Root.GetName]: IC_rvn_land_to_the_tiller"
+}
+
+IC_do_ptl_armed_struggle = {
+	declare_war_on = { target = LAO type = annex_everything }
+	give_military_access = VIN
+	add_war_support = 0.1
+	set_global_flag = IC_done_ptl_armed_struggle
+	log = "[GetDateText]: [Root.GetName]: IC_ptl_armed_struggle"
+}
+
+IC_do_lao_geneva_neutralisation = {
+	white_peace = { tag = PTL }
+	add_ideas = IC_lao_neutrality
+	set_global_flag = IC_done_lao_geneva_neutralisation
+	log = "[GetDateText]: [Root.GetName]: IC_lao_geneva_neutralisation"
+}
+
+IC_do_ptl_leave_the_coalition = {
+	declare_war_on = { target = LAO type = annex_everything }
+	if = { limit = { LAO = { has_idea = IC_lao_neutrality } } LAO = { remove_ideas = IC_lao_neutrality } }
+	set_global_flag = IC_done_ptl_leave_the_coalition
+	log = "[GetDateText]: [Root.GetName]: IC_ptl_leave_the_coalition"
+}
+
+IC_do_cam_renounce_us_aid = {
+	USA = { set_variable = { IC_aid_CAM = 0 } IC_refresh_aid_CAM = yes }
+	set_global_flag = IC_cam_refused_us_aid
+	add_stability = 0.05
+	set_global_flag = IC_done_cam_renounce_us_aid
+	log = "[GetDateText]: [Root.GetName]: IC_cam_renounce_us_aid"
+}
+
+IC_do_cam_sihanouk_trail = {
+	give_military_access = VIN
+	if = { limit = { country_exists = NLF } give_military_access = NLF }
+	add_ideas = IC_sihanouk_trail
+	set_global_flag = IC_sihanouk_trail_open
+	add_political_power = 50
+	set_global_flag = IC_done_cam_sihanouk_trail
+	log = "[GetDateText]: [Root.GetName]: IC_cam_sihanouk_trail"
+}
+
+IC_do_cam_lon_nol_coup = {
+	set_global_flag = indochina_lon_nol_coup
+	set_cosmetic_tag = CAM_KHR
+	add_country_leader_role = { character = CAM_lon_nol promote_leader = yes country_leader = { ideology = despotism expire = "1990.1.1.1" traits = { } } }
+	if = { limit = { has_character = CAM_norodom_sihanouk } retire_character = CAM_norodom_sihanouk }
+	if = { limit = { NOT = { has_character = CAM_sak_sutsakhan } } recruit_character = CAM_sak_sutsakhan }
+	if = { limit = { NOT = { has_character = CAM_dien_del } } recruit_character = CAM_dien_del }
+	set_party_name = { ideology = neutrality long_name = CAM_neutrality_party_1970_long name = CAM_neutrality_party_1970 }
+	add_stability = -0.1
+	add_war_support = 0.15
+	if = { limit = { country_exists = USA } give_military_access = USA }
+	if = { limit = { country_exists = RVN } give_military_access = RVN }
+	# the Khmer Rouge rise now if they have not already
+	if = { limit = { NOT = { has_global_flag = indochina_khmer_rouge_rose } NOT = { country_exists = KHR } owns_state = 97 } indochina_khmer_rouge_uprising = yes }
+	# Cambodia joins South Vietnam's war
+	if = { limit = { country_exists = VIN country_exists = RVN RVN = { has_war_with = VIN } } add_to_war = { targeted_alliance = RVN enemy = VIN hostility_reason = asked_to_join } }
+	else_if = { limit = { country_exists = NLF country_exists = RVN RVN = { has_war_with = NLF } } add_to_war = { targeted_alliance = RVN enemy = NLF hostility_reason = asked_to_join } }
+	if = { limit = { has_idea = IC_sihanouk_trail } remove_ideas = IC_sihanouk_trail }
+	clr_global_flag = IC_sihanouk_trail_open
+	clr_global_flag = IC_cam_refused_us_aid
+	set_global_flag = IC_done_cam_lon_nol_coup
+	log = "[GetDateText]: [Root.GetName]: IC_cam_lon_nol_coup"
+}
+
+IC_do_prc_back_khmer_rouge = {
+	indochina_khmer_rouge_uprising = yes
+	KHR = { add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 producer = PRC } }
+	set_global_flag = IC_done_prc_back_khmer_rouge
+	log = "[GetDateText]: [Root.GetName]: IC_prc_back_khmer_rouge"
+}
+
+IC_do_usa_aid_RVN_up = {
+	add_to_variable = { IC_aid_RVN = 1 }
+	IC_refresh_aid_RVN = yes
+	log = "[GetDateText]: [Root.GetName]: IC_usa_aid_RVN_up"
+}
+
+IC_do_usa_aid_RVN_down = {
+	add_to_variable = { IC_aid_RVN = -1 }
+	IC_refresh_aid_RVN = yes
+	log = "[GetDateText]: [Root.GetName]: IC_usa_aid_RVN_down"
+}
+
+IC_do_rvn_ask_for_aid = {
+	set_country_flag = { flag = IC_asked_for_aid days = 180 value = 1 }
+	USA = { country_event = { id = indochina.30 } }
+	log = "[GetDateText]: [Root.GetName]: IC_rvn_ask_for_aid"
+}
+
+IC_do_usa_aid_LAO_up = {
+	add_to_variable = { IC_aid_LAO = 1 }
+	IC_refresh_aid_LAO = yes
+	log = "[GetDateText]: [Root.GetName]: IC_usa_aid_LAO_up"
+}
+
+IC_do_usa_aid_LAO_down = {
+	add_to_variable = { IC_aid_LAO = -1 }
+	IC_refresh_aid_LAO = yes
+	log = "[GetDateText]: [Root.GetName]: IC_usa_aid_LAO_down"
+}
+
+IC_do_lao_ask_for_aid = {
+	set_country_flag = { flag = IC_asked_for_aid days = 180 value = 1 }
+	USA = { country_event = { id = indochina.30 } }
+	log = "[GetDateText]: [Root.GetName]: IC_lao_ask_for_aid"
+}
+
+IC_do_usa_aid_SIA_up = {
+	add_to_variable = { IC_aid_SIA = 1 }
+	IC_refresh_aid_SIA = yes
+	log = "[GetDateText]: [Root.GetName]: IC_usa_aid_SIA_up"
+}
+
+IC_do_usa_aid_SIA_down = {
+	add_to_variable = { IC_aid_SIA = -1 }
+	IC_refresh_aid_SIA = yes
+	log = "[GetDateText]: [Root.GetName]: IC_usa_aid_SIA_down"
+}
+
+IC_do_sia_ask_for_aid = {
+	set_country_flag = { flag = IC_asked_for_aid days = 180 value = 1 }
+	USA = { country_event = { id = indochina.30 } }
+	log = "[GetDateText]: [Root.GetName]: IC_sia_ask_for_aid"
+}
+
+IC_do_usa_aid_CAM_up = {
+	add_to_variable = { IC_aid_CAM = 1 }
+	IC_refresh_aid_CAM = yes
+	log = "[GetDateText]: [Root.GetName]: IC_usa_aid_CAM_up"
+}
+
+IC_do_usa_aid_CAM_down = {
+	add_to_variable = { IC_aid_CAM = -1 }
+	IC_refresh_aid_CAM = yes
+	log = "[GetDateText]: [Root.GetName]: IC_usa_aid_CAM_down"
+}
+
+IC_do_cam_ask_for_aid = {
+	set_country_flag = { flag = IC_asked_for_aid days = 180 value = 1 }
+	USA = { country_event = { id = indochina.30 } }
+	log = "[GetDateText]: [Root.GetName]: IC_cam_ask_for_aid"
+}
+
+IC_do_prc_aid_VIN_up = {
+	add_to_variable = { IC_aid_VIN = 1 }
+	IC_refresh_aid_VIN = yes
+	log = "[GetDateText]: [Root.GetName]: IC_prc_aid_VIN_up"
+}
+
+IC_do_prc_aid_VIN_down = {
+	add_to_variable = { IC_aid_VIN = -1 }
+	IC_refresh_aid_VIN = yes
+	log = "[GetDateText]: [Root.GetName]: IC_prc_aid_VIN_down"
+}
+
+IC_do_vin_ask_for_aid = {
+	set_country_flag = { flag = IC_asked_for_aid days = 180 value = 1 }
+	PRC = { country_event = { id = indochina.33 } }
+	log = "[GetDateText]: [Root.GetName]: IC_vin_ask_for_aid"
+}
+
+# the war layer's start: 1954
+IC_war_setup_1954 = {
+	if = { limit = { country_exists = USA } USA = { set_variable = { IC_aid_RVN = 1 } IC_refresh_aid_RVN = yes } }
+	if = { limit = { country_exists = USA } USA = { set_variable = { IC_aid_LAO = 1 } IC_refresh_aid_LAO = yes } }
+	if = { limit = { country_exists = USA } USA = { set_variable = { IC_aid_SIA = 2 } IC_refresh_aid_SIA = yes } }
+	if = { limit = { country_exists = USA } USA = { set_variable = { IC_aid_CAM = 1 } IC_refresh_aid_CAM = yes } }
+	if = { limit = { country_exists = PRC } PRC = { set_variable = { IC_aid_VIN = 2 } IC_refresh_aid_VIN = yes } }
+	if = { limit = { country_exists = USA } USA = { set_variable = { IC_us_buildup = 0 } } }
+	if = { limit = { country_exists = RVN } RVN = { add_ideas = { IC_french_corps IC_the_sects } } }
+	if = { limit = { country_exists = PTL } PTL = { add_ideas = { IC_hanoi_support } } }
+	log = "[GetDateText]: the war layer's 1954 start is set up"
+}
+
+# the war layer's start: 1963
+IC_war_setup_1963 = {
+	set_global_flag = IC_done_vin_found_the_nlf
+	set_global_flag = IC_done_rvn_break_the_sects
+	set_global_flag = IC_done_rvn_proclaim_the_republic
+	set_global_flag = IC_done_rvn_send_the_french_home
+	set_global_flag = IC_done_ptl_armed_struggle
+	set_global_flag = IC_done_lao_geneva_neutralisation
+	set_global_flag = IC_done_ptl_leave_the_coalition
+	set_global_flag = IC_done_usa_operation_momentum
+	set_global_flag = IC_election_1960
+	set_global_flag = IC_usa_dem_in_office
+	set_global_flag = IC_buddhist_crisis_began
+	if = { limit = { country_exists = USA } USA = { set_variable = { IC_aid_RVN = 3 } IC_refresh_aid_RVN = yes } }
+	if = { limit = { country_exists = USA } USA = { set_variable = { IC_aid_LAO = 2 } IC_refresh_aid_LAO = yes } }
+	if = { limit = { country_exists = USA } USA = { set_variable = { IC_aid_SIA = 2 } IC_refresh_aid_SIA = yes } }
+	if = { limit = { country_exists = USA } USA = { set_variable = { IC_aid_CAM = 1 } IC_refresh_aid_CAM = yes } }
+	if = { limit = { country_exists = PRC } PRC = { set_variable = { IC_aid_VIN = 2 } IC_refresh_aid_VIN = yes } }
+	if = { limit = { country_exists = USA } USA = { set_variable = { IC_us_buildup = 0 } } }
+	if = { limit = { country_exists = RVN } RVN = { add_ideas = { IC_buddhist_crisis } } }
+	if = { limit = { country_exists = PTL } PTL = { add_ideas = { IC_hanoi_support } } }
+	if = { limit = { country_exists = LAO } LAO = { add_ideas = { IC_secret_war } } }
+	if = { limit = { country_exists = NLF } NLF = { add_manpower = 20000 } }
+	log = "[GetDateText]: the war layer's 1963 start is set up"
+}
+
+# the war layer's start: 1968
+IC_war_setup_1968 = {
+	set_global_flag = IC_done_vin_found_the_nlf
+	set_global_flag = IC_done_rvn_break_the_sects
+	set_global_flag = IC_done_rvn_proclaim_the_republic
+	set_global_flag = IC_done_rvn_send_the_french_home
+	set_global_flag = IC_done_ptl_armed_struggle
+	set_global_flag = IC_done_lao_geneva_neutralisation
+	set_global_flag = IC_done_ptl_leave_the_coalition
+	set_global_flag = IC_done_usa_operation_momentum
+	set_global_flag = IC_done_usa_green_light_coup
+	set_global_flag = IC_done_rvn_national_leadership_council
+	set_global_flag = IC_done_usa_tonkin_resolution
+	set_global_flag = IC_done_usa_commit_combat_forces
+	set_global_flag = IC_done_usa_rolling_thunder
+	set_global_flag = IC_done_vin_open_southern_front
+	set_global_flag = IC_done_prc_support_troops
+	set_global_flag = IC_done_cam_renounce_us_aid
+	set_global_flag = IC_done_cam_sihanouk_trail
+	set_global_flag = IC_done_sia_send_the_cobras
+	set_global_flag = IC_election_1960
+	set_global_flag = IC_election_1964
+	set_global_flag = IC_usa_dem_in_office
+	set_global_flag = IC_kennedy_shot
+	set_global_flag = IC_sarit_died
+	set_global_flag = IC_done_rvn_coup
+	set_global_flag = IC_buddhist_crisis_began
+	set_global_flag = IC_rolling_thunder_on
+	set_global_flag = IC_cam_refused_us_aid
+	set_global_flag = IC_sihanouk_trail_open
+	if = { limit = { country_exists = USA } USA = { set_variable = { IC_aid_RVN = 3 } IC_refresh_aid_RVN = yes } }
+	if = { limit = { country_exists = USA } USA = { set_variable = { IC_aid_LAO = 3 } IC_refresh_aid_LAO = yes } }
+	if = { limit = { country_exists = USA } USA = { set_variable = { IC_aid_SIA = 3 } IC_refresh_aid_SIA = yes } }
+	if = { limit = { country_exists = USA } USA = { set_variable = { IC_aid_CAM = 0 } IC_refresh_aid_CAM = yes } }
+	if = { limit = { country_exists = PRC } PRC = { set_variable = { IC_aid_VIN = 3 } IC_refresh_aid_VIN = yes } }
+	if = { limit = { country_exists = USA } USA = { set_variable = { IC_us_buildup = 4 } } }
+	if = { limit = { country_exists = PTL } PTL = { add_ideas = { IC_hanoi_support } } }
+	if = { limit = { country_exists = LAO } LAO = { add_ideas = { IC_secret_war } } }
+	if = { limit = { country_exists = VIN } VIN = { add_ideas = { IC_under_the_bombs IC_chinese_support_troops } } }
+	if = { limit = { country_exists = CAM } CAM = { add_ideas = { IC_sihanouk_trail } } }
+	if = { limit = { country_exists = NLF } NLF = { add_manpower = 40000 } }
+	# three years of Rolling Thunder
+	15 = { damage_building = { type = infrastructure damage = 1 } }
+	15 = { damage_building = { type = industrial_complex damage = 1 } }
+	18 = { damage_building = { type = infrastructure damage = 1 } }
+	18 = { damage_building = { type = dockyard damage = 1 } }
+	10 = { damage_building = { type = arms_factory damage = 1 } }
+	10 = { damage_building = { type = industrial_complex damage = 1 } }
+	12 = { damage_building = { type = industrial_complex damage = 1 } }
+	21 = { damage_building = { type = industrial_complex damage = 1 } }
+	22 = { damage_building = { type = infrastructure damage = 1 } }
+	25 = { damage_building = { type = infrastructure damage = 1 } }
+	26 = { damage_building = { type = infrastructure damage = 2 } }
+	27 = { damage_building = { type = infrastructure damage = 2 } }
+	log = "[GetDateText]: the war layer's 1968 start is set up"
+}
+

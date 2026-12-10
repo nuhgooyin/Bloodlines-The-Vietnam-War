@@ -20,6 +20,7 @@ import sys
 from cfg import BUILD, MOD_NAME, ROOT
 import portraits
 from scen_data import GENERALS, LEADER_CHARS, ERA_ANCHORS, ERA_PACE
+from war import PICTURES
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -89,10 +90,10 @@ PORTRAIT_FOR = {
     "PRC_peng_dehuai": "PRC/Peng_Dehuai.dds",
     "PRC_zhu_de": "PRC/Zhu_De.dds",
     "PRC_chen_yi": "PRC/chen_yi.dds",
+    "USA_richard_nixon": "USA/Portrait_USA_RichardNixon.dds",
 }
 # Kept for later (leaders who come to power after a bookmark, for the events still to be written): file name = person
 SPARE_PORTRAITS = {
-    "Richard Nixon": "USA/Portrait_USA_RichardNixon.dds",
     "Ton Duc Thang": "DRV/Portrait_DRV_Ton_Duc_Thang.dds",
     "Pham Van Dong": "DRV/phamvandong.dds",
     "Huynh Tan Phat": "DRV/HuynhTanPhat.dds",
@@ -203,6 +204,17 @@ def main():
         copy("gfx/loadingscreens/" + f)
     for f in sorted(os.listdir(os.path.join(OLD, "gfx", "event_pictures"))):
         copy("gfx/event_pictures/" + f)
+    # the war's events use 0.2's pictures where it has one for them (the pipeline's build uses the base game's)
+    gfx_path = os.path.join(OUT, "interface", "indochina_events.gfx")
+    gfx = open(gfx_path, encoding="utf-8", newline="").read()
+    for key, (vanilla, ours) in PICTURES.items():
+        if ours and f'name = "GFX_IC_event_{key}"' in gfx:
+            assert os.path.isfile(os.path.join(OUT, "gfx", "event_pictures", ours + ".dds")), ours
+            old_ = f'name = "GFX_IC_event_{key}"\r\n\t\ttexturefile = "gfx/event_pictures/{vanilla}.dds"'
+            assert gfx.count(old_) == 1, key
+            gfx = gfx.replace(old_, f'name = "GFX_IC_event_{key}"\r\n\t\ttexturefile = "gfx/event_pictures/{ours}.dds"')
+    with open(gfx_path, "w", encoding="utf-8", newline="") as f_:
+        f_.write(gfx)
 
     # ---- portraits: the 0.2 pictures, by character, built into the mod -------------------------------------------------
     pics = os.path.join(OUT, "tools", "portraits")
@@ -353,11 +365,11 @@ and province numbers, which this map replaces.
 | Leader and general portraits ({len(PORTRAIT_FOR)} people) | `tools/portraits` (by character key), built into `gfx/leaders/indochina` and `gfx/advisors/indochina` |
 | {len([k for k in GENERALS if k in ('VIN_nguyen_huu_an', 'NLF_le_duc_anh', 'RVN_huynh_van_cao', 'RVN_tran_van_don', 'RVN_le_quang_tung', 'RVN_nguyen_huu_co', 'RVN_ton_that_dinh', 'RVN_do_cao_tri', 'USA_frederick_weyand', 'USA_william_rosson', 'PRC_lin_biao', 'PRC_peng_dehuai', 'PRC_zhu_de', 'PRC_chen_yi', 'CAM_sak_sutsakhan', 'CAM_dien_del')])} more generals: Nguyen Huu An, Le Duc Anh, Huynh Van Cao, Tran Van Don, Le Quang Tung, Nguyen Huu Co, Ton That Dinh, Do Cao Tri, Frederick Weyand, William B. Rosson, Lin Biao, Peng Dehuai, Zhu De, Chen Yi, and the Khmer Republic's Sak Sutsakhan and Dien Del (who arrive with Lon Nol's coup) | `common/characters/indochina_characters.txt`, recruited in `history/countries` at the bookmarks they served in |
 | Traits for every general (0.2 gave some) | same file; each checked against the game's trait list and the general's role |
-| Portraits of {len(SPARE_PORTRAITS)} more people (Nixon, Ton Duc Thang, Pham Van Dong, Nguyen Cao Ky and others) | `tools/portraits`, unused until events bring them in |
+| Portraits of {len(SPARE_PORTRAITS)} more people (Ton Duc Thang, Pham Van Dong, Nguyen Cao Ky and others) | `tools/portraits`, unused until events bring them in (Nixon's is in use: the 1968 election) |
 | Vietnamese and Khmer name lists | `common/names/zz_bloodlines_names.txt` (RVN, NLF, KHR) |
 | Division-name prefixes (ARVN, Viet Cong, Pathet Lao, RLA, KRA; FARK and, after the coup, FANK) | `common/units/names_divisions/*_bloodlines_names_divisions.txt` |
 | Main-menu logo, bookmark pictures, loading screens, thumbnail | `gfx/interface`, `gfx/loadingscreens`, `thumbnail.png` |
-| Event pictures | `gfx/event_pictures`, kept for the events still to be rewritten (no sprite points at them yet) |
+| Event pictures | `gfx/event_pictures`; the war's events use them (elections, Kennedy, the coup, Tet, aid, Paris, the Buddhist crisis) through `interface/indochina_events.gfx` |
 | Credits | `interface/credits.txt` |
 
 ## Left on master, and why
@@ -365,7 +377,7 @@ and province numbers, which this map replaces.
 | What | Why |
 |---|---|
 | Map (`map/`), states, history, orders of battle, bookmarks | Made for the base game's world map; replaced by the Indochina map and its three bookmarks |
-| Events | Built on the 1959 bookmark, 0.2's custom ideologies, numbered 1.8 unit leaders and the old state numbers; several share event ids. To be rewritten for the characters and dates here |
+| Events | Built on the 1959 bookmark, 0.2's custom ideologies, numbered 1.8 unit leaders and the old state numbers; several share event ids. Replaced by the war layer's events and decisions (`events/indochina_war.txt`), which reuse 0.2's pictures |
 | Focus trees (South Vietnam, Khmer Rouge), national spirits, decisions | Tied to those events and ideologies |
 | Custom ideologies (constitutional republic, marxism-leninism, nationalism, military, ...) and the politics screen | The game's four ideologies are used here; 0.2's ideology file and politics screen are 1.8 copies that would break the 1.20 interface |
 | Copies of 1.8 base-game files (defines, game rules, traits, opinion modifiers, generic decisions and ideas, AI peace, ideas and texticon sprite files, menu and in-game menu screens, localisation) | A copy from 1.8 replaces the 1.20 file of the same name and drops everything added since; with a full 1.8 defines file the game may not start |

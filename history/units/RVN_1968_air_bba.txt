@@ -1,0 +1,11 @@
+air_wings = {
+	49 = {   # Bien Hoa
+		small_plane_cas_airframe_2 = { owner = "RVN" amount = 60 creator = "USA" version_name = "A-1 Skyraider" }
+	}
+	31 = {   # Da Nang
+		small_plane_cas_airframe_2 = { owner = "RVN" amount = 40 creator = "USA" version_name = "A-1 Skyraider" }
+	}
+	50 = {   # Saigon
+		small_plane_airframe_2 = { owner = "RVN" amount = 20 creator = "USA" version_name = "F-5 Freedom Fighter" }
+	}
+}

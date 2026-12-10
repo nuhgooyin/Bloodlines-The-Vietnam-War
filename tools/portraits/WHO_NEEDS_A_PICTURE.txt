@@ -20,6 +20,12 @@ John F. Kennedy        USA_john_f_kennedy         United States  leader
 Lyndon B. Johnson      USA_lyndon_b_johnson       United States  leader
 Nguyen Huu Tho         NLF_nguyen_huu_tho         Viet Cong      leader
 Pol Pot                KHR_pol_pot                Khmer Rouge    leader
+Richard Nixon          USA_richard_nixon          United States  leader
+Barry Goldwater        USA_barry_goldwater        United States  leader
+Hubert Humphrey        USA_hubert_humphrey        United States  leader
+George McGovern        USA_george_mcgovern        United States  leader
+Gerald Ford            USA_gerald_ford            United States  leader
+Le Duan                VIN_le_duan                North Vietnam  leader
 Vo Nguyen Giap         VIN_vo_nguyen_giap         North Vietnam  field marshal
 Van Tien Dung          VIN_van_tien_dung          North Vietnam  general
 Hoang Van Thai         VIN_hoang_van_thai         North Vietnam  general

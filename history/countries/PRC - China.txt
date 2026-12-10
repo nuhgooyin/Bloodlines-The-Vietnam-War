@@ -34,6 +34,95 @@ recruit_character = PRC_mao_zedong
 recruit_character = PRC_peng_dehuai
 recruit_character = PRC_zhu_de
 recruit_character = PRC_chen_yi
+add_ideas = { limited_conscription partial_economic_mobilisation }   # conscription and economy laws
+# navy: hulls and designs with Man the Guns, the old ship types without
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	set_technology = {
+		basic_depth_charges = 1
+		basic_dp_light_battery = 1
+		basic_ship_hull_light = 1
+		basic_ship_hull_submarine = 1
+		basic_torpedo = 1
+		electronic_mechanical_engineering = 1
+		gw_artillery = 1
+		sonar = 1
+	}
+	create_equipment_variant = {
+		name = "Gordy Class"
+		type = ship_hull_light_2
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = dp_light_battery_2
+			fixed_ship_anti_air_slot = ship_anti_air_1
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = ship_sonar_1
+			fixed_ship_engine_slot = light_ship_engine_2
+			fixed_ship_torpedo_slot = ship_torpedo_1
+			mid_1_custom_slot = ship_torpedo_1
+			rear_1_custom_slot = ship_depth_charge_1
+		}
+	}
+	create_equipment_variant = {
+		name = "Whiskey Class"
+		type = ship_hull_submarine_2
+		parent_version = 0
+		modules = {
+			fixed_ship_torpedo_slot = ship_torpedo_sub_1
+			fixed_ship_engine_slot = sub_ship_engine_2
+			rear_1_custom_slot = empty
+		}
+	}
+	set_naval_oob = "PRC_1954_naval_mtg"
+}
+else = {
+	set_technology = {
+		basic_destroyer = 1
+		basic_submarine = 1
+	}
+	set_naval_oob = "PRC_1954_naval_legacy"
+}
+# air force: airframes and designs with By Blood Alone, the old plane types without
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+	set_technology = {
+		iw_small_airframe = 1
+		basic_small_airframe = 1
+		iw_medium_airframe = 1
+		basic_medium_airframe = 1
+		early_bombs = 1
+		aa_lmg = 1
+		aa_cannon_1 = 1
+		engines_1 = 1
+		engines_2 = 1
+	}
+	create_equipment_variant = {
+		name = "MiG-15"
+		type = small_plane_airframe_1
+		modules = {
+			fixed_main_weapon_slot = aircraft_cannon_1_2x
+			engine_type_slot = engine_2_1x
+		}
+	}
+	create_equipment_variant = {
+		name = "Il-28"
+		type = medium_plane_airframe_1
+		modules = {
+			fixed_main_weapon_slot = medium_bomb_bay
+			engine_type_slot = engine_2_2x
+		}
+	}
+	set_air_oob = "PRC_1954_air_bba"
+}
+else = {
+	set_technology = {
+		early_fighter = 1
+		fighter1 = 1
+		early_bomber = 1
+		tactical_bomber1 = 1
+	}
+	set_air_oob = "PRC_1954_air_legacy"
+}
 
 1963.10.1 = {
 	oob = "PRC_1963"
@@ -64,6 +153,51 @@ recruit_character = PRC_chen_yi
 	retire_character = PRC_peng_dehuai
 	retire_character = PRC_zhu_de
 	retire_character = PRC_chen_yi
+	# navy: hulls and designs with Man the Guns, the old ship types without
+	if = {
+		limit = { has_dlc = "Man the Guns" }
+		set_technology = {
+			basic_depth_charges = 1
+			basic_dp_light_battery = 1
+			basic_ship_hull_light = 1
+			basic_ship_hull_submarine = 1
+			basic_torpedo = 1
+			electronic_mechanical_engineering = 1
+			gw_artillery = 1
+			sonar = 1
+		}
+		set_naval_oob = "PRC_1963_naval_mtg"
+	}
+	else = {
+		set_technology = {
+			basic_destroyer = 1
+			basic_submarine = 1
+		}
+		set_naval_oob = "PRC_1963_naval_legacy"
+	}
+	# air force: airframes and designs with By Blood Alone, the old plane types without
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		set_technology = {
+			improved_small_airframe = 1
+			engines_3 = 1
+		}
+		create_equipment_variant = {
+			name = "MiG-17"
+			type = small_plane_airframe_2
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				engine_type_slot = engine_3_1x
+			}
+		}
+		set_air_oob = "PRC_1963_air_bba"
+	}
+	else = {
+		set_technology = {
+			fighter2 = 1
+		}
+		set_air_oob = "PRC_1963_air_legacy"
+	}
 }
 
 1968.1.1 = {
@@ -88,5 +222,50 @@ recruit_character = PRC_chen_yi
 		neutrality = 5
 		democratic = 5
 		fascism = 0
+	}
+	# navy: hulls and designs with Man the Guns, the old ship types without
+	if = {
+		limit = { has_dlc = "Man the Guns" }
+		set_technology = {
+			basic_depth_charges = 1
+			basic_dp_light_battery = 1
+			basic_ship_hull_light = 1
+			basic_ship_hull_submarine = 1
+			basic_torpedo = 1
+			electronic_mechanical_engineering = 1
+			gw_artillery = 1
+			sonar = 1
+		}
+		set_naval_oob = "PRC_1968_naval_mtg"
+	}
+	else = {
+		set_technology = {
+			basic_destroyer = 1
+			basic_submarine = 1
+		}
+		set_naval_oob = "PRC_1968_naval_legacy"
+	}
+	# air force: airframes and designs with By Blood Alone, the old plane types without
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		set_technology = {
+			advanced_small_airframe = 1
+			engines_4 = 1
+		}
+		create_equipment_variant = {
+			name = "MiG-21"
+			type = small_plane_airframe_3
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				engine_type_slot = engine_4_1x
+			}
+		}
+		set_air_oob = "PRC_1968_air_bba"
+	}
+	else = {
+		set_technology = {
+			fighter3 = 1
+		}
+		set_air_oob = "PRC_1968_air_legacy"
 	}
 }

@@ -1,0 +1,604 @@
+add_namespace = indochina
+
+country_event = {
+	id = indochina.1
+	title = indochina.1.t
+	desc = indochina.1.d
+	picture = GFX_IC_event_election
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: event indochina.1"
+	}
+	option = {
+		name = indochina.1.a
+		ai_chance = {
+			base = 50
+			modifier = { factor = 100 IC_hist_USA = yes }
+		}
+		IC_install_USA_john_f_kennedy = yes
+	}
+	option = {
+		name = indochina.1.b
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0 IC_hist_USA = yes }
+		}
+		IC_install_USA_richard_nixon = yes
+	}
+}
+
+country_event = {
+	id = indochina.2
+	title = indochina.2.t
+	desc = indochina.2.d
+	picture = GFX_IC_event_election
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: event indochina.2"
+	}
+	option = {
+		name = indochina.2.a
+		ai_chance = {
+			base = 50
+			modifier = { factor = 100 IC_hist_USA = yes }
+			modifier = { factor = 0.2 IC_USA_hawk = yes }
+		}
+		if = { limit = { has_country_leader = { character = USA_lyndon_b_johnson ruling_only = yes } } IC_install_USA_lyndon_b_johnson = yes }
+		else = { IC_install_USA_john_f_kennedy = yes }
+	}
+	option = {
+		name = indochina.2.b
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0 IC_hist_USA = yes }
+			modifier = { factor = 5 IC_USA_hawk = yes }
+		}
+		if = { limit = { has_country_leader = { character = USA_richard_nixon ruling_only = yes } } IC_install_USA_richard_nixon = yes set_global_flag = IC_nixon_two_terms }
+		else = { IC_install_USA_barry_goldwater = yes }
+		add_war_support = 0.1
+	}
+}
+
+country_event = {
+	id = indochina.3
+	title = indochina.3.t
+	desc = indochina.3.d
+	picture = GFX_IC_event_election_nixon
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: event indochina.3"
+	}
+	option = {
+		name = indochina.3.a
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0 IC_hist_USA = yes }
+			modifier = { factor = 3 IC_USA_dove = yes }
+		}
+		if = { limit = { has_country_leader = { character = USA_lyndon_b_johnson ruling_only = yes } NOT = { has_global_flag = IC_johnson_withdrew } } IC_install_USA_lyndon_b_johnson = yes }
+		else = { IC_install_USA_hubert_humphrey = yes }
+	}
+	option = {
+		name = indochina.3.b
+		ai_chance = {
+			base = 50
+			modifier = { factor = 100 IC_hist_USA = yes }
+			modifier = { factor = 3 IC_USA_hawk = yes }
+		}
+		if = { limit = { has_global_flag = IC_nixon_two_terms } IC_install_USA_barry_goldwater = yes }
+		else = { IC_install_USA_richard_nixon = yes }
+	}
+}
+
+country_event = {
+	id = indochina.4
+	title = indochina.4.t
+	desc = indochina.4.d
+	picture = GFX_IC_event_election_nixon
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: event indochina.4"
+	}
+	option = {
+		name = indochina.4.a
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0 IC_hist_USA = yes }
+			modifier = { factor = 5 IC_USA_dove = yes }
+		}
+		if = { limit = { has_country_leader = { character = USA_hubert_humphrey ruling_only = yes } } IC_install_USA_hubert_humphrey = yes }
+		else = { IC_install_USA_george_mcgovern = yes }
+		add_war_support = -0.05
+		set_global_flag = IC_us_seeks_talks
+	}
+	option = {
+		name = indochina.4.b
+		ai_chance = {
+			base = 50
+			modifier = { factor = 100 IC_hist_USA = yes }
+			modifier = { factor = 0.2 IC_USA_dove = yes }
+		}
+		if = { limit = { OR = { has_global_flag = IC_nixon_two_terms has_country_leader = { character = USA_barry_goldwater ruling_only = yes } } } IC_install_USA_barry_goldwater = yes }
+		else = { IC_install_USA_richard_nixon = yes }
+	}
+}
+
+country_event = {
+	id = indochina.5
+	title = indochina.5.t
+	desc = indochina.5.d
+	picture = GFX_IC_event_funeral_usa
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: event indochina.5"
+	}
+	option = {
+		name = indochina.5.a
+		IC_install_USA_lyndon_b_johnson = yes
+		retire_character = USA_john_f_kennedy
+		add_stability = -0.03
+		add_war_support = 0.02
+	}
+}
+
+country_event = {
+	id = indochina.6
+	title = indochina.6.t
+	desc = indochina.6.d
+	picture = GFX_IC_event_scandal
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: event indochina.6"
+	}
+	option = {
+		name = indochina.6.a
+		IC_install_USA_gerald_ford = yes
+		retire_character = USA_richard_nixon
+		add_stability = -0.1
+		add_war_support = -0.05
+	}
+}
+
+country_event = {
+	id = indochina.7
+	title = indochina.7.t
+	desc = indochina.7.d
+	picture = GFX_IC_event_funeral_asia
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: event indochina.7"
+	}
+	option = {
+		name = indochina.7.a
+		IC_install_VIN_le_duan = yes
+		retire_character = VIN_ho_chi_minh
+		add_war_support = 0.05
+		add_stability = -0.03
+	}
+}
+
+country_event = {
+	id = indochina.8
+	title = indochina.8.t
+	desc = indochina.8.d
+	picture = GFX_IC_event_funeral
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: event indochina.8"
+	}
+	option = {
+		name = indochina.8.a
+		IC_install_SIA_thanom_kittikachorn = yes
+		retire_character = SIA_sarit_thanarat
+	}
+}
+
+country_event = {
+	id = indochina.9
+	title = indochina.9.t
+	desc = indochina.9.d
+	picture = GFX_IC_event_french_leave
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: event indochina.9"
+	}
+	option = {
+		name = indochina.9.a
+	}
+}
+
+country_event = {
+	id = indochina.10
+	title = indochina.10.t
+	desc = indochina.10.d
+	picture = GFX_IC_event_coup
+	is_triggered_only = yes
+	trigger = {
+		has_country_leader = { character = RVN_ngo_dinh_diem ruling_only = yes }
+	}
+	immediate = {
+		log = "[GetDateText]: event indochina.10"
+	}
+	option = {
+		name = indochina.10.a
+		ai_chance = {
+			base = 80
+			modifier = { factor = 100 IC_hist_RVN = yes }
+			modifier = { factor = 0.3 has_stability > 0.3 }
+		}
+		IC_rvn_coup_succeeds = yes
+	}
+	option = {
+		name = indochina.10.b
+		ai_chance = {
+			base = 20
+			modifier = { factor = 0 IC_hist_RVN = yes }
+		}
+		add_stability = -0.1
+		add_war_support = -0.05
+		set_global_flag = IC_diem_survived_coup
+		if = { limit = { country_exists = USA } USA = { country_event = { id = indochina.12 } } }
+	}
+}
+
+news_event = {
+	id = indochina.11
+	title = indochina.11.t
+	desc = indochina.11.d
+	picture = GFX_news_event_saf_coup
+	major = yes
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: event indochina.11"
+	}
+	option = {
+		name = indochina.11.a
+	}
+}
+
+country_event = {
+	id = indochina.12
+	title = indochina.12.t
+	desc = indochina.12.d
+	picture = GFX_IC_event_coup
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: event indochina.12"
+	}
+	option = {
+		name = indochina.12.a
+		add_war_support = -0.02
+	}
+}
+
+country_event = {
+	id = indochina.13
+	title = indochina.13.t
+	desc = indochina.13.d
+	picture = GFX_IC_event_buddhists
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: event indochina.13"
+	}
+	option = {
+		name = indochina.13.a
+		add_ideas = IC_buddhist_crisis
+	}
+}
+
+news_event = {
+	id = indochina.20
+	title = indochina.20.t
+	desc = indochina.20.d
+	picture = GFX_news_event_chinese_soldiers_march
+	major = yes
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: event indochina.20"
+	}
+	option = {
+		name = indochina.20.a
+	}
+}
+
+country_event = {
+	id = indochina.21
+	title = indochina.21.t
+	desc = indochina.21.d
+	picture = GFX_IC_event_tet_usa
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: event indochina.21"
+		add_war_support = -0.1
+	}
+	option = {
+		name = indochina.21.a
+		ai_chance = {
+			base = 30
+			modifier = { factor = 0 IC_hist_USA = yes }
+			modifier = { factor = 5 IC_USA_hawk = yes }
+			modifier = { factor = 0 IC_USA_dove = yes }
+		}
+		add_war_support = 0.03
+		add_stability = -0.05
+		set_global_flag = IC_us_stays_the_course
+	}
+	option = {
+		name = indochina.21.b
+		ai_chance = {
+			base = 70
+			modifier = { factor = 100 IC_hist_USA = yes }
+		}
+		add_stability = 0.02
+		set_global_flag = IC_us_seeks_talks
+		if = { limit = { has_country_leader = { character = USA_lyndon_b_johnson ruling_only = yes } } set_global_flag = IC_johnson_withdrew }
+	}
+}
+
+country_event = {
+	id = indochina.22
+	title = indochina.22.t
+	desc = indochina.22.d
+	picture = GFX_IC_event_rvn_rally
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: event indochina.22"
+	}
+	option = {
+		name = indochina.22.a
+		add_war_support = 0.1
+		add_stability = 0.05
+	}
+}
+
+country_event = {
+	id = indochina.23
+	title = indochina.23.t
+	desc = indochina.23.d
+	picture = GFX_IC_event_nlf_losses
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: event indochina.23"
+	}
+	option = {
+		name = indochina.23.a
+		add_timed_idea = { idea = IC_cost_of_tet days = 365 }
+		add_manpower = -15000
+	}
+}
+
+country_event = {
+	id = indochina.30
+	title = indochina.30.t
+	desc = indochina.30.d
+	picture = GFX_IC_event_aid_usa
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: event indochina.30"
+	}
+	option = {
+		name = indochina.30.a
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0 IC_hist_USA = yes }
+			modifier = { factor = 0 has_political_power < 30 }
+			modifier = { factor = 3 FROM = { OR = { has_war_with = VIN has_war_with = NLF has_war_with = PTL has_war_with = KHR has_war_with = RVN } } }
+			modifier = { factor = 0.2 IC_USA_dove = yes }
+		}
+		if = { limit = { FROM = { original_tag = RVN } } add_to_variable = { IC_aid_RVN = 1 } IC_refresh_aid_RVN = yes }
+		else_if = { limit = { FROM = { original_tag = LAO } } add_to_variable = { IC_aid_LAO = 1 } IC_refresh_aid_LAO = yes }
+		else_if = { limit = { FROM = { original_tag = SIA } } add_to_variable = { IC_aid_SIA = 1 } IC_refresh_aid_SIA = yes }
+		else_if = { limit = { FROM = { original_tag = CAM } } add_to_variable = { IC_aid_CAM = 1 } IC_refresh_aid_CAM = yes }
+		if = { limit = { FROM = { original_tag = CAM } } clr_global_flag = IC_cam_refused_us_aid }
+		FROM = { country_event = { id = indochina.31 } }
+	}
+	option = {
+		name = indochina.30.b
+		ai_chance = {
+			base = 50
+		}
+		FROM = { country_event = { id = indochina.32 } }
+	}
+}
+
+country_event = {
+	id = indochina.31
+	title = indochina.31.t
+	desc = indochina.31.d
+	picture = GFX_IC_event_aid_usa
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: event indochina.31"
+	}
+	option = {
+		name = indochina.31.a
+	}
+}
+
+country_event = {
+	id = indochina.32
+	title = indochina.32.t
+	desc = indochina.32.d
+	picture = GFX_IC_event_aid_usa
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: event indochina.32"
+	}
+	option = {
+		name = indochina.32.a
+	}
+}
+
+country_event = {
+	id = indochina.33
+	title = indochina.33.t
+	desc = indochina.33.d
+	picture = GFX_IC_event_aid_prc
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: event indochina.33"
+	}
+	option = {
+		name = indochina.33.a
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0 IC_hist_PRC = yes }
+			modifier = { factor = 0 has_political_power < 30 }
+			modifier = { factor = 3 FROM = { OR = { has_war_with = VIN has_war_with = NLF has_war_with = PTL has_war_with = KHR has_war_with = RVN } } }
+		}
+		if = { limit = { FROM = { original_tag = VIN } } add_to_variable = { IC_aid_VIN = 1 } IC_refresh_aid_VIN = yes }
+		FROM = { country_event = { id = indochina.34 } }
+	}
+	option = {
+		name = indochina.33.b
+		ai_chance = {
+			base = 50
+		}
+		FROM = { country_event = { id = indochina.35 } }
+	}
+}
+
+country_event = {
+	id = indochina.34
+	title = indochina.34.t
+	desc = indochina.34.d
+	picture = GFX_IC_event_aid_prc
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: event indochina.34"
+	}
+	option = {
+		name = indochina.34.a
+	}
+}
+
+country_event = {
+	id = indochina.35
+	title = indochina.35.t
+	desc = indochina.35.d
+	picture = GFX_IC_event_aid_prc
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: event indochina.35"
+	}
+	option = {
+		name = indochina.35.a
+	}
+}
+
+country_event = {
+	id = indochina.40
+	title = indochina.40.t
+	desc = indochina.40.d
+	picture = GFX_IC_event_talks
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: event indochina.40"
+	}
+	option = {
+		name = indochina.40.a
+		ai_chance = {
+			base = 70
+			modifier = { factor = 100 IC_hist_VIN = yes }
+		}
+		IC_paris_accords_signed = yes
+	}
+	option = {
+		name = indochina.40.b
+		ai_chance = {
+			base = 30
+			modifier = { factor = 0 IC_hist_VIN = yes }
+		}
+		FROM = { country_event = { id = indochina.42 } }
+	}
+}
+
+news_event = {
+	id = indochina.41
+	title = indochina.41.t
+	desc = indochina.41.d
+	picture = GFX_news_event_generic_sign_treaty1
+	major = yes
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: event indochina.41"
+	}
+	option = {
+		name = indochina.41.a
+	}
+}
+
+country_event = {
+	id = indochina.42
+	title = indochina.42.t
+	desc = indochina.42.d
+	picture = GFX_IC_event_war_goes_on
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: event indochina.42"
+	}
+	option = {
+		name = indochina.42.a
+	}
+}
+
+news_event = {
+	id = indochina.43
+	title = indochina.43.t
+	desc = indochina.43.d
+	picture = GFX_news_event_soldiers_marching
+	major = yes
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: event indochina.43"
+	}
+	option = {
+		name = indochina.43.a
+	}
+}
+
+news_event = {
+	id = indochina.44
+	title = indochina.44.t
+	desc = indochina.44.d
+	picture = GFX_news_event_generic_usa_treaty
+	major = yes
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: event indochina.44"
+	}
+	option = {
+		name = indochina.44.a
+	}
+}
+
+country_event = {
+	id = indochina.50
+	title = indochina.50.t
+	desc = indochina.50.d
+	picture = GFX_IC_event_protest
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: event indochina.50"
+	}
+	option = {
+		name = indochina.50.a
+		add_stability = -0.03
+	}
+}
+
+news_event = {
+	id = indochina.61
+	title = indochina.61.t
+	desc = indochina.61.d
+	picture = GFX_news_event_chinese_soldiers_mountain
+	major = yes
+	is_triggered_only = yes
+	immediate = {
+		log = "[GetDateText]: event indochina.61"
+	}
+	option = {
+		name = indochina.61.a
+	}
+}
+

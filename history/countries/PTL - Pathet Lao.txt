@@ -32,6 +32,7 @@ set_popularities = {
 }
 recruit_character = PTL_souphanouvong
 recruit_character = PTL_kaysone_phomvihane
+add_ideas = { extensive_conscription partial_economic_mobilisation }   # conscription and economy laws
 
 1963.10.1 = {
 	oob = "PTL_1963"
@@ -59,6 +60,7 @@ recruit_character = PTL_kaysone_phomvihane
 	}
 	set_party_name = { ideology = communism long_name = PTL_communism_party_1963_long name = PTL_communism_party_1963 }
 	recruit_character = PTL_khamtai_siphandone
+	add_ideas = { war_economy }
 }
 
 1968.1.1 = {
@@ -85,4 +87,5 @@ recruit_character = PTL_kaysone_phomvihane
 		fascism = 0
 	}
 	set_party_name = { ideology = communism long_name = PTL_communism_party_1968_long name = PTL_communism_party_1968 }
+	add_ideas = { service_by_requirement }
 }

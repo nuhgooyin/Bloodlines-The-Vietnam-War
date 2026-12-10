@@ -85,6 +85,17 @@ class Game:
             for k, _, v in parse_file(fn):
                 if low(k) == "equipments" and isinstance(v, list):
                     self.equipment |= {ek for ek, _, ev in v if ek and isinstance(ev, list)}
+                elif low(k) == "duplicate_archetypes" and isinstance(v, list):   # small_plane_cas_airframe_1 and the like
+                    for dk, _, dv in v:
+                        if isinstance(dv, list):
+                            self.equipment.add(dk)
+                            for b in blocks(dv, "variant_name"):
+                                self.equipment |= {x for x, _, _ in b if x}
+        self.modules = set()
+        for fn in files(root, "common/units/equipment/modules/*.txt"):
+            for k, _, v in parse_file(fn):
+                if low(k) == "equipment_modules" and isinstance(v, list):
+                    self.modules |= {mk for mk, _, mv in v if mk and isinstance(mv, list)}
         self.subunits = self.sub_units(root)
         self.ideas, self.idea_pics = self.read_ideas(root)
         self.sprites = set()
@@ -581,7 +592,98 @@ def check(mod, game_root):
                 W.effects([x for x in v if low(x[0]) not in HISTORY_KEYS], os.path.relpath(fn, mod))
             elif low(k) not in HISTORY_KEYS:
                 W.effects([(k, _, v)], os.path.relpath(fn, mod))
+    for fn in files(mod, "common/scripted_triggers/*.txt"):
+        for k, _, v in parse_file(fn):
+            if isinstance(v, list):
+                W.triggers(v, f"{os.path.relpath(fn, mod)}:{k}")
     notes.append(f"script keys checked against the game's documentation: {W.seen}")
+
+    # ---- designs (create_equipment_variant) and the air and naval orders of battle that use them ----------------------------
+    made = collections.defaultdict(set)      # tag -> design names
+    for fn in files(mod, "history/countries/*.txt"):
+        tag = os.path.basename(fn)[:3]
+        def f(k, op, v, p, fn=fn, tag=tag):
+            if low(k) == "create_equipment_variant" and isinstance(v, list):
+                ty, nm = (values(v, "type") or [None])[0], R.uq((values(v, "name") or [""])[0])
+                made[tag].add(nm)
+                if ty not in G.equipment:
+                    err(f"{os.path.relpath(fn, mod)}: design {nm} is a {ty}, which is not equipment of the game")
+                for b in blocks(v, "modules"):
+                    for sk, _, mv in b:
+                        if isinstance(mv, str) and mv != "empty" and mv not in G.modules:
+                            err(f"{os.path.relpath(fn, mod)}: design {nm}: module {mv} does not exist")
+        walk(parse_file(fn), f)
+    n_wing = n_ship = 0
+    for fn in files(mod, "history/units/*.txt"):
+        rel = os.path.relpath(fn, mod)
+        def f(k, op, v, p, rel=rel):
+            nonlocal n_wing, n_ship
+            if not (isinstance(v, list) and k):
+                return
+            if p[:1] == ("air_wings",) and len(p) == 2:
+                n_wing += 1
+                if k not in G.equipment:
+                    err(f"{rel}: air wing of {k}, which is not equipment of the game")
+                cr, vn = (values(v, "creator") or [None])[0], (values(v, "version_name") or [None])[0]
+                if vn and R.uq(vn) not in made.get(R.uq(cr or ""), set()):
+                    err(f"{rel}: air wing design {vn} by {cr} is not created in {cr}'s history")
+            elif low(k) == "equipment" and p and low(p[-1]) == "ship":
+                n_ship += 1
+                for ek, _, ev in v:
+                    if ek not in G.equipment:
+                        err(f"{rel}: ship of {ek}, which is not equipment of the game")
+                    if isinstance(ev, list):
+                        vn, ow = (values(ev, "version_name") or [None])[0], (values(ev, "owner") or [None])[0]
+                        if vn and R.uq(vn) not in made.get(R.uq(ow or ""), set()):
+                            err(f"{rel}: ship design {vn} is not created in {ow}'s history")
+        walk(parse_file(fn), f)
+    notes.append(f"{sum(len(x) for x in made.values())} designs; {n_wing} air wings and {n_ship} ships checked")
+
+    # ---- game rules: every has_game_rule names a rule and one of its options ---------------------------------------------
+    rules = {}
+    for root_ in (game_root, mod):
+        for fn in files(root_, "common/game_rules/*.txt"):
+            for rk, _, rv in parse_file(fn):
+                if rk and isinstance(rv, list):
+                    rules[rk] = {R.uq(x) for b in blocks(rv, "option") + blocks(rv, "default") for x in values(b, "name")}
+    n_rule = 0
+    for fn in files(mod, "common/**/*.txt", "events/*.txt", "history/**/*.txt"):
+        def f(k, op, v, p, fn=fn):
+            nonlocal n_rule
+            if low(k) == "has_game_rule" and isinstance(v, list):
+                n_rule += 1
+                r_, o_ = (values(v, "rule") or [None])[0], (values(v, "option") or [None])[0]
+                if r_ not in rules:
+                    err(f"{os.path.relpath(fn, mod)}: has_game_rule names unknown rule {r_}")
+                elif R.uq(o_) not in rules[r_]:
+                    err(f"{os.path.relpath(fn, mod)}: game rule {r_} has no option {o_}")
+        walk(parse_file(fn), f)
+    notes.append(f"{n_rule} game-rule checks, {sum(1 for r_ in rules if r_.startswith('IC_'))} rules of the mod")
+
+    # ---- the mod's own sprites: their pictures exist ----------------------------------------------------------------------
+    for fn in files(mod, "interface/*.gfx"):
+        for name_, tex in re.findall(r'name\s*=\s*"([^"]+)"\s*texturefile\s*=\s*"([^"]+)"', read(fn)):
+            if not os.path.isfile(os.path.join(mod, tex)) and tex not in G.all_files:
+                err(f"{os.path.relpath(fn, mod)}: sprite {name_} points at {tex}, which neither the mod nor the game has")
+
+    # ---- events: every event fired exists ----------------------------------------------------------------------------------
+    ev_ids = set()
+    for fn in files(mod, "events/*.txt"):
+        for ek, _, ev in parse_file(fn):
+            if isinstance(ev, list) and low(ek) in ("country_event", "news_event", "state_event", "unit_leader_event", "operative_leader_event"):
+                ev_ids |= set(values(ev, "id"))
+    n_fire = 0
+    for fn in script_files + files(mod, "common/scripted_triggers/*.txt"):
+        def f(k, op, v, p, fn=fn):
+            nonlocal n_fire
+            if low(k) in ("country_event", "news_event", "state_event"):
+                ids = values(v, "id") if isinstance(v, list) else [v]
+                for i_ in ids:
+                    n_fire += 1
+                    if R.uq(i_) not in ev_ids:
+                        err(f"{os.path.relpath(fn, mod)}: fires event {i_}, which the mod does not define")
+        walk(parse_file(fn), f)
+    notes.append(f"{len(ev_ids)} events, fired from {n_fire} places")
     for (kind, k), n in sorted(W.unknown.items()):
         warn(f"{W.where[(kind, k)]}: '{k}' is not a documented {kind} ({n}x)")
 

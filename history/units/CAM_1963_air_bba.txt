@@ -1,0 +1,5 @@
+air_wings = {
+	111 = {   # Phnom Penh
+		small_plane_cas_airframe_1 = { owner = "CAM" amount = 10 creator = "USA" version_name = "T-28 Trojan" }
+	}
+}

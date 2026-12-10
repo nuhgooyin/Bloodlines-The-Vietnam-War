@@ -10,6 +10,7 @@ import numpy as np
 from scipy import ndimage as ndi
 
 from cfg import MOD as BUILT_MOD  # noqa: E402
+from war_data import VANILLA_LAWS, HOSTS  # noqa: E402
 MOD = sys.argv[1] if len(sys.argv) > 1 else BUILT_MOD
 errors, warnings, notes = [], [], []
 
@@ -686,7 +687,8 @@ def main():
         else:
             n_pic += 1
     notes.append(f"portraits: {n_pic} pictures, {n_sil} silhouettes")
-    UNIT_TYPES = {"infantry", "artillery_brigade", "cavalry", "motorized", "engineer", "recon", "artillery", "anti_air", "anti_tank"}
+    UNIT_TYPES = {"infantry", "artillery_brigade", "cavalry", "motorized", "engineer", "recon", "artillery", "anti_air", "anti_tank",
+                  "field_hospital", "logistics_company", "marine", "paratrooper"}
     MOD_UNITS = set()
     for fn in glob.glob(os.path.join(MOD, "common", "units", "*.txt")):
         for _, _, body in [it for it in parse(open(fn, encoding="utf-8").read()) if it[0] == "sub_units"]:
@@ -956,9 +958,14 @@ def main():
         eff_text += strip_comments(open(fn, encoding="utf-8").read()) + "\n"
     script = dec_text + eff_text
     eff_names = set(re.findall(r"^(\w+)\s*=\s*\{", eff_text, flags=re.M))
-    for call in re.findall(r"\b(indochina_\w+)\s*=\s*yes", dec_text):
-        if call not in eff_names:
-            err(f"decision calls undefined scripted effect {call}")
+    trg_names = set()
+    for fn in glob.glob(os.path.join(MOD, "common", "scripted_triggers", "*.txt")):
+        trg_names |= set(re.findall(r"^(\w+)\s*=\s*\{", strip_comments(open(fn, encoding="utf-8").read()), flags=re.M))
+    ev_text_all = "".join(strip_comments(open(f, encoding="utf-8").read()) for f in glob.glob(os.path.join(MOD, "events", "*.txt")))
+    oa_all = "".join(strip_comments(open(f, encoding="utf-8").read()) for f in glob.glob(os.path.join(MOD, "common", "on_actions", "*.txt")))
+    for call in set(re.findall(r"\b((?:indochina|IC)_\w+)\s*=\s*yes", dec_text + eff_text + ev_text_all + oa_all)):
+        if call not in eff_names and call not in trg_names:
+            err(f"script calls undefined scripted effect or trigger {call}")
     cores_of = collections.defaultdict(set)
     for fn in glob.glob(os.path.join(MOD, "history", "states", "*.txt")):
         t = strip_comments(open(fn, encoding="utf-8").read())
@@ -972,6 +979,10 @@ def main():
         for pid in provs:
             if pid not in prov_state:
                 err(f"a decision hands {tag} province {pid}, which is not a land province in a state")
+    tmpl_by_tag = collections.defaultdict(set)
+    for fn in glob.glob(os.path.join(MOD, "history", "units", "*.txt")):
+        nm_ = os.path.basename(fn)[:-4]
+        tmpl_by_tag[nm_[:3]] |= set(read_oob(nm_)["templates"])
     for tag, name in re.findall(r'\b(\w{3})\s*=\s*\{\s*load_oob\s*=\s*"([^"]+)"', script):
         o = read_oob(name)
         loaded_oobs.add(name)
@@ -979,10 +990,11 @@ def main():
             err(f"a decision loads missing order of battle {name}")
             continue
         for nm, loc, tn in o["divisions"]:
-            if prov_state.get(loc) not in cores_of[tag] and loc not in handed[tag]:
-                err(f"{name}: {tag} division {nm} is in province {loc}, outside the states {tag} has cores on")
-            if tn not in o["templates"]:
-                err(f"{name}: division {nm} uses undefined template {tn}")
+            host = states.get(prov_state.get(loc), {}).get("owners", {}).get(DATES[0])
+            if prov_state.get(loc) not in cores_of[tag] and loc not in handed[tag] and host not in HOSTS.get(tag, ()):
+                err(f"{name}: {tag} division {nm} is in province {loc}, outside the states {tag} has cores on or is sent to")
+            if tn not in o["templates"] and tn not in tmpl_by_tag[tag]:
+                err(f"{name}: division {nm} uses template {tn}, which no {tag} order of battle defines")
     for t_ in re.findall(r"\brelease\s*=\s*(\w+)", script):
         if t_ not in tags:
             err(f"a decision releases unknown tag {t_}")
@@ -991,11 +1003,6 @@ def main():
     hist_text = "".join(strip_comments(open(f, encoding="utf-8").read()) for f in glob.glob(os.path.join(MOD, "history", "countries", "*.txt")))
     oa_text = strip_comments(open(os.path.join(MOD, "common", "on_actions", "00_on_actions.txt"), encoding="utf-8").read())
     startup_provs = set(int(x) for x in re.findall(r"set_province_controller\s*=\s*(\d+)", oa_text))
-    tmpl_by_tag = collections.defaultdict(set)
-    for fn in glob.glob(os.path.join(MOD, "history", "units", "*.txt")):
-        nm_ = os.path.basename(fn)[:-4]
-        o_ = read_oob(nm_)
-        tmpl_by_tag[nm_[:3]] |= set(o_["templates"])
     for key, _, blk in one(parse(oa_text), "on_actions", []):
         m_ = re.match(r"on_(?:daily|weekly|monthly)_([A-Z]{3})$", key or "")
         if not m_:
@@ -1018,7 +1025,7 @@ def main():
                 err(f"{key} checks province {pid}, which {tag} never holds")
     for idea in set(re.findall(r"\b(?:has_idea|add_ideas|remove_ideas)\s*=\s*(\w+)", script + oa_text + hist_text)) | \
             {x for blk_ in re.findall(r"add_ideas\s*=\s*\{([^}]*)\}", script + oa_text + hist_text) for x in blk_.split()}:
-        if idea not in IDEAS:
+        if idea not in IDEAS and idea not in VANILLA_LAWS:
             err(f"national spirit {idea} is used but not defined in common/ideas")
     for c in re.findall(r"set_cosmetic_tag\s*=\s*(\w+)", script + hist_text):
         if c not in cosmetic:
@@ -1038,6 +1045,10 @@ def main():
     for k in re.findall(r"^(\w+)\s*=\s*\{", dec_text, flags=re.M):
         if k not in cat_keys:
             err(f"decisions are filed under category {k}, which is not defined")
+    for name in re.findall(r'\bset_(?:air|naval)_oob\s*=\s*"([^"]+)"', hist_text):
+        if not os.path.exists(os.path.join(MOD, "history", "units", name + ".txt")):
+            err(f"country history sets missing air or naval order of battle {name}")
+        loaded_oobs.add(name)
     for fn in glob.glob(os.path.join(MOD, "history", "units", "*.txt")):
         if os.path.basename(fn)[:-4] not in loaded_oobs:
             warn(f"order of battle {os.path.basename(fn)} is never loaded")
@@ -1083,6 +1094,14 @@ def main():
         for its in [x for _, x in dated(t)]:
             for p in vals(its, "set_party_name"):
                 need |= {one(p, "name"), one(p, "long_name")}
+    # events: titles, descriptions, options; game rules: names, groups, descriptions, options
+    for fn in glob.glob(os.path.join(MOD, "events", "*.txt")):
+        t = strip_comments(open(fn, encoding="utf-8").read())
+        need |= set(re.findall(r"\b(?:title|desc)\s*=\s*([\w.]+)", t))
+        need |= set(re.findall(r"\bname\s*=\s*([\w]+\.\d+\.[a-z])\b", t))
+    for fn in glob.glob(os.path.join(MOD, "common", "game_rules", "*.txt")):
+        t = strip_comments(open(fn, encoding="utf-8").read())
+        need |= set(re.findall(r'\b(?:name|desc|group|text)\s*=\s*"(\w+)"', t))
     for fn in glob.glob(os.path.join(MOD, "localisation", "**", "*.yml"), recursive=True):
         b = open(fn, "rb").read()
         if b[:3] != b"\xef\xbb\xbf":
@@ -1109,10 +1128,10 @@ def main():
         print("  WARNING:", w_)
     if len(warnings) > 40:
         print(f"  ... and {len(warnings) - 40} more warnings")
-    for e in errors[:60]:
+    for e in errors[:200]:
         print("  ERROR:", e)
-    if len(errors) > 60:
-        print(f"  ... and {len(errors) - 60} more errors")
+    if len(errors) > 200:
+        print(f"  ... and {len(errors) - 200} more errors")
     print(f"RESULT: {len(errors)} errors, {len(warnings)} warnings")
     return len(errors)
 

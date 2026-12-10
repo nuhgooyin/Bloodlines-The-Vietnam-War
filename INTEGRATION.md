@@ -1,6 +1,6 @@
-# How version 0.4.2 was put together
+# How version 0.4.3 was put together
 
-The base is the Indochina map (0.4.2): its own map, states, strategic regions, history for 1954, 1963 and 1968,
+The base is the Indochina map (0.4.3): its own map, states, strategic regions, history for 1954, 1963 and 1968,
 orders of battle, characters, decisions, start-up script and technology calendar, all made for Hearts of Iron IV
 1.20.x. Nothing of 0.2's map or history could be kept: they are written for the base game's world map and its state
 and province numbers, which this map replaces.
@@ -9,14 +9,14 @@ and province numbers, which this map replaces.
 
 | What | Where now |
 |---|---|
-| Leader and general portraits (38 people) | `tools/portraits` (by character key), built into `gfx/leaders/indochina` and `gfx/advisors/indochina` |
+| Leader and general portraits (39 people) | `tools/portraits` (by character key), built into `gfx/leaders/indochina` and `gfx/advisors/indochina` |
 | 16 more generals: Nguyen Huu An, Le Duc Anh, Huynh Van Cao, Tran Van Don, Le Quang Tung, Nguyen Huu Co, Ton That Dinh, Do Cao Tri, Frederick Weyand, William B. Rosson, Lin Biao, Peng Dehuai, Zhu De, Chen Yi, and the Khmer Republic's Sak Sutsakhan and Dien Del (who arrive with Lon Nol's coup) | `common/characters/indochina_characters.txt`, recruited in `history/countries` at the bookmarks they served in |
 | Traits for every general (0.2 gave some) | same file; each checked against the game's trait list and the general's role |
-| Portraits of 22 more people (Nixon, Ton Duc Thang, Pham Van Dong, Nguyen Cao Ky and others) | `tools/portraits`, unused until events bring them in |
+| Portraits of 21 more people (Ton Duc Thang, Pham Van Dong, Nguyen Cao Ky and others) | `tools/portraits`, unused until events bring them in (Nixon's is in use: the 1968 election) |
 | Vietnamese and Khmer name lists | `common/names/zz_bloodlines_names.txt` (RVN, NLF, KHR) |
 | Division-name prefixes (ARVN, Viet Cong, Pathet Lao, RLA, KRA; FARK and, after the coup, FANK) | `common/units/names_divisions/*_bloodlines_names_divisions.txt` |
 | Main-menu logo, bookmark pictures, loading screens, thumbnail | `gfx/interface`, `gfx/loadingscreens`, `thumbnail.png` |
-| Event pictures | `gfx/event_pictures`, kept for the events still to be rewritten (no sprite points at them yet) |
+| Event pictures | `gfx/event_pictures`; the war's events use them (elections, Kennedy, the coup, Tet, aid, Paris, the Buddhist crisis) through `interface/indochina_events.gfx` |
 | Credits | `interface/credits.txt` |
 
 ## Left on master, and why
@@ -24,7 +24,7 @@ and province numbers, which this map replaces.
 | What | Why |
 |---|---|
 | Map (`map/`), states, history, orders of battle, bookmarks | Made for the base game's world map; replaced by the Indochina map and its three bookmarks |
-| Events | Built on the 1959 bookmark, 0.2's custom ideologies, numbered 1.8 unit leaders and the old state numbers; several share event ids. To be rewritten for the characters and dates here |
+| Events | Built on the 1959 bookmark, 0.2's custom ideologies, numbered 1.8 unit leaders and the old state numbers; several share event ids. Replaced by the war layer's events and decisions (`events/indochina_war.txt`), which reuse 0.2's pictures |
 | Focus trees (South Vietnam, Khmer Rouge), national spirits, decisions | Tied to those events and ideologies |
 | Custom ideologies (constitutional republic, marxism-leninism, nationalism, military, ...) and the politics screen | The game's four ideologies are used here; 0.2's ideology file and politics screen are 1.8 copies that would break the 1.20 interface |
 | Copies of 1.8 base-game files (defines, game rules, traits, opinion modifiers, generic decisions and ideas, AI peace, ideas and texticon sprite files, menu and in-game menu screens, localisation) | A copy from 1.8 replaces the 1.20 file of the same name and drops everything added since; with a full 1.8 defines file the game may not start |

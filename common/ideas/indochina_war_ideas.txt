@@ -1,0 +1,218 @@
+ideas = {
+	country = {
+		IC_us_aid_1 = {
+			picture = CHI_lend_lease_american
+			removal_cost = -1
+			modifier = {
+				experience_gain_army_factor = 0.05
+				production_speed_buildings_factor = 0.05
+			}
+		}
+		IC_us_aid_2 = {
+			picture = CHI_lend_lease_american
+			removal_cost = -1
+			modifier = {
+				experience_gain_army_factor = 0.1
+				training_time_army_factor = -0.1
+				production_speed_buildings_factor = 0.1
+			}
+		}
+		IC_us_aid_3 = {
+			picture = CHI_lend_lease_american
+			removal_cost = -1
+			modifier = {
+				experience_gain_army_factor = 0.15
+				training_time_army_factor = -0.15
+				army_org_factor = 0.05
+				production_speed_buildings_factor = 0.15
+				stability_factor = 0.05
+			}
+		}
+		IC_prc_aid_1 = {
+			picture = PRC_pla_ground_force
+			removal_cost = -1
+			modifier = {
+				training_time_army_factor = -0.05
+				production_speed_buildings_factor = 0.05
+			}
+		}
+		IC_prc_aid_2 = {
+			picture = PRC_pla_ground_force
+			removal_cost = -1
+			modifier = {
+				training_time_army_factor = -0.1
+				production_speed_buildings_factor = 0.1
+				static_anti_air_damage_factor = 0.1
+			}
+		}
+		IC_prc_aid_3 = {
+			picture = PRC_pla_ground_force
+			removal_cost = -1
+			modifier = {
+				training_time_army_factor = -0.15
+				production_speed_buildings_factor = 0.15
+				static_anti_air_damage_factor = 0.2
+				static_anti_air_hit_chance_factor = 0.1
+			}
+		}
+		IC_french_corps = {
+			picture = FRA_generic_land_1
+			removal_cost = -1
+			modifier = {
+				political_power_gain = -0.15
+				stability_factor = -0.05
+			}
+		}
+		IC_the_sects = {
+			picture = generic_disjointed_gov
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.15
+				political_power_gain = -0.2
+			}
+		}
+		IC_sect_payments = {
+			picture = generic_foreign_capital
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = 0.05
+				political_power_gain = -0.1
+			}
+		}
+		IC_buddhist_crisis = {
+			picture = JAP_buddhist_socialism
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.15
+				war_support_factor = -0.1
+				political_power_gain = -0.15
+			}
+		}
+		IC_juntas = {
+			picture = generic_spy_coup
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.1
+				political_power_gain = -0.25
+				army_org_factor = -0.05
+				command_power_gain_mult = -0.2
+			}
+		}
+		IC_vietnamization = {
+			picture = generic_army_asia_3
+			removal_cost = -1
+			modifier = {
+				training_time_army_factor = -0.15
+				experience_gain_army_factor = 0.1
+				conscription_factor = 0.1
+			}
+		}
+		IC_land_to_the_tiller = {
+			picture = generic_agrarian_reform
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				recruitable_population_factor = 0.05
+			}
+		}
+		IC_southern_collapse = {
+			picture = generic_army_problems
+			removal_cost = -1
+			modifier = {
+				army_morale_factor = -0.25
+				army_org_factor = -0.15
+				army_defence_factor = -0.1
+			}
+		}
+		IC_hanoi_support = {
+			picture = generic_communist_army
+			removal_cost = -1
+		}
+		IC_under_the_bombs = {
+			picture = generic_bomber_production_diverted
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = -0.15
+				production_speed_buildings_factor = -0.15
+				war_support_factor = 0.05
+			}
+		}
+		IC_christmas_bombing = {
+			picture = generic_bomber_production_diverted
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = -0.3
+				production_speed_buildings_factor = -0.3
+			}
+		}
+		IC_chinese_support_troops = {
+			picture = generic_anti_air
+			removal_cost = -1
+			modifier = {
+				static_anti_air_damage_factor = 0.25
+				static_anti_air_hit_chance_factor = 0.15
+				production_speed_buildings_factor = 0.2
+				repair_speed_factor = 0.2
+			}
+		}
+		IC_general_offensive = {
+			picture = generic_guerilla_warfare
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.2
+				breakthrough_factor = 0.2
+				army_morale_factor = 0.1
+			}
+		}
+		IC_cost_of_tet = {
+			picture = generic_army_problems
+			removal_cost = -1
+			modifier = {
+				army_org_factor = -0.15
+				army_attack_factor = -0.1
+				recruitable_population_factor = -0.2
+			}
+		}
+		IC_easter_offensive = {
+			picture = generic_armor
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.15
+				breakthrough_factor = 0.15
+			}
+		}
+		IC_final_offensive = {
+			picture = generic_morale_bonus
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.2
+				breakthrough_factor = 0.2
+				army_speed_factor = 0.15
+			}
+		}
+		IC_lao_neutrality = {
+			picture = generic_neutrality_drift_bonus
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				political_power_gain = 0.1
+			}
+		}
+		IC_secret_war = {
+			picture = generic_spy_intel
+			removal_cost = -1
+			modifier = {
+				experience_gain_army_factor = 0.1
+				army_core_defence_factor = 0.1
+			}
+		}
+		IC_sihanouk_trail = {
+			picture = generic_supply_line
+			removal_cost = -1
+			modifier = {
+				political_power_gain = 0.1
+				stability_factor = -0.05
+			}
+		}
+	}
+}

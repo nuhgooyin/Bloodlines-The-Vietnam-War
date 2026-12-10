@@ -1,0 +1,5 @@
+air_wings = {
+	111 = {   # Phnom Penh
+		CAS_equipment_1 = { owner = "CAM" amount = 10 }   # T-28 Trojan
+	}
+}

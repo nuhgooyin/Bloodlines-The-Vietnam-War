@@ -1,0 +1,49 @@
+units = {
+	fleet = {
+		name = "Seventh Fleet"
+		naval_base = 2775
+		task_force = {
+			name = "Task Force 77"
+			location = 2775
+			ship = { name = "USS Enterprise" pride_of_the_fleet = yes definition = carrier equipment = { ship_hull_carrier_2 = { amount = 1 owner = USA version_name = "Essex Class" } } }
+			ship = { name = "USS Kitty Hawk" definition = carrier equipment = { ship_hull_carrier_2 = { amount = 1 owner = USA version_name = "Essex Class" } } }
+			ship = { name = "USS Coral Sea" definition = carrier equipment = { ship_hull_carrier_2 = { amount = 1 owner = USA version_name = "Essex Class" } } }
+			ship = { name = "USS Ranger" definition = carrier equipment = { ship_hull_carrier_2 = { amount = 1 owner = USA version_name = "Essex Class" } } }
+			ship = { name = "USS Canberra" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland Class" } } }
+			ship = { name = "USS Boston" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland Class" } } }
+			ship = { name = "USS Newport News" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland Class" } } }
+			ship = { name = "USS Maddox" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Gearing Class" } } }
+			ship = { name = "USS Turner Joy" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Gearing Class" } } }
+			ship = { name = "USS Mason" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Gearing Class" } } }
+			ship = { name = "USS Ingersoll" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Gearing Class" } } }
+			ship = { name = "USS Morton" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Gearing Class" } } }
+			ship = { name = "USS Edson" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Gearing Class" } } }
+			ship = { name = "USS Higbee" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Gearing Class" } } }
+			ship = { name = "USS Rowan" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Gearing Class" } } }
+			ship = { name = "USS Richard B. Anderson" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Gearing Class" } } }
+			ship = { name = "USS Hamner" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Gearing Class" } } }
+			ship = { name = "USS Frank Knox" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Gearing Class" } } }
+			ship = { name = "USS Brinkley Bass" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Gearing Class" } } }
+			ship = { name = "USS Ozbourn" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Gearing Class" } } }
+			ship = { name = "USS Benner" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Gearing Class" } } }
+		}
+		task_force = {
+			name = "Task Force 115 (Market Time)"
+			location = 2775
+			ship = { name = "USS Gurke" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Gearing Class" } } }
+			ship = { name = "USS Orleck" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Gearing Class" } } }
+			ship = { name = "USS Hanson" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Gearing Class" } } }
+			ship = { name = "USS Shelton" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Gearing Class" } } }
+			ship = { name = "USS Mullany" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Gearing Class" } } }
+			ship = { name = "USS Collett" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Gearing Class" } } }
+		}
+		task_force = {
+			name = "Submarine Force, Pacific"
+			location = 2775
+			ship = { name = "USS Tang" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Tang Class" } } }
+			ship = { name = "USS Trigger" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Tang Class" } } }
+			ship = { name = "USS Wahoo" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Tang Class" } } }
+			ship = { name = "USS Trout" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Tang Class" } } }
+		}
+	}
+}

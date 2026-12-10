@@ -16,6 +16,7 @@ state={
 		1968.1.1 = {
 			buildings = {
 				air_base = 2
+				anti_air_building = 3
 			}
 		}
 	}

@@ -1,0 +1,1330 @@
+IC_vietnam_war_category = {
+	IC_usa_operation_momentum = {
+		icon = generic_intelligence_operation
+		allowed = { original_tag = USA }
+		visible = {
+			NOT = { has_global_flag = IC_done_usa_operation_momentum }
+			country_exists = LAO
+			country_exists = PTL
+		}
+		available = {
+			PTL = { has_war_with = LAO }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_usa_operation_momentum = yes
+		}
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 0 IC_hist_USA = yes }
+			modifier = { factor = 0.3 IC_USA_dove = yes }
+		}
+	}
+
+	IC_usa_green_light_coup = {
+		icon = generic_political_discourse
+		allowed = { original_tag = USA }
+		visible = {
+			NOT = { has_global_flag = IC_done_usa_green_light_coup }
+			country_exists = RVN
+			RVN = { has_country_leader = { character = RVN_ngo_dinh_diem ruling_only = yes } }
+			NOT = { has_global_flag = IC_done_usa_stand_by_diem }
+		}
+		available = {
+			RVN = { OR = { has_idea = IC_buddhist_crisis has_stability < 0.3 } }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_usa_green_light_coup = yes
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 IC_hist_USA = yes }
+			modifier = { factor = 3 RVN = { has_stability < 0.2 } }
+		}
+	}
+
+	IC_usa_stand_by_diem = {
+		icon = generic_civil_support
+		allowed = { original_tag = USA }
+		visible = {
+			NOT = { has_global_flag = IC_done_usa_stand_by_diem }
+			country_exists = RVN
+			RVN = { has_country_leader = { character = RVN_ngo_dinh_diem ruling_only = yes } }
+			NOT = { has_global_flag = IC_done_usa_green_light_coup }
+		}
+		available = {
+			RVN = { OR = { has_idea = IC_buddhist_crisis has_stability < 0.3 } }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_usa_stand_by_diem = yes
+		}
+		ai_will_do = {
+			base = 0.5
+			modifier = { factor = 0 IC_hist_USA = yes }
+			modifier = { factor = 3 RVN = { has_stability > 0.25 } }
+		}
+	}
+
+	IC_usa_tonkin_resolution = {
+		icon = generic_naval
+		allowed = { original_tag = USA }
+		visible = {
+			NOT = { has_global_flag = IC_done_usa_tonkin_resolution }
+			country_exists = RVN
+			NOT = { has_global_flag = IC_done_usa_commit_combat_forces }
+		}
+		available = {
+			IC_south_at_war = yes
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_usa_tonkin_resolution = yes
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 IC_hist_USA = yes }
+			modifier = { factor = 3 RVN = { surrender_progress > 0.05 } }
+			modifier = { factor = 5 IC_USA_hawk = yes }
+			modifier = { factor = 0.2 IC_USA_dove = yes }
+		}
+	}
+
+	IC_usa_commit_combat_forces = {
+		icon = generic_military
+		allowed = { original_tag = USA }
+		visible = {
+			NOT = { has_global_flag = IC_done_usa_commit_combat_forces }
+			country_exists = RVN
+			NOT = { has_war_with = NLF }
+			NOT = { has_war_with = VIN }
+			NOT = { has_global_flag = IC_us_left_war }
+		}
+		available = {
+			IC_south_at_war = yes
+			OR = { has_global_flag = IC_done_usa_tonkin_resolution has_war_support > 0.5 }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_usa_commit_combat_forces = yes
+		}
+		ai_will_do = {
+			base = 0.2
+			modifier = { factor = 0 IC_hist_USA = yes }
+			modifier = { factor = 5 RVN = { surrender_progress > 0.1 } }
+			modifier = { factor = 3 RVN = { has_stability < 0.3 } }
+			modifier = { factor = 10 IC_USA_hawk = yes }
+			modifier = { factor = 0 IC_USA_dove = yes NOT = { RVN = { surrender_progress > 0.4 } } }
+		}
+	}
+
+	IC_usa_send_reinforcements = {
+		icon = generic_army_support
+		allowed = { original_tag = USA }
+		visible = {
+			IC_usa_fighting_in_vietnam = yes
+			check_variable = { IC_us_buildup < 4 }
+			NOT = { has_global_flag = IC_done_usa_vietnamization }
+		}
+		available = {
+			has_manpower > 30000
+		}
+		cost = 50
+		days_re_enable = 90
+		complete_effect = {
+			IC_do_usa_send_reinforcements = yes
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 IC_hist_USA = yes }
+			modifier = { factor = 0 has_war_support < 0.3 NOT = { IC_USA_hawk = yes } }
+			modifier = { factor = 3 RVN = { surrender_progress > 0.1 } }
+			modifier = { factor = 3 IC_USA_hawk = yes }
+			modifier = { factor = 0.2 IC_USA_dove = yes }
+		}
+	}
+
+	IC_usa_rolling_thunder = {
+		icon = generic_air
+		allowed = { original_tag = USA }
+		visible = {
+			NOT = { has_global_flag = IC_done_usa_rolling_thunder }
+			country_exists = VIN
+			NOT = { IC_north_bombed = yes }
+		}
+		available = {
+			has_global_flag = IC_done_usa_tonkin_resolution
+			OR = { VIN = { has_war_with = RVN } VIN = { has_war_with = USA } AND = { country_exists = NLF NLF = { has_war_with = RVN } } }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_usa_rolling_thunder = yes
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 IC_hist_USA = yes }
+			modifier = { factor = 5 IC_USA_hawk = yes }
+			modifier = { factor = 0 IC_USA_dove = yes }
+		}
+	}
+
+	IC_usa_bombing_halt = {
+		icon = generic_political_discourse
+		allowed = { original_tag = USA }
+		visible = {
+			NOT = { has_global_flag = IC_done_usa_bombing_halt }
+			has_global_flag = IC_rolling_thunder_on
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_usa_bombing_halt = yes
+		}
+		ai_will_do = {
+			base = 0.2
+			modifier = { factor = 0 IC_hist_USA = yes }
+			modifier = { factor = 10 has_war_support < 0.3 }
+			modifier = { factor = 10 IC_USA_dove = yes }
+			modifier = { factor = 0 IC_USA_hawk = yes }
+		}
+	}
+
+	IC_usa_linebacker = {
+		icon = generic_air
+		allowed = { original_tag = USA }
+		visible = {
+			NOT = { has_global_flag = IC_done_usa_linebacker }
+			country_exists = VIN
+			has_global_flag = IC_done_usa_vietnamization
+			NOT = { IC_north_bombed = yes }
+		}
+		available = {
+			VIN = { has_war_with = USA }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_usa_linebacker = yes
+		}
+		ai_will_do = {
+			base = 0.3
+			modifier = { factor = 0 IC_hist_USA = yes }
+			modifier = { factor = 10 VIN = { OR = { has_idea = IC_easter_offensive has_idea = IC_final_offensive } } }
+			modifier = { factor = 5 IC_USA_hawk = yes }
+			modifier = { factor = 0 IC_USA_dove = yes }
+		}
+	}
+
+	IC_usa_linebacker_two = {
+		icon = generic_air
+		allowed = { original_tag = USA }
+		visible = {
+			NOT = { has_global_flag = IC_done_usa_linebacker_two }
+			has_global_flag = IC_done_usa_linebacker
+			has_global_flag = IC_paris_talks
+		}
+		available = {
+			VIN = { has_war_with = USA }
+			NOT = { IC_north_bombed = yes }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_usa_linebacker_two = yes
+		}
+		ai_will_do = {
+			base = 0.3
+			modifier = { factor = 0 IC_hist_USA = yes }
+			modifier = { factor = 3 IC_USA_hawk = yes }
+			modifier = { factor = 0 IC_USA_dove = yes }
+		}
+	}
+
+	IC_usa_interdict_the_trail = {
+		icon = generic_air
+		allowed = { original_tag = USA }
+		visible = {
+			country_exists = NLF
+		}
+		available = {
+			IC_usa_fighting_in_vietnam = yes
+			NLF = { NOT = { has_country_flag = IC_trail_interdicted } }
+		}
+		cost = 25
+		days_re_enable = 90
+		complete_effect = {
+			IC_do_usa_interdict_the_trail = yes
+		}
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 0 IC_hist_USA = yes }
+			modifier = { factor = 0.3 IC_USA_dove = yes }
+		}
+	}
+
+	IC_usa_vietnamization = {
+		icon = generic_political_address
+		allowed = { original_tag = USA }
+		visible = {
+			NOT = { has_global_flag = IC_done_usa_vietnamization }
+			country_exists = RVN
+			has_global_flag = IC_done_usa_commit_combat_forces
+		}
+		available = {
+			IC_usa_fighting_in_vietnam = yes
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_usa_vietnamization = yes
+		}
+		ai_will_do = {
+			base = 0.2
+			modifier = { factor = 0 IC_hist_USA = yes }
+			modifier = { factor = 10 has_war_support < 0.3 }
+			modifier = { factor = 5 IC_USA_dove = yes }
+			modifier = { factor = 0 IC_USA_hawk = yes has_war_support > 0.15 }
+		}
+	}
+
+	IC_usa_cambodian_incursion = {
+		icon = generic_military
+		allowed = { original_tag = USA }
+		visible = {
+			NOT = { has_global_flag = IC_done_usa_cambodian_incursion }
+			country_exists = CAM
+			has_global_flag = IC_done_cam_lon_nol_coup
+		}
+		available = {
+			IC_usa_fighting_in_vietnam = yes
+			CAM = { has_war_with = VIN }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_usa_cambodian_incursion = yes
+		}
+		ai_will_do = {
+			base = 0.5
+			modifier = { factor = 0 IC_hist_USA = yes }
+			modifier = { factor = 3 IC_USA_hawk = yes }
+			modifier = { factor = 0 IC_USA_dove = yes }
+		}
+	}
+
+	IC_usa_paris_peace_accords = {
+		icon = generic_political_discourse
+		allowed = { original_tag = USA }
+		visible = {
+			has_global_flag = IC_paris_talks
+			IC_usa_fighting_in_vietnam = yes
+			NOT = { has_global_flag = IC_done_usa_paris_peace_accords }
+		}
+		available = {
+			OR = { has_global_flag = IC_done_usa_vietnamization has_war_support < 0.3 }
+			NOT = { has_country_flag = IC_accords_offered }
+		}
+		cost = 50
+		days_re_enable = 90
+		complete_effect = {
+			IC_do_usa_paris_peace_accords = yes
+		}
+		ai_will_do = {
+			base = 0.3
+			modifier = { factor = 0 IC_hist_USA = yes }
+			modifier = { factor = 10 has_war_support < 0.3 }
+			modifier = { factor = 10 IC_USA_dove = yes }
+			modifier = { factor = 0.1 IC_USA_hawk = yes }
+		}
+	}
+
+	IC_usa_bring_the_boys_home = {
+		icon = generic_break_treaty
+		allowed = { original_tag = USA }
+		visible = {
+			NOT = { has_global_flag = IC_done_usa_bring_the_boys_home }
+			IC_usa_fighting_in_vietnam = yes
+			NOT = { has_global_flag = IC_us_left_war }
+		}
+		available = {
+			OR = { has_war_support < 0.25 IC_USA_dove = yes }
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_usa_bring_the_boys_home = yes
+		}
+		ai_will_do = {
+			base = 0.2
+			modifier = { factor = 0 IC_hist_USA = yes }
+			modifier = { factor = 0 has_war_support > 0.15 NOT = { IC_USA_dove = yes } }
+			modifier = { factor = 10 IC_USA_dove = yes has_war_support < 0.3 }
+			modifier = { factor = 0 IC_USA_hawk = yes }
+		}
+	}
+
+	IC_usa_return_to_vietnam = {
+		icon = generic_military
+		allowed = { original_tag = USA }
+		visible = {
+			has_global_flag = IC_us_left_war
+			IC_south_at_war = yes
+		}
+		available = {
+			OR = { has_war_support > 0.4 AND = { IC_USA_hawk = yes has_war_support > 0.3 } }
+		}
+		cost = 100
+		days_re_enable = 180
+		complete_effect = {
+			IC_do_usa_return_to_vietnam = yes
+		}
+		ai_will_do = {
+			base = 0.2
+			modifier = { factor = 0 IC_hist_USA = yes }
+			modifier = { factor = 0 NOT = { RVN = { surrender_progress > 0.5 } } NOT = { IC_USA_hawk = yes } }
+			modifier = { factor = 10 IC_USA_hawk = yes RVN = { surrender_progress > 0.25 } }
+			modifier = { factor = 0 IC_USA_dove = yes }
+		}
+	}
+
+	IC_vin_found_the_nlf = {
+		icon = generic_military
+		allowed = { original_tag = VIN }
+		visible = {
+			NOT = { has_global_flag = IC_done_vin_found_the_nlf }
+			NOT = { has_global_flag = indochina_nlf_founded }
+			NOT = { country_exists = NLF }
+			country_exists = RVN
+			RVN = { owns_state = 45 owns_state = 62 }
+		}
+		available = {
+			date > 1959.5.1
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_vin_found_the_nlf = yes
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 IC_hist_VIN = yes }
+			modifier = { factor = 3 RVN = { has_stability < 0.4 } }
+		}
+	}
+
+	IC_vin_open_southern_front = {
+		icon = generic_military
+		allowed = { original_tag = VIN }
+		visible = {
+			NOT = { has_global_flag = IC_done_vin_open_southern_front }
+			country_exists = NLF
+			country_exists = RVN
+			NOT = { has_war_with = RVN }
+		}
+		available = {
+			NLF = { has_war_with = RVN }
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_vin_open_southern_front = yes
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 IC_hist_VIN = yes }
+			modifier = { factor = 3 NLF = { surrender_progress > 0.2 } }
+			modifier = { factor = 3 country_exists = USA USA = { has_war_with = NLF } }
+		}
+	}
+
+	IC_vin_general_offensive = {
+		icon = generic_operation
+		allowed = { original_tag = VIN }
+		visible = {
+			NOT = { has_global_flag = IC_done_vin_general_offensive }
+			country_exists = NLF
+			country_exists = RVN
+		}
+		available = {
+			date > 1967.7.1
+			has_war_with = RVN
+			NLF = { has_war_with = RVN }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_vin_general_offensive = yes
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 IC_hist_VIN = yes }
+			modifier = { factor = 2 country_exists = USA USA = { has_war_with = VIN } }
+		}
+	}
+
+	IC_vin_paris_talks = {
+		icon = generic_political_discourse
+		allowed = { original_tag = VIN }
+		visible = {
+			NOT = { has_global_flag = IC_done_vin_paris_talks }
+			country_exists = USA
+			NOT = { has_global_flag = IC_paris_talks }
+		}
+		available = {
+			USA = { IC_usa_fighting_in_vietnam = yes }
+			OR = { has_global_flag = IC_us_seeks_talks has_global_flag = IC_done_vin_general_offensive USA = { has_war_support < 0.35 } }
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_vin_paris_talks = yes
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 IC_hist_VIN = yes }
+			modifier = { factor = 3 has_war_support < 0.5 }
+		}
+	}
+
+	IC_vin_easter_offensive = {
+		icon = generic_operation
+		allowed = { original_tag = VIN }
+		visible = {
+			NOT = { has_global_flag = IC_done_vin_easter_offensive }
+			country_exists = RVN
+		}
+		available = {
+			has_war_with = RVN
+			OR = { has_global_flag = IC_done_usa_vietnamization has_global_flag = IC_us_left_war date > 1971.6.1 }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_vin_easter_offensive = yes
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 IC_hist_VIN = yes }
+			modifier = { factor = 3 NOT = { USA = { has_war_with = VIN } } }
+		}
+	}
+
+	IC_vin_final_offensive = {
+		icon = generic_operation
+		allowed = { original_tag = VIN }
+		visible = {
+			NOT = { has_global_flag = IC_done_vin_final_offensive }
+			country_exists = RVN
+		}
+		available = {
+			has_war_with = RVN
+			OR = { has_global_flag = IC_us_left_war NOT = { USA = { has_war_with = VIN } } }
+			OR = { date > 1974.6.1 RVN = { surrender_progress > 0.2 } }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_vin_final_offensive = yes
+		}
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 0 IC_hist_VIN = yes }
+		}
+	}
+
+	IC_prc_support_troops = {
+		icon = generic_army_support
+		allowed = { original_tag = PRC }
+		visible = {
+			NOT = { has_global_flag = IC_done_prc_support_troops }
+			country_exists = VIN
+			NOT = { VIN = { has_idea = IC_chinese_support_troops } }
+		}
+		available = {
+			VIN = { OR = { has_war_with = USA has_idea = IC_under_the_bombs } }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_prc_support_troops = yes
+		}
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 0 IC_hist_PRC = yes }
+		}
+	}
+
+	IC_prc_withdraw_support_troops = {
+		icon = generic_break_treaty
+		allowed = { original_tag = PRC }
+		visible = {
+			NOT = { has_global_flag = IC_done_prc_withdraw_support_troops }
+			country_exists = VIN
+			VIN = { has_idea = IC_chinese_support_troops }
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_prc_withdraw_support_troops = yes
+		}
+		ai_will_do = {
+			base = 0.1
+			modifier = { factor = 0 IC_hist_PRC = yes }
+			modifier = { factor = 20 NOT = { VIN = { has_war_with = USA } } }
+		}
+	}
+
+	IC_prc_resist_america = {
+		icon = generic_military
+		allowed = { original_tag = PRC }
+		visible = {
+			NOT = { has_global_flag = IC_done_prc_resist_america }
+			country_exists = VIN
+			VIN = { OR = { has_war_with = RVN has_war_with = USA } }
+			NOT = { has_war_with = USA }
+		}
+		available = {
+			VIN = { any_owned_state = { OR = { is_controlled_by = USA is_controlled_by = RVN } } }
+		}
+		cost = 100
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_prc_resist_america = yes
+		}
+		ai_will_do = {
+			base = 10
+			modifier = { factor = 0 IC_hist_PRC = yes }
+		}
+	}
+
+	IC_sia_send_the_cobras = {
+		icon = generic_military
+		allowed = { original_tag = SIA }
+		visible = {
+			NOT = { has_global_flag = IC_done_sia_send_the_cobras }
+			IC_south_at_war = yes
+		}
+		available = {
+			country_exists = USA
+			USA = { IC_usa_fighting_in_vietnam = yes }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_sia_send_the_cobras = yes
+		}
+		ai_will_do = {
+			base = 0.5
+			modifier = { factor = 0 IC_hist_SIA = yes }
+			modifier = { factor = 3 country_exists = USA USA = { check_variable = { IC_aid_SIA > 1 } } }
+		}
+	}
+
+	IC_sia_black_panthers = {
+		icon = generic_military
+		allowed = { original_tag = SIA }
+		visible = {
+			NOT = { has_global_flag = IC_done_sia_black_panthers }
+			has_global_flag = IC_done_sia_send_the_cobras
+			NOT = { has_global_flag = IC_us_left_war }
+		}
+		available = {
+			OR = { has_war_with = VIN has_war_with = NLF }
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_sia_black_panthers = yes
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 IC_hist_SIA = yes }
+		}
+	}
+
+}
+
+IC_saigon_category = {
+	IC_rvn_break_the_sects = {
+		icon = generic_police_action
+		allowed = { original_tag = RVN }
+		visible = {
+			NOT = { has_global_flag = IC_done_rvn_break_the_sects }
+			has_idea = IC_the_sects
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_rvn_break_the_sects = yes
+		}
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 0 IC_hist_RVN = yes }
+		}
+	}
+
+	IC_rvn_buy_off_the_sects = {
+		icon = generic_fundraising
+		allowed = { original_tag = RVN }
+		visible = {
+			NOT = { has_global_flag = IC_done_rvn_buy_off_the_sects }
+			has_idea = IC_the_sects
+		}
+		cost = 100
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_rvn_buy_off_the_sects = yes
+		}
+		ai_will_do = {
+			base = 0.5
+			modifier = { factor = 0 IC_hist_RVN = yes }
+			modifier = { factor = 2 has_political_power > 150 }
+		}
+	}
+
+	IC_rvn_proclaim_the_republic = {
+		icon = generic_political_rally
+		allowed = { original_tag = RVN }
+		visible = {
+			NOT = { has_global_flag = IC_done_rvn_proclaim_the_republic }
+			has_cosmetic_tag = RVN_SOV
+		}
+		available = {
+			NOT = { has_idea = IC_the_sects }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_rvn_proclaim_the_republic = yes
+		}
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 0 IC_hist_RVN = yes }
+		}
+	}
+
+	IC_rvn_send_the_french_home = {
+		icon = generic_break_treaty
+		allowed = { original_tag = RVN }
+		visible = {
+			NOT = { has_global_flag = IC_done_rvn_send_the_french_home }
+			has_idea = IC_french_corps
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_rvn_send_the_french_home = yes
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 IC_hist_RVN = yes }
+			modifier = { factor = 3 NOT = { has_idea = IC_the_sects } }
+		}
+	}
+
+	IC_rvn_reconcile_the_buddhists = {
+		icon = generic_civil_support
+		allowed = { original_tag = RVN }
+		visible = {
+			NOT = { has_global_flag = IC_done_rvn_reconcile_the_buddhists }
+			has_idea = IC_buddhist_crisis
+		}
+		cost = 100
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_rvn_reconcile_the_buddhists = yes
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 IC_hist_RVN = yes }
+			modifier = { factor = 2 has_political_power > 120 }
+		}
+	}
+
+	IC_rvn_national_leadership_council = {
+		icon = generic_political_address
+		allowed = { original_tag = RVN }
+		visible = {
+			NOT = { has_global_flag = IC_done_rvn_national_leadership_council }
+			has_idea = IC_juntas
+		}
+		available = {
+			NOT = { has_country_flag = IC_junta_years }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_rvn_national_leadership_council = yes
+		}
+		ai_will_do = {
+			base = 3
+			modifier = { factor = 0 IC_hist_RVN = yes }
+		}
+	}
+
+	IC_rvn_general_mobilization = {
+		icon = generic_nationalism
+		allowed = { original_tag = RVN }
+		visible = {
+			NOT = { has_global_flag = IC_done_rvn_general_mobilization }
+		}
+		available = {
+			OR = { has_war_with = NLF has_war_with = VIN }
+			OR = { has_global_flag = IC_done_vin_general_offensive has_war_support > 0.5 }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_rvn_general_mobilization = yes
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 IC_hist_RVN = yes }
+			modifier = { factor = 3 surrender_progress > 0.1 }
+		}
+	}
+
+	IC_rvn_land_to_the_tiller = {
+		icon = generic_welfare
+		allowed = { original_tag = RVN }
+		visible = {
+			NOT = { has_global_flag = IC_done_rvn_land_to_the_tiller }
+			NOT = { has_idea = IC_juntas }
+			NOT = { has_cosmetic_tag = RVN_SOV }
+		}
+		available = {
+			date > 1969.1.1
+		}
+		cost = 100
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_rvn_land_to_the_tiller = yes
+		}
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 0 IC_hist_RVN = yes }
+		}
+	}
+
+}
+
+IC_laos_category = {
+	IC_ptl_armed_struggle = {
+		icon = generic_guerilla_base
+		allowed = { original_tag = PTL }
+		visible = {
+			NOT = { has_global_flag = IC_done_ptl_armed_struggle }
+			country_exists = LAO
+			NOT = { has_war_with = LAO }
+			NOT = { has_global_flag = IC_done_lao_geneva_neutralisation }
+		}
+		available = {
+			date > 1958.6.1
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_ptl_armed_struggle = yes
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 IC_hist_PTL = yes }
+			modifier = { factor = 3 LAO = { has_stability < 0.4 } }
+		}
+	}
+
+	IC_lao_geneva_neutralisation = {
+		icon = generic_political_discourse
+		allowed = { original_tag = LAO }
+		visible = {
+			NOT = { has_global_flag = IC_done_lao_geneva_neutralisation }
+			country_exists = PTL
+			has_war_with = PTL
+		}
+		available = {
+			date > 1961.5.16
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_lao_geneva_neutralisation = yes
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 IC_hist_LAO = yes }
+			modifier = { factor = 3 surrender_progress > 0.2 }
+		}
+	}
+
+	IC_ptl_leave_the_coalition = {
+		icon = generic_break_treaty
+		allowed = { original_tag = PTL }
+		visible = {
+			NOT = { has_global_flag = IC_done_ptl_leave_the_coalition }
+			has_global_flag = IC_done_lao_geneva_neutralisation
+			country_exists = LAO
+			NOT = { has_war_with = LAO }
+		}
+		available = {
+			date > 1962.12.1
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_ptl_leave_the_coalition = yes
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 IC_hist_PTL = yes }
+		}
+	}
+
+}
+
+IC_cambodia_category = {
+	IC_cam_renounce_us_aid = {
+		icon = generic_break_treaty
+		allowed = { original_tag = CAM }
+		visible = {
+			NOT = { has_global_flag = IC_done_cam_renounce_us_aid }
+			country_exists = USA
+			USA = { check_variable = { IC_aid_CAM > 0 } }
+			NOT = { has_cosmetic_tag = CAM_KHR }
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_cam_renounce_us_aid = yes
+		}
+		ai_will_do = {
+			base = 0.3
+			modifier = { factor = 0 IC_hist_CAM = yes }
+		}
+	}
+
+	IC_cam_sihanouk_trail = {
+		icon = generic_trucks
+		allowed = { original_tag = CAM }
+		visible = {
+			NOT = { has_global_flag = IC_done_cam_sihanouk_trail }
+			country_exists = VIN
+			NOT = { has_cosmetic_tag = CAM_KHR }
+			NOT = { has_war_with = VIN }
+		}
+		available = {
+			OR = { VIN = { has_war_with = RVN } AND = { country_exists = NLF NLF = { has_war_with = RVN } } }
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_cam_sihanouk_trail = yes
+		}
+		ai_will_do = {
+			base = 0.5
+			modifier = { factor = 0 IC_hist_CAM = yes }
+			modifier = { factor = 2 RVN = { surrender_progress > 0.1 } }
+		}
+	}
+
+	IC_cam_lon_nol_coup = {
+		icon = generic_military
+		allowed = { original_tag = CAM }
+		visible = {
+			NOT = { has_global_flag = IC_done_cam_lon_nol_coup }
+			NOT = { has_global_flag = indochina_lon_nol_coup }
+		}
+		available = {
+			OR = { date > 1970.3.17 AND = { has_idea = IC_sihanouk_trail has_stability < 0.35 date > 1968.1.1 } }
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_cam_lon_nol_coup = yes
+		}
+		ai_will_do = {
+			base = 0.3
+			modifier = { factor = 0 IC_hist_CAM = yes }
+			modifier = { factor = 3 has_stability < 0.35 }
+		}
+	}
+
+	IC_prc_back_khmer_rouge = {
+		icon = generic_military
+		allowed = { original_tag = PRC }
+		visible = {
+			NOT = { has_global_flag = IC_done_prc_back_khmer_rouge }
+			NOT = { has_global_flag = indochina_khmer_rouge_rose }
+			NOT = { country_exists = KHR }
+			country_exists = CAM
+			CAM = { owns_state = 97 }
+		}
+		available = {
+			date > 1968.1.16
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_prc_back_khmer_rouge = yes
+		}
+		ai_will_do = {
+			base = 0.3
+			modifier = { factor = 0 IC_hist_PRC = yes }
+			modifier = { factor = 3 CAM = { has_stability < 0.5 } }
+		}
+	}
+
+}
+
+IC_aid_category = {
+	IC_usa_aid_RVN_up = {
+		icon = generic_trucks
+		allowed = { original_tag = USA }
+		visible = {
+			country_exists = RVN
+			check_variable = { IC_aid_RVN < 3 }
+		}
+		available = {
+			NOT = { has_war_with = RVN }
+		}
+		cost = 25
+		days_re_enable = 60
+		complete_effect = {
+			IC_do_usa_aid_RVN_up = yes
+		}
+		ai_will_do = {
+			base = 0.5
+			modifier = { factor = 0 IC_hist_USA = yes }
+			modifier = { factor = 0 has_political_power < 50 }
+			modifier = { factor = 4 IC_south_at_war = yes }
+			modifier = { factor = 0.2 IC_USA_dove = yes }
+			modifier = { factor = 2 IC_USA_hawk = yes }
+		}
+	}
+
+	IC_usa_aid_RVN_down = {
+		icon = generic_break_treaty
+		allowed = { original_tag = USA }
+		visible = {
+			country_exists = RVN
+			check_variable = { IC_aid_RVN > 0 }
+		}
+		cost = 0
+		days_re_enable = 60
+		complete_effect = {
+			IC_do_usa_aid_RVN_down = yes
+		}
+		ai_will_do = {
+			base = 0.05
+			modifier = { factor = 0 IC_hist_USA = yes }
+			modifier = { factor = 40 has_political_power < 0 }
+			modifier = { factor = 0.2 IC_south_at_war = yes }
+			modifier = { factor = 5 IC_USA_dove = yes has_global_flag = IC_us_left_war }
+		}
+	}
+
+	IC_rvn_ask_for_aid = {
+		icon = generic_fundraising
+		allowed = { original_tag = RVN }
+		visible = {
+			country_exists = USA
+			USA = { check_variable = { IC_aid_RVN < 3 } }
+		}
+		available = {
+			NOT = { has_country_flag = IC_asked_for_aid }
+			NOT = { has_war_with = USA }
+		}
+		cost = 25
+		days_re_enable = 180
+		complete_effect = {
+			IC_do_rvn_ask_for_aid = yes
+		}
+		ai_will_do = {
+			base = 0.3
+			modifier = { factor = 0 IC_hist_RVN = yes }
+			modifier = { factor = 5 IC_south_at_war = yes }
+		}
+	}
+
+	IC_usa_aid_LAO_up = {
+		icon = generic_trucks
+		allowed = { original_tag = USA }
+		visible = {
+			country_exists = LAO
+			check_variable = { IC_aid_LAO < 3 }
+		}
+		available = {
+			NOT = { has_war_with = LAO }
+		}
+		cost = 25
+		days_re_enable = 60
+		complete_effect = {
+			IC_do_usa_aid_LAO_up = yes
+		}
+		ai_will_do = {
+			base = 0.5
+			modifier = { factor = 0 IC_hist_USA = yes }
+			modifier = { factor = 0 has_political_power < 50 }
+			modifier = { factor = 4 LAO = { OR = { has_war_with = PTL has_war_with = VIN } } }
+			modifier = { factor = 0.2 IC_USA_dove = yes }
+			modifier = { factor = 2 IC_USA_hawk = yes }
+		}
+	}
+
+	IC_usa_aid_LAO_down = {
+		icon = generic_break_treaty
+		allowed = { original_tag = USA }
+		visible = {
+			country_exists = LAO
+			check_variable = { IC_aid_LAO > 0 }
+		}
+		cost = 0
+		days_re_enable = 60
+		complete_effect = {
+			IC_do_usa_aid_LAO_down = yes
+		}
+		ai_will_do = {
+			base = 0.05
+			modifier = { factor = 0 IC_hist_USA = yes }
+			modifier = { factor = 40 has_political_power < 0 }
+			modifier = { factor = 0.2 LAO = { OR = { has_war_with = PTL has_war_with = VIN } } }
+			modifier = { factor = 5 IC_USA_dove = yes has_global_flag = IC_us_left_war }
+		}
+	}
+
+	IC_lao_ask_for_aid = {
+		icon = generic_fundraising
+		allowed = { original_tag = LAO }
+		visible = {
+			country_exists = USA
+			USA = { check_variable = { IC_aid_LAO < 3 } }
+		}
+		available = {
+			NOT = { has_country_flag = IC_asked_for_aid }
+			NOT = { has_war_with = USA }
+		}
+		cost = 25
+		days_re_enable = 180
+		complete_effect = {
+			IC_do_lao_ask_for_aid = yes
+		}
+		ai_will_do = {
+			base = 0.3
+			modifier = { factor = 0 IC_hist_LAO = yes }
+			modifier = { factor = 5 LAO = { OR = { has_war_with = PTL has_war_with = VIN } } }
+		}
+	}
+
+	IC_usa_aid_SIA_up = {
+		icon = generic_trucks
+		allowed = { original_tag = USA }
+		visible = {
+			country_exists = SIA
+			check_variable = { IC_aid_SIA < 3 }
+		}
+		available = {
+			NOT = { has_war_with = SIA }
+		}
+		cost = 25
+		days_re_enable = 60
+		complete_effect = {
+			IC_do_usa_aid_SIA_up = yes
+		}
+		ai_will_do = {
+			base = 0.5
+			modifier = { factor = 0 IC_hist_USA = yes }
+			modifier = { factor = 0 has_political_power < 50 }
+			modifier = { factor = 4 SIA = { OR = { has_war_with = VIN has_war_with = NLF has_war_with = PTL } } }
+			modifier = { factor = 0.2 IC_USA_dove = yes }
+			modifier = { factor = 2 IC_USA_hawk = yes }
+		}
+	}
+
+	IC_usa_aid_SIA_down = {
+		icon = generic_break_treaty
+		allowed = { original_tag = USA }
+		visible = {
+			country_exists = SIA
+			check_variable = { IC_aid_SIA > 0 }
+		}
+		cost = 0
+		days_re_enable = 60
+		complete_effect = {
+			IC_do_usa_aid_SIA_down = yes
+		}
+		ai_will_do = {
+			base = 0.05
+			modifier = { factor = 0 IC_hist_USA = yes }
+			modifier = { factor = 40 has_political_power < 0 }
+			modifier = { factor = 0.2 SIA = { OR = { has_war_with = VIN has_war_with = NLF has_war_with = PTL } } }
+			modifier = { factor = 5 IC_USA_dove = yes has_global_flag = IC_us_left_war }
+		}
+	}
+
+	IC_sia_ask_for_aid = {
+		icon = generic_fundraising
+		allowed = { original_tag = SIA }
+		visible = {
+			country_exists = USA
+			USA = { check_variable = { IC_aid_SIA < 3 } }
+		}
+		available = {
+			NOT = { has_country_flag = IC_asked_for_aid }
+			NOT = { has_war_with = USA }
+		}
+		cost = 25
+		days_re_enable = 180
+		complete_effect = {
+			IC_do_sia_ask_for_aid = yes
+		}
+		ai_will_do = {
+			base = 0.3
+			modifier = { factor = 0 IC_hist_SIA = yes }
+			modifier = { factor = 5 SIA = { OR = { has_war_with = VIN has_war_with = NLF has_war_with = PTL } } }
+		}
+	}
+
+	IC_usa_aid_CAM_up = {
+		icon = generic_trucks
+		allowed = { original_tag = USA }
+		visible = {
+			country_exists = CAM
+			check_variable = { IC_aid_CAM < 3 }
+			NOT = { has_global_flag = IC_cam_refused_us_aid }
+		}
+		available = {
+			NOT = { has_war_with = CAM }
+		}
+		cost = 25
+		days_re_enable = 60
+		complete_effect = {
+			IC_do_usa_aid_CAM_up = yes
+		}
+		ai_will_do = {
+			base = 0.5
+			modifier = { factor = 0 IC_hist_USA = yes }
+			modifier = { factor = 0 has_political_power < 50 }
+			modifier = { factor = 4 CAM = { OR = { has_war_with = VIN has_war_with = KHR } } }
+			modifier = { factor = 0.2 IC_USA_dove = yes }
+			modifier = { factor = 2 IC_USA_hawk = yes }
+		}
+	}
+
+	IC_usa_aid_CAM_down = {
+		icon = generic_break_treaty
+		allowed = { original_tag = USA }
+		visible = {
+			country_exists = CAM
+			check_variable = { IC_aid_CAM > 0 }
+		}
+		cost = 0
+		days_re_enable = 60
+		complete_effect = {
+			IC_do_usa_aid_CAM_down = yes
+		}
+		ai_will_do = {
+			base = 0.05
+			modifier = { factor = 0 IC_hist_USA = yes }
+			modifier = { factor = 40 has_political_power < 0 }
+			modifier = { factor = 0.2 CAM = { OR = { has_war_with = VIN has_war_with = KHR } } }
+			modifier = { factor = 5 IC_USA_dove = yes has_global_flag = IC_us_left_war }
+		}
+	}
+
+	IC_cam_ask_for_aid = {
+		icon = generic_fundraising
+		allowed = { original_tag = CAM }
+		visible = {
+			country_exists = USA
+			USA = { check_variable = { IC_aid_CAM < 3 } }
+		}
+		available = {
+			NOT = { has_country_flag = IC_asked_for_aid }
+			NOT = { has_war_with = USA }
+		}
+		cost = 25
+		days_re_enable = 180
+		complete_effect = {
+			IC_do_cam_ask_for_aid = yes
+		}
+		ai_will_do = {
+			base = 0.3
+			modifier = { factor = 0 IC_hist_CAM = yes }
+			modifier = { factor = 5 CAM = { OR = { has_war_with = VIN has_war_with = KHR } } }
+		}
+	}
+
+	IC_prc_aid_VIN_up = {
+		icon = generic_army_support
+		allowed = { original_tag = PRC }
+		visible = {
+			country_exists = VIN
+			check_variable = { IC_aid_VIN < 3 }
+		}
+		available = {
+			NOT = { has_war_with = VIN }
+		}
+		cost = 25
+		days_re_enable = 60
+		complete_effect = {
+			IC_do_prc_aid_VIN_up = yes
+		}
+		ai_will_do = {
+			base = 0.5
+			modifier = { factor = 0 IC_hist_PRC = yes }
+			modifier = { factor = 0 has_political_power < 50 }
+			modifier = { factor = 4 VIN = { OR = { has_war_with = RVN has_war_with = USA } } }
+		}
+	}
+
+	IC_prc_aid_VIN_down = {
+		icon = generic_break_treaty
+		allowed = { original_tag = PRC }
+		visible = {
+			country_exists = VIN
+			check_variable = { IC_aid_VIN > 0 }
+		}
+		cost = 0
+		days_re_enable = 60
+		complete_effect = {
+			IC_do_prc_aid_VIN_down = yes
+		}
+		ai_will_do = {
+			base = 0.05
+			modifier = { factor = 0 IC_hist_PRC = yes }
+			modifier = { factor = 40 has_political_power < 0 }
+			modifier = { factor = 0.2 VIN = { OR = { has_war_with = RVN has_war_with = USA } } }
+		}
+	}
+
+	IC_vin_ask_for_aid = {
+		icon = generic_fundraising
+		allowed = { original_tag = VIN }
+		visible = {
+			country_exists = PRC
+			PRC = { check_variable = { IC_aid_VIN < 3 } }
+		}
+		available = {
+			NOT = { has_country_flag = IC_asked_for_aid }
+			NOT = { has_war_with = PRC }
+		}
+		cost = 25
+		days_re_enable = 180
+		complete_effect = {
+			IC_do_vin_ask_for_aid = yes
+		}
+		ai_will_do = {
+			base = 0.3
+			modifier = { factor = 0 IC_hist_VIN = yes }
+			modifier = { factor = 5 VIN = { OR = { has_war_with = RVN has_war_with = USA } } }
+		}
+	}
+
+}
+
