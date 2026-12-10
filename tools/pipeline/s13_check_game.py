@@ -14,6 +14,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import retime as R  # the same small Paradox-script parser the shipped tool uses
+import cfg  # noqa: E402
 
 errors, warnings, notes = [], [], []
 
@@ -453,8 +454,45 @@ def check(mod, game_root):
                 if p and len(p) >= 2 and p[-2] == "buildings" and p[-1].isdigit() and k and k not in blds:
                     err(f"{os.path.basename(fn)}: province building {k} unknown")
             walk(sv, f)
+    # the building limits s10 checks offline (cfg.py) must be the game's own: a state above them crashed 1.20.1 at start
+    dpath = os.path.join(game_root, "common", "defines", "00_defines.lua")
+    dtext = read(dpath) if os.path.isfile(dpath) else ""
+    for name, mine in (("MAX_BUILDING_LEVELS", cfg.MAX_BUILDING_LEVELS), ("MAX_SHARED_SLOTS", cfg.MAX_SHARED_SLOTS)):
+        m_ = re.search(r"\b%s\s*=\s*(\d+)" % name, dtext)
+        if not m_:
+            warn(f"defines: {name} not found in the game's 00_defines.lua")
+        elif int(m_.group(1)) != mine:
+            err(f"defines: the game's NBuildings.{name} is {m_.group(1)}, cfg.py says {mine}")
+    caps = {}
+    for fn in files(game_root, "common/buildings/*.txt"):
+        for k, _, v in parse_file(fn):
+            if low(k) == "buildings" and isinstance(v, list):
+                for bk, _, bv in v:
+                    if isinstance(bv, list):
+                        for lc in blocks(bv, "level_cap"):
+                            for ck in ("state_max", "province_max"):
+                                for cv in values(lc, ck):
+                                    caps[bk] = int(cv)
+    for b, mine in cfg.BUILDING_CAP.items():
+        if b in caps and caps[b] != mine:
+            err(f"buildings: the game caps {b} at {caps[b]}, cfg.py says {mine}")
+    gslots = {}
+    for fn in files(game_root, "common/state_category/*.txt"):
+        for k, _, v in parse_file(fn):
+            if low(k) == "state_categories" and isinstance(v, list):
+                for ck, _, cv in v:
+                    if isinstance(cv, list):
+                        for s_ in values(cv, "local_building_slots"):
+                            gslots[ck] = int(s_)
+    for c, mine in cfg.CATEGORY_SLOTS.items():
+        if c in gslots and gslots[c] != mine:
+            err(f"state category {c}: the game gives {gslots[c]} building slots, cfg.py says {mine}")
+    notes.append(f"building limits: {cfg.MAX_BUILDING_LEVELS} levels, {cfg.MAX_SHARED_SLOTS} shared slots, {len(caps)} capped buildings, "
+                 f"{len(gslots)} categories checked")
     bfile = os.path.join(mod, "map", "buildings.txt")
     if os.path.isfile(bfile):
+        if read(bfile).endswith("\n"):
+            err("map/buildings.txt ends with a newline: the game reads the empty last line as a bad entry")
         used = collections.Counter(line.split(";")[1] for line in read(bfile).splitlines() if line.count(";") >= 6)
         for b in used:
             if b not in blds:
@@ -627,7 +665,13 @@ def check(mod, game_root):
                 cr, vn = (values(v, "creator") or [None])[0], (values(v, "version_name") or [None])[0]
                 if vn and R.uq(vn) not in made.get(R.uq(cr or ""), set()):
                     err(f"{rel}: air wing design {vn} by {cr} is not created in {cr}'s history")
-            elif low(k) == "equipment" and p and low(p[-1]) == "ship":
+            elif low(k) == "ship" and values(v, "pride_of_the_fleet") == ["yes"]:
+                # the base game makes only battleships, battlecruisers and heavy cruisers the pride of the fleet;
+                # 1.20.1 refused destroyers ("Setting a ship that can't become potf as potf") and took carriers
+                dfn = (values(v, "definition") or [None])[0]
+                if dfn not in ("battleship", "battle_cruiser", "heavy_cruiser", "carrier"):
+                    err(f"{rel}: pride of the fleet is a {dfn}, which cannot be one")
+            if low(k) == "equipment" and p and low(p[-1]) == "ship":
                 n_ship += 1
                 for ek, _, ev in v:
                     if ek not in G.equipment:

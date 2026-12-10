@@ -339,6 +339,35 @@ def main():
     left = int(find_x(prov).sum())
     print("X-crossings left:", left, "after", it + 1, "passes")
 
+    # ---------------- one-pixel islands -------------------------------------------------------------
+    # A pixel with no 4-neighbour of its own province (joined to it only at a corner) is reported by the game as a
+    # "one-pixel province colour". Give it to the neighbouring province of the same type (and state, for land) that
+    # surrounds it most, as long as that makes no new X-crossing.
+    def isolated(p):
+        q = np.pad(p, 1, constant_values=-1)
+        c = q[1:-1, 1:-1]
+        return (q[:-2, 1:-1] != c) & (q[2:, 1:-1] != c) & (q[1:-1, :-2] != c) & (q[1:-1, 2:] != c)
+    for it2 in range(10):
+        ys, xs = np.where(isolated(prov))
+        if len(ys) == 0:
+            break
+        for Y, X in zip(ys, xs):
+            a_id = int(prov[Y, X])
+            if a_id in wall_ids:
+                continue
+            nb = [int(prov[Y + dy, X + dx]) for dy in (-1, 0, 1) for dx in (-1, 0, 1)
+                  if (dy or dx) and 0 <= Y + dy < H and 0 <= X + dx < W]
+            # same type first (same state first, for land), then the water around a stray land pixel on the coast
+            cands = [b for b in dict.fromkeys(nb) if b != a_id and b not in wall_ids]
+            cands.sort(key=lambda b: (ptype[b] != ptype[a_id], ptype[b] == "land" and pstate.get(b) != pstate.get(a_id), -nb.count(b)))
+            for b_id in cands:
+                prov[Y, X] = b_id
+                if find_x(prov[max(0, Y - 1):Y + 2, max(0, X - 1):X + 2]).any():
+                    prov[Y, X] = a_id
+                    continue
+                break
+    print("one-pixel islands left:", int(isolated(prov).sum()), " X-crossings:", int(find_x(prov).sum()))
+
     # masks follow the province types from here on
     tlut = np.zeros(N + 1, np.uint8)
     for p_ in ptab:

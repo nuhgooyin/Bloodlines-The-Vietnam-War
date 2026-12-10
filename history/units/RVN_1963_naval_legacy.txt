@@ -5,7 +5,7 @@ units = {
 		task_force = {
 			name = "Sea Force"
 			location = 458
-			ship = { name = "RVNS Chi Lang" pride_of_the_fleet = yes definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = RVN } } }
+			ship = { name = "RVNS Chi Lang" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = RVN } } }
 			ship = { name = "RVNS Van Kiep" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = RVN } } }
 			ship = { name = "RVNS Ky Hoa" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = RVN } } }
 			ship = { name = "RVNS Dong Da" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = RVN } } }

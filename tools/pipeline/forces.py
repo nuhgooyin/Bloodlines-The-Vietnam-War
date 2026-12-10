@@ -150,6 +150,9 @@ SHIP_TECH_MTG = {
     "gordy": ["basic_ship_hull_light", "basic_dp_light_battery", "gw_artillery", "electronic_mechanical_engineering", "sonar", "basic_torpedo", "basic_depth_charges"],
     "whiskey": ["basic_ship_hull_submarine", "basic_torpedo"],
 }
+# ship kinds the game accepts as pride of the fleet (the base game uses battleships, battlecruisers and heavy cruisers;
+# 1.20.1 took the American carriers too and refused destroyers)
+POTF_OK = {"carrier", "battleship", "battle_cruiser", "heavy_cruiser"}
 SHIP_TECH_LEGACY = {"destroyer_1": "early_destroyer", "destroyer_2": "basic_destroyer", "destroyer_3": "improved_destroyer", "heavy_cruiser_2": "basic_heavy_cruiser",
                     "light_cruiser_3": "improved_light_cruiser", "carrier_2": "basic_carrier", "submarine_2": "basic_submarine", "submarine_3": "improved_submarine"}
 
@@ -224,8 +227,9 @@ def history_lines(tag, d_):
                 continue
             nm, hull, _, _, mods = SHIPS[dz]
             o += [x[1:] for x in _variant(nm, hull, mods, "parent_version = 0")]
-        o += [f'\tset_naval_oob = "{tag}_{y}_naval_mtg"', "}", "else = {", "\tset_technology = {"] + [f"\t\t{t} = 1" for t in leg_t] + ["\t}",
-              f'\tset_naval_oob = "{tag}_{y}_naval_legacy"', "}"]
+        # history files take the else inside the if block (as the base game writes them); a sibling else is an error there
+        o += ([f'\tset_naval_oob = "{tag}_{y}_naval_mtg"', "\telse = {", "\t\tset_technology = {"] + [f"\t\t\t{t} = 1" for t in leg_t] +
+              ["\t\t}", f'\t\tset_naval_oob = "{tag}_{y}_naval_legacy"', "\t}", "}"])
     air = AIR.get(tag, {}).get(d_)
     makes = PLANES.get(tag, {}).get(d_)
     if air or makes:
@@ -236,11 +240,13 @@ def history_lines(tag, d_):
             o += [x[1:] for x in _variant(nm, frame, mods)]
         if air:
             o.append(f'\tset_air_oob = "{tag}_{y}_air_bba"')
-        o += ["}", "else = {"]
+        legacy = []
         if tag in PLANE_TECH_LEGACY:
-            o += ["\tset_technology = {"] + [f"\t\t{t} = 1" for t in PLANE_TECH_LEGACY[tag][d_]] + ["\t}"]
+            legacy += ["\t\tset_technology = {"] + [f"\t\t\t{t} = 1" for t in PLANE_TECH_LEGACY[tag][d_]] + ["\t\t}"]
         if air:
-            o.append(f'\tset_air_oob = "{tag}_{y}_air_legacy"')
+            legacy.append(f'\t\tset_air_oob = "{tag}_{y}_air_legacy"')
+        if legacy:
+            o += ["\telse = {"] + legacy + ["\t}"]
         o.append("}")
     return o
 
@@ -267,6 +273,8 @@ def write(w, sid, naval_base):
     for tag, by in NAVY.items():
         for d_, (fleet, base_state, tfs) in by.items():
             base = naval_base(sid(base_state), d_)
+            # pride of the fleet: the first big ship (the game refuses destroyers and smaller: "a ship that can't become potf")
+            big = [sn for _, ships in tfs for sn, dz in ships if SHIPS[dz][2] in POTF_OK]
             for kind in ("mtg", "legacy"):
                 o = ["units = {", "\tfleet = {", f'\t\tname = "{fleet}"', f"\t\tnaval_base = {base}"]
                 for tf, ships in tfs:
@@ -274,7 +282,7 @@ def write(w, sid, naval_base):
                     for k, (sn, dz) in enumerate(ships):
                         nm, hull, definition, legacy, _ = SHIPS[dz]
                         eq = (f'{hull} = {{ amount = 1 owner = {tag} version_name = "{nm}" }}' if kind == "mtg" else f"{legacy} = {{ amount = 1 owner = {tag} }}")
-                        pride = " pride_of_the_fleet = yes" if k == 0 and tf == tfs[0][0] else ""
+                        pride = " pride_of_the_fleet = yes" if big and sn == big[0] else ""
                         o.append(f'\t\t\tship = {{ name = "{sn}"{pride} definition = {definition} equipment = {{ {eq} }} }}')
                     o.append("\t\t}")
                 o += ["\t}", "}"]

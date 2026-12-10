@@ -5,7 +5,7 @@ units = {
 		task_force = {
 			name = "Ream Flotilla"
 			location = 1157
-			ship = { name = "E 311" pride_of_the_fleet = yes definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = CAM } } }
+			ship = { name = "E 311" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = CAM } } }
 			ship = { name = "E 312" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = CAM } } }
 		}
 	}

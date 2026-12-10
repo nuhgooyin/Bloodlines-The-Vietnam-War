@@ -253,7 +253,7 @@ type={{
                 if not dock_done:
                     bl(sid, "dockyard", lx, ly, rot=rot)
                     dock_done = True
-    w("map/buildings.txt", "\n".join(B) + "\n", crlf=True)
+    w("map/buildings.txt", "\n".join(B), crlf=True)   # no newline at the end: the game reads an empty last line as a bad entry
     print("buildings.txt lines:", len(B))
 
     # ---- unitstacks.txt ------------------------------------------------------------------------------
@@ -933,7 +933,7 @@ sub_units = {
 ''', crlf=True)
 
     # =============================== other common/ =======================================================
-    w("common/state_category/zz_indochina_us_offmap.txt", "state_categories = {\n\tus_offmap = {\n\t\tcolor = { 50 80 160 }\n\t\tlocal_building_slots = 60\n\t}\n}\n", crlf=True)
+    w("common/state_category/zz_indochina_us_offmap.txt", "state_categories = {\n\tus_offmap = {\n\t\tcolor = { 50 80 160 }\n\t\tlocal_building_slots = 25\n\t}\n}\n", crlf=True)
 
     focus = '''focus_tree = {
 	id = indochina_generic_focus

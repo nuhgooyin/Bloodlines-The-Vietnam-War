@@ -9,6 +9,7 @@ import collections
 import numpy as np
 from scipy import ndimage as ndi
 
+import cfg  # noqa: E402
 from cfg import MOD as BUILT_MOD  # noqa: E402
 from war_data import VANILLA_LAWS, HOSTS  # noqa: E402
 MOD = sys.argv[1] if len(sys.argv) > 1 else BUILT_MOD
@@ -244,6 +245,14 @@ def main():
     keys_sorted = np.array(sorted(lut))
     idvals = np.array([lut[k_] for k_ in keys_sorted])
     prov = idvals[np.searchsorted(keys_sorted, key)]
+    # the game's "one-pixel province color" check: a pixel with no 4-neighbour of its own province (joined only at a corner)
+    q_ = np.pad(prov, 1, constant_values=-1)
+    c_ = q_[1:-1, 1:-1]
+    iso = (q_[:-2, 1:-1] != c_) & (q_[2:, 1:-1] != c_) & (q_[1:-1, :-2] != c_) & (q_[1:-1, 2:] != c_)
+    if iso.any():
+        ys_, xs_ = np.where(iso)
+        err(f"provinces.bmp: {len(xs_)} one-pixel province islands (joined to their province only at a corner), "
+            f"e.g. at {list(zip(xs_.tolist(), ys_.tolist()))[:4]}")
     areas = np.bincount(prov.ravel(), minlength=N + 1)
     small = [(i, int(areas[i])) for i in range(1, N + 1) if areas[i] < 8]
     if small:
@@ -371,9 +380,15 @@ def main():
     used_tags = set()
     prov_state = {}
     cats = {"wasteland", "enclave", "tiny_island", "small_island", "pastoral", "rural", "town", "large_town", "city", "large_city", "metropolis", "megalopolis"}
+    # building slots of the base game's categories (cfg.py, checked against the game by s13), then the mod's own
+    cat_slots = dict(cfg.CATEGORY_SLOTS)
+    BUILDING_CAP = dict(cfg.BUILDING_CAP)
     for fn in glob.glob(os.path.join(MOD, "common", "state_category", "*.txt")):
         for _, _, body in [it for it in parse(open(fn, encoding="utf-8").read()) if it[0] == "state_categories"]:
             cats |= {k for k, _, v in body if k}
+            for k, _, v in body:
+                if k and isinstance(v, list) and one(v, "local_building_slots") is not None:
+                    cat_slots[k] = int(one(v, "local_building_slots"))
     for fn in glob.glob(os.path.join(MOD, "history", "states", "*.txt")):
         top = parse(open(fn, encoding="utf-8").read())
         st = one(top, "state")
@@ -410,6 +425,19 @@ def main():
                      if build[d1][1].get(p, {}).get(k, 0) < v]
             if fell:
                 warn(f"state {sid}: buildings fall between {'.'.join(map(str, d0))} and {'.'.join(map(str, d1))}: {fell}")
+        # the game's limits (1.20.1): at most 15 levels of any building (NBuildings.MAX_BUILDING_LEVELS; a higher level is
+        # a "malformed token"), the caps of 00_buildings.txt, and at most as many factories, military factories and
+        # dockyards as the category has slots, never more than 25 (NBuildings.MAX_SHARED_SLOTS). More crashed the game.
+        for d in DATES:
+            sb, pb = build[d]
+            for k, v in list(sb.items()) + [(k2, v2) for bb in pb.values() for k2, v2 in bb.items()]:
+                cap = min(BUILDING_CAP.get(k, cfg.MAX_BUILDING_LEVELS), cfg.MAX_BUILDING_LEVELS)
+                if v > cap:
+                    err(f"state {sid} on {'.'.join(map(str, d))}: {k} {v} is above the game's cap of {cap}")
+            shared = sum(sb.get(k, 0) for k in ("industrial_complex", "arms_factory", "dockyard"))
+            slots = min(cfg.MAX_SHARED_SLOTS, cat_slots.get(cat, cfg.MAX_SHARED_SLOTS))
+            if shared > slots:
+                err(f"state {sid} on {'.'.join(map(str, d))}: {shared} factories and dockyards for {slots} slots ({cat})")
         navals = sorted({p for d in DATES for p, bb in build[d][1].items() if bb.get("naval_base", 0) > 0})
         manpower = int(one(st, "manpower", 0))
         states[sid] = dict(provs=provs, owners=owners, vps=vps, navals=navals, impassable=impass, file=os.path.basename(fn),
@@ -721,8 +749,18 @@ def main():
         divs = [(one(dv, "name"), int(one(dv, "location")), one(dv, "division_template")) for un in vals(top, "units") for dv in vals(un, "division")]
         return dict(templates=tmpl, divisions=divs)
     hist = {}
+
+    def else_outside_if(items, parent, where):
+        """History files take else and else_if inside the if block, as the base game writes them; a sibling else after
+        the if is an error there ("Else/else if not following an if") and its contents are not run."""
+        for k, _, v in items:
+            if k in ("else", "else_if") and parent != "if":
+                err(f"{where}: {k} outside an if block (history files need it inside the if)")
+            if isinstance(v, list):
+                else_outside_if(v, k, where)
     for fn in glob.glob(os.path.join(MOD, "history", "countries", "*.txt")):
         hist[os.path.basename(fn)[:3]] = parse(open(fn, encoding="utf-8").read())
+        else_outside_if(hist[os.path.basename(fn)[:3]], None, "history/countries/" + os.path.basename(fn))
     for tag in real:
         if tag not in hist:
             err(f"no history/countries file for {tag}")

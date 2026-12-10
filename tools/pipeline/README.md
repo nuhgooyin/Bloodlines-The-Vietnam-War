@@ -20,7 +20,7 @@ None of these are in the repository: stages 1-7 need the data below, stages 8-14
 | 7 | s07_heightmap.py | 8-bit heightmap |
 | 8 | s08_write.py | every text file of the mod: map data, history for the three bookmarks, characters, start-up script; calls `war.py` (decisions, events, game rules, aid) and `forces.py` (air forces and navies) |
 | 9 | s09_gfx.py | bitmaps, colour maps, flags |
-| 10 | s10_validate.py | reads the mod back and cross-checks it, date by date (including that every supply hub reaches its capital by rail or sea, and that every decision, event and game rule has its texts) |
+| 10 | s10_validate.py | reads the mod back and cross-checks it, date by date (including that every supply hub reaches its capital by rail or sea, that every decision, event and game rule has its texts, that buildings stay within the game's limits (15 levels, 25 factory slots per state), that history files keep else inside if, and that no province has a pixel joined only at a corner) |
 | 11 | s11_preview.py | preview images, one political map per start date |
 | 12 | s12_test_retime.py | runs `retime_tech.py` against a mock installation and checks what it writes |
 | 13 | s13_check_game.py | checks the mod against a copy of the game's files (`HOI4_GAME`, or `game/` folder as 2nd argument) |

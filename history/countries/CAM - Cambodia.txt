@@ -63,9 +63,9 @@ add_ideas = { volunteer_only civilian_economy }   # conscription and economy law
 	if = {
 		limit = { has_dlc = "By Blood Alone" }
 		set_air_oob = "CAM_1963_air_bba"
-	}
-	else = {
-		set_air_oob = "CAM_1963_air_legacy"
+		else = {
+			set_air_oob = "CAM_1963_air_legacy"
+		}
 	}
 }
 
@@ -119,19 +119,19 @@ add_ideas = { volunteer_only civilian_economy }   # conscription and economy law
 			}
 		}
 		set_naval_oob = "CAM_1968_naval_mtg"
-	}
-	else = {
-		set_technology = {
-			early_destroyer = 1
+		else = {
+			set_technology = {
+				early_destroyer = 1
+			}
+			set_naval_oob = "CAM_1968_naval_legacy"
 		}
-		set_naval_oob = "CAM_1968_naval_legacy"
 	}
 	# air force: airframes and designs with By Blood Alone, the old plane types without
 	if = {
 		limit = { has_dlc = "By Blood Alone" }
 		set_air_oob = "CAM_1968_air_bba"
-	}
-	else = {
-		set_air_oob = "CAM_1968_air_legacy"
+		else = {
+			set_air_oob = "CAM_1968_air_legacy"
+		}
 	}
 }

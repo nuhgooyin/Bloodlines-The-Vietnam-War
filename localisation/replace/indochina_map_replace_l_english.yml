@@ -744,6 +744,8 @@
  IC_prc_aid_2_desc:0 "Chinese weapons, trucks and advisers. (Changed by the donor's Foreign Aid decisions.)"
  IC_prc_aid_3:0 "China's Full Support"
  IC_prc_aid_3_desc:0 "Everything from rifles to anti-aircraft guns and railway engineers: China is the North's arsenal. (Changed by the donor's Foreign Aid decisions.)"
+ IC_american_economy:0 "The American Economy"
+ IC_american_economy_desc:0 "The factories and shipyards of the continental United States, far beyond this map, stand behind the forces in the Pacific: each factory on the bases counts for two, each dockyard for two and a half."
  IC_french_corps:0 "The French Expeditionary Corps"
  IC_french_corps_desc:0 "French Union troops still garrison the South. They fight well, but every French soldier is a gift to the communists' propaganda. France will take them home by 1957 at the latest."
  IC_the_sects:0 "The Sects"

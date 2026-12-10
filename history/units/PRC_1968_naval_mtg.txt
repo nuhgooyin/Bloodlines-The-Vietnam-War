@@ -5,7 +5,7 @@ units = {
 		task_force = {
 			name = "Destroyer Flotilla"
 			location = 2732
-			ship = { name = "Anshan" pride_of_the_fleet = yes definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = PRC version_name = "Gordy Class" } } }
+			ship = { name = "Anshan" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = PRC version_name = "Gordy Class" } } }
 			ship = { name = "Fushun" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = PRC version_name = "Gordy Class" } } }
 			ship = { name = "Changchun" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = PRC version_name = "Gordy Class" } } }
 			ship = { name = "Taiyuan" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = PRC version_name = "Gordy Class" } } }

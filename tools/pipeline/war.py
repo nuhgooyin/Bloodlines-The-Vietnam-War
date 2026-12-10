@@ -135,6 +135,10 @@ def build(c):
         for lv in (1, 2, 3):
             nm, ds = AID_IDEA_TEXT[donor][lv - 1]
             idea(f"IC_{'us' if donor == 'USA' else 'prc'}_aid_{lv}", pic, AID_MODS[donor][lv - 1], nm, ds + " (Changed by the donor's Foreign Aid decisions.)")
+    # the island can hold only 25 factories (the game's limit for one state): the rest of America's industry works through this
+    idea("IC_american_economy", "generic_production_bonus", dict(industrial_capacity_factory=1.0, industrial_capacity_dockyard=1.5),
+         "The American Economy", "The factories and shipyards of the continental United States, far beyond this map, stand behind the "
+         "forces in the Pacific: each factory on the bases counts for two, each dockyard for two and a half.")
     idea("IC_french_corps", "FRA_generic_land_1", dict(political_power_gain=-0.15, stability_factor=-0.05), "The French Expeditionary Corps",
          "French Union troops still garrison the South. They fight well, but every French soldier is a gift to the communists' propaganda. "
          "France will take them home by 1957 at the latest.")
@@ -855,6 +859,8 @@ def build(c):
                 D63: {"RVN": ["IC_buddhist_crisis"], "PTL": ["IC_hanoi_support"], "LAO": ["IC_secret_war"]},
                 D68: {"PTL": ["IC_hanoi_support"], "LAO": ["IC_secret_war"], "VIN": ["IC_under_the_bombs", "IC_chinese_support_troops"],
                       "CAM": ["IC_sihanouk_trail"]}}
+    for d_ in DATES:
+        ideas_by[d_]["USA"] = ["IC_american_economy"]
     damage68 = [("Hanoi", "infrastructure", 1), ("Hanoi", "industrial_complex", 1), ("Haiphong", "infrastructure", 1), ("Haiphong", "dockyard", 1),
                 ("Thai Nguyen", "arms_factory", 1), ("Thai Nguyen", "industrial_complex", 1), ("Phu Tho", "industrial_complex", 1),
                 ("Nam Dinh", "industrial_complex", 1), ("Thanh Hoa", "infrastructure", 1), ("Nghe An", "infrastructure", 1),

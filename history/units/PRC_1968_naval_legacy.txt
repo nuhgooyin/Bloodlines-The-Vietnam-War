@@ -5,7 +5,7 @@ units = {
 		task_force = {
 			name = "Destroyer Flotilla"
 			location = 2732
-			ship = { name = "Anshan" pride_of_the_fleet = yes definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = PRC } } }
+			ship = { name = "Anshan" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = PRC } } }
 			ship = { name = "Fushun" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = PRC } } }
 			ship = { name = "Changchun" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = PRC } } }
 			ship = { name = "Taiyuan" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = PRC } } }

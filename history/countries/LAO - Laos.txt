@@ -65,9 +65,9 @@ add_ideas = { volunteer_only civilian_economy }   # conscription and economy law
 	if = {
 		limit = { has_dlc = "By Blood Alone" }
 		set_air_oob = "LAO_1963_air_bba"
-	}
-	else = {
-		set_air_oob = "LAO_1963_air_legacy"
+		else = {
+			set_air_oob = "LAO_1963_air_legacy"
+		}
 	}
 }
 
@@ -102,8 +102,8 @@ add_ideas = { volunteer_only civilian_economy }   # conscription and economy law
 	if = {
 		limit = { has_dlc = "By Blood Alone" }
 		set_air_oob = "LAO_1968_air_bba"
-	}
-	else = {
-		set_air_oob = "LAO_1968_air_legacy"
+		else = {
+			set_air_oob = "LAO_1968_air_legacy"
+		}
 	}
 }

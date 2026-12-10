@@ -57,20 +57,20 @@ if = {
 		}
 	}
 	set_naval_oob = "SIA_1954_naval_mtg"
-}
-else = {
-	set_technology = {
-		early_destroyer = 1
+	else = {
+		set_technology = {
+			early_destroyer = 1
+		}
+		set_naval_oob = "SIA_1954_naval_legacy"
 	}
-	set_naval_oob = "SIA_1954_naval_legacy"
 }
 # air force: airframes and designs with By Blood Alone, the old plane types without
 if = {
 	limit = { has_dlc = "By Blood Alone" }
 	set_air_oob = "SIA_1954_air_bba"
-}
-else = {
-	set_air_oob = "SIA_1954_air_legacy"
+	else = {
+		set_air_oob = "SIA_1954_air_legacy"
+	}
 }
 
 1963.10.1 = {
@@ -111,20 +111,20 @@ else = {
 			electronic_mechanical_engineering = 1
 		}
 		set_naval_oob = "SIA_1963_naval_mtg"
-	}
-	else = {
-		set_technology = {
-			early_destroyer = 1
+		else = {
+			set_technology = {
+				early_destroyer = 1
+			}
+			set_naval_oob = "SIA_1963_naval_legacy"
 		}
-		set_naval_oob = "SIA_1963_naval_legacy"
 	}
 	# air force: airframes and designs with By Blood Alone, the old plane types without
 	if = {
 		limit = { has_dlc = "By Blood Alone" }
 		set_air_oob = "SIA_1963_air_bba"
-	}
-	else = {
-		set_air_oob = "SIA_1963_air_legacy"
+		else = {
+			set_air_oob = "SIA_1963_air_legacy"
+		}
 	}
 }
 
@@ -165,19 +165,19 @@ else = {
 			electronic_mechanical_engineering = 1
 		}
 		set_naval_oob = "SIA_1968_naval_mtg"
-	}
-	else = {
-		set_technology = {
-			early_destroyer = 1
+		else = {
+			set_technology = {
+				early_destroyer = 1
+			}
+			set_naval_oob = "SIA_1968_naval_legacy"
 		}
-		set_naval_oob = "SIA_1968_naval_legacy"
 	}
 	# air force: airframes and designs with By Blood Alone, the old plane types without
 	if = {
 		limit = { has_dlc = "By Blood Alone" }
 		set_air_oob = "SIA_1968_air_bba"
-	}
-	else = {
-		set_air_oob = "SIA_1968_air_legacy"
+		else = {
+			set_air_oob = "SIA_1968_air_legacy"
+		}
 	}
 }

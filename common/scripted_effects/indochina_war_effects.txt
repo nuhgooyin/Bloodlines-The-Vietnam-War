@@ -737,6 +737,7 @@ IC_war_setup_1954 = {
 	if = { limit = { country_exists = USA } USA = { set_variable = { IC_us_buildup = 0 } } }
 	if = { limit = { country_exists = RVN } RVN = { add_ideas = { IC_french_corps IC_the_sects } } }
 	if = { limit = { country_exists = PTL } PTL = { add_ideas = { IC_hanoi_support } } }
+	if = { limit = { country_exists = USA } USA = { add_ideas = { IC_american_economy } } }
 	log = "[GetDateText]: the war layer's 1954 start is set up"
 }
 
@@ -765,6 +766,7 @@ IC_war_setup_1963 = {
 	if = { limit = { country_exists = RVN } RVN = { add_ideas = { IC_buddhist_crisis } } }
 	if = { limit = { country_exists = PTL } PTL = { add_ideas = { IC_hanoi_support } } }
 	if = { limit = { country_exists = LAO } LAO = { add_ideas = { IC_secret_war } } }
+	if = { limit = { country_exists = USA } USA = { add_ideas = { IC_american_economy } } }
 	if = { limit = { country_exists = NLF } NLF = { add_manpower = 20000 } }
 	log = "[GetDateText]: the war layer's 1963 start is set up"
 }
@@ -812,6 +814,7 @@ IC_war_setup_1968 = {
 	if = { limit = { country_exists = LAO } LAO = { add_ideas = { IC_secret_war } } }
 	if = { limit = { country_exists = VIN } VIN = { add_ideas = { IC_under_the_bombs IC_chinese_support_troops } } }
 	if = { limit = { country_exists = CAM } CAM = { add_ideas = { IC_sihanouk_trail } } }
+	if = { limit = { country_exists = USA } USA = { add_ideas = { IC_american_economy } } }
 	if = { limit = { country_exists = NLF } NLF = { add_manpower = 40000 } }
 	# three years of Rolling Thunder
 	15 = { damage_building = { type = infrastructure damage = 1 } }

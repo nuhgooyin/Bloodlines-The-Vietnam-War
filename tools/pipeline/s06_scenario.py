@@ -119,8 +119,11 @@ VP_NAME = {"Play Ku": "Pleiku", "Kon Tum": "Kontum", "Buon Me Thuot": "Ban Me Th
 # the off-map US base island stands in for the American war economy in the Pacific
 # the island stands for the forces the United States could send to Asia: 20 million people give a draft pool of 500,000 under
 # limited conscription (the peacetime draft ran from 1948 to 1973)
+# The game allows at most 15 levels of a building and 25 factories (civilian, military, dockyard) in one state; more
+# made 1.20.1 crash at game start (the island had 20/24/8). The rest of America's industry is the national spirit
+# IC_american_economy (war.py): military factories and dockyards on the island produce more.
 US_ISLAND_STATE = dict(category="us_offmap", infrastructure=5, air_base=10, manpower=20000000,
-                       industry=dict(industrial_complex=20, arms_factory=24, dockyard=8),
+                       industry=dict(industrial_complex=10, arms_factory=12, dockyard=3),
                        resources=dict(oil=120, steel=120, aluminium=60, rubber=40, tungsten=30, chromium=30))
 RESOURCES = [  # lat, lon, resource, amount
     (11.65, 106.60, "rubber", 8), (11.30, 106.10, "rubber", 5), (10.95, 107.24, "rubber", 6), (12.00, 105.45, "rubber", 9),

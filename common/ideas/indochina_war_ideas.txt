@@ -55,6 +55,14 @@ ideas = {
 				static_anti_air_hit_chance_factor = 0.1
 			}
 		}
+		IC_american_economy = {
+			picture = generic_production_bonus
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 1
+				industrial_capacity_dockyard = 1.5
+			}
+		}
 		IC_french_corps = {
 			picture = FRA_generic_land_1
 			removal_cost = -1

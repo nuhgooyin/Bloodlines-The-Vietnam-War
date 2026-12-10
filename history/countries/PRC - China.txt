@@ -74,13 +74,13 @@ if = {
 		}
 	}
 	set_naval_oob = "PRC_1954_naval_mtg"
-}
-else = {
-	set_technology = {
-		basic_destroyer = 1
-		basic_submarine = 1
+	else = {
+		set_technology = {
+			basic_destroyer = 1
+			basic_submarine = 1
+		}
+		set_naval_oob = "PRC_1954_naval_legacy"
 	}
-	set_naval_oob = "PRC_1954_naval_legacy"
 }
 # air force: airframes and designs with By Blood Alone, the old plane types without
 if = {
@@ -113,15 +113,15 @@ if = {
 		}
 	}
 	set_air_oob = "PRC_1954_air_bba"
-}
-else = {
-	set_technology = {
-		early_fighter = 1
-		fighter1 = 1
-		early_bomber = 1
-		tactical_bomber1 = 1
+	else = {
+		set_technology = {
+			early_fighter = 1
+			fighter1 = 1
+			early_bomber = 1
+			tactical_bomber1 = 1
+		}
+		set_air_oob = "PRC_1954_air_legacy"
 	}
-	set_air_oob = "PRC_1954_air_legacy"
 }
 
 1963.10.1 = {
@@ -167,13 +167,13 @@ else = {
 			sonar = 1
 		}
 		set_naval_oob = "PRC_1963_naval_mtg"
-	}
-	else = {
-		set_technology = {
-			basic_destroyer = 1
-			basic_submarine = 1
+		else = {
+			set_technology = {
+				basic_destroyer = 1
+				basic_submarine = 1
+			}
+			set_naval_oob = "PRC_1963_naval_legacy"
 		}
-		set_naval_oob = "PRC_1963_naval_legacy"
 	}
 	# air force: airframes and designs with By Blood Alone, the old plane types without
 	if = {
@@ -191,12 +191,12 @@ else = {
 			}
 		}
 		set_air_oob = "PRC_1963_air_bba"
-	}
-	else = {
-		set_technology = {
-			fighter2 = 1
+		else = {
+			set_technology = {
+				fighter2 = 1
+			}
+			set_air_oob = "PRC_1963_air_legacy"
 		}
-		set_air_oob = "PRC_1963_air_legacy"
 	}
 }
 
@@ -237,13 +237,13 @@ else = {
 			sonar = 1
 		}
 		set_naval_oob = "PRC_1968_naval_mtg"
-	}
-	else = {
-		set_technology = {
-			basic_destroyer = 1
-			basic_submarine = 1
+		else = {
+			set_technology = {
+				basic_destroyer = 1
+				basic_submarine = 1
+			}
+			set_naval_oob = "PRC_1968_naval_legacy"
 		}
-		set_naval_oob = "PRC_1968_naval_legacy"
 	}
 	# air force: airframes and designs with By Blood Alone, the old plane types without
 	if = {
@@ -261,11 +261,11 @@ else = {
 			}
 		}
 		set_air_oob = "PRC_1968_air_bba"
-	}
-	else = {
-		set_technology = {
-			fighter3 = 1
+		else = {
+			set_technology = {
+				fighter3 = 1
+			}
+			set_air_oob = "PRC_1968_air_legacy"
 		}
-		set_air_oob = "PRC_1968_air_legacy"
 	}
 }

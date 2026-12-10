@@ -31,6 +31,16 @@ WALL = 3                          # width in px of the impassable lake strip on 
 # east edge wall and the bottom edge, so ships can sail round it.
 US_ISLAND = dict(lat=5.92, dx=43, rx=30, ry=78)
 
+# ---- the game's building limits (1.20.1), checked offline by s10 and against the game's files by s13 --------
+# NDefines.NBuildings.MAX_BUILDING_LEVELS (a higher level in a state file is a "malformed token") and MAX_SHARED_SLOTS
+# (factories, military factories and dockyards in one state); level caps of common/buildings/00_buildings.txt; building
+# slots of the base game's state categories. A state over these limits made 1.20.1 crash at game start.
+MAX_BUILDING_LEVELS = 15
+MAX_SHARED_SLOTS = 25
+BUILDING_CAP = dict(infrastructure=5, air_base=10, naval_base=10, anti_air_building=5)
+CATEGORY_SLOTS = dict(wasteland=0, enclave=0, tiny_island=0, small_island=1, pastoral=1, rural=2, town=4, large_town=5, city=6,
+                      large_city=8, metropolis=10, megalopolis=12, large_island=3)
+
 PROV_SPACING_KM = 25.0            # target land province size
 PROV_SPACING = PROV_SPACING_KM / KM_PER_PX
 

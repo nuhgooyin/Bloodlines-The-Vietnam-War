@@ -1,6 +1,6 @@
 state_categories = {
 	us_offmap = {
 		color = { 50 80 160 }
-		local_building_slots = 60
+		local_building_slots = 25
 	}
 }
