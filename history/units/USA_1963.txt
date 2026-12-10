@@ -65,42 +65,42 @@ division_template = {
 units = {
 	division = {
 		name = "1st Cavalry Division"
-		location = 2772
+		location = 9171
 		division_template = "Infantry Division"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "7th Infantry Division"
-		location = 2772
+		location = 9171
 		division_template = "Infantry Division"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "25th Infantry Division"
-		location = 2775
+		location = 9181
 		division_template = "Infantry Division"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "1st Marine Division"
-		location = 2775
+		location = 9181
 		division_template = "Marine Division"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "3rd Marine Division"
-		location = 2774
+		location = 9179
 		division_template = "Marine Division"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "173rd Airborne Brigade"
-		location = 2774
+		location = 9179
 		division_template = "Airborne Brigade"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0

@@ -8,17 +8,17 @@ state={
 		add_core_of = RVN
 		add_claim_by = VIN
 		add_claim_by = PRC
-		victory_points = { 262 1 }
+		victory_points = { 875 1 }
 		buildings = {
 			infrastructure = 1
-			262 = { naval_base = 1 }
+			875 = { naval_base = 1 }
 		}
 		1963.10.1 = {
 			add_core_of = NLF
 		}
 	}
 	provinces={
-		262 
+		875 
 	}
 	local_supplies=1.0
 }

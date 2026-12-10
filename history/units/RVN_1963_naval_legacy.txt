@@ -1,10 +1,10 @@
 units = {
 	fleet = {
 		name = "Vietnamese Navy"
-		naval_base = 458
+		naval_base = 1527
 		task_force = {
 			name = "Sea Force"
-			location = 458
+			location = 1527
 			ship = { name = "RVNS Chi Lang" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = RVN } } }
 			ship = { name = "RVNS Van Kiep" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = RVN } } }
 			ship = { name = "RVNS Ky Hoa" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = RVN } } }

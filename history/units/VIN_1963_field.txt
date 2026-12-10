@@ -1,14 +1,14 @@
 units = {
 	division = {
 		name = "Group 959"
-		location = 614
+		location = 2058
 		division_template = "PAVN Regiment"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Group 559"
-		location = 745
+		location = 2463
 		division_template = "PAVN Regiment"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0

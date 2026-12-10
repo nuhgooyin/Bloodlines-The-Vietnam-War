@@ -1,10 +1,10 @@
 units = {
 	fleet = {
 		name = "Seventh Fleet"
-		naval_base = 2775
+		naval_base = 9178
 		task_force = {
 			name = "Task Force 77"
-			location = 2775
+			location = 9178
 			ship = { name = "USS Hancock" pride_of_the_fleet = yes definition = carrier equipment = { carrier_2 = { amount = 1 owner = USA } } }
 			ship = { name = "USS Ticonderoga" definition = carrier equipment = { carrier_2 = { amount = 1 owner = USA } } }
 			ship = { name = "USS Kitty Hawk" definition = carrier equipment = { carrier_2 = { amount = 1 owner = USA } } }
@@ -23,7 +23,7 @@ units = {
 		}
 		task_force = {
 			name = "Submarine Force, Pacific"
-			location = 2775
+			location = 9178
 			ship = { name = "USS Tang" definition = submarine equipment = { submarine_3 = { amount = 1 owner = USA } } }
 			ship = { name = "USS Trigger" definition = submarine equipment = { submarine_3 = { amount = 1 owner = USA } } }
 			ship = { name = "USS Wahoo" definition = submarine equipment = { submarine_3 = { amount = 1 owner = USA } } }

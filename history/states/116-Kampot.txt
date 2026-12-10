@@ -6,13 +6,13 @@ state={
 	history={
 		owner = CAM
 		add_core_of = CAM
-		victory_points = { 1166 1 }
+		victory_points = { 3846 1 }
 		buildings = {
 			infrastructure = 1
 		}
 	}
 	provinces={
-		1165 1166 1167 1168 1169 1170 1171 
+		3836 3837 3838 3839 3840 3841 3842 3843 3844 3845 3846 3847 3848 3849 3850 3851 3852 3853 3854 3855 3856 3857 3858 3859 3860 
 	}
 	local_supplies=0.0
 }

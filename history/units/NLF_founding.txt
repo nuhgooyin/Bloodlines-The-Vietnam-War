@@ -26,84 +26,98 @@ division_template = {
 units = {
 	division = {
 		name = "Q761 Main Force Regiment"
-		location = 426
+		location = 1415
 		division_template = "Main Force Regiment"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "U Minh Main Force Regiment"
-		location = 515
+		location = 1700
 		division_template = "Main Force Regiment"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Tay Ninh Battalion"
-		location = 427
+		location = 1418
 		division_template = "Main Force Battalion"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "War Zone D Local Force"
-		location = 432
+		location = 1500
 		division_template = "Local Force Battalion"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "War Zone D Local Force 2"
-		location = 432
+		location = 1500
 		division_template = "Local Force Battalion"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Plain of Reeds Local Force"
-		location = 465
+		location = 1537
 		division_template = "Local Force Battalion"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Plain of Reeds Local Force 2"
-		location = 465
+		location = 1537
 		division_template = "Local Force Battalion"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Plain of Reeds Local Force 3"
-		location = 465
+		location = 1537
 		division_template = "Local Force Battalion"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Ben Tre Local Force"
-		location = 490
+		location = 1625
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Ben Tre Local Force 2"
+		location = 1625
 		division_template = "Local Force Battalion"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Ca Mau and Nam Can Local Force"
-		location = 522
+		location = 1735
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Ca Mau and Nam Can Local Force 2"
+		location = 1735
 		division_template = "Local Force Battalion"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Do Xa Local Force"
-		location = 295
+		location = 1004
 		division_template = "Local Force Battalion"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Do Xa Local Force 2"
-		location = 295
+		location = 1004
 		division_template = "Local Force Battalion"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1.0

@@ -346,7 +346,7 @@ Published by Paradox Interactive
     md = f"""# {TITLE}
 
 A Hearts of Iron IV ({supported.split('"')[1]}) total conversion of the Vietnam War, version {version}, on the Indochina map:
-a regional map of mainland Southeast Asia at about 25 km per province, three bookmarks (22 July 1954, 1 October 1963,
+a regional map of mainland Southeast Asia at about 14 km per province, three bookmarks (22 July 1954, 1 October 1963,
 1 January 1968), Viet Cong base areas inside South Vietnam, the Khmer Rouge and the Khmer Republic as decisions, and
 the technology tree moved onto 1945-1975.
 

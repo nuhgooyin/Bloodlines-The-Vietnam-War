@@ -1,7 +1,7 @@
 state={
 	id=150
 	name="STATE_150"
-	manpower = 172000
+	manpower = 174600
 	state_category = rural
 	history={
 		owner = SIA
@@ -11,7 +11,7 @@ state={
 		}
 	}
 	provinces={
-		1570 1571 1572 1573 1574 1575 
+		5189 5190 5191 5192 5193 5194 5195 5196 5197 5198 5199 5200 5201 5202 5203 5204 5205 5206 5207 5208 5209 
 	}
 	local_supplies=0.0
 }

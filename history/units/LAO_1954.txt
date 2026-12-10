@@ -10,28 +10,28 @@ division_template = {
 units = {
 	division = {
 		name = "Vientiane Battalion Group"
-		location = 707
+		location = 2336
 		division_template = "Lao National Army Group"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Luang Prabang Battalion Group"
-		location = 610
+		location = 2007
 		division_template = "Lao National Army Group"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Savannakhet Battalion Group"
-		location = 757
+		location = 2482
 		division_template = "Lao National Army Group"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Pakse Battalion Group"
-		location = 803
+		location = 2680
 		division_template = "Lao National Army Group"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0

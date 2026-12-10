@@ -69,28 +69,28 @@ division_template = {
 units = {
 	division = {
 		name = "4th Infantry Division"
-		location = 325
+		location = 1096
 		division_template = "Infantry Division"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "196th Light Infantry Brigade"
-		location = 429
+		location = 1434
 		division_template = "Infantry Brigade"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "1st Australian Task Force"
-		location = 471
+		location = 1566
 		division_template = "Australian Task Force"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "ROK 2nd Marine Brigade"
-		location = 290
+		location = 928
 		division_template = "ROK Marine Brigade"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0

@@ -206,28 +206,28 @@ division_template = {
 units = {
 	division = {
 		name = "2nd Infantry Division"
-		location = 2772
+		location = 9171
 		division_template = "Infantry Division"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "7th Infantry Division"
-		location = 2772
+		location = 9171
 		division_template = "Infantry Division"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "82nd Airborne Division"
-		location = 2775
+		location = 9181
 		division_template = "Airborne Division"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "5th Marine Division"
-		location = 2775
+		location = 9181
 		division_template = "Marine Division"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0

@@ -1,7 +1,7 @@
 # Bloodlines: The Vietnam War
 
 A Hearts of Iron IV (1.20.*) total conversion of the Vietnam War, version 0.4.4, on the Indochina map:
-a regional map of mainland Southeast Asia at about 25 km per province, three bookmarks (22 July 1954, 1 October 1963,
+a regional map of mainland Southeast Asia at about 14 km per province, three bookmarks (22 July 1954, 1 October 1963,
 1 January 1968), Viet Cong base areas inside South Vietnam, the Khmer Rouge and the Khmer Republic as decisions, and
 the technology tree moved onto 1945-1975.
 
@@ -80,10 +80,10 @@ TECHNOLOGY: A 1945-1975 CALENDAR
 
 THE MAP
   1792 x 2048 px, about 1.14 km per pixel, 95.8E-114.9E, 5N-26N, true to scale at 15.5N.
-  3267 provinces: 2829 land (about 25 km across in Indochina and Thailand, larger in China),
-  412 sea, 1 lake (Tonle Sap) and 25 in the thin impassable strips sealing the west and east edges.
-  256 states and 45 strategic regions with monsoon weather; 229 victory points,
-  53 supply nodes, 5 straits, railways, naval and air bases, about 160 rivers.
+  9774 provinces: 9237 land (about 14 km across in Indochina and Thailand, larger in China),
+  511 sea, 1 lake (Tonle Sap) and 25 in the thin impassable strips sealing the west and east edges.
+  256 states and 45 strategic regions with monsoon weather; 235 victory points,
+  54 supply nodes, 5 straits, railways, naval and air bases, about 160 rivers.
   Burma, Malaya, Hong Kong and Macau are impassable grey land with no owner. They are scenery only.
   The island in the south-east corner, "U.S. Pacific Bases", is not real geography: it stands in for
   Okinawa, the Philippines, Guam and Hawaii, and holds the American war economy and reserves.
@@ -94,7 +94,7 @@ THE THREE BOOKMARKS
                               in Phongsaly and Sam Neua; the French Expeditionary Corps and the sect
                               armies still in the South. The whole war lies ahead (see THE WAR).
   Fall of Diem, 1 Oct 1963    The Viet Cong (own country, tag NLF) hold War Zone C and the U Minh forest
-                              and 22 base areas (48 provinces) scattered across the South;
+                              and 22 base areas (140 provinces) scattered across the South;
                               they are at war with South Vietnam.
                               The Pathet Lao, holding the Plain of Jars and the trail, are at war with Laos.
                               North Vietnam and the United States are not at war yet: each has a decision
@@ -109,7 +109,7 @@ THE THREE BOOKMARKS
                               makes it the Khmer Republic and takes it into South Vietnam's war (the Khmer
                               Rouge rise with it if they have not already).
   Viet Cong base areas        Pockets of Viet Cong-held provinces inside South Vietnam, after period maps of
-                              their war zones and base areas: 22 in 1963, 26 in 1968 (56 provinces), and the
+                              their war zones and base areas: 22 in 1963, 26 in 1968 (156 provinces), and the
                               first 5 when North Vietnam founds the NLF in the 1954 game. Each starts with one
                               to three local-force battalions. What keeps them alive:
                               - the guerrilla battalion (ic_guerrilla): cheap, light on supply, strong
@@ -125,7 +125,7 @@ THE THREE BOOKMARKS
                                 how pockets replace losses;
                               - more state supply in the countryside (shared by everyone in a state,
                                 split by who holds its provinces).
-  Divisions on the map: 66 (1954), 120 (1963), 158 (1968). The full list, with locations,
+  Divisions on the map: 66 (1954), 121 (1963), 158 (1968). The full list, with locations,
   is in order_of_battle.csv next to this file.
 
   Countries: North Vietnam VIN, South Vietnam RVN, Viet Cong NLF, Laos LAO, Pathet Lao PTL,

@@ -620,6 +620,13 @@ def check(mod, game_root):
             warn(f"defines: {name} not found in the game's 00_defines.lua")
         elif int(m_.group(1)) != mine:
             err(f"defines: the game's NBuildings.{name} is {m_.group(1)}, cfg.py says {mine}")
+    # the supply defines the mod scales for its province density (cfg.SUPPLY_DEFINES_BASE) must start from the game's values
+    for name, (mine, _) in cfg.SUPPLY_DEFINES_BASE.items():
+        m_ = re.search(r"\b%s\s*=\s*([0-9.]+)" % name, dtext)
+        if not m_:
+            warn(f"defines: NSupply.{name} not found in the game's 00_defines.lua")
+        elif abs(float(m_.group(1)) - mine) > 1e-9:
+            warn(f"defines: the game's NSupply.{name} is {m_.group(1)}, cfg.SUPPLY_DEFINES_BASE says {mine}: the mod scales the wrong base value")
     caps = {}
     for fn in files(game_root, "common/buildings/*.txt"):
         for k, _, v in parse_file(fn):

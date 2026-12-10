@@ -725,28 +725,38 @@ def main():
         if len(cur) >= 2:
             rails.append(dict(level=lvl, provinces=cur, tags=sorted(tags) if tags else None))
         rail_provs |= seen
-    # ports off the railway get a link to the nearest railway province of their country, at that line's level
+    # ports off the railway get a link to the nearest railway province of their country, at that line's level: one in
+    # the port's own state if there is one within reach (Saigon's port joined the Vung Tau branch, cut by War Zone D,
+    # when provinces became denser), otherwise any. Reach: 4 provinces of 25 km (cfg.LIN_DENSITY).
     rail_level = collections.defaultdict(int)
     for r_ in rails:
         for p_ in r_["provinces"]:
             rail_level[p_] = max(rail_level[p_], r_["level"])
+    reach_hops = int(np.ceil(4 * LIN_DENSITY))
     for pid in sorted(naval):
         if pid in rail_provs:
             continue
         t_ = st_by_id[P[pid - 1]["state"]]["tag"]
         dist_, prev_, pq_, hit = {pid: 0}, {}, [(0, pid)], None
+        own = P[pid - 1]["state"]
+        found = []
         while pq_:
             dd, i = heapq.heappop(pq_)
             if i in rail_provs:
-                hit = i
-                break
-            if dd >= 4:
+                found.append((dd, i))
+                if P[i - 1]["state"] == own:
+                    break
+                continue
+            if dd >= reach_hops:
                 continue
             for j in adj[i]:
                 if types[j] == "land" and st_by_id[P[j - 1]["state"]]["tag"] == t_ and j not in dist_:
                     dist_[j] = dd + 1
                     prev_[j] = i
                     heapq.heappush(pq_, (dd + 1, j))
+        if found:
+            same = [f_ for f_ in found if P[f_[1] - 1]["state"] == own]
+            hit = (same or found)[0][1]
         if hit is None:
             continue
         seg = route(pid, hit, {t_})
@@ -763,10 +773,17 @@ def main():
         if pid in rail_provs and pid not in nodes:
             nodes.append(pid)
         elif pid not in nodes:
-            # snap to the nearest railway province among neighbours
-            nb = [j for j in adj[pid] if j in rail_provs]
-            if nb and nb[0] not in nodes:
-                nodes.append(nb[0])
+            # snap to the nearest railway province within one 25 km province (cfg.LIN_DENSITY steps)
+            ring, seen_n = [pid], {pid}
+            for _ in range(int(np.ceil(LIN_DENSITY))):
+                ring = [j for i in ring for j in adj[i] if j not in seen_n and types[j] == "land" and not seen_n.add(j)]
+                nb = [j for j in ring if j in rail_provs]
+                if nb:
+                    if nb[0] not in nodes:
+                        nodes.append(nb[0])
+                    break
+            else:
+                print("  supply node not on a railway, left out:", la, lo)
     for la, lo, t in port_nodes:
         pid = prov_at(la, lo, coastal_only=True, tag=t, maxr=30)      # a hub at a port goes on the naval base
         if pid not in naval:

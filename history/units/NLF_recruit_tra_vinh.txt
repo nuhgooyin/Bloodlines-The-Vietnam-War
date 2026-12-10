@@ -1,7 +1,7 @@
 units = {
 	division = {
 		name = "Tra Vinh Local Force"
-		location = 505
+		location = 1682
 		division_template = "Local Force Battalion"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0

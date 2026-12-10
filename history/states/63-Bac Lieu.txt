@@ -7,7 +7,7 @@ state={
 		owner = RVN
 		add_core_of = RVN
 		add_claim_by = VIN
-		victory_points = { 518 3 }
+		victory_points = { 1722 3 }
 		buildings = {
 			infrastructure = 1
 		}
@@ -16,7 +16,7 @@ state={
 		}
 	}
 	provinces={
-		518 519 520 
+		1714 1715 1716 1717 1718 1719 1720 1721 1722 1723 1724 1725 
 	}
 	local_supplies=1.0
 }

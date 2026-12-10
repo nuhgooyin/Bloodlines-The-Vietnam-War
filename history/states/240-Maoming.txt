@@ -1,29 +1,25 @@
 state={
 	id=240
 	name="STATE_240"
-	manpower = 3824600
+	manpower = 3624700
 	state_category = large_city
 	history={
 		owner = PRC
 		add_core_of = PRC
-		victory_points = { 2692 3 }
-		victory_points = { 2689 1 }
+		victory_points = { 8896 3 }
+		victory_points = { 8878 1 }
 		buildings = {
 			infrastructure = 1
 		}
-		1963.10.1 = {
-			buildings = {
-				infrastructure = 2
-			}
-		}
 		1968.1.1 = {
 			buildings = {
+				infrastructure = 2
 				industrial_complex = 1
 			}
 		}
 	}
 	provinces={
-		2681 2682 2683 2684 2685 2686 2687 2688 2689 2690 2691 2692 2693 2694 2695 2696 2697 2698 2699 2700 2701 2702 2703 
+		8870 8871 8872 8873 8874 8875 8876 8877 8878 8879 8880 8881 8882 8883 8884 8885 8886 8887 8888 8889 8890 8891 8892 8893 8894 8895 8896 8897 8898 8899 8900 8901 8902 8903 8904 8905 8906 8907 8908 8909 8910 8911 8912 8913 8914 8915 8916 8917 8918 8919 8920 8921 8922 8923 8924 8925 8926 8927 8928 8929 8930 8931 8932 8933 8934 8935 8936 8937 8938 8939 8940 8941 8942 8943 
 	}
 	local_supplies=0.0
 }

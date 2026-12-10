@@ -1,7 +1,7 @@
 units = {
 	division = {
 		name = "Do Xa Local Force"
-		location = 295
+		location = 1004
 		division_template = "Local Force Battalion"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0

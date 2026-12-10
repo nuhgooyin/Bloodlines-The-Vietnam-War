@@ -7,13 +7,13 @@ state={
 		owner = LAO
 		add_core_of = LAO
 		add_core_of = PTL
-		victory_points = { 578 1 }
+		victory_points = { 1899 1 }
 		buildings = {
 			infrastructure = 1
 		}
 	}
 	provinces={
-		572 573 574 575 576 577 578 579 580 581 582 583 
+		1892 1893 1894 1895 1896 1897 1898 1899 1900 1901 1902 1903 1904 1905 1906 1907 1908 1909 1910 1911 1912 1913 1914 1915 1916 1917 1918 1919 1920 1921 1922 1923 1924 1925 1926 1927 1928 1929 
 	}
 	local_supplies=0.0
 }

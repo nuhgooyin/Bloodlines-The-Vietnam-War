@@ -1,13 +1,14 @@
 state={
 	id=55
 	name="STATE_55"
-	manpower = 492600
+	manpower = 492400
 	state_category = town
 	history={
 		owner = RVN
 		add_core_of = RVN
 		add_claim_by = VIN
-		victory_points = { 483 3 }
+		victory_points = { 1601 3 }
+		victory_points = { 1599 3 }
 		buildings = {
 			infrastructure = 2
 		}
@@ -16,7 +17,7 @@ state={
 		}
 	}
 	provinces={
-		480 481 482 483 
+		1592 1593 1594 1595 1596 1597 1598 1599 1600 1601 1602 
 	}
-	local_supplies=1.0
+	local_supplies=3.0
 }

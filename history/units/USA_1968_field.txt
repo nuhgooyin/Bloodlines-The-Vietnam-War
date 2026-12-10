@@ -1,119 +1,119 @@
 units = {
 	division = {
 		name = "3rd Marine Division"
-		location = 259
+		location = 873
 		division_template = "Marine Division"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "26th Marine Regiment"
-		location = 261
+		location = 871
 		division_template = "Marine Regiment"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "1st Marine Division"
-		location = 271
+		location = 900
 		division_template = "Marine Division"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "23rd Infantry Division (Americal)"
-		location = 274
+		location = 906
 		division_template = "Infantry Division"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "1st Cavalry Division (Airmobile)"
-		location = 346
+		location = 1140
 		division_template = "Airmobile Division"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "4th Infantry Division"
-		location = 325
+		location = 1096
 		division_template = "Infantry Division"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "173rd Airborne Brigade"
-		location = 299
+		location = 987
 		division_template = "Airborne Brigade"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "1st Infantry Division"
-		location = 434
+		location = 1449
 		division_template = "Infantry Division"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "25th Infantry Division"
-		location = 435
+		location = 1529
 		division_template = "Infantry Division"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "101st Airborne Division"
-		location = 406
+		location = 1320
 		division_template = "Airborne Division"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "199th Light Infantry Brigade"
-		location = 453
+		location = 1516
 		division_template = "Infantry Brigade"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "11th Armored Cavalry Regiment"
-		location = 452
+		location = 1499
 		division_template = "Armored Cavalry Regiment"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "9th Infantry Division"
-		location = 480
+		location = 1601
 		division_template = "Infantry Division"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "ROK Capital Division"
-		location = 323
+		location = 1064
 		division_template = "ROK Infantry Division"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "ROK 9th Infantry Division"
-		location = 384
+		location = 1273
 		division_template = "ROK Infantry Division"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "ROK 2nd Marine Brigade"
-		location = 290
+		location = 928
 		division_template = "ROK Marine Brigade"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "1st Australian Task Force"
-		location = 471
+		location = 1566
 		division_template = "Australian Task Force"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0

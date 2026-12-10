@@ -11,42 +11,42 @@ division_template = {
 units = {
 	division = {
 		name = "Phnom Penh Brigade"
-		location = 1131
+		location = 3740
 		division_template = "FARK Infantry Brigade"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Battambang Brigade"
-		location = 996
+		location = 3265
 		division_template = "FARK Infantry Brigade"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Siem Reap Brigade"
-		location = 977
+		location = 3230
 		division_template = "FARK Infantry Brigade"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Kampot Brigade"
-		location = 1166
+		location = 3846
 		division_template = "FARK Infantry Brigade"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Kompong Cham Brigade"
-		location = 1107
+		location = 3619
 		division_template = "FARK Infantry Brigade"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Stung Treng Brigade"
-		location = 950
+		location = 3128
 		division_template = "FARK Infantry Brigade"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0

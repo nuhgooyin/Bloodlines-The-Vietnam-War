@@ -1,19 +1,19 @@
 state={
 	id=81
 	name="STATE_81"
-	manpower = 105500
+	manpower = 101700
 	state_category = rural
 	history={
 		owner = LAO
 		add_core_of = LAO
 		add_core_of = PTL
-		victory_points = { 727 2 }
+		victory_points = { 2373 2 }
 		buildings = {
 			infrastructure = 1
 		}
 	}
 	provinces={
-		717 718 719 720 721 722 723 724 725 726 727 728 729 730 
+		2364 2365 2366 2367 2368 2369 2370 2371 2372 2373 2374 2375 2376 2377 2378 2379 2380 2381 2382 2383 2384 2385 2386 2387 2388 2389 2390 2391 2392 2393 2394 2395 2396 2397 2398 2399 2400 2401 2402 2403 2404 2405 2406 2407 2408 2409 
 	}
 	local_supplies=0.0
 }

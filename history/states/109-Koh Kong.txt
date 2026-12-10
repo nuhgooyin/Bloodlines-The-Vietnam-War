@@ -1,18 +1,18 @@
 state={
 	id=109
 	name="STATE_109"
-	manpower = 16300
+	manpower = 14500
 	state_category = pastoral
 	history={
 		owner = CAM
 		add_core_of = CAM
-		victory_points = { 1114 1 }
+		victory_points = { 3654 1 }
 		buildings = {
 			infrastructure = 1
 		}
 	}
 	provinces={
-		1108 1109 1110 1111 1112 1113 1114 1115 1116 1117 1118 1119 
+		3649 3650 3651 3652 3653 3654 3655 3656 3657 3658 3659 3660 3661 3662 3663 3664 3665 3666 3667 3668 3669 3670 3671 3672 3673 3674 3675 3676 3677 3678 3679 3680 3681 3682 3683 3684 3685 3686 
 	}
 	local_supplies=0.0
 }

@@ -1,14 +1,14 @@
 state={
 	id=22
 	name="STATE_22"
-	manpower = 1810300
+	manpower = 1811000
 	state_category = city
 	history={
 		owner = VIN
 		add_core_of = VIN
 		add_claim_by = RVN
-		victory_points = { 195 3 }
-		victory_points = { 187 1 }
+		victory_points = { 668 3 }
+		victory_points = { 634 1 }
 		buildings = {
 			infrastructure = 1
 		}
@@ -26,7 +26,7 @@ state={
 		}
 	}
 	provinces={
-		183 184 185 186 187 188 189 190 191 192 193 194 195 196 197 198 199 200 201 202 
+		613 614 615 616 617 618 619 620 621 622 623 624 625 626 627 628 629 630 631 632 633 634 635 636 637 638 639 640 641 642 643 644 645 646 647 648 649 650 651 652 653 654 655 656 657 658 659 660 661 662 663 664 665 666 667 668 669 670 671 672 673 674 675 
 	}
 	local_supplies=0.0
 }

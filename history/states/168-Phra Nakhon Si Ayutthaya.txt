@@ -1,20 +1,20 @@
 state={
 	id=168
 	name="STATE_168"
-	manpower = 744300
+	manpower = 743900
 	state_category = large_town
 	history={
 		owner = SIA
 		add_core_of = SIA
-		victory_points = { 1751 1 }
-		victory_points = { 1747 1 }
-		victory_points = { 1750 1 }
+		victory_points = { 5805 1 }
+		victory_points = { 5795 1 }
+		victory_points = { 5799 1 }
 		buildings = {
 			infrastructure = 1
 		}
 	}
 	provinces={
-		1747 1748 1749 1750 1751 1752 1753 1754 
+		5795 5796 5797 5798 5799 5800 5801 5802 5803 5804 5805 5806 5807 5808 5809 5810 5811 5812 5813 5814 5815 5816 5817 5818 5819 
 	}
 	local_supplies=0.0
 }

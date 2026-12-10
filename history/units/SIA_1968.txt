@@ -76,77 +76,77 @@ division_template = {
 units = {
 	division = {
 		name = "1st Infantry Division"
-		location = 1793
+		location = 5960
 		division_template = "RTA Infantry Division"
 		start_experience_factor = 0.15
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "2nd Infantry Division"
-		location = 1774
+		location = 5885
 		division_template = "RTA Infantry Division"
 		start_experience_factor = 0.15
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "3rd Infantry Division"
-		location = 1674
+		location = 5529
 		division_template = "RTA Infantry Division"
 		start_experience_factor = 0.15
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Cavalry Division"
-		location = 1737
+		location = 5760
 		division_template = "RTA Cavalry Division"
 		start_experience_factor = 0.15
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Black Panther Division"
-		location = 1765
+		location = 5850
 		division_template = "RTA Volunteer Division"
 		start_experience_factor = 0.15
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Phitsanulok Regiment"
-		location = 1430
+		location = 4732
 		division_template = "RTA Regiment"
 		start_experience_factor = 0.15
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Chiang Mai Regiment"
-		location = 1244
+		location = 4136
 		division_template = "RTA Regiment"
 		start_experience_factor = 0.15
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Udon Regiment"
-		location = 1343
+		location = 4439
 		division_template = "RTA Regiment"
 		start_experience_factor = 0.15
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Ubon Regiment"
-		location = 1603
+		location = 5306
 		division_template = "RTA Regiment"
 		start_experience_factor = 0.15
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Nakhon Si Thammarat Regiment"
-		location = 1918
+		location = 6340
 		division_template = "RTA Regiment"
 		start_experience_factor = 0.15
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Songkhla Regiment"
-		location = 1952
+		location = 6475
 		division_template = "RTA Regiment"
 		start_experience_factor = 0.15
 		start_equipment_factor = 1.0

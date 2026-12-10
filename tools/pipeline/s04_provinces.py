@@ -1,6 +1,7 @@
 """Stage 4: provinces.
 
-Land provinces are grown inside each state (rivers act as barriers so borders follow them),
+Land provinces are grown inside each state (rivers act as barriers so borders follow them), cfg.PROV_DENSITY times
+smaller in area than the provinces stage 3 sized the states for (about the base game's size in pixels),
 sea provinces get denser towards the coast, Tonle Sap is a lake, and the west/east map edges are
 sealed with thin strips of impassable land (two ownerless states from stage 3) so nothing can cross the horizontal
 wrap-around. They were lakes until December 2026: ships sail through lakes, and the game crashed on a fleet in one.
@@ -15,6 +16,7 @@ from cfg import *
 
 S4 = np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]], bool)
 rng = np.random.default_rng(20261205)
+LIN = LIN_DENSITY                  # lengths tuned for the 25 km provinces are divided by this (cfg.PROV_DENSITY)
 
 
 def smooth_noise(shape, sigma, amp, seed):
@@ -45,7 +47,7 @@ def pick_seeds(comp, n, edt):
     if n <= 1:
         j = int(np.argmax(edt[ys, xs]))
         return [(ys[j], xs[j])]
-    w = 0.55 + 0.45 * np.clip(edt[ys, xs] / 7.0, 0, 1)
+    w = 0.55 + 0.45 * np.clip(edt[ys, xs] / (7.0 / LIN), 0, 1)
     j = int(np.argmax(edt[ys, xs]))
     seeds = [(ys[j], xs[j])]
     dmin = np.hypot(ys - ys[j], xs - xs[j])
@@ -84,7 +86,7 @@ def partition(comp, n, penalty, noise, lloyd=3):
                 continue
             ys, xs = np.where(m)
             # the pixel of the region that is closest to its centroid, biased to the interior
-            score = np.hypot(ys - cy, xs - cx) - 0.5 * np.minimum(edt[ys, xs], 6)
+            score = np.hypot(ys - cy, xs - cx) - 0.5 * np.minimum(edt[ys, xs], 6 / LIN)
             j = int(np.argmin(score))
             new.append((ys[j], xs[j]))
         seeds = new
@@ -108,8 +110,8 @@ def main():
 
     river = riv < 12
     big_river = (riv >= 7) & (riv < 12)
-    penalty_full = np.where(big_river, 34.0, np.where(river, 15.0, 0.0)).astype(np.float32)
-    noise_full = smooth_noise((H, W), 3.0, 2.2, 1) + smooth_noise((H, W), 9.0, 3.5, 2)
+    penalty_full = np.where(big_river, 34.0 / LIN, np.where(river, 15.0 / LIN, 0.0)).astype(np.float32)
+    noise_full = smooth_noise((H, W), 3.0 / LIN, 2.2 / LIN, 1) + smooth_noise((H, W), 9.0 / LIN, 3.5 / LIN, 2)
 
     prov = np.zeros((H, W), np.int32)
     ptab = []          # dicts: id, type, state
@@ -133,7 +135,7 @@ def main():
             continue
         sl = (slice(max(0, sl[0].start - 1), min(H, sl[0].stop + 1)), slice(max(0, sl[1].start - 1), min(W, sl[1].stop + 1)))
         smask = state[sl] == sid
-        a0 = s["a0"]
+        a0 = s["a0"] if s["tag"] == "FIL" else s["a0"] / PROV_DENSITY      # the filler keeps the layout's province size
         cl, nc = ndi.label(smask, structure=S4)
         sizes = ndi.sum(smask, cl, index=np.arange(1, nc + 1)).astype(int)
         order = np.argsort(-sizes)
@@ -150,8 +152,9 @@ def main():
             ys_, xs_ = np.nonzero(comp)
             n = max(n, int(np.ceil((ys_.max() - ys_.min() + 1) / 190.0)), int(np.ceil((xs_.max() - xs_.min() + 1) / 170.0)))
             lab = partition(comp, n, pen, noi)
-            # merge undersized provinces into the neighbour with the longest border
-            for _ in range(3):
+            # merge undersized provinces into the neighbour with the longest border, smallest first, until none is left
+            # (three rounds were enough for 25 km provinces; denser ones left some of a few pixels, December 2026)
+            for _ in range(400):
                 areas = np.bincount(lab.ravel(), minlength=lab.max() + 1)
                 tiny = [i for i in range(1, lab.max() + 1) if 0 < areas[i] < 0.30 * a0]
                 if not tiny or (areas[1:] > 0).sum() <= 1:
@@ -194,7 +197,7 @@ def main():
 
     # ---------------- sea ----------------------------------------------------------------------
     d_coast = ndi.distance_transform_edt(sea)
-    spacing = np.clip(30.0 + 0.55 * d_coast, 30.0, 92.0)
+    spacing = np.clip(30.0 + 0.55 * d_coast, 30.0, 92.0) / SEA_DENSITY ** 0.5
     step = 5
     cand = [(y, x) for y in range(2, H, step) for x in range(WALL + 1, W - WALL, step) if sea[y, x]]
     cand = np.array(cand)
@@ -243,7 +246,7 @@ def main():
     # merge tiny sea provinces
     for _ in range(6):
         areas = np.bincount(sea_lab.ravel(), minlength=sea_lab.max() + 1)
-        tiny = [i for i in range(1, sea_lab.max() + 1) if 0 < areas[i] < 260]
+        tiny = [i for i in range(1, sea_lab.max() + 1) if 0 < areas[i] < 260 / SEA_DENSITY]
         if not tiny:
             break
         bc = border_counts(sea_lab)

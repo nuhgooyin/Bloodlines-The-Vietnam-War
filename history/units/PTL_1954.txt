@@ -10,14 +10,14 @@ division_template = {
 units = {
 	division = {
 		name = "Sam Neua Battalion Group"
-		location = 871
+		location = 2864
 		division_template = "Pathet Lao Battalion Group"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Phongsaly Battalion Group"
-		location = 847
+		location = 2781
 		division_template = "Pathet Lao Battalion Group"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1.0

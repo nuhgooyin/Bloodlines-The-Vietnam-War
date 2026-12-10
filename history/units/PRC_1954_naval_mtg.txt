@@ -1,10 +1,10 @@
 units = {
 	fleet = {
 		name = "South Sea Fleet"
-		naval_base = 2732
+		naval_base = 9022
 		task_force = {
 			name = "Destroyer Flotilla"
-			location = 2732
+			location = 9022
 			ship = { name = "Anshan" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = PRC version_name = "Gordy Class" } } }
 			ship = { name = "Fushun" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = PRC version_name = "Gordy Class" } } }
 			ship = { name = "Changchun" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = PRC version_name = "Gordy Class" } } }
@@ -12,7 +12,7 @@ units = {
 		}
 		task_force = {
 			name = "Submarine Flotilla"
-			location = 2732
+			location = 9022
 			ship = { name = "New China 11" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = PRC version_name = "Whiskey Class" } } }
 			ship = { name = "New China 12" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = PRC version_name = "Whiskey Class" } } }
 		}

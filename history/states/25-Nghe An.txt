@@ -1,17 +1,17 @@
 state={
 	id=25
 	name="STATE_25"
-	manpower = 745500
+	manpower = 707800
 	state_category = large_town
 	history={
 		owner = VIN
 		add_core_of = VIN
 		add_claim_by = RVN
-		victory_points = { 220 5 }
+		victory_points = { 733 5 }
 		buildings = {
 			infrastructure = 1
 			air_base = 1
-			220 = { naval_base = 1 }
+			733 = { naval_base = 1 }
 		}
 		1968.1.1 = {
 			buildings = {
@@ -21,7 +21,7 @@ state={
 		}
 	}
 	provinces={
-		218 219 220 221 222 223 224 225 226 227 228 
+		731 732 733 734 735 736 737 738 739 740 741 742 743 744 745 746 747 748 749 750 751 752 753 754 755 756 757 758 759 760 761 762 763 764 765 766 767 
 	}
 	local_supplies=0.0
 }

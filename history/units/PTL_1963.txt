@@ -19,42 +19,42 @@ division_template = {
 units = {
 	division = {
 		name = "Sam Neua Battalion Group"
-		location = 871
+		location = 2864
 		division_template = "Pathet Lao Battalion Group"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Phongsaly Battalion Group"
-		location = 847
+		location = 2781
 		division_template = "Pathet Lao Battalion Group"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Plain of Jars Battalion Group"
-		location = 614
+		location = 2058
 		division_template = "Pathet Lao Battalion Group"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Khammouane Battalion Group"
-		location = 737
+		location = 2416
 		division_template = "Pathet Lao Battalion Group"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Tchepone Battalion Group"
-		location = 745
+		location = 2463
 		division_template = "Pathet Lao Battalion Group"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Patriotic Neutralist Forces"
-		location = 632
+		location = 2093
 		division_template = "Neutralist Battalion Group"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1.0

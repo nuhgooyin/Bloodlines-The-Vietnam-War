@@ -6,7 +6,7 @@ state={
 	history={
 		owner = CAM
 		add_core_of = CAM
-		victory_points = { 1131 30 }
+		victory_points = { 3740 30 }
 		buildings = {
 			infrastructure = 3
 			industrial_complex = 1
@@ -19,7 +19,7 @@ state={
 		}
 	}
 	provinces={
-		1131 1132 1133 1134 
+		3724 3725 3726 3727 3728 3729 3730 3731 3732 3733 3734 3735 3736 3737 3738 3739 3740 
 	}
 	local_supplies=0.0
 }

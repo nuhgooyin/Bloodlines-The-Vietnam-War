@@ -1,10 +1,10 @@
 units = {
 	fleet = {
 		name = "Royal Thai Navy"
-		naval_base = 1794
+		naval_base = 5953
 		task_force = {
 			name = "Royal Fleet"
-			location = 1794
+			location = 5953
 			ship = { name = "HTMS Tachin" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = SIA } } }
 			ship = { name = "HTMS Prasae" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = SIA } } }
 			ship = { name = "HTMS Maeklong" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = SIA } } }

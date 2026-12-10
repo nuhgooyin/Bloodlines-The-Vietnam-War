@@ -1,10 +1,10 @@
 units = {
 	fleet = {
 		name = "Seventh Fleet"
-		naval_base = 2775
+		naval_base = 9178
 		task_force = {
 			name = "Task Force 77"
-			location = 2775
+			location = 9178
 			ship = { name = "USS Enterprise" pride_of_the_fleet = yes definition = carrier equipment = { ship_hull_carrier_2 = { amount = 1 owner = USA version_name = "Essex Class" } } }
 			ship = { name = "USS Kitty Hawk" definition = carrier equipment = { ship_hull_carrier_2 = { amount = 1 owner = USA version_name = "Essex Class" } } }
 			ship = { name = "USS Coral Sea" definition = carrier equipment = { ship_hull_carrier_2 = { amount = 1 owner = USA version_name = "Essex Class" } } }
@@ -29,7 +29,7 @@ units = {
 		}
 		task_force = {
 			name = "Task Force 115 (Market Time)"
-			location = 2775
+			location = 9178
 			ship = { name = "USS Gurke" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Gearing Class" } } }
 			ship = { name = "USS Orleck" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Gearing Class" } } }
 			ship = { name = "USS Hanson" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Gearing Class" } } }
@@ -39,7 +39,7 @@ units = {
 		}
 		task_force = {
 			name = "Submarine Force, Pacific"
-			location = 2775
+			location = 9178
 			ship = { name = "USS Tang" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Tang Class" } } }
 			ship = { name = "USS Trigger" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Tang Class" } } }
 			ship = { name = "USS Wahoo" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Tang Class" } } }

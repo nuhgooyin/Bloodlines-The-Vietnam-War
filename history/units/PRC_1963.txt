@@ -30,119 +30,119 @@ division_template = {
 units = {
 	division = {
 		name = "Kunming Division"
-		location = 2133
+		location = 7055
 		division_template = "PLA Infantry Division"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Yuxi Division"
-		location = 2353
+		location = 7775
 		division_template = "PLA Infantry Division"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Mengzi Division"
-		location = 2415
+		location = 8008
 		division_template = "PLA Infantry Division"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Dali Division"
-		location = 2042
+		location = 6789
 		division_template = "PLA Infantry Division"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Simao Division"
-		location = 2541
+		location = 8384
 		division_template = "PLA Infantry Division"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Wenshan Division"
-		location = 2488
+		location = 8240
 		division_template = "PLA Infantry Division"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Nanning Division"
-		location = 2561
+		location = 8494
 		division_template = "PLA Infantry Division"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Liuzhou Division"
-		location = 2387
+		location = 7914
 		division_template = "PLA Infantry Division"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Guilin Division"
-		location = 2037
+		location = 6706
 		division_template = "PLA Infantry Division"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Canton Division"
-		location = 2518
+		location = 8355
 		division_template = "PLA Infantry Division"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Shaoguan Division"
-		location = 2199
+		location = 7276
 		division_template = "PLA Infantry Division"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Zhanjiang Division"
-		location = 2723
+		location = 9038
 		division_template = "PLA Infantry Division"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Haikou Division"
-		location = 2742
+		location = 9084
 		division_template = "PLA Infantry Division"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Sanya Division"
-		location = 2762
+		location = 9163
 		division_template = "PLA Infantry Division"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Hekou Border Regiment"
-		location = 2499
+		location = 8241
 		division_template = "PLA Border Regiment"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Pingxiang Border Regiment"
-		location = 2647
+		location = 8747
 		division_template = "PLA Border Regiment"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Dongxing Border Regiment"
-		location = 2664
+		location = 8811
 		division_template = "PLA Border Regiment"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1.0

@@ -77,28 +77,28 @@ division_template = {
 units = {
 	division = {
 		name = "9th Infantry Division"
-		location = 480
+		location = 1601
 		division_template = "Infantry Division"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "199th Light Infantry Brigade"
-		location = 453
+		location = 1516
 		division_template = "Infantry Brigade"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "11th Armored Cavalry Regiment"
-		location = 452
+		location = 1499
 		division_template = "Armored Cavalry Regiment"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "ROK 9th Infantry Division"
-		location = 384
+		location = 1273
 		division_template = "ROK Infantry Division"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0

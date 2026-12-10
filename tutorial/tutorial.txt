@@ -33,7 +33,7 @@ tutorial = {
 
     highlight_states_trigger = { 28 }
 
-    direction_pointer = 256
+    direction_pointer = 860
 
     move_camera_to = {
         textbox = "obj_1"
@@ -75,11 +75,11 @@ tutorial = {
     show_objects_in_window = { "draw_offense_tutorial_glow" }
     offensive_order = {
         textbox = "obj_1"
-        target = 243
+        target = 806
     }
 
-    highlight_provinces = { 243 239 }
-    direction_pointer = 243
+    highlight_provinces = { 806 802 }
+    direction_pointer = 806
 }
 
 tutorial = {
@@ -91,8 +91,8 @@ tutorial = {
         state = 28
     }
 
-    highlight_provinces = { 256 }
-    direction_pointer = 256
+    highlight_provinces = { 860 }
+    direction_pointer = 860
 }
 
 tutorial = {
@@ -201,8 +201,8 @@ tutorial = {
         state = 28
         units = 4
     }
-    highlight_provinces = { 259 }
-    direction_pointer = 259
+    highlight_provinces = { 860 }
+    direction_pointer = 860
 }
 
 tutorial = {
@@ -214,7 +214,7 @@ tutorial = {
         units = 4
     }
 
-    highlight_provinces = { 3168 3200 }
+    highlight_provinces = { 9641 9666 }
 
 }
 

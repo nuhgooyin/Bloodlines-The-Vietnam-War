@@ -62,21 +62,21 @@ division_template = {
 units = {
 	division = {
 		name = "1st Infantry Division"
-		location = 434
+		location = 1449
 		division_template = "Infantry Division"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "1st Brigade, 101st Airborne"
-		location = 385
+		location = 1262
 		division_template = "Airborne Brigade"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "ROK Capital Division"
-		location = 323
+		location = 1064
 		division_template = "ROK Infantry Division"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0

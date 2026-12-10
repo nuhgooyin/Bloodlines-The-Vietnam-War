@@ -29,63 +29,63 @@ division_template = {
 units = {
 	division = {
 		name = "Vientiane Mobile Group"
-		location = 707
+		location = 2336
 		division_template = "FAR Mobile Group"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Luang Prabang Mobile Group"
-		location = 610
+		location = 2007
 		division_template = "FAR Mobile Group"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Savannakhet Mobile Group"
-		location = 757
+		location = 2482
 		division_template = "FAR Mobile Group"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Pakse Mobile Group"
-		location = 803
+		location = 2680
 		division_template = "FAR Mobile Group"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Thakhek Mobile Group"
-		location = 727
+		location = 2373
 		division_template = "FAR Mobile Group"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Sayaboury Mobile Group"
-		location = 633
+		location = 2119
 		division_template = "FAR Mobile Group"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Neutralist Armed Forces"
-		location = 647
+		location = 2135
 		division_template = "Neutralist Battalion Group"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Long Tieng Special Guerrilla Unit"
-		location = 647
+		location = 2148
 		division_template = "Special Guerrilla Unit"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Vang Vieng Special Guerrilla Unit"
-		location = 655
+		location = 2201
 		division_template = "Special Guerrilla Unit"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0

@@ -40,119 +40,119 @@ division_template = {
 units = {
 	division = {
 		name = "Saigon Mobile Group"
-		location = 457
+		location = 1521
 		division_template = "VNA Mobile Group"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Bien Hoa Mobile Group"
-		location = 453
+		location = 1516
 		division_template = "VNA Mobile Group"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "My Tho Mobile Group"
-		location = 483
+		location = 1599
 		division_template = "VNA Mobile Group"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Can Tho Mobile Group"
-		location = 502
+		location = 1671
 		division_template = "VNA Mobile Group"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Hue Mobile Group"
-		location = 268
+		location = 898
 		division_template = "VNA Mobile Group"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Da Nang Mobile Group"
-		location = 271
+		location = 903
 		division_template = "VNA Mobile Group"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Quang Tri Mobile Group"
-		location = 256
+		location = 860
 		division_template = "VNA Mobile Group"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Ban Me Thuot Mobile Group"
-		location = 373
+		location = 1240
 		division_template = "VNA Mobile Group"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Nha Trang Light Group"
-		location = 385
+		location = 1262
 		division_template = "VNA Light Group"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Dalat Light Group"
-		location = 415
+		location = 1368
 		division_template = "VNA Light Group"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "French Union Forces, Saigon"
-		location = 457
+		location = 1521
 		division_template = "French Mobile Group"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "French Union Forces, Hue"
-		location = 268
+		location = 898
 		division_template = "French Mobile Group"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "French Union Forces, Highlands"
-		location = 373
+		location = 1240
 		division_template = "French Mobile Group"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "French Union Forces, Delta"
-		location = 502
+		location = 1671
 		division_template = "French Mobile Group"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Binh Xuyen Forces"
-		location = 462
+		location = 1530
 		division_template = "Sect Army"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Hoa Hao Army"
-		location = 474
+		location = 1583
 		division_template = "Sect Army"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Cao Dai Army"
-		location = 429
+		location = 1434
 		division_template = "Sect Army"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0

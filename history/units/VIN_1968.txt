@@ -44,77 +44,77 @@ division_template = {
 units = {
 	division = {
 		name = "308th Infantry Division"
-		location = 148
+		location = 510
 		division_template = "PAVN Infantry Division"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "312th Infantry Division"
-		location = 195
+		location = 668
 		division_template = "PAVN Infantry Division"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "320th Infantry Division"
-		location = 240
+		location = 826
 		division_template = "PAVN Infantry Division"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "324B Infantry Division"
-		location = 242
+		location = 828
 		division_template = "PAVN Infantry Division"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "341st Infantry Division"
-		location = 243
+		location = 831
 		division_template = "PAVN Infantry Division"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "330th Infantry Division"
-		location = 220
+		location = 733
 		division_template = "PAVN Infantry Division"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "338th Infantry Division"
-		location = 193
+		location = 634
 		division_template = "PAVN Infantry Division"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "350th Infantry Division"
-		location = 169
+		location = 568
 		division_template = "PAVN Infantry Division"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "351st Heavy Division"
-		location = 148
+		location = 517
 		division_template = "PAVN Heavy Division"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Lao Cai Border Regiment"
-		location = 42
+		location = 152
 		division_template = "PAVN Regiment"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Lang Son Border Regiment"
-		location = 68
+		location = 219
 		division_template = "PAVN Regiment"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0

@@ -372,8 +372,13 @@ IC_do_vin_found_the_nlf = {
 	set_global_flag = indochina_nlf_founded
 	RVN = { release = NLF }
 	NLF = { declare_war_on = { target = RVN type = annex_everything } }
-	NLF = { set_province_controller = 275 set_province_controller = 295 set_province_controller = 307 set_province_controller = 401 set_province_controller = 432 set_province_controller = 448 set_province_controller = 456 set_province_controller = 460 set_province_controller = 461 set_province_controller = 463 }
-	NLF = { set_province_controller = 465 set_province_controller = 466 set_province_controller = 467 set_province_controller = 468 set_province_controller = 470 set_province_controller = 490 set_province_controller = 491 set_province_controller = 521 set_province_controller = 522 }
+	NLF = { set_province_controller = 907 set_province_controller = 933 set_province_controller = 949 set_province_controller = 967 set_province_controller = 974 set_province_controller = 985 set_province_controller = 1004 set_province_controller = 1024 set_province_controller = 1034 set_province_controller = 1313 }
+	NLF = { set_province_controller = 1332 set_province_controller = 1334 set_province_controller = 1436 set_province_controller = 1440 set_province_controller = 1442 set_province_controller = 1446 set_province_controller = 1447 set_province_controller = 1490 set_province_controller = 1494 set_province_controller = 1498 }
+	NLF = { set_province_controller = 1500 set_province_controller = 1503 set_province_controller = 1509 set_province_controller = 1517 set_province_controller = 1520 set_province_controller = 1532 set_province_controller = 1534 set_province_controller = 1537 set_province_controller = 1538 set_province_controller = 1539 }
+	NLF = { set_province_controller = 1544 set_province_controller = 1545 set_province_controller = 1547 set_province_controller = 1548 set_province_controller = 1549 set_province_controller = 1552 set_province_controller = 1555 set_province_controller = 1556 set_province_controller = 1558 set_province_controller = 1560 }
+	NLF = { set_province_controller = 1561 set_province_controller = 1562 set_province_controller = 1563 set_province_controller = 1565 set_province_controller = 1592 set_province_controller = 1596 set_province_controller = 1620 set_province_controller = 1622 set_province_controller = 1625 set_province_controller = 1626 }
+	NLF = { set_province_controller = 1627 set_province_controller = 1631 set_province_controller = 1632 set_province_controller = 1675 set_province_controller = 1726 set_province_controller = 1727 set_province_controller = 1731 set_province_controller = 1732 set_province_controller = 1735 set_province_controller = 1738 }
+	NLF = { set_province_controller = 1739 set_province_controller = 1741 }
 	NLF = { give_military_access = VIN }
 	VIN = { give_military_access = NLF }
 	NLF = {
@@ -396,33 +401,33 @@ IC_do_vin_open_southern_front = {
 IC_do_vin_general_offensive = {
 	add_timed_idea = { idea = IC_general_offensive days = 60 }
 	NLF = { add_timed_idea = { idea = IC_general_offensive days = 60 } add_manpower = 20000 }
-	if = { limit = { NLF = { controls_province = 432 } } NLF = { load_oob = "NLF_recruit_war_zone_d" } }
-	if = { limit = { NLF = { controls_province = 459 } } NLF = { load_oob = "NLF_recruit_iron_triangle" } }
-	if = { limit = { NLF = { controls_province = 430 } } NLF = { load_oob = "NLF_recruit_ho_bo" } }
-	if = { limit = { NLF = { controls_province = 449 } } NLF = { load_oob = "NLF_recruit_rung_sat" } }
-	if = { limit = { NLF = { controls_province = 443 } } NLF = { load_oob = "NLF_recruit_may_tao" } }
-	if = { limit = { NLF = { controls_province = 400 } } NLF = { load_oob = "NLF_recruit_phuoc_long" } }
-	if = { limit = { NLF = { controls_province = 465 } } NLF = { load_oob = "NLF_recruit_plain_of_reeds" } }
-	if = { limit = { NLF = { controls_province = 490 } } NLF = { load_oob = "NLF_recruit_ben_tre" } }
-	if = { limit = { NLF = { controls_province = 505 } } NLF = { load_oob = "NLF_recruit_tra_vinh" } }
-	if = { limit = { NLF = { controls_province = 522 } } NLF = { load_oob = "NLF_recruit_ca_mau" } }
-	if = { limit = { NLF = { controls_province = 503 } } NLF = { load_oob = "NLF_recruit_chuong_thien" } }
-	if = { limit = { NLF = { controls_province = 477 } } NLF = { load_oob = "NLF_recruit_seven_mountains" } }
-	if = { limit = { NLF = { controls_province = 317 } } NLF = { load_oob = "NLF_recruit_an_lao" } }
-	if = { limit = { NLF = { controls_province = 315 } } NLF = { load_oob = "NLF_recruit_kim_son" } }
-	if = { limit = { NLF = { controls_province = 331 } } NLF = { load_oob = "NLF_recruit_chu_pong" } }
-	if = { limit = { NLF = { controls_province = 310 } } NLF = { load_oob = "NLF_recruit_plei_trap" } }
-	if = { limit = { NLF = { controls_province = 295 } } NLF = { load_oob = "NLF_recruit_do_xa" } }
-	if = { limit = { NLF = { controls_province = 294 } } NLF = { load_oob = "NLF_recruit_batangan" } }
-	if = { limit = { NLF = { controls_province = 291 } } NLF = { load_oob = "NLF_recruit_song_ve" } }
-	if = { limit = { NLF = { controls_province = 289 } } NLF = { load_oob = "NLF_recruit_que_son" } }
-	if = { limit = { NLF = { controls_province = 278 } } NLF = { load_oob = "NLF_recruit_go_noi" } }
-	if = { limit = { NLF = { controls_province = 269 } } NLF = { load_oob = "NLF_recruit_a_shau" } }
-	if = { limit = { NLF = { controls_province = 256 } } NLF = { load_oob = "NLF_recruit_street_without_joy" } }
-	if = { limit = { NLF = { controls_province = 260 } } NLF = { load_oob = "NLF_recruit_ba_long" } }
-	if = { limit = { NLF = { controls_province = 288 } } NLF = { load_oob = "NLF_recruit_hiep_duc" } }
-	if = { limit = { NLF = { controls_province = 389 } } NLF = { load_oob = "NLF_recruit_quang_duc" } }
-	if = { limit = { NLF = { controls_province = 399 } } NLF = { load_oob = "NLF_recruit_binh_long" } }
+	if = { limit = { NLF = { controls_province = 1500 } } NLF = { load_oob = "NLF_recruit_war_zone_d" } }
+	if = { limit = { NLF = { controls_province = 1444 } } NLF = { load_oob = "NLF_recruit_iron_triangle" } }
+	if = { limit = { NLF = { controls_province = 1425 } } NLF = { load_oob = "NLF_recruit_ho_bo" } }
+	if = { limit = { NLF = { controls_province = 1522 } } NLF = { load_oob = "NLF_recruit_rung_sat" } }
+	if = { limit = { NLF = { controls_province = 1479 } } NLF = { load_oob = "NLF_recruit_may_tao" } }
+	if = { limit = { NLF = { controls_province = 1328 } } NLF = { load_oob = "NLF_recruit_phuoc_long" } }
+	if = { limit = { NLF = { controls_province = 1537 } } NLF = { load_oob = "NLF_recruit_plain_of_reeds" } }
+	if = { limit = { NLF = { controls_province = 1625 } } NLF = { load_oob = "NLF_recruit_ben_tre" } }
+	if = { limit = { NLF = { controls_province = 1682 } } NLF = { load_oob = "NLF_recruit_tra_vinh" } }
+	if = { limit = { NLF = { controls_province = 1735 } } NLF = { load_oob = "NLF_recruit_ca_mau" } }
+	if = { limit = { NLF = { controls_province = 1668 } } NLF = { load_oob = "NLF_recruit_chuong_thien" } }
+	if = { limit = { NLF = { controls_province = 1588 } } NLF = { load_oob = "NLF_recruit_seven_mountains" } }
+	if = { limit = { NLF = { controls_province = 1055 } } NLF = { load_oob = "NLF_recruit_an_lao" } }
+	if = { limit = { NLF = { controls_province = 1040 } } NLF = { load_oob = "NLF_recruit_kim_son" } }
+	if = { limit = { NLF = { controls_province = 1100 } } NLF = { load_oob = "NLF_recruit_chu_pong" } }
+	if = { limit = { NLF = { controls_province = 1010 } } NLF = { load_oob = "NLF_recruit_plei_trap" } }
+	if = { limit = { NLF = { controls_province = 1004 } } NLF = { load_oob = "NLF_recruit_do_xa" } }
+	if = { limit = { NLF = { controls_province = 971 } } NLF = { load_oob = "NLF_recruit_batangan" } }
+	if = { limit = { NLF = { controls_province = 972 } } NLF = { load_oob = "NLF_recruit_song_ve" } }
+	if = { limit = { NLF = { controls_province = 950 } } NLF = { load_oob = "NLF_recruit_que_son" } }
+	if = { limit = { NLF = { controls_province = 956 } } NLF = { load_oob = "NLF_recruit_go_noi" } }
+	if = { limit = { NLF = { controls_province = 897 } } NLF = { load_oob = "NLF_recruit_a_shau" } }
+	if = { limit = { NLF = { controls_province = 852 } } NLF = { load_oob = "NLF_recruit_street_without_joy" } }
+	if = { limit = { NLF = { controls_province = 864 } } NLF = { load_oob = "NLF_recruit_ba_long" } }
+	if = { limit = { NLF = { controls_province = 960 } } NLF = { load_oob = "NLF_recruit_hiep_duc" } }
+	if = { limit = { NLF = { controls_province = 1289 } } NLF = { load_oob = "NLF_recruit_quang_duc" } }
+	if = { limit = { NLF = { controls_province = 1322 } } NLF = { load_oob = "NLF_recruit_binh_long" } }
 	news_event = { id = indochina.20 hours = 6 }
 	if = { limit = { country_exists = USA USA = { IC_usa_fighting_in_vietnam = yes } } USA = { country_event = { id = indochina.21 days = 3 } } }
 	RVN = { country_event = { id = indochina.22 days = 7 } }

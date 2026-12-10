@@ -515,7 +515,7 @@ KHR_UPRISING_OOB = [u("Northeast Zone Battalion Group", "Khmer Rouge Battalion G
 # (key, name, circles [(lat, lon, radius km)], start dates or FOUNDING). A pocket is every South Vietnamese province whose
 # centre lies inside one of its circles, leaving out towns (victory points of 5 or more) and ports; the province nearest
 # the first circle's centre is always included and is the pocket's heart (local recruitment needs it). Outlines follow
-# period maps of Viet Cong war zones and base areas only roughly; at ~25 km per province they are a few provinces each.
+# period maps of Viet Cong war zones and base areas only roughly; at ~14 km per province they are up to two dozen each.
 FOUNDING = "founding"        # the pockets created by North Vietnam's "Found the National Liberation Front" decision
 BASE_AREAS = [
     # III Corps, around Saigon

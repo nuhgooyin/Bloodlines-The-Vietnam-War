@@ -1,7 +1,7 @@
 state={
 	id=241
 	name="STATE_241"
-	manpower = 243000
+	manpower = 222900
 	state_category = rural
 	history={
 		owner = PRC
@@ -11,7 +11,7 @@ state={
 		}
 	}
 	provinces={
-		2704 2705 2706 2707 2708 2709 
+		8944 8945 8946 8947 8948 8949 8950 8951 8952 8953 8954 8955 8956 8957 8958 8959 8960 8961 8962 8963 8964 
 	}
 	local_supplies=0.0
 }

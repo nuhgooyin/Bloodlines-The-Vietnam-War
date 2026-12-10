@@ -1,7 +1,7 @@
 units = {
 	division = {
 		name = "Phuoc Long Border Local Force"
-		location = 400
+		location = 1328
 		division_template = "Local Force Battalion"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0

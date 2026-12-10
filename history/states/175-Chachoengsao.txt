@@ -6,13 +6,13 @@ state={
 	history={
 		owner = SIA
 		add_core_of = SIA
-		victory_points = { 1800 1 }
+		victory_points = { 5973 1 }
 		buildings = {
 			infrastructure = 1
 		}
 	}
 	provinces={
-		1797 1798 1799 1800 1801 1802 1803 1804 
+		5965 5966 5967 5968 5969 5970 5971 5972 5973 5974 5975 5976 5977 5978 5979 5980 5981 5982 5983 5984 5985 5986 5987 5988 5989 5990 
 	}
 	local_supplies=0.0
 }

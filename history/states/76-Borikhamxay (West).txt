@@ -1,7 +1,7 @@
 state={
 	id=76
 	name="STATE_76"
-	manpower = 16000
+	manpower = 18100
 	state_category = pastoral
 	history={
 		owner = LAO
@@ -12,7 +12,7 @@ state={
 		}
 	}
 	provinces={
-		671 672 673 674 675 676 677 678 679 
+		2218 2219 2220 2221 2222 2223 2224 2225 2226 2227 2228 2229 2230 2231 2232 2233 2234 2235 2236 2237 2238 2239 2240 2241 2242 2243 2244 2245 2246 
 	}
 	local_supplies=0.0
 }

@@ -2,7 +2,7 @@ strategic_region={
 	id=42
 	name="STRATEGICREGION_42"
 	provinces={
-		2835 2847 2849 2863 2869 2872 2873 2900 2936 2988 3001 3007 3129 
+		9243 9247 9256 9258 9272 9278 9281 9282 9284 9312 9354 9423 9443 9509 9534 
 	}
 	naval_terrain = water_shallow_sea
 	weather={

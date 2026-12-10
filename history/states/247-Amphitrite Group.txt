@@ -7,14 +7,14 @@ state={
 		owner = PRC
 		add_core_of = PRC
 		add_claim_by = RVN
-		victory_points = { 2771 1 }
+		victory_points = { 9170 1 }
 		buildings = {
 			infrastructure = 1
-			2771 = { naval_base = 1 }
+			9170 = { naval_base = 1 }
 		}
 	}
 	provinces={
-		2771 
+		9170 
 	}
 	local_supplies=0.0
 }

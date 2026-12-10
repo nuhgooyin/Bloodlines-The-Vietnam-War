@@ -23,11 +23,20 @@ on_actions = {
 					NLF = { give_military_access = VIN }
 					VIN = { give_military_access = NLF }
 					PTL = { give_military_access = VIN give_military_access = NLF }
-					NLF = { set_province_controller = 256 set_province_controller = 260 set_province_controller = 266 set_province_controller = 272 set_province_controller = 275 set_province_controller = 282 set_province_controller = 288 set_province_controller = 289 set_province_controller = 291 set_province_controller = 294 }
-					NLF = { set_province_controller = 295 set_province_controller = 296 set_province_controller = 297 set_province_controller = 307 set_province_controller = 315 set_province_controller = 317 set_province_controller = 389 set_province_controller = 393 set_province_controller = 394 set_province_controller = 400 }
-					NLF = { set_province_controller = 401 set_province_controller = 404 set_province_controller = 405 set_province_controller = 430 set_province_controller = 432 set_province_controller = 443 set_province_controller = 446 set_province_controller = 448 set_province_controller = 449 set_province_controller = 450 }
-					NLF = { set_province_controller = 456 set_province_controller = 459 set_province_controller = 460 set_province_controller = 461 set_province_controller = 463 set_province_controller = 465 set_province_controller = 466 set_province_controller = 467 set_province_controller = 468 set_province_controller = 470 }
-					NLF = { set_province_controller = 477 set_province_controller = 490 set_province_controller = 491 set_province_controller = 503 set_province_controller = 505 set_province_controller = 507 set_province_controller = 521 set_province_controller = 522 }
+					NLF = { set_province_controller = 852 set_province_controller = 859 set_province_controller = 864 set_province_controller = 866 set_province_controller = 868 set_province_controller = 874 set_province_controller = 879 set_province_controller = 895 set_province_controller = 904 set_province_controller = 907 }
+					NLF = { set_province_controller = 920 set_province_controller = 922 set_province_controller = 933 set_province_controller = 941 set_province_controller = 943 set_province_controller = 949 set_province_controller = 950 set_province_controller = 957 set_province_controller = 960 set_province_controller = 963 }
+					NLF = { set_province_controller = 967 set_province_controller = 971 set_province_controller = 972 set_province_controller = 974 set_province_controller = 979 set_province_controller = 985 set_province_controller = 986 set_province_controller = 1004 set_province_controller = 1024 set_province_controller = 1034 }
+					NLF = { set_province_controller = 1040 set_province_controller = 1045 set_province_controller = 1052 set_province_controller = 1055 set_province_controller = 1057 set_province_controller = 1063 set_province_controller = 1067 set_province_controller = 1279 set_province_controller = 1283 set_province_controller = 1289 }
+					NLF = { set_province_controller = 1297 set_province_controller = 1301 set_province_controller = 1304 set_province_controller = 1313 set_province_controller = 1314 set_province_controller = 1317 set_province_controller = 1318 set_province_controller = 1323 set_province_controller = 1324 set_province_controller = 1328 }
+					NLF = { set_province_controller = 1332 set_province_controller = 1333 set_province_controller = 1334 set_province_controller = 1339 set_province_controller = 1341 set_province_controller = 1425 set_province_controller = 1430 set_province_controller = 1436 set_province_controller = 1438 set_province_controller = 1440 }
+					NLF = { set_province_controller = 1442 set_province_controller = 1444 set_province_controller = 1445 set_province_controller = 1446 set_province_controller = 1447 set_province_controller = 1456 set_province_controller = 1461 set_province_controller = 1466 set_province_controller = 1472 set_province_controller = 1479 }
+					NLF = { set_province_controller = 1480 set_province_controller = 1490 set_province_controller = 1494 set_province_controller = 1495 set_province_controller = 1498 set_province_controller = 1500 set_province_controller = 1503 set_province_controller = 1505 set_province_controller = 1506 set_province_controller = 1509 }
+					NLF = { set_province_controller = 1510 set_province_controller = 1513 set_province_controller = 1517 set_province_controller = 1520 set_province_controller = 1522 set_province_controller = 1523 set_province_controller = 1524 set_province_controller = 1532 set_province_controller = 1534 set_province_controller = 1537 }
+					NLF = { set_province_controller = 1538 set_province_controller = 1539 set_province_controller = 1544 set_province_controller = 1545 set_province_controller = 1547 set_province_controller = 1548 set_province_controller = 1549 set_province_controller = 1552 set_province_controller = 1555 set_province_controller = 1556 }
+					NLF = { set_province_controller = 1558 set_province_controller = 1560 set_province_controller = 1561 set_province_controller = 1562 set_province_controller = 1563 set_province_controller = 1565 set_province_controller = 1578 set_province_controller = 1581 set_province_controller = 1582 set_province_controller = 1588 }
+					NLF = { set_province_controller = 1592 set_province_controller = 1596 set_province_controller = 1620 set_province_controller = 1622 set_province_controller = 1625 set_province_controller = 1626 set_province_controller = 1627 set_province_controller = 1631 set_province_controller = 1632 set_province_controller = 1642 }
+					NLF = { set_province_controller = 1643 set_province_controller = 1650 set_province_controller = 1655 set_province_controller = 1663 set_province_controller = 1665 set_province_controller = 1668 set_province_controller = 1670 set_province_controller = 1672 set_province_controller = 1673 set_province_controller = 1675 }
+					NLF = { set_province_controller = 1678 set_province_controller = 1682 set_province_controller = 1726 set_province_controller = 1727 set_province_controller = 1731 set_province_controller = 1732 set_province_controller = 1735 set_province_controller = 1738 set_province_controller = 1739 set_province_controller = 1741 }
 					VIN = { load_oob = "VIN_1963_field" }
 					NLF = { load_oob = "NLF_1963" }
 				}
@@ -48,13 +57,23 @@ on_actions = {
 					USA = { add_to_war = { targeted_alliance = RVN enemy = VIN hostility_reason = asked_to_join } }
 					SIA = { add_to_war = { targeted_alliance = RVN enemy = VIN hostility_reason = asked_to_join } }
 					LAO = { add_to_war = { targeted_alliance = RVN enemy = VIN hostility_reason = asked_to_join } }
-					NLF = { set_province_controller = 256 set_province_controller = 266 set_province_controller = 267 set_province_controller = 269 set_province_controller = 272 set_province_controller = 275 set_province_controller = 278 set_province_controller = 282 set_province_controller = 288 set_province_controller = 289 }
-					NLF = { set_province_controller = 291 set_province_controller = 294 set_province_controller = 295 set_province_controller = 296 set_province_controller = 297 set_province_controller = 305 set_province_controller = 307 set_province_controller = 310 set_province_controller = 315 set_province_controller = 317 }
-					NLF = { set_province_controller = 327 set_province_controller = 331 set_province_controller = 335 set_province_controller = 389 set_province_controller = 393 set_province_controller = 394 set_province_controller = 399 set_province_controller = 400 set_province_controller = 401 set_province_controller = 404 }
-					NLF = { set_province_controller = 405 set_province_controller = 430 set_province_controller = 432 set_province_controller = 443 set_province_controller = 446 set_province_controller = 448 set_province_controller = 449 set_province_controller = 450 set_province_controller = 456 set_province_controller = 459 }
-					NLF = { set_province_controller = 460 set_province_controller = 461 set_province_controller = 463 set_province_controller = 465 set_province_controller = 466 set_province_controller = 467 set_province_controller = 468 set_province_controller = 470 set_province_controller = 477 set_province_controller = 490 }
-					NLF = { set_province_controller = 491 set_province_controller = 503 set_province_controller = 505 set_province_controller = 507 set_province_controller = 521 set_province_controller = 522 }
-					LAO = { set_province_controller = 683 set_province_controller = 686 set_province_controller = 775 set_province_controller = 777 set_province_controller = 783 }
+					NLF = { set_province_controller = 852 set_province_controller = 868 set_province_controller = 874 set_province_controller = 879 set_province_controller = 880 set_province_controller = 882 set_province_controller = 887 set_province_controller = 892 set_province_controller = 895 set_province_controller = 897 }
+					NLF = { set_province_controller = 904 set_province_controller = 907 set_province_controller = 910 set_province_controller = 920 set_province_controller = 922 set_province_controller = 933 set_province_controller = 941 set_province_controller = 943 set_province_controller = 949 set_province_controller = 950 }
+					NLF = { set_province_controller = 956 set_province_controller = 957 set_province_controller = 960 set_province_controller = 963 set_province_controller = 967 set_province_controller = 971 set_province_controller = 972 set_province_controller = 974 set_province_controller = 979 set_province_controller = 985 }
+					NLF = { set_province_controller = 986 set_province_controller = 996 set_province_controller = 1004 set_province_controller = 1010 set_province_controller = 1021 set_province_controller = 1024 set_province_controller = 1028 set_province_controller = 1034 set_province_controller = 1040 set_province_controller = 1045 }
+					NLF = { set_province_controller = 1052 set_province_controller = 1055 set_province_controller = 1057 set_province_controller = 1063 set_province_controller = 1067 set_province_controller = 1083 set_province_controller = 1100 set_province_controller = 1102 set_province_controller = 1119 set_province_controller = 1279 }
+					NLF = { set_province_controller = 1283 set_province_controller = 1289 set_province_controller = 1297 set_province_controller = 1301 set_province_controller = 1304 set_province_controller = 1312 set_province_controller = 1313 set_province_controller = 1314 set_province_controller = 1317 set_province_controller = 1318 }
+					NLF = { set_province_controller = 1322 set_province_controller = 1323 set_province_controller = 1324 set_province_controller = 1328 set_province_controller = 1331 set_province_controller = 1332 set_province_controller = 1333 set_province_controller = 1334 set_province_controller = 1339 set_province_controller = 1341 }
+					NLF = { set_province_controller = 1344 set_province_controller = 1425 set_province_controller = 1430 set_province_controller = 1436 set_province_controller = 1438 set_province_controller = 1440 set_province_controller = 1442 set_province_controller = 1444 set_province_controller = 1445 set_province_controller = 1446 }
+					NLF = { set_province_controller = 1447 set_province_controller = 1456 set_province_controller = 1461 set_province_controller = 1466 set_province_controller = 1472 set_province_controller = 1479 set_province_controller = 1480 set_province_controller = 1490 set_province_controller = 1494 set_province_controller = 1495 }
+					NLF = { set_province_controller = 1498 set_province_controller = 1500 set_province_controller = 1503 set_province_controller = 1505 set_province_controller = 1506 set_province_controller = 1509 set_province_controller = 1510 set_province_controller = 1513 set_province_controller = 1517 set_province_controller = 1520 }
+					NLF = { set_province_controller = 1522 set_province_controller = 1523 set_province_controller = 1524 set_province_controller = 1532 set_province_controller = 1534 set_province_controller = 1537 set_province_controller = 1538 set_province_controller = 1539 set_province_controller = 1544 set_province_controller = 1545 }
+					NLF = { set_province_controller = 1547 set_province_controller = 1548 set_province_controller = 1549 set_province_controller = 1552 set_province_controller = 1555 set_province_controller = 1556 set_province_controller = 1558 set_province_controller = 1560 set_province_controller = 1561 set_province_controller = 1562 }
+					NLF = { set_province_controller = 1563 set_province_controller = 1565 set_province_controller = 1578 set_province_controller = 1581 set_province_controller = 1582 set_province_controller = 1588 set_province_controller = 1592 set_province_controller = 1596 set_province_controller = 1620 set_province_controller = 1622 }
+					NLF = { set_province_controller = 1625 set_province_controller = 1626 set_province_controller = 1627 set_province_controller = 1631 set_province_controller = 1632 set_province_controller = 1642 set_province_controller = 1643 set_province_controller = 1650 set_province_controller = 1655 set_province_controller = 1663 }
+					NLF = { set_province_controller = 1665 set_province_controller = 1668 set_province_controller = 1670 set_province_controller = 1672 set_province_controller = 1673 set_province_controller = 1675 set_province_controller = 1678 set_province_controller = 1682 set_province_controller = 1726 set_province_controller = 1727 }
+					NLF = { set_province_controller = 1731 set_province_controller = 1732 set_province_controller = 1735 set_province_controller = 1738 set_province_controller = 1739 set_province_controller = 1741 }
+					LAO = { set_province_controller = 2250 set_province_controller = 2262 set_province_controller = 2294 set_province_controller = 2557 set_province_controller = 2566 set_province_controller = 2578 set_province_controller = 2580 set_province_controller = 2588 }
 					VIN = { load_oob = "VIN_1968_field" }
 					NLF = { load_oob = "NLF_1968" }
 					SIA = { load_oob = "SIA_1968_field" }
@@ -63,92 +82,92 @@ on_actions = {
 				# population: the state files hold July 1954; later bookmarks add the growth to each state (census tables)
 				if = {
 					limit = { date > 1963.9.30 date < 1967.12.31 }
-					1 = { add_manpower = 49200 } 2 = { add_manpower = 67600 } 3 = { add_manpower = 10200 } 4 = { add_manpower = 25300 } 5 = { add_manpower = 21200 } 6 = { add_manpower = 38100 }
-					7 = { add_manpower = 64900 } 8 = { add_manpower = 37500 } 9 = { add_manpower = 52400 } 10 = { add_manpower = 71700 } 11 = { add_manpower = 225600 } 12 = { add_manpower = 124800 }
-					13 = { add_manpower = 30300 } 14 = { add_manpower = 77600 } 15 = { add_manpower = 798900 } 16 = { add_manpower = 13800 } 17 = { add_manpower = 220800 } 18 = { add_manpower = 201000 }
-					19 = { add_manpower = 58300 } 20 = { add_manpower = 287600 } 21 = { add_manpower = 372100 } 22 = { add_manpower = 508100 } 23 = { add_manpower = 46400 } 24 = { add_manpower = 45900 }
-					25 = { add_manpower = 209300 } 26 = { add_manpower = 170200 } 27 = { add_manpower = 100800 } 28 = { add_manpower = 78300 } 30 = { add_manpower = 145500 } 31 = { add_manpower = 100500 }
-					32 = { add_manpower = 245100 } 33 = { add_manpower = 176200 } 34 = { add_manpower = 25600 } 35 = { add_manpower = 200800 } 36 = { add_manpower = 55100 } 37 = { add_manpower = 27000 }
-					38 = { add_manpower = 79400 } 39 = { add_manpower = 63300 } 40 = { add_manpower = 104300 } 41 = { add_manpower = 7200 } 42 = { add_manpower = 38500 } 43 = { add_manpower = 56400 }
-					44 = { add_manpower = 39300 } 45 = { add_manpower = 25900 } 46 = { add_manpower = 53600 } 47 = { add_manpower = 59000 } 48 = { add_manpower = 80200 } 49 = { add_manpower = 119200 }
+					1 = { add_manpower = 49200 } 2 = { add_manpower = 67700 } 3 = { add_manpower = 11300 } 4 = { add_manpower = 25300 } 5 = { add_manpower = 21200 } 6 = { add_manpower = 38100 }
+					7 = { add_manpower = 64900 } 8 = { add_manpower = 37000 } 9 = { add_manpower = 52400 } 10 = { add_manpower = 71700 } 11 = { add_manpower = 225600 } 12 = { add_manpower = 124800 }
+					13 = { add_manpower = 28300 } 14 = { add_manpower = 77400 } 15 = { add_manpower = 798900 } 16 = { add_manpower = 15300 } 17 = { add_manpower = 220600 } 18 = { add_manpower = 201300 }
+					19 = { add_manpower = 58300 } 20 = { add_manpower = 287600 } 21 = { add_manpower = 371900 } 22 = { add_manpower = 508300 } 23 = { add_manpower = 55600 } 24 = { add_manpower = 47400 }
+					25 = { add_manpower = 198700 } 26 = { add_manpower = 170200 } 27 = { add_manpower = 100800 } 28 = { add_manpower = 78300 } 30 = { add_manpower = 145500 } 31 = { add_manpower = 100500 }
+					32 = { add_manpower = 245100 } 33 = { add_manpower = 176200 } 34 = { add_manpower = 25700 } 35 = { add_manpower = 200800 } 36 = { add_manpower = 52700 } 37 = { add_manpower = 29400 }
+					38 = { add_manpower = 79400 } 39 = { add_manpower = 63400 } 40 = { add_manpower = 104300 } 41 = { add_manpower = 7100 } 42 = { add_manpower = 38500 } 43 = { add_manpower = 56400 }
+					44 = { add_manpower = 39300 } 45 = { add_manpower = 24400 } 46 = { add_manpower = 55100 } 47 = { add_manpower = 59000 } 48 = { add_manpower = 80200 } 49 = { add_manpower = 119200 }
 					50 = { add_manpower = 450400 } 51 = { add_manpower = 118300 } 52 = { add_manpower = 131500 } 53 = { add_manpower = 47000 } 54 = { add_manpower = 229800 } 55 = { add_manpower = 184500 }
-					56 = { add_manpower = 223900 } 57 = { add_manpower = 134200 } 58 = { add_manpower = 104800 } 59 = { add_manpower = 65400 } 60 = { add_manpower = 103500 } 61 = { add_manpower = 91300 }
-					62 = { add_manpower = 30900 } 63 = { add_manpower = 66200 } 64 = { add_manpower = 38000 } 65 = { add_manpower = 14100 } 66 = { add_manpower = 18100 } 67 = { add_manpower = 21200 }
-					68 = { add_manpower = 9400 } 69 = { add_manpower = 14400 } 70 = { add_manpower = 9600 } 71 = { add_manpower = 20200 } 72 = { add_manpower = 30500 } 73 = { add_manpower = 15100 }
-					74 = { add_manpower = 4600 } 75 = { add_manpower = 16500 } 76 = { add_manpower = 4100 } 77 = { add_manpower = 10500 } 78 = { add_manpower = 4700 } 79 = { add_manpower = 37300 }
-					80 = { add_manpower = 10200 } 81 = { add_manpower = 27200 } 82 = { add_manpower = 8900 } 83 = { add_manpower = 7400 } 84 = { add_manpower = 58400 } 85 = { add_manpower = 9200 }
-					86 = { add_manpower = 32400 } 87 = { add_manpower = 10100 } 88 = { add_manpower = 23600 } 89 = { add_manpower = 13100 } 90 = { add_manpower = 36900 } 91 = { add_manpower = 9000 }
-					92 = { add_manpower = 11700 } 93 = { add_manpower = 12200 } 94 = { add_manpower = 12300 } 95 = { add_manpower = 10000 } 96 = { add_manpower = 8200 } 97 = { add_manpower = 11000 }
-					98 = { add_manpower = 3200 } 99 = { add_manpower = 4600 } 100 = { add_manpower = 43700 } 101 = { add_manpower = 56700 } 102 = { add_manpower = 86300 } 103 = { add_manpower = 72300 }
-					104 = { add_manpower = 3400 } 105 = { add_manpower = 28500 } 106 = { add_manpower = 40800 } 107 = { add_manpower = 61800 } 108 = { add_manpower = 185400 } 109 = { add_manpower = 4700 }
-					110 = { add_manpower = 69400 } 111 = { add_manpower = 249100 } 112 = { add_manpower = 109900 } 113 = { add_manpower = 65300 } 114 = { add_manpower = 13100 } 115 = { add_manpower = 105200 }
-					116 = { add_manpower = 71100 } 117 = { add_manpower = 149300 } 118 = { add_manpower = 47300 } 119 = { add_manpower = 9600 } 120 = { add_manpower = 51400 } 121 = { add_manpower = 56100 }
-					122 = { add_manpower = 90200 } 123 = { add_manpower = 112300 } 124 = { add_manpower = 63600 } 125 = { add_manpower = 9200 } 126 = { add_manpower = 46500 } 127 = { add_manpower = 57100 }
-					128 = { add_manpower = 47200 } 129 = { add_manpower = 42800 } 130 = { add_manpower = 56400 } 131 = { add_manpower = 171800 } 132 = { add_manpower = 64100 } 133 = { add_manpower = 113200 }
-					134 = { add_manpower = 61400 } 135 = { add_manpower = 8600 } 136 = { add_manpower = 69700 } 137 = { add_manpower = 46000 } 138 = { add_manpower = 93000 } 139 = { add_manpower = 23400 }
-					140 = { add_manpower = 106200 } 141 = { add_manpower = 39900 } 142 = { add_manpower = 178100 } 143 = { add_manpower = 68400 } 144 = { add_manpower = 102000 } 145 = { add_manpower = 72000 }
-					146 = { add_manpower = 113200 } 147 = { add_manpower = 107500 } 148 = { add_manpower = 131300 } 149 = { add_manpower = 54400 } 150 = { add_manpower = 47800 } 151 = { add_manpower = 7200 }
-					152 = { add_manpower = 127900 } 153 = { add_manpower = 102400 } 154 = { add_manpower = 189600 } 155 = { add_manpower = 30700 } 156 = { add_manpower = 13200 } 157 = { add_manpower = 63000 }
-					158 = { add_manpower = 78400 } 159 = { add_manpower = 134800 } 160 = { add_manpower = 69000 } 161 = { add_manpower = 144600 } 162 = { add_manpower = 148800 } 163 = { add_manpower = 65600 }
-					164 = { add_manpower = 92600 } 165 = { add_manpower = 13600 } 166 = { add_manpower = 55700 } 167 = { add_manpower = 35300 } 168 = { add_manpower = 150600 } 169 = { add_manpower = 24200 }
-					170 = { add_manpower = 33500 } 171 = { add_manpower = 54200 } 172 = { add_manpower = 132900 } 173 = { add_manpower = 20800 } 174 = { add_manpower = 643500 } 175 = { add_manpower = 50800 }
+					56 = { add_manpower = 223900 } 57 = { add_manpower = 134200 } 58 = { add_manpower = 104100 } 59 = { add_manpower = 65400 } 60 = { add_manpower = 103500 } 61 = { add_manpower = 91300 }
+					62 = { add_manpower = 29400 } 63 = { add_manpower = 66200 } 64 = { add_manpower = 40000 } 65 = { add_manpower = 14100 } 66 = { add_manpower = 17200 } 67 = { add_manpower = 21200 }
+					68 = { add_manpower = 9400 } 69 = { add_manpower = 14900 } 70 = { add_manpower = 9600 } 71 = { add_manpower = 20500 } 72 = { add_manpower = 30500 } 73 = { add_manpower = 14600 }
+					74 = { add_manpower = 5300 } 75 = { add_manpower = 16300 } 76 = { add_manpower = 4700 } 77 = { add_manpower = 10000 } 78 = { add_manpower = 4300 } 79 = { add_manpower = 37300 }
+					80 = { add_manpower = 10500 } 81 = { add_manpower = 26200 } 82 = { add_manpower = 9900 } 83 = { add_manpower = 8400 } 84 = { add_manpower = 56700 } 85 = { add_manpower = 9800 }
+					86 = { add_manpower = 32400 } 87 = { add_manpower = 10100 } 88 = { add_manpower = 27700 } 89 = { add_manpower = 13100 } 90 = { add_manpower = 32800 } 91 = { add_manpower = 8800 }
+					92 = { add_manpower = 11900 } 93 = { add_manpower = 10900 } 94 = { add_manpower = 12900 } 95 = { add_manpower = 10800 } 96 = { add_manpower = 8200 } 97 = { add_manpower = 11000 }
+					98 = { add_manpower = 3200 } 99 = { add_manpower = 4600 } 100 = { add_manpower = 43800 } 101 = { add_manpower = 56800 } 102 = { add_manpower = 86300 } 103 = { add_manpower = 72300 }
+					104 = { add_manpower = 3400 } 105 = { add_manpower = 28500 } 106 = { add_manpower = 40800 } 107 = { add_manpower = 61700 } 108 = { add_manpower = 185400 } 109 = { add_manpower = 4100 }
+					110 = { add_manpower = 69400 } 111 = { add_manpower = 249100 } 112 = { add_manpower = 109900 } 113 = { add_manpower = 65300 } 114 = { add_manpower = 13700 } 115 = { add_manpower = 105200 }
+					116 = { add_manpower = 71100 } 117 = { add_manpower = 135700 } 118 = { add_manpower = 44700 } 119 = { add_manpower = 9200 } 120 = { add_manpower = 65000 } 121 = { add_manpower = 56200 }
+					122 = { add_manpower = 92800 } 123 = { add_manpower = 112300 } 124 = { add_manpower = 63600 } 125 = { add_manpower = 9500 } 126 = { add_manpower = 46500 } 127 = { add_manpower = 57100 }
+					128 = { add_manpower = 47300 } 129 = { add_manpower = 42800 } 130 = { add_manpower = 56400 } 131 = { add_manpower = 175300 } 132 = { add_manpower = 64100 } 133 = { add_manpower = 113100 }
+					134 = { add_manpower = 61000 } 135 = { add_manpower = 7500 } 136 = { add_manpower = 69800 } 137 = { add_manpower = 42500 } 138 = { add_manpower = 93000 } 139 = { add_manpower = 24600 }
+					140 = { add_manpower = 106100 } 141 = { add_manpower = 40400 } 142 = { add_manpower = 178200 } 143 = { add_manpower = 68400 } 144 = { add_manpower = 101900 } 145 = { add_manpower = 72000 }
+					146 = { add_manpower = 113200 } 147 = { add_manpower = 107500 } 148 = { add_manpower = 131300 } 149 = { add_manpower = 55300 } 150 = { add_manpower = 48600 } 151 = { add_manpower = 7100 }
+					152 = { add_manpower = 127900 } 153 = { add_manpower = 102400 } 154 = { add_manpower = 191400 } 155 = { add_manpower = 30700 } 156 = { add_manpower = 12700 } 157 = { add_manpower = 63000 }
+					158 = { add_manpower = 78400 } 159 = { add_manpower = 134800 } 160 = { add_manpower = 62800 } 161 = { add_manpower = 144600 } 162 = { add_manpower = 148900 } 163 = { add_manpower = 64000 }
+					164 = { add_manpower = 92600 } 165 = { add_manpower = 13900 } 166 = { add_manpower = 55700 } 167 = { add_manpower = 39600 } 168 = { add_manpower = 150400 } 169 = { add_manpower = 24300 }
+					170 = { add_manpower = 33600 } 171 = { add_manpower = 47700 } 172 = { add_manpower = 132900 } 173 = { add_manpower = 27200 } 174 = { add_manpower = 643500 } 175 = { add_manpower = 50800 }
 					176 = { add_manpower = 97600 } 177 = { add_manpower = 101900 } 178 = { add_manpower = 46800 } 179 = { add_manpower = 50400 } 180 = { add_manpower = 39000 } 181 = { add_manpower = 17900 }
 					182 = { add_manpower = 49800 } 183 = { add_manpower = 43600 } 184 = { add_manpower = 11600 } 185 = { add_manpower = 80100 } 186 = { add_manpower = 44200 } 187 = { add_manpower = 166200 }
-					188 = { add_manpower = 29300 } 189 = { add_manpower = 60800 } 190 = { add_manpower = 53500 } 191 = { add_manpower = 109700 } 192 = { add_manpower = 26800 } 193 = { add_manpower = 55600 }
-					194 = { add_manpower = 36800 } 195 = { add_manpower = 57100 } 196 = { add_manpower = 112200 } 197 = { add_manpower = 172900 } 198 = { add_manpower = 127200 } 199 = { add_manpower = 52600 }
-					200 = { add_manpower = 72500 } 201 = { add_manpower = 123300 } 202 = { add_manpower = 216200 } 203 = { add_manpower = 172500 } 204 = { add_manpower = 112100 } 205 = { add_manpower = 268000 }
-					206 = { add_manpower = 94200 } 207 = { add_manpower = 118000 } 208 = { add_manpower = 65900 } 209 = { add_manpower = 229800 } 210 = { add_manpower = 48900 } 211 = { add_manpower = 60900 }
-					212 = { add_manpower = 51900 } 213 = { add_manpower = 70300 } 214 = { add_manpower = 33900 } 215 = { add_manpower = 42700 } 216 = { add_manpower = 101500 } 217 = { add_manpower = 313600 }
-					218 = { add_manpower = 85000 } 219 = { add_manpower = 90200 } 220 = { add_manpower = 255900 } 221 = { add_manpower = 119100 } 222 = { add_manpower = 135000 } 223 = { add_manpower = 80400 }
-					224 = { add_manpower = 73000 } 225 = { add_manpower = 60100 } 226 = { add_manpower = 36400 } 227 = { add_manpower = 133600 } 228 = { add_manpower = 111400 } 229 = { add_manpower = 435600 }
-					230 = { add_manpower = 811500 } 231 = { add_manpower = 124900 } 232 = { add_manpower = 122200 } 233 = { add_manpower = 523000 } 234 = { add_manpower = 81100 } 235 = { add_manpower = 69300 }
-					236 = { add_manpower = 94600 } 237 = { add_manpower = 633600 } 238 = { add_manpower = 67700 } 239 = { add_manpower = 70800 } 240 = { add_manpower = 725800 } 241 = { add_manpower = 34900 }
-					242 = { add_manpower = 151900 } 243 = { add_manpower = 615400 } 244 = { add_manpower = 298100 } 245 = { add_manpower = 107400 } 246 = { add_manpower = 99400 }
+					188 = { add_manpower = 29300 } 189 = { add_manpower = 60800 } 190 = { add_manpower = 53500 } 191 = { add_manpower = 109700 } 192 = { add_manpower = 26800 } 193 = { add_manpower = 55700 }
+					194 = { add_manpower = 36800 } 195 = { add_manpower = 57100 } 196 = { add_manpower = 109200 } 197 = { add_manpower = 149700 } 198 = { add_manpower = 124800 } 199 = { add_manpower = 56300 }
+					200 = { add_manpower = 67900 } 201 = { add_manpower = 147000 } 202 = { add_manpower = 216200 } 203 = { add_manpower = 163400 } 204 = { add_manpower = 117700 } 205 = { add_manpower = 259600 }
+					206 = { add_manpower = 115500 } 207 = { add_manpower = 114300 } 208 = { add_manpower = 63600 } 209 = { add_manpower = 253100 } 210 = { add_manpower = 47000 } 211 = { add_manpower = 57500 }
+					212 = { add_manpower = 57100 } 213 = { add_manpower = 77300 } 214 = { add_manpower = 33400 } 215 = { add_manpower = 47600 } 216 = { add_manpower = 116300 } 217 = { add_manpower = 331400 }
+					218 = { add_manpower = 82400 } 219 = { add_manpower = 94600 } 220 = { add_manpower = 282000 } 221 = { add_manpower = 117600 } 222 = { add_manpower = 127200 } 223 = { add_manpower = 80700 }
+					224 = { add_manpower = 72900 } 225 = { add_manpower = 62100 } 226 = { add_manpower = 32500 } 227 = { add_manpower = 124100 } 228 = { add_manpower = 108200 } 229 = { add_manpower = 374700 }
+					230 = { add_manpower = 826400 } 231 = { add_manpower = 128300 } 232 = { add_manpower = 130600 } 233 = { add_manpower = 529000 } 234 = { add_manpower = 84100 } 235 = { add_manpower = 68900 }
+					236 = { add_manpower = 85500 } 237 = { add_manpower = 621500 } 238 = { add_manpower = 69900 } 239 = { add_manpower = 76400 } 240 = { add_manpower = 687900 } 241 = { add_manpower = 32000 }
+					242 = { add_manpower = 140400 } 243 = { add_manpower = 638000 } 244 = { add_manpower = 269500 } 245 = { add_manpower = 118000 } 246 = { add_manpower = 117400 }
 					USA = { IC_war_setup_1963 = yes }
 				}
 				if = {
 					limit = { date > 1967.12.31 }
-					1 = { add_manpower = 80100 } 2 = { add_manpower = 110200 } 3 = { add_manpower = 16600 } 4 = { add_manpower = 41200 } 5 = { add_manpower = 34600 } 6 = { add_manpower = 62000 }
-					7 = { add_manpower = 105700 } 8 = { add_manpower = 61100 } 9 = { add_manpower = 85400 } 10 = { add_manpower = 116700 } 11 = { add_manpower = 367500 } 12 = { add_manpower = 203300 }
-					13 = { add_manpower = 49300 } 14 = { add_manpower = 126300 } 15 = { add_manpower = 1301000 } 16 = { add_manpower = 22400 } 17 = { add_manpower = 359600 } 18 = { add_manpower = 327400 }
-					19 = { add_manpower = 94900 } 20 = { add_manpower = 468300 } 21 = { add_manpower = 606100 } 22 = { add_manpower = 827500 } 23 = { add_manpower = 75600 } 24 = { add_manpower = 74800 }
-					25 = { add_manpower = 340800 } 26 = { add_manpower = 277200 } 27 = { add_manpower = 164100 } 28 = { add_manpower = 100400 } 30 = { add_manpower = 217600 } 31 = { add_manpower = 265700 }
-					32 = { add_manpower = 314500 } 33 = { add_manpower = 226100 } 34 = { add_manpower = 32900 } 35 = { add_manpower = 257600 } 36 = { add_manpower = 70700 } 37 = { add_manpower = 34700 }
-					38 = { add_manpower = 101900 } 39 = { add_manpower = 81300 } 40 = { add_manpower = 177000 } 41 = { add_manpower = 9200 } 42 = { add_manpower = 49400 } 43 = { add_manpower = 90800 }
-					44 = { add_manpower = 50400 } 45 = { add_manpower = 33200 } 46 = { add_manpower = 68800 } 47 = { add_manpower = 75700 } 48 = { add_manpower = 103000 } 49 = { add_manpower = 153000 }
-					50 = { add_manpower = 717300 } 51 = { add_manpower = 151800 } 52 = { add_manpower = 168700 } 53 = { add_manpower = 75000 } 54 = { add_manpower = 294900 } 55 = { add_manpower = 236800 }
-					56 = { add_manpower = 287300 } 57 = { add_manpower = 172200 } 58 = { add_manpower = 134500 } 59 = { add_manpower = 83900 } 60 = { add_manpower = 132800 } 61 = { add_manpower = 117100 }
-					62 = { add_manpower = 39600 } 63 = { add_manpower = 85000 } 64 = { add_manpower = 48700 } 65 = { add_manpower = 20500 } 66 = { add_manpower = 26300 } 67 = { add_manpower = 30800 }
-					68 = { add_manpower = 13600 } 69 = { add_manpower = 20800 } 70 = { add_manpower = 13900 } 71 = { add_manpower = 29400 } 72 = { add_manpower = 44300 } 73 = { add_manpower = 21900 }
-					74 = { add_manpower = 6700 } 75 = { add_manpower = 24000 } 76 = { add_manpower = 6000 } 77 = { add_manpower = 15300 } 78 = { add_manpower = 6800 } 79 = { add_manpower = 54100 }
-					80 = { add_manpower = 14800 } 81 = { add_manpower = 39500 } 82 = { add_manpower = 13000 } 83 = { add_manpower = 10800 } 84 = { add_manpower = 84900 } 85 = { add_manpower = 13300 }
-					86 = { add_manpower = 47100 } 87 = { add_manpower = 14700 } 88 = { add_manpower = 34300 } 89 = { add_manpower = 19100 } 90 = { add_manpower = 53700 } 91 = { add_manpower = 13000 }
-					92 = { add_manpower = 17000 } 93 = { add_manpower = 17700 } 94 = { add_manpower = 17900 } 95 = { add_manpower = 14500 } 96 = { add_manpower = 11900 } 97 = { add_manpower = 16300 }
+					1 = { add_manpower = 80100 } 2 = { add_manpower = 110200 } 3 = { add_manpower = 18400 } 4 = { add_manpower = 41200 } 5 = { add_manpower = 34600 } 6 = { add_manpower = 62000 }
+					7 = { add_manpower = 105700 } 8 = { add_manpower = 60300 } 9 = { add_manpower = 85400 } 10 = { add_manpower = 116700 } 11 = { add_manpower = 367500 } 12 = { add_manpower = 203300 }
+					13 = { add_manpower = 46000 } 14 = { add_manpower = 126100 } 15 = { add_manpower = 1301000 } 16 = { add_manpower = 24900 } 17 = { add_manpower = 359300 } 18 = { add_manpower = 327800 }
+					19 = { add_manpower = 94900 } 20 = { add_manpower = 468300 } 21 = { add_manpower = 605700 } 22 = { add_manpower = 827800 } 23 = { add_manpower = 90500 } 24 = { add_manpower = 77200 }
+					25 = { add_manpower = 323600 } 26 = { add_manpower = 277200 } 27 = { add_manpower = 164100 } 28 = { add_manpower = 100400 } 30 = { add_manpower = 217600 } 31 = { add_manpower = 265700 }
+					32 = { add_manpower = 314500 } 33 = { add_manpower = 226100 } 34 = { add_manpower = 32900 } 35 = { add_manpower = 257600 } 36 = { add_manpower = 67600 } 37 = { add_manpower = 37800 }
+					38 = { add_manpower = 101900 } 39 = { add_manpower = 81300 } 40 = { add_manpower = 177000 } 41 = { add_manpower = 9100 } 42 = { add_manpower = 49400 } 43 = { add_manpower = 90800 }
+					44 = { add_manpower = 50400 } 45 = { add_manpower = 31300 } 46 = { add_manpower = 70700 } 47 = { add_manpower = 75700 } 48 = { add_manpower = 103000 } 49 = { add_manpower = 153000 }
+					50 = { add_manpower = 717300 } 51 = { add_manpower = 151800 } 52 = { add_manpower = 168800 } 53 = { add_manpower = 75000 } 54 = { add_manpower = 294900 } 55 = { add_manpower = 236800 }
+					56 = { add_manpower = 287300 } 57 = { add_manpower = 172200 } 58 = { add_manpower = 133600 } 59 = { add_manpower = 83900 } 60 = { add_manpower = 132800 } 61 = { add_manpower = 117100 }
+					62 = { add_manpower = 37800 } 63 = { add_manpower = 85000 } 64 = { add_manpower = 51300 } 65 = { add_manpower = 20500 } 66 = { add_manpower = 25000 } 67 = { add_manpower = 30800 }
+					68 = { add_manpower = 13600 } 69 = { add_manpower = 21700 } 70 = { add_manpower = 13900 } 71 = { add_manpower = 29800 } 72 = { add_manpower = 44300 } 73 = { add_manpower = 21300 }
+					74 = { add_manpower = 7700 } 75 = { add_manpower = 23600 } 76 = { add_manpower = 6800 } 77 = { add_manpower = 14600 } 78 = { add_manpower = 6200 } 79 = { add_manpower = 54100 }
+					80 = { add_manpower = 15300 } 81 = { add_manpower = 38100 } 82 = { add_manpower = 14400 } 83 = { add_manpower = 12300 } 84 = { add_manpower = 82400 } 85 = { add_manpower = 14200 }
+					86 = { add_manpower = 47100 } 87 = { add_manpower = 14700 } 88 = { add_manpower = 40300 } 89 = { add_manpower = 19100 } 90 = { add_manpower = 47600 } 91 = { add_manpower = 12800 }
+					92 = { add_manpower = 17300 } 93 = { add_manpower = 15800 } 94 = { add_manpower = 18700 } 95 = { add_manpower = 15700 } 96 = { add_manpower = 11900 } 97 = { add_manpower = 16300 }
 					98 = { add_manpower = 4600 } 99 = { add_manpower = 6600 } 100 = { add_manpower = 62600 } 101 = { add_manpower = 82100 } 102 = { add_manpower = 123300 } 103 = { add_manpower = 103500 }
-					104 = { add_manpower = 5000 } 105 = { add_manpower = 41100 } 106 = { add_manpower = 57400 } 107 = { add_manpower = 88900 } 108 = { add_manpower = 266200 } 109 = { add_manpower = 6900 }
-					110 = { add_manpower = 99200 } 111 = { add_manpower = 350800 } 112 = { add_manpower = 157400 } 113 = { add_manpower = 94200 } 114 = { add_manpower = 19000 } 115 = { add_manpower = 149600 }
-					116 = { add_manpower = 102000 } 117 = { add_manpower = 237800 } 118 = { add_manpower = 72400 } 119 = { add_manpower = 14700 } 120 = { add_manpower = 81900 } 121 = { add_manpower = 86500 }
-					122 = { add_manpower = 138100 } 123 = { add_manpower = 174700 } 124 = { add_manpower = 92200 } 125 = { add_manpower = 14100 } 126 = { add_manpower = 88700 } 127 = { add_manpower = 86500 }
-					128 = { add_manpower = 72200 } 129 = { add_manpower = 81600 } 130 = { add_manpower = 82800 } 131 = { add_manpower = 300500 } 132 = { add_manpower = 114300 } 133 = { add_manpower = 187600 }
-					134 = { add_manpower = 94300 } 135 = { add_manpower = 13300 } 136 = { add_manpower = 103500 } 137 = { add_manpower = 80400 } 138 = { add_manpower = 153900 } 139 = { add_manpower = 36100 }
-					140 = { add_manpower = 169600 } 141 = { add_manpower = 61300 } 142 = { add_manpower = 256400 } 143 = { add_manpower = 138600 } 144 = { add_manpower = 186300 } 145 = { add_manpower = 94000 }
-					146 = { add_manpower = 173900 } 147 = { add_manpower = 156800 } 148 = { add_manpower = 179700 } 149 = { add_manpower = 84900 } 150 = { add_manpower = 74600 } 151 = { add_manpower = 11100 }
-					152 = { add_manpower = 175300 } 153 = { add_manpower = 159800 } 154 = { add_manpower = 316500 } 155 = { add_manpower = 44100 } 156 = { add_manpower = 21500 } 157 = { add_manpower = 71200 }
-					158 = { add_manpower = 120500 } 159 = { add_manpower = 206300 } 160 = { add_manpower = 115100 } 161 = { add_manpower = 226600 } 162 = { add_manpower = 241300 } 163 = { add_manpower = 102400 }
-					164 = { add_manpower = 122800 } 165 = { add_manpower = 22300 } 166 = { add_manpower = 72000 } 167 = { add_manpower = 59000 } 168 = { add_manpower = 186800 } 169 = { add_manpower = 27200 }
-					170 = { add_manpower = 54700 } 171 = { add_manpower = 81100 } 172 = { add_manpower = 172300 } 173 = { add_manpower = 31200 } 174 = { add_manpower = 1080900 } 175 = { add_manpower = 57200 }
+					104 = { add_manpower = 5000 } 105 = { add_manpower = 41100 } 106 = { add_manpower = 57400 } 107 = { add_manpower = 88900 } 108 = { add_manpower = 266200 } 109 = { add_manpower = 6000 }
+					110 = { add_manpower = 99200 } 111 = { add_manpower = 350800 } 112 = { add_manpower = 157400 } 113 = { add_manpower = 94200 } 114 = { add_manpower = 19800 } 115 = { add_manpower = 149600 }
+					116 = { add_manpower = 102000 } 117 = { add_manpower = 216200 } 118 = { add_manpower = 68300 } 119 = { add_manpower = 14200 } 120 = { add_manpower = 103500 } 121 = { add_manpower = 86500 }
+					122 = { add_manpower = 142100 } 123 = { add_manpower = 174800 } 124 = { add_manpower = 92200 } 125 = { add_manpower = 14600 } 126 = { add_manpower = 88600 } 127 = { add_manpower = 86500 }
+					128 = { add_manpower = 72300 } 129 = { add_manpower = 81600 } 130 = { add_manpower = 82800 } 131 = { add_manpower = 306500 } 132 = { add_manpower = 114300 } 133 = { add_manpower = 187500 }
+					134 = { add_manpower = 93500 } 135 = { add_manpower = 11700 } 136 = { add_manpower = 103600 } 137 = { add_manpower = 74400 } 138 = { add_manpower = 153900 } 139 = { add_manpower = 37900 }
+					140 = { add_manpower = 169500 } 141 = { add_manpower = 62000 } 142 = { add_manpower = 256500 } 143 = { add_manpower = 138600 } 144 = { add_manpower = 186300 } 145 = { add_manpower = 94000 }
+					146 = { add_manpower = 173900 } 147 = { add_manpower = 156800 } 148 = { add_manpower = 179700 } 149 = { add_manpower = 86200 } 150 = { add_manpower = 75900 } 151 = { add_manpower = 10900 }
+					152 = { add_manpower = 175300 } 153 = { add_manpower = 159800 } 154 = { add_manpower = 319500 } 155 = { add_manpower = 44100 } 156 = { add_manpower = 20700 } 157 = { add_manpower = 71100 }
+					158 = { add_manpower = 120500 } 159 = { add_manpower = 206300 } 160 = { add_manpower = 104800 } 161 = { add_manpower = 226600 } 162 = { add_manpower = 241400 } 163 = { add_manpower = 99900 }
+					164 = { add_manpower = 122800 } 165 = { add_manpower = 22700 } 166 = { add_manpower = 72100 } 167 = { add_manpower = 66100 } 168 = { add_manpower = 186600 } 169 = { add_manpower = 27300 }
+					170 = { add_manpower = 54900 } 171 = { add_manpower = 71500 } 172 = { add_manpower = 172300 } 173 = { add_manpower = 40700 } 174 = { add_manpower = 1080900 } 175 = { add_manpower = 57200 }
 					176 = { add_manpower = 119200 } 177 = { add_manpower = 167100 } 178 = { add_manpower = 64100 } 179 = { add_manpower = 95000 } 180 = { add_manpower = 62000 } 181 = { add_manpower = 30100 }
 					182 = { add_manpower = 92200 } 183 = { add_manpower = 69600 } 184 = { add_manpower = 20800 } 185 = { add_manpower = 127500 } 186 = { add_manpower = 72900 } 187 = { add_manpower = 251600 }
 					188 = { add_manpower = 52800 } 189 = { add_manpower = 98100 } 190 = { add_manpower = 81200 } 191 = { add_manpower = 162000 } 192 = { add_manpower = 53600 } 193 = { add_manpower = 76400 }
-					194 = { add_manpower = 58500 } 195 = { add_manpower = 83000 } 196 = { add_manpower = 235800 } 197 = { add_manpower = 333700 } 198 = { add_manpower = 267400 } 199 = { add_manpower = 173700 }
-					200 = { add_manpower = 133800 } 201 = { add_manpower = 238000 } 202 = { add_manpower = 352500 } 203 = { add_manpower = 318300 } 204 = { add_manpower = 235500 } 205 = { add_manpower = 494500 }
-					206 = { add_manpower = 173800 } 207 = { add_manpower = 217700 } 208 = { add_manpower = 215500 } 209 = { add_manpower = 346000 } 210 = { add_manpower = 160600 } 211 = { add_manpower = 201100 }
-					212 = { add_manpower = 171700 } 213 = { add_manpower = 129700 } 214 = { add_manpower = 112000 } 215 = { add_manpower = 141000 } 216 = { add_manpower = 187300 } 217 = { add_manpower = 472200 }
-					218 = { add_manpower = 156800 } 219 = { add_manpower = 166500 } 220 = { add_manpower = 385200 } 221 = { add_manpower = 393600 } 222 = { add_manpower = 249400 } 223 = { add_manpower = 148300 }
-					224 = { add_manpower = 134600 } 225 = { add_manpower = 198600 } 226 = { add_manpower = 120300 } 227 = { add_manpower = 441700 } 228 = { add_manpower = 205500 } 229 = { add_manpower = 656600 }
-					230 = { add_manpower = 1221800 } 231 = { add_manpower = 230500 } 232 = { add_manpower = 404100 } 233 = { add_manpower = 787400 } 234 = { add_manpower = 149700 } 235 = { add_manpower = 127900 }
-					236 = { add_manpower = 312900 } 237 = { add_manpower = 953900 } 238 = { add_manpower = 224000 } 239 = { add_manpower = 234200 } 240 = { add_manpower = 1092800 } 241 = { add_manpower = 64300 }
-					242 = { add_manpower = 280300 } 243 = { add_manpower = 926600 } 244 = { add_manpower = 448900 } 245 = { add_manpower = 161600 } 246 = { add_manpower = 149700 }
+					194 = { add_manpower = 58600 } 195 = { add_manpower = 83000 } 196 = { add_manpower = 229500 } 197 = { add_manpower = 288800 } 198 = { add_manpower = 262200 } 199 = { add_manpower = 185800 }
+					200 = { add_manpower = 125400 } 201 = { add_manpower = 283900 } 202 = { add_manpower = 352500 } 203 = { add_manpower = 301600 } 204 = { add_manpower = 247300 } 205 = { add_manpower = 479000 }
+					206 = { add_manpower = 213100 } 207 = { add_manpower = 211000 } 208 = { add_manpower = 208100 } 209 = { add_manpower = 381100 } 210 = { add_manpower = 154300 } 211 = { add_manpower = 190300 }
+					212 = { add_manpower = 188900 } 213 = { add_manpower = 142700 } 214 = { add_manpower = 110300 } 215 = { add_manpower = 157000 } 216 = { add_manpower = 214500 } 217 = { add_manpower = 499000 }
+					218 = { add_manpower = 152000 } 219 = { add_manpower = 174600 } 220 = { add_manpower = 424500 } 221 = { add_manpower = 388800 } 222 = { add_manpower = 235000 } 223 = { add_manpower = 148900 }
+					224 = { add_manpower = 134400 } 225 = { add_manpower = 205300 } 226 = { add_manpower = 107500 } 227 = { add_manpower = 410200 } 228 = { add_manpower = 199700 } 229 = { add_manpower = 564500 }
+					230 = { add_manpower = 1244200 } 231 = { add_manpower = 236800 } 232 = { add_manpower = 431600 } 233 = { add_manpower = 796500 } 234 = { add_manpower = 155100 } 235 = { add_manpower = 127100 }
+					236 = { add_manpower = 282700 } 237 = { add_manpower = 935600 } 238 = { add_manpower = 231300 } 239 = { add_manpower = 252700 } 240 = { add_manpower = 1035800 } 241 = { add_manpower = 59000 }
+					242 = { add_manpower = 259000 } 243 = { add_manpower = 960500 } 244 = { add_manpower = 405800 } 245 = { add_manpower = 177700 } 246 = { add_manpower = 176700 }
 					USA = { IC_war_setup_1968 = yes }
 				}
 			}
@@ -187,7 +206,7 @@ on_actions = {
 				limit = { has_war_with = RVN num_divisions < 90 }
 				if = {
 					limit = {
-						controls_province = 432
+						controls_province = 1500
 						has_manpower > 999
 						NOT = { has_country_flag = IC_recruited_war_zone_d }
 					}
@@ -197,7 +216,7 @@ on_actions = {
 				}
 				if = {
 					limit = {
-						controls_province = 459
+						controls_province = 1444
 						has_manpower > 999
 						NOT = { has_country_flag = IC_recruited_iron_triangle }
 					}
@@ -207,7 +226,7 @@ on_actions = {
 				}
 				if = {
 					limit = {
-						controls_province = 430
+						controls_province = 1425
 						has_manpower > 999
 						NOT = { has_country_flag = IC_recruited_ho_bo }
 					}
@@ -217,7 +236,7 @@ on_actions = {
 				}
 				if = {
 					limit = {
-						controls_province = 449
+						controls_province = 1522
 						has_manpower > 999
 						NOT = { has_country_flag = IC_recruited_rung_sat }
 					}
@@ -227,7 +246,7 @@ on_actions = {
 				}
 				if = {
 					limit = {
-						controls_province = 443
+						controls_province = 1479
 						has_manpower > 999
 						NOT = { has_country_flag = IC_recruited_may_tao }
 					}
@@ -237,7 +256,7 @@ on_actions = {
 				}
 				if = {
 					limit = {
-						controls_province = 400
+						controls_province = 1328
 						has_manpower > 999
 						NOT = { has_country_flag = IC_recruited_phuoc_long }
 					}
@@ -247,7 +266,7 @@ on_actions = {
 				}
 				if = {
 					limit = {
-						controls_province = 465
+						controls_province = 1537
 						has_manpower > 999
 						NOT = { has_country_flag = IC_recruited_plain_of_reeds }
 					}
@@ -257,7 +276,7 @@ on_actions = {
 				}
 				if = {
 					limit = {
-						controls_province = 490
+						controls_province = 1625
 						has_manpower > 999
 						NOT = { has_country_flag = IC_recruited_ben_tre }
 					}
@@ -267,7 +286,7 @@ on_actions = {
 				}
 				if = {
 					limit = {
-						controls_province = 505
+						controls_province = 1682
 						has_manpower > 999
 						NOT = { has_country_flag = IC_recruited_tra_vinh }
 					}
@@ -277,7 +296,7 @@ on_actions = {
 				}
 				if = {
 					limit = {
-						controls_province = 522
+						controls_province = 1735
 						has_manpower > 999
 						NOT = { has_country_flag = IC_recruited_ca_mau }
 					}
@@ -287,7 +306,7 @@ on_actions = {
 				}
 				if = {
 					limit = {
-						controls_province = 503
+						controls_province = 1668
 						has_manpower > 999
 						NOT = { has_country_flag = IC_recruited_chuong_thien }
 					}
@@ -297,7 +316,7 @@ on_actions = {
 				}
 				if = {
 					limit = {
-						controls_province = 477
+						controls_province = 1588
 						has_manpower > 999
 						NOT = { has_country_flag = IC_recruited_seven_mountains }
 					}
@@ -307,7 +326,7 @@ on_actions = {
 				}
 				if = {
 					limit = {
-						controls_province = 317
+						controls_province = 1055
 						has_manpower > 999
 						NOT = { has_country_flag = IC_recruited_an_lao }
 					}
@@ -317,7 +336,7 @@ on_actions = {
 				}
 				if = {
 					limit = {
-						controls_province = 315
+						controls_province = 1040
 						has_manpower > 999
 						NOT = { has_country_flag = IC_recruited_kim_son }
 					}
@@ -327,7 +346,7 @@ on_actions = {
 				}
 				if = {
 					limit = {
-						controls_province = 331
+						controls_province = 1100
 						has_manpower > 999
 						NOT = { has_country_flag = IC_recruited_chu_pong }
 					}
@@ -337,7 +356,7 @@ on_actions = {
 				}
 				if = {
 					limit = {
-						controls_province = 310
+						controls_province = 1010
 						has_manpower > 999
 						NOT = { has_country_flag = IC_recruited_plei_trap }
 					}
@@ -347,7 +366,7 @@ on_actions = {
 				}
 				if = {
 					limit = {
-						controls_province = 295
+						controls_province = 1004
 						has_manpower > 999
 						NOT = { has_country_flag = IC_recruited_do_xa }
 					}
@@ -357,7 +376,7 @@ on_actions = {
 				}
 				if = {
 					limit = {
-						controls_province = 294
+						controls_province = 971
 						has_manpower > 999
 						NOT = { has_country_flag = IC_recruited_batangan }
 					}
@@ -367,7 +386,7 @@ on_actions = {
 				}
 				if = {
 					limit = {
-						controls_province = 291
+						controls_province = 972
 						has_manpower > 999
 						NOT = { has_country_flag = IC_recruited_song_ve }
 					}
@@ -377,7 +396,7 @@ on_actions = {
 				}
 				if = {
 					limit = {
-						controls_province = 289
+						controls_province = 950
 						has_manpower > 999
 						NOT = { has_country_flag = IC_recruited_que_son }
 					}
@@ -387,7 +406,7 @@ on_actions = {
 				}
 				if = {
 					limit = {
-						controls_province = 278
+						controls_province = 956
 						has_manpower > 999
 						NOT = { has_country_flag = IC_recruited_go_noi }
 					}
@@ -397,7 +416,7 @@ on_actions = {
 				}
 				if = {
 					limit = {
-						controls_province = 269
+						controls_province = 897
 						has_manpower > 999
 						NOT = { has_country_flag = IC_recruited_a_shau }
 					}
@@ -407,7 +426,7 @@ on_actions = {
 				}
 				if = {
 					limit = {
-						controls_province = 256
+						controls_province = 852
 						has_manpower > 999
 						NOT = { has_country_flag = IC_recruited_street_without_joy }
 					}
@@ -417,7 +436,7 @@ on_actions = {
 				}
 				if = {
 					limit = {
-						controls_province = 260
+						controls_province = 864
 						has_manpower > 999
 						NOT = { has_country_flag = IC_recruited_ba_long }
 					}
@@ -427,7 +446,7 @@ on_actions = {
 				}
 				if = {
 					limit = {
-						controls_province = 288
+						controls_province = 960
 						has_manpower > 999
 						NOT = { has_country_flag = IC_recruited_hiep_duc }
 					}
@@ -437,7 +456,7 @@ on_actions = {
 				}
 				if = {
 					limit = {
-						controls_province = 389
+						controls_province = 1289
 						has_manpower > 999
 						NOT = { has_country_flag = IC_recruited_quang_duc }
 					}
@@ -447,7 +466,7 @@ on_actions = {
 				}
 				if = {
 					limit = {
-						controls_province = 399
+						controls_province = 1322
 						has_manpower > 999
 						NOT = { has_country_flag = IC_recruited_binh_long }
 					}

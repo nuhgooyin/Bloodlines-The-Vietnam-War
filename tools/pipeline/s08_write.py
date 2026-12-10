@@ -571,7 +571,8 @@ type={{
         """One to three local-force battalions in each base area, starting from its heart."""
         o = []
         for pk in pks:
-            n = 1 if len(pk["provinces"]) <= 2 else 2 if len(pk["provinces"]) <= 5 else 3
+            npk = len(pk["provinces"]) / PROV_DENSITY     # in provinces of 25 km, which these thresholds were set for
+            n = 1 if npk <= 2 else 2 if npk <= 5 else 3
             lo, la = [float(v) for v in xy2ll(P[pk["heart"] - 1]["cx"], P[pk["heart"] - 1]["cy"])]
             units = [(pk["name"] + " Local Force" + ("" if k == 0 else f" {k + 1}"), "Local Force Battalion", la, lo) for k in range(n)]
             o += units_text("NLF", d_, units, lambda pid, mem=frozenset(pk["provinces"]): pid in mem, used, kind, cap=3)
@@ -1070,11 +1071,17 @@ sub_units = {
     w("common/difficulty_settings/00_difficulty.txt", "\n".join(diff) + "\n", crlf=True)
 
     cam_x, cam_z = world(*[float(v) for v in ll2xy(105.2, 14.6)])
+    supply_lines = "\n".join(f"NDefines.NSupply.{k} = {v:.4f}\t\t-- base game {SUPPLY_DEFINES_BASE[k][0]}" for k, v in supply_defines().items())
     defines = f'''-- Indochina map: start date, map scale and menu camera
 NDefines.NGame.START_DATE = "{D54}.12"
 NDefines.NGame.END_DATE = "1980.1.1.1"
 NDefines.NGame.HANDS_OFF_START_TAG = "VIN"
 NDefines.NGame.MAP_SCALE_PIXEL_TO_KM = {KM_PER_PX:.3f}			-- one pixel of this map is about {KM_PER_PX:.2f} km (base game: 7.114)
+
+-- Supply reach falls off per province crossed. The provinces here are about the base game's size in pixels but only about
+-- {PROV_SPACING_KM / LIN_DENSITY:.0f} km across, so the per-province falloff is scaled by {LIN_DENSITY:.3f} to keep each supply hub's reach on
+-- the map what it was with 25 km provinces.
+{supply_lines}
 
 -- The map is only {W} px wide and wraps horizontally: keep the camera low enough that it is never seen twice,
 -- and point the main-menu camera at Indochina. Guarded so a renamed table can never break the defines.
@@ -1310,7 +1317,7 @@ TECHNOLOGY: A 1945-1975 CALENDAR
 
 THE MAP
   {W} x {H} px, about {KM_PER_PX:.2f} km per pixel, {LON_LEFT:.1f}E-{LON_RIGHT:.1f}E, {LAT_BOT:.0f}N-{LAT_TOP:.0f}N, true to scale at {PHI0}N.
-  {len(P)} provinces: {n_land} land (about 25 km across in Indochina and Thailand, larger in China),
+  {len(P)} provinces: {n_land} land (about {PROV_SPACING_KM / LIN_DENSITY:.0f} km across in Indochina and Thailand, larger in China),
   {n_sea} sea, 1 lake (Tonle Sap) and {n_wall} in the thin impassable strips sealing the west and east edges.
   {len(states)} states and {len(regions)} strategic regions with monsoon weather; {len(sc['vps'])} victory points,
   {len(sc['supply_nodes'])} supply nodes, {len(sc['straits'])} straits, railways, naval and air bases, about 160 rivers.

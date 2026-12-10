@@ -7,11 +7,11 @@ state={
 		owner = RVN
 		add_core_of = RVN
 		add_claim_by = VIN
-		victory_points = { 271 15 }
+		victory_points = { 903 15 }
 		buildings = {
 			infrastructure = 2
 			air_base = 3
-			271 = { naval_base = 3 }
+			903 = { naval_base = 3 }
 		}
 		1963.10.1 = {
 			add_core_of = NLF
@@ -24,12 +24,12 @@ state={
 				infrastructure = 3
 				industrial_complex = 1
 				air_base = 9
-				271 = { naval_base = 6 }
+				903 = { naval_base = 6 }
 			}
 		}
 	}
 	provinces={
-		271 
+		900 901 902 903 
 	}
 	local_supplies=1.0
 }

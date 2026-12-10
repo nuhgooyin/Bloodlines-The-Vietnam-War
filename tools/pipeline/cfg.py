@@ -41,8 +41,37 @@ BUILDING_CAP = dict(infrastructure=5, air_base=10, naval_base=10, anti_air_build
 CATEGORY_SLOTS = dict(wasteland=0, enclave=0, tiny_island=0, small_island=1, pastoral=1, rural=2, town=4, large_town=5, city=6,
                       large_city=8, metropolis=10, megalopolis=12, large_island=3)
 
-PROV_SPACING_KM = 25.0            # target land province size
+PROV_SPACING_KM = 25.0            # scale of the state layout: stage 3 sizes and splits states in provinces of this size
 PROV_SPACING = PROV_SPACING_KM / KM_PER_PX
+# Province density (December 2026). Stage 4 makes the land provinces PROV_DENSITY times smaller in area than the layout
+# scale above (the impassable FIL filler excepted) and the sea provinces SEA_DENSITY times smaller than before, so that
+# their size in pixels is about the base game's: 1.20.1 medians land 160 px, sea 2330 px (this map had 531 and 2877).
+# The states do not move: stage 3 still uses PROV_SPACING. Land provinces are about 14 km across in the core countries.
+PROV_DENSITY = 3.3
+SEA_DENSITY = 1.28
+LIN_DENSITY = PROV_DENSITY ** 0.5   # the same as a factor on lengths
+# The game's supply reach falls off per province crossed, not per km. These NSupply defines are scaled by LIN_DENSITY so
+# that supply reaches as far on the map as it did with the 25 km provinces: per-province penalties and the train
+# factor divided, the logistic falloff's distance (counted in provinces) stretched. Base values from the game's
+# 00_defines.lua (1.20.1); stage 13 checks they are still the game's. Value, then -1 (divide) or +1 (multiply).
+SUPPLY_DEFINES_BASE = {
+    "CAPITAL_STARTING_PENALTY_PER_PROVINCE": (0.5, -1),
+    "CAPITAL_ADDED_PENALTY_PER_PROVINCE": (1.2, -1),
+    "NODE_STARTING_PENALTY_PER_PROVINCE": (0.50, -1),
+    "NODE_ADDED_PENALTY_PER_PROVINCE": (0.70, -1),
+    "NAVAL_BASE_STARTING_PENALTY_PER_PROVINCE": (0.84, -1),
+    "NAVAL_BASE_ADDED_PENALTY_PER_PROVINCE": (1.1, -1),
+    "FLOATING_HARBOR_STARTING_PENALTY_PER_PROVINCE": (0.8, -1),
+    "FLOATING_HARBOR_ADDED_PENALTY_PER_PROVINCE": (0.8, -1),
+    "SUPPLY_FLOW_DIST_LOGISTICS_FALLOFF_K": (1.3, -1),
+    "SUPPLY_FLOW_DIST_LOGISTICS_FALLOFF_MIDPOINT": (2.3, +1),
+    "NUM_RAILWAYS_TRAIN_FACTOR": (0.03, -1),
+}
+
+
+def supply_defines():
+    """{name: scaled value} for the NSupply defines above."""
+    return {k: (v / LIN_DENSITY if s < 0 else v * LIN_DENSITY) for k, (v, s) in SUPPLY_DEFINES_BASE.items()}
 
 
 def ll2xy(lon, lat):

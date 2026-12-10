@@ -49,14 +49,14 @@ division_template = {
 units = {
 	division = {
 		name = "23rd Infantry Division (Americal)"
-		location = 274
+		location = 906
 		division_template = "Infantry Division"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "101st Airborne Division"
-		location = 453
+		location = 1516
 		division_template = "Airborne Division"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0

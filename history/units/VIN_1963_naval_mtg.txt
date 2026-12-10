@@ -1,10 +1,10 @@
 units = {
 	fleet = {
 		name = "Vietnam People's Navy"
-		naval_base = 169
+		naval_base = 568
 		task_force = {
 			name = "135th Torpedo Boat Group"
-			location = 169
+			location = 568
 			ship = { name = "T-333" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = VIN version_name = "P-4 Torpedo Boat" } } }
 			ship = { name = "T-336" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = VIN version_name = "P-4 Torpedo Boat" } } }
 			ship = { name = "T-339" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = VIN version_name = "P-4 Torpedo Boat" } } }

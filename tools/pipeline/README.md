@@ -27,7 +27,7 @@ None of these are in the repository: stages 1-7 need the data below, stages 8-14
 | 14 | s14_bloodlines.py | the Bloodlines repository's tree: the build plus what is borrowed from `master` (portraits, names, pictures) |
 
 Main settings:
-- `cfg.py`: map size, bounds, province spacing, the US island, folders.
+- `cfg.py`: map size, bounds, province spacing and density (with the supply defines scaled to it), the US island, folders.
 - `s06_scenario.py`: countries, owners and occupied states per date, victory point overrides, railways and the road
   links that stand in for highways to supply hubs off the railway.
 - `hist_data.py`: the period figures, each table with its source: census populations by province (North Vietnam 1960,

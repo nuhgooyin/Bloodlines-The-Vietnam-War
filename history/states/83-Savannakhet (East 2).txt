@@ -1,13 +1,13 @@
 state={
 	id=83
 	name="STATE_83"
-	manpower = 28700
+	manpower = 32900
 	state_category = pastoral
 	history={
 		owner = LAO
 		add_core_of = LAO
 		add_core_of = PTL
-		victory_points = { 743 2 }
+		victory_points = { 2450 2 }
 		buildings = {
 			infrastructure = 1
 		}
@@ -16,7 +16,7 @@ state={
 		}
 	}
 	provinces={
-		742 743 744 745 746 747 748 749 750 
+		2447 2448 2449 2450 2451 2452 2453 2454 2455 2456 2457 2458 2459 2460 2461 2462 2463 2464 2465 2466 2467 2468 2469 2470 2471 2472 2473 2474 2475 
 	}
 	local_supplies=0.0
 }

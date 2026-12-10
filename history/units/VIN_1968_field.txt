@@ -1,56 +1,56 @@
 units = {
 	division = {
 		name = "304th Infantry Division"
-		location = 766
+		location = 2541
 		division_template = "PAVN Infantry Division"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "325C Infantry Division"
-		location = 743
+		location = 2469
 		division_template = "PAVN Infantry Division"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "316th Infantry Division"
-		location = 589
+		location = 1942
 		division_template = "PAVN Infantry Division"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "2nd Infantry Division"
-		location = 295
+		location = 974
 		division_template = "PAVN Infantry Division"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "3rd Infantry Division"
-		location = 317
+		location = 1055
 		division_template = "PAVN Infantry Division"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "1st Infantry Division"
-		location = 899
+		location = 2985
 		division_template = "PAVN Infantry Division"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "7th Infantry Division"
-		location = 405
+		location = 1324
 		division_template = "PAVN Infantry Division"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Group 559"
-		location = 745
+		location = 2463
 		division_template = "PAVN Regiment"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0

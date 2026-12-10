@@ -35,28 +35,28 @@ division_template = {
 units = {
 	division = {
 		name = "10th Infantry Division"
-		location = 240
+		location = 826
 		division_template = "PAVN Infantry Division"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "968th Infantry Division"
-		location = 243
+		location = 831
 		division_template = "PAVN Infantry Division"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "3rd Corps Infantry Division"
-		location = 250
+		location = 812
 		division_template = "PAVN Infantry Division"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "203rd Armoured Brigade"
-		location = 246
+		location = 829
 		division_template = "PAVN Heavy Division"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0

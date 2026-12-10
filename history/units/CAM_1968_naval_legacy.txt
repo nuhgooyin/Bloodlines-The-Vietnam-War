@@ -1,10 +1,10 @@
 units = {
 	fleet = {
 		name = "Royal Khmer Navy"
-		naval_base = 1157
+		naval_base = 3786
 		task_force = {
 			name = "Ream Flotilla"
-			location = 1157
+			location = 3786
 			ship = { name = "E 311" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = CAM } } }
 			ship = { name = "E 312" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = CAM } } }
 		}

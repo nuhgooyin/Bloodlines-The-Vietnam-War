@@ -44,70 +44,70 @@ division_template = {
 units = {
 	division = {
 		name = "308th Infantry Division"
-		location = 148
+		location = 510
 		division_template = "PAVN Infantry Division"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "304th Infantry Division"
-		location = 195
+		location = 668
 		division_template = "PAVN Infantry Division"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "312th Infantry Division"
-		location = 121
+		location = 406
 		division_template = "PAVN Infantry Division"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "316th Infantry Division"
-		location = 122
+		location = 457
 		division_template = "PAVN Infantry Division"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "320th Infantry Division"
-		location = 193
+		location = 634
 		division_template = "PAVN Infantry Division"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "325th Infantry Division"
-		location = 243
+		location = 831
 		division_template = "PAVN Infantry Division"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "351st Heavy Division"
-		location = 104
+		location = 349
 		division_template = "PAVN Heavy Division"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "148th Independent Regiment"
-		location = 82
+		location = 290
 		division_template = "PAVN Regiment"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Viet Bac Regiment"
-		location = 68
+		location = 219
 		division_template = "PAVN Regiment"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "Interzone IV Regiment"
-		location = 220
+		location = 733
 		division_template = "PAVN Regiment"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0

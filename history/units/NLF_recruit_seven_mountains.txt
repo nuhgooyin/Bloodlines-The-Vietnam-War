@@ -1,7 +1,7 @@
 units = {
 	division = {
 		name = "Seven Mountains Local Force"
-		location = 477
+		location = 1588
 		division_template = "Local Force Battalion"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0

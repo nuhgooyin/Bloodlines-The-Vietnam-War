@@ -1,7 +1,7 @@
 units = {
 	division = {
 		name = "A Shau Valley Local Force"
-		location = 269
+		location = 897
 		division_template = "Local Force Battalion"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0
