@@ -24,12 +24,15 @@ set_politics = {
 	elections_allowed = no
 }
 set_popularities = {
-	communism = 90
-	neutrality = 10
 	democratic = 0
-	fascism = 0
+	authoritarian_democracy = 0
+	communism = 90
+	fascism = 10
+	military = 0
+	neutrality = 0
 }
 recruit_character = KHR_pol_pot
+promote_character = KHR_pol_pot
 recruit_character = KHR_son_sen
 recruit_character = KHR_ta_mok
 add_ideas = { service_by_requirement war_economy }   # conscription and economy laws
@@ -52,10 +55,12 @@ add_ideas = { service_by_requirement war_economy }   # conscription and economy 
 		elections_allowed = no
 	}
 	set_popularities = {
-		communism = 90
-		neutrality = 10
 		democratic = 0
-		fascism = 0
+		authoritarian_democracy = 0
+		communism = 90
+		fascism = 10
+		military = 0
+		neutrality = 0
 	}
 }
 
@@ -76,9 +81,11 @@ add_ideas = { service_by_requirement war_economy }   # conscription and economy 
 		elections_allowed = no
 	}
 	set_popularities = {
-		communism = 90
-		neutrality = 10
 		democratic = 0
-		fascism = 0
+		authoritarian_democracy = 0
+		communism = 90
+		fascism = 10
+		military = 0
+		neutrality = 0
 	}
 }

@@ -25,12 +25,15 @@ set_politics = {
 	elections_allowed = no
 }
 set_popularities = {
-	communism = 90
-	neutrality = 5
 	democratic = 5
+	authoritarian_democracy = 0
+	communism = 90
 	fascism = 0
+	military = 0
+	neutrality = 5
 }
 recruit_character = PRC_mao_zedong
+promote_character = PRC_mao_zedong
 recruit_character = PRC_peng_dehuai
 recruit_character = PRC_zhu_de
 recruit_character = PRC_chen_yi
@@ -143,10 +146,12 @@ if = {
 		elections_allowed = no
 	}
 	set_popularities = {
-		communism = 90
-		neutrality = 5
 		democratic = 5
+		authoritarian_democracy = 0
+		communism = 90
 		fascism = 0
+		military = 0
+		neutrality = 5
 	}
 	recruit_character = PRC_huang_yongsheng
 	recruit_character = PRC_lin_biao
@@ -218,10 +223,12 @@ if = {
 		elections_allowed = no
 	}
 	set_popularities = {
-		communism = 90
-		neutrality = 5
 		democratic = 5
+		authoritarian_democracy = 0
+		communism = 90
 		fascism = 0
+		military = 0
+		neutrality = 5
 	}
 	# navy: hulls and designs with Man the Guns, the old ship types without
 	if = {

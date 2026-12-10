@@ -25,12 +25,15 @@ set_politics = {
 	elections_allowed = no
 }
 set_popularities = {
-	communism = 80
-	neutrality = 20
 	democratic = 0
-	fascism = 0
+	authoritarian_democracy = 0
+	communism = 80
+	fascism = 10
+	military = 0
+	neutrality = 10
 }
 recruit_character = PTL_souphanouvong
+promote_character = PTL_souphanouvong
 recruit_character = PTL_kaysone_phomvihane
 add_ideas = { extensive_conscription partial_economic_mobilisation }   # conscription and economy laws
 
@@ -53,10 +56,12 @@ add_ideas = { extensive_conscription partial_economic_mobilisation }   # conscri
 		elections_allowed = no
 	}
 	set_popularities = {
-		communism = 80
-		neutrality = 20
 		democratic = 0
-		fascism = 0
+		authoritarian_democracy = 0
+		communism = 80
+		fascism = 10
+		military = 0
+		neutrality = 10
 	}
 	set_party_name = { ideology = communism long_name = PTL_communism_party_1963_long name = PTL_communism_party_1963 }
 	recruit_character = PTL_khamtai_siphandone
@@ -81,10 +86,12 @@ add_ideas = { extensive_conscription partial_economic_mobilisation }   # conscri
 		elections_allowed = no
 	}
 	set_popularities = {
-		communism = 80
-		neutrality = 20
 		democratic = 0
-		fascism = 0
+		authoritarian_democracy = 0
+		communism = 80
+		fascism = 10
+		military = 0
+		neutrality = 10
 	}
 	set_party_name = { ideology = communism long_name = PTL_communism_party_1968_long name = PTL_communism_party_1968 }
 	add_ideas = { service_by_requirement }

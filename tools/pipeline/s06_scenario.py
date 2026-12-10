@@ -16,7 +16,7 @@ TAGS = {
     "LAO": dict(name="Laos", long="the Kingdom of Laos", adj="Laotian", ideology="neutrality", color=(96, 150, 205), capital=(17.97, 102.60), pop=2.2e6, culture="asian"),
     "PTL": dict(name="Pathet Lao", long="the Pathet Lao", adj="Pathet Lao", ideology="communism", color=(226, 120, 176), capital=(20.42, 104.05), pop=0.35e6, culture="asian"),
     "CAM": dict(name="Cambodia", long="the Kingdom of Cambodia", adj="Cambodian", ideology="neutrality", color=(140, 100, 190), capital=(11.56, 104.92), pop=5.7e6, culture="asian"),
-    "SIA": dict(name="Thailand", long="the Kingdom of Thailand", adj="Thai", ideology="neutrality", color=(80, 165, 110), capital=(13.75, 100.50), pop=27.0e6, culture="asian"),
+    "SIA": dict(name="Thailand", long="the Kingdom of Thailand", adj="Thai", ideology="military", color=(80, 165, 110), capital=(13.75, 100.50), pop=27.0e6, culture="asian"),
     "PRC": dict(name="China", long="the People's Republic of China", adj="Chinese", ideology="communism", color=(200, 90, 80), capital=(23.13, 113.26), pop=75.0e6, culture="asian"),
     "USA": dict(name="United States", long="the United States of America", adj="American", ideology="democratic", color=(50, 80, 160), capital=None, capital_state_name="U.S. Pacific Bases", pop=3.0e6, culture="western_european"),
     "NLF": dict(name="Viet Cong", long="the National Liberation Front of South Vietnam", adj="Viet Cong", ideology="communism", color=(150, 30, 90), capital=None, capital_state_name="War Zone C", pop=0, culture="asian"),

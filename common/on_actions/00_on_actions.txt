@@ -809,6 +809,20 @@ on_actions = {
 				else_if = { limit = { divisions_in_state = { state = 50 size > 0 } } delete_unit = { state = 50 disband = yes } log = "[GetDateText]: [Root.GetName]: American troops leave state 50" }
 				else = { clr_global_flag = IC_us_withdrawing set_global_flag = IC_withdrawal_complete }
 			}
+			# while the AI fights in Vietnam, the divisions it raises at the Pacific bases (its capital) land at Saigon:
+			# the island is off the map, and the AI left its new divisions there (December 2026)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_usa_fighting_in_vietnam = yes
+					NOT = { has_global_flag = IC_us_withdrawing }
+					NOT = { has_global_flag = IC_us_left_war }
+					divisions_in_state = { state = 248 size > 0 }
+					50 = { OR = { is_controlled_by = RVN is_controlled_by = USA } }
+				}
+				248 = { teleport_armies = { to_state = 50 limit = { original_tag = USA } } }
+				log = "[GetDateText]: [Root.GetName]: new divisions from the Pacific bases land at Saigon"
+			}
 			# war weariness
 			if = {
 				limit = { IC_usa_fighting_in_vietnam = yes }

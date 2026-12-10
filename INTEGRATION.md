@@ -16,6 +16,8 @@ and province numbers, which this map replaces.
 | Vietnamese and Khmer name lists | `common/names/zz_bloodlines_names.txt` (RVN, NLF, KHR) |
 | Division-name prefixes (ARVN, Viet Cong, Pathet Lao, RLA, KRA; FARK and, after the coup, FANK) | `common/units/names_divisions/*_bloodlines_names_divisions.txt` |
 | Main-menu logo, bookmark pictures, loading screens, thumbnail | `gfx/interface`, `gfx/loadingscreens`, `thumbnail.png` |
+| Loading-screen quotations (Nixon, Diem, Ho Chi Minh, Thieu and others) | `localisation/english/replace/bloodlines_loading_tips_l_english.yml`, in all 163 of the game's tip slots |
+| The six ideology groups: Constitutional Republic, Authoritarian Democracy, Marxism-Leninism, Nationalism, Military Rule, Constitutional Monarchy, with their sub-ideologies (Maoism, Khmer nationalism, royalism and others), colours and icons | `common/ideologies/00_ideologies.txt` (made by `tools/pipeline/ideology.py`), `gfx/interface/ideologies`, `interface/indochina_ideologies.gfx`. Four groups keep the base game's keys (democratic, communism, fascism, neutrality) under 0.2's names, so the game's laws and scripts that test those keys still work |
 | Event pictures | `gfx/event_pictures`; the war's events use them (elections, Kennedy, the coup, Tet, aid, Paris, the Buddhist crisis) through `interface/indochina_events.gfx` |
 | Credits | `interface/credits.txt` |
 
@@ -26,7 +28,7 @@ and province numbers, which this map replaces.
 | Map (`map/`), states, history, orders of battle, bookmarks | Made for the base game's world map; replaced by the Indochina map and its three bookmarks |
 | Events | Built on the 1959 bookmark, 0.2's custom ideologies, numbered 1.8 unit leaders and the old state numbers; several share event ids. Replaced by the war layer's events and decisions (`events/indochina_war.txt`), which reuse 0.2's pictures |
 | Focus trees (South Vietnam, Khmer Rouge), national spirits, decisions | Tied to those events and ideologies |
-| Custom ideologies (constitutional republic, marxism-leninism, nationalism, military, ...) and the politics screen | The game's four ideologies are used here; 0.2's ideology file and politics screen are 1.8 copies that would break the 1.20 interface |
+| 0.2's ideology file itself and its politics screen | 1.8 copies: the file renames the base game's four groups (its laws, AI peace and scripts test them by name) and uses modifiers 1.20 has dropped, and the screen would break the 1.20 interface. Its groups, names and icons are used instead (above) |
 | Copies of 1.8 base-game files (defines, game rules, traits, opinion modifiers, generic decisions and ideas, AI peace, ideas and texticon sprite files, menu and in-game menu screens, localisation) | A copy from 1.8 replaces the 1.20 file of the same name and drops everything added since; with a full 1.8 defines file the game may not start |
 | Militia units and the regiment changes | Edits to a 1.8 copy of the base game's infantry file |
 | Radio stations (America, World, North and South Vietnam) | The tracks are commercial recordings (Creedence Clearwater Revival, Nancy Sinatra and others), which a mod cannot share without the rights; the station files also empty the base game's own |

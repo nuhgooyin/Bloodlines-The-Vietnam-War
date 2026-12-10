@@ -10,6 +10,7 @@ import numpy as np
 from scipy import ndimage as ndi
 
 import cfg  # noqa: E402
+import ideology  # noqa: E402
 from cfg import MOD as BUILT_MOD  # noqa: E402
 from war_data import VANILLA_LAWS, HOSTS  # noqa: E402
 MOD = sys.argv[1] if len(sys.argv) > 1 else BUILT_MOD
@@ -726,10 +727,14 @@ def main():
                 if tok in chars:
                     err(f"character {tok} defined twice")
                 chars[tok] = c
-    GROUP = {"marxism": "communism", "leninism": "communism", "stalinism": "communism", "anti_revisionism": "communism", "anarchist_communism": "communism",
-             "despotism": "neutrality", "oligarchism": "neutrality", "anarchism": "neutrality", "moderatism": "neutrality", "centrism": "neutrality",
-             "conservatism": "democratic", "liberalism": "democratic", "socialism": "democratic",
-             "nazism": "fascism", "gen_nazism": "fascism", "fascism_ideology": "fascism", "falangism": "fascism", "rexism": "fascism"}
+    GROUP = dict(ideology.GROUP_OF)   # sub-ideology -> group, as the mod's ideologies file defines them
+    ideo_txt = open(os.path.join(MOD, "common", "ideologies", "00_ideologies.txt"), encoding="utf-8").read()
+    for g in ideology.ORDER:
+        if not re.search(r"^\t" + g + r" = \{", ideo_txt, flags=re.M):
+            err(f"common/ideologies/00_ideologies.txt does not define {g}")
+    for t, g in GROUP.items():
+        if not re.search(r"^\t\t\t" + t + r" = \{", ideo_txt, flags=re.M):
+            err(f"common/ideologies/00_ideologies.txt does not define the sub-ideology {t}")
     for tok, c in chars.items():
         for cl in vals(c, "country_leader"):
             if one(cl, "ideology") not in GROUP:
@@ -975,6 +980,10 @@ def main():
             pops = one(its, "set_popularities", [])
             if pops and sum(float(v) for _, _, v in pops) != 100:
                 err(f"{ds}: {tag} popularities do not add up to 100")
+            if pops and {k for k, _, _ in pops} - set(ideology.ORDER):
+                err(f"{ds}: {tag} popularity for an unknown ideology group: {sorted({k for k, _, _ in pops} - set(ideology.ORDER))}")
+            if party not in ideology.ORDER:
+                err(f"{ds}: {tag} ruling party {party} is not an ideology group")
             # history order of battle
             oname = one(its, "oob")
             tmpl_here = {}
@@ -1117,6 +1126,24 @@ def main():
                 err(f"{name}: {tag} division {nm} is in province {loc}, outside the states {tag} has cores on or is sent to")
             if tn not in o["templates"] and tn not in tmpl_by_tag[tag]:
                 err(f"{name}: division {nm} uses template {tn}, which no {tag} order of battle defines")
+    # units created at runtime (create_unit): a template the country has (an order of battle, or a division_template effect
+    # in the scripts), an owner that exists, and a state chosen by who holds it then (December 2026: load_oob dropped units
+    # placed in enemy territory)
+    made_tmpl = set(re.findall(r'division_template\s*=\s*\{\s*name\s*=\s*"([^"]+)"', script + ev_text_all))
+    n_cu = 0
+    for body in re.findall(r"create_unit\s*=\s*\{(.*?)allow_spawning_on_enemy_provs", script + ev_text_all, flags=re.S):
+        n_cu += 1
+        tn_ = re.search(r'division_template\s*=\s*\\"([^"\\]+)\\"', body)
+        ow_ = re.search(r"\bowner\s*=\s*(\w+)", body)
+        if not tn_ or not ow_:
+            err(f"create_unit without a template or owner: {body[:120]}")
+            continue
+        if ow_.group(1) not in tags:
+            err(f"create_unit for unknown country {ow_.group(1)}")
+        if tn_.group(1) not in made_tmpl and tn_.group(1) not in tmpl_by_tag[ow_.group(1)]:
+            err(f"create_unit: template {tn_.group(1)} is neither in a {ow_.group(1)} order of battle nor made by a division_template effect")
+    if n_cu:
+        notes.append(f"{n_cu} units created at runtime (create_unit)")
     for t_ in re.findall(r"\brelease\s*=\s*(\w+)", script):
         if t_ not in tags:
             err(f"a decision releases unknown tag {t_}")
@@ -1188,8 +1215,9 @@ def main():
         if tag in ("LAO", "CAM", "SIA", "USA"):
             continue
         for sub in ("", "medium", "small"):
-            if not os.path.exists(os.path.join(MOD, "gfx", "flags", sub, tag + ".tga")):
-                err(f"missing flag gfx/flags/{sub + '/' if sub else ''}{tag}.tga")
+            for sfx in [""] + ["_" + g for g in ideology.ORDER]:
+                if not os.path.exists(os.path.join(MOD, "gfx", "flags", sub, tag + sfx + ".tga")):
+                    err(f"missing flag gfx/flags/{sub + '/' if sub else ''}{tag}{sfx}.tga")
     notes.append(f"{len(chars)} characters, {len(loaded_oobs)} orders of battle")
 
     # ---------------- localisation ---------------------------------------------------------------------------------------
@@ -1200,6 +1228,11 @@ def main():
     need |= {f"STRATEGICREGION_{rid}" for rid in regs}
     for tag in real + cosmetic:
         need |= {tag, tag + "_DEF", tag + "_ADJ"}
+        for g in ideology.ORDER:
+            need |= {f"{tag}_{g}", f"{tag}_{g}_DEF", f"{tag}_{g}_ADJ"}
+    for tag in real:
+        need |= {f"{tag}_{g}_party" for g in ideology.ORDER} | {f"{tag}_{g}_party_long" for g in ideology.ORDER}
+    need |= ideology.need_keys()
     need |= set(chars)
     for b in bm_items:
         need |= {one(b, "name"), one(b, "desc")}

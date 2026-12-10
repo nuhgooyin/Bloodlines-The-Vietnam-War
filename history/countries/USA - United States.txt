@@ -33,12 +33,15 @@ set_politics = {
 	elections_allowed = yes
 }
 set_popularities = {
-	democratic = 85
-	neutrality = 12
-	communism = 1
-	fascism = 2
+	democratic = 90
+	authoritarian_democracy = 0
+	communism = 2
+	fascism = 6
+	military = 2
+	neutrality = 0
 }
 recruit_character = USA_dwight_d_eisenhower
+promote_character = USA_dwight_d_eisenhower
 recruit_character = USA_matthew_ridgway
 add_ideas = { limited_conscription low_economic_mobilisation }   # conscription and economy laws
 # navy: hulls and designs with Man the Guns, the old ship types without
@@ -219,14 +222,17 @@ if = {
 		elections_allowed = yes
 	}
 	set_popularities = {
-		democratic = 85
-		neutrality = 12
-		communism = 1
-		fascism = 2
+		democratic = 90
+		authoritarian_democracy = 0
+		communism = 2
+		fascism = 6
+		military = 2
+		neutrality = 0
 	}
 	set_party_name = { ideology = democratic long_name = USA_democratic_party_1963_long name = USA_democratic_party_1963 }
-	retire_character = USA_dwight_d_eisenhower
 	recruit_character = USA_john_f_kennedy
+	promote_character = USA_john_f_kennedy
+	retire_character = USA_dwight_d_eisenhower
 	retire_character = USA_matthew_ridgway
 	recruit_character = USA_paul_d_harkins
 	# navy: hulls and designs with Man the Guns, the old ship types without
@@ -393,14 +399,18 @@ if = {
 		elections_allowed = yes
 	}
 	set_popularities = {
-		democratic = 80
-		neutrality = 15
+		democratic = 85
+		authoritarian_democracy = 0
 		communism = 2
-		fascism = 3
+		fascism = 11
+		military = 2
+		neutrality = 0
 	}
 	set_party_name = { ideology = democratic long_name = USA_democratic_party_1968_long name = USA_democratic_party_1968 }
-	retire_character = USA_john_f_kennedy
+	set_party_name = { ideology = fascism long_name = USA_fascism_party_1968_long name = USA_fascism_party_1968 }
 	recruit_character = USA_lyndon_b_johnson
+	promote_character = USA_lyndon_b_johnson
+	retire_character = USA_john_f_kennedy
 	retire_character = USA_paul_d_harkins
 	recruit_character = USA_william_westmoreland
 	recruit_character = USA_creighton_abrams

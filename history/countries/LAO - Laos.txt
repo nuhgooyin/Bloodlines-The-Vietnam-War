@@ -25,12 +25,15 @@ set_politics = {
 	elections_allowed = no
 }
 set_popularities = {
-	neutrality = 60
-	democratic = 25
+	democratic = 15
+	authoritarian_democracy = 0
 	communism = 15
-	fascism = 0
+	fascism = 5
+	military = 10
+	neutrality = 55
 }
 recruit_character = LAO_souvanna_phouma
+promote_character = LAO_souvanna_phouma
 add_ideas = { volunteer_only civilian_economy }   # conscription and economy laws
 
 1963.10.1 = {
@@ -52,10 +55,12 @@ add_ideas = { volunteer_only civilian_economy }   # conscription and economy law
 		elections_allowed = no
 	}
 	set_popularities = {
-		neutrality = 60
-		democratic = 25
+		democratic = 15
+		authoritarian_democracy = 0
 		communism = 15
-		fascism = 0
+		fascism = 5
+		military = 10
+		neutrality = 55
 	}
 	recruit_character = LAO_phoumi_nosavan
 	recruit_character = LAO_kong_le
@@ -89,10 +94,12 @@ add_ideas = { volunteer_only civilian_economy }   # conscription and economy law
 		elections_allowed = no
 	}
 	set_popularities = {
-		neutrality = 60
-		democratic = 25
+		democratic = 15
+		authoritarian_democracy = 0
 		communism = 15
-		fascism = 0
+		fascism = 5
+		military = 10
+		neutrality = 55
 	}
 	retire_character = LAO_phoumi_nosavan
 	retire_character = LAO_kong_le

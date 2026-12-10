@@ -9,7 +9,7 @@ How historical mode works
   history changes what follows). Decisions with no historical date ("never") are left alone in historical mode. In free
   mode the AI weighs each decision against the situation. Every decision and event writes a line to game.log.
 """
-from scen_data import D54, D63, D68, DATES, KINDS, TEMPLATES, split_units
+from scen_data import D54, D63, D68, DATES, KINDS, TEMPLATES, split_units, POP_AFTER, COUP_IDEOLOGY
 from war_data import (LAWS, NLF_START_MANPOWER, RULE_TAGS, RULE_OF, USA_EXTRA_OPTIONS, AID_PAIRS, AID_AMOUNTS, AID_PP_COST, AID_START,
                       AID_HISTORY, AID_NAMES, AID_IDEA_TEXT, US_BUILDUP, WITHDRAWAL_STATES, WITHDRAWAL_DAYS, VIETNAMIZATION_GIFT, ELECTIONS,
                       US_WAR_WEARINESS, US_BOMBING_WEARINESS, PTL_SUPPORT, SIHANOUK_TRAIL, CATEGORIES, RULE_TEXT, BATTALION_MANPOWER)
@@ -50,6 +50,12 @@ def veq(var, n):
 
 def log(text):
     return f'log = "[GetDateText]: {text}"'
+
+
+def set_pops(pop):
+    """set_popularities for a regime change (every ideology group, adding up to 100)."""
+    assert sum(pop.values()) == 100, pop
+    return "set_popularities = { " + " ".join(f"{k} = {v}" for k, v in pop.items()) + " }"
 
 
 def manpower(tag, tname):
@@ -117,6 +123,25 @@ def build(c):
             "IC_north_bombed = {", "\tcountry_exists = VIN", "\tVIN = {", "\t\tOR = {", "\t\t\thas_idea = IC_under_the_bombs", "\t\t\thas_idea = IC_christmas_bombing",
             "\t\t}", "\t}", "}", ""]
     files["common/scripted_triggers/indochina_triggers.txt"] = "\n".join(trg) + "\n"
+
+    # =========================================================================================== AI strategies
+    # The base game's strategies are replaced (they name places this map lacks); these are the mod's own. Without them the
+    # American AI kept its army on the island after committing its forces (December 2026): fronts in South Vietnam ask
+    # for its units, and so do the theatres of Saigon, Da Nang and Qui Nhon. The Thai volunteers likewise.
+    theatres = [(SAIGON, 60), (S("Da Nang"), 40), (S("Binh Dinh"), 30)]
+    strat = ["# The war layer's AI strategies (war.py).", "",
+             "IC_usa_fight_in_vietnam = {", "\tallowed = { original_tag = USA }", "\tenable = { IC_usa_fighting_in_vietnam = yes }",
+             "\tabort_when_not_enabled = yes",
+             "\tai_strategy = { type = front_unit_request tag = NLF value = 200 }",
+             "\tai_strategy = { type = front_unit_request tag = VIN value = 150 }",
+             "\tai_strategy = { type = front_unit_request tag = PTL value = 50 }"]
+    strat += [f"\tai_strategy = {{ type = theatre_distribution_demand_increase id = {sid} value = {v} }}" for sid, v in theatres]
+    strat += ["}", "",
+              "IC_sia_fight_in_vietnam = {", "\tallowed = { original_tag = SIA }",
+              "\tenable = { country_exists = RVN OR = { has_war_with = NLF has_war_with = VIN } }", "\tabort_when_not_enabled = yes",
+              "\tai_strategy = { type = front_unit_request tag = NLF value = 60 }",
+              "\tai_strategy = { type = front_unit_request tag = VIN value = 40 }", "}", ""]
+    files["common/ai_strategy/indochina_ai_strategy.txt"] = "\n".join(strat) + "\n"
 
     # =========================================================================================== national spirits
     ideas = {}     # key: (picture, modifiers dict, name, desc)
@@ -305,22 +330,25 @@ def build(c):
 
     # the generals' coup succeeds (event, either the American-backed one or one of their own)
     effects += fmt(["IC_rvn_coup_succeeds = {",
+                    "# the generals rule: military rule, with Duong Van Minh at the head of the Revolutionary Council",
+                    "set_politics = { ruling_party = military elections_allowed = no }",
+                    set_pops(POP_AFTER["RVN_coup"]),
                     "if = { limit = { NOT = { has_character = RVN_duong_van_minh } } recruit_character = RVN_duong_van_minh }",
                     "add_country_leader_role = {", "character = RVN_duong_van_minh", "promote_leader = yes",
-                    "country_leader = {", "ideology = despotism", 'expire = "1990.1.1.1"', "traits = { }", "}", "}",
+                    "country_leader = {", f"ideology = {COUP_IDEOLOGY['RVN_duong_van_minh']}", 'expire = "1990.1.1.1"', "traits = { }", "}", "}",
                     "if = { limit = { has_character = RVN_ngo_dinh_diem } retire_character = RVN_ngo_dinh_diem }",
                     "if = { limit = { has_idea = IC_buddhist_crisis } remove_ideas = IC_buddhist_crisis }",
                     "if = { limit = { has_idea = IC_buddhist_protests } remove_ideas = IC_buddhist_protests }",
                     "if = { limit = { has_idea = IC_without_the_nhus } remove_ideas = IC_without_the_nhus }",
                     "add_ideas = IC_juntas",
                     "set_country_flag = { flag = IC_junta_years days = 540 value = 1 }",
-                    "set_party_name = { ideology = neutrality long_name = RVN_neutrality_party_coup_long name = RVN_neutrality_party_coup }",
+                    "set_party_name = { ideology = military long_name = RVN_military_party_coup_long name = RVN_military_party_coup }",
                     "add_stability = 0.05",
                     "set_global_flag = IC_done_rvn_coup",
                     "news_event = { id = indochina.11 hours = 6 }",
                     log("[Root.GetName]: the generals overthrow Diem"), "}"]) + [""]
-    loc("RVN_neutrality_party_coup", "Revolutionary Council")
-    loc("RVN_neutrality_party_coup_long", "Military Revolutionary Council")
+    loc("RVN_military_party_coup", "Revolutionary Council")
+    loc("RVN_military_party_coup_long", "Military Revolutionary Council")
 
     # the Paris accords are signed
     effects += fmt(["IC_paris_accords_signed = {",
@@ -348,10 +376,30 @@ def build(c):
         o += ["units = {"] + c.units_text(tag, "war", units, ok, used, name) + ["}", ""]
         c.w(f"history/units/{name}.txt", "\n".join(o), crlf=True)
         oobs[name] = sum(manpower(tag, u[1]) for u in units)
+    def spawn(tag, units, hosts=("RVN", "USA"), fallback=None):
+        """Effect lines (in the scope of tag) that create the units when the effect runs, each in the state of its historical
+        position if one of the hosts holds it, else in Saigon, else in any state they hold. A load_oob places units in fixed
+        provinces, and the game drops a unit placed in enemy territory: in a 1963 game the 1965 build-up landed in Viet Cong
+        provinces and never appeared (December 2026). Returns (lines, manpower)."""
+        fallback = fallback or SAIGON
+        units = split_units(tag, units)
+        out = []
+        for tn in dict.fromkeys(u[1] for u in units):
+            out += [f'if = {{ limit = {{ NOT = {{ has_template = "{tn}" }} }}'] + [x for x in c.template_text(tag, tn) if x] + ["}"]
+        held = "OR = { " + " ".join(f"is_controlled_by = {h}" for h in hosts) + " }"
+        for nm, tn, la, lo in units:
+            st = c.state_at(la, lo)
+            cu = (f'create_unit = {{ division = "name = \\"{nm}\\" division_template = \\"{tn}\\" start_experience_factor = {c.xp[tag]} '
+                  f'start_equipment_factor = 1.0" owner = {tag} allow_spawning_on_enemy_provs = no }}')
+            out += [f"if = {{ limit = {{ {st} = {{ {held} }} }} {st} = {{ {cu} }} }}",
+                    f"else_if = {{ limit = {{ {fallback} = {{ {held} }} }} {fallback} = {{ {cu} }} }}",
+                    f"else = {{ random_state = {{ limit = {{ {held} }} {cu} }} }}"]
+        return out, sum(manpower(tag, u[1]) for u in units)
+    spawns = {}
     for k, (dt, units) in enumerate(US_BUILDUP, start=1):
-        oob("USA", f"USA_buildup_{k}", units, rvn_ok)
-    oob("SIA", "SIA_cobras", [("Queen's Cobras Regiment", "RTA Volunteer Regiment", 10.95, 107.00)], rvn_ok)
-    oob("SIA", "SIA_black_panthers", [("Black Panther Division", "RTA Volunteer Division", 10.95, 107.00)], rvn_ok)
+        spawns[f"USA_buildup_{k}"] = spawn("USA", units)
+    spawns["SIA_cobras"] = spawn("SIA", [("Queen's Cobras Regiment", "RTA Volunteer Regiment", 10.95, 107.00)], hosts=("RVN", "USA", "SIA"))
+    spawns["SIA_black_panthers"] = spawn("SIA", [("Black Panther Division", "RTA Volunteer Division", 10.95, 107.00)], hosts=("RVN", "USA", "SIA"))
     xk = S("Xieng Khouang")
     oob("LAO", "LAO_secret_war", [("Vang Pao's Special Guerrilla Units", "Special Guerrilla Unit", 19.11, 102.92),
                                   ("Sam Thong Special Guerrilla Unit", "Special Guerrilla Unit", 19.05, 103.05)],
@@ -419,8 +467,8 @@ def build(c):
                        "factor = 0 IC_USA_dove = yes NOT = { RVN = { surrender_progress > 0.4 } }"])
     bu = []
     for k, (dt, units) in enumerate(US_BUILDUP, start=1):
-        bu.append(f"{'if' if k == 1 else 'else_if'} = {{ limit = {{ check_variable = {{ IC_us_buildup < {k} }} }} "
-                  f"USA = {{ load_oob = \"USA_buildup_{k}\" }} add_manpower = -{oobs['USA_buildup_' + str(k)]} }}")
+        lines_, mp_ = spawns[f"USA_buildup_{k}"]
+        bu += [f"{'if' if k == 1 else 'else_if'} = {{", f"limit = {{ check_variable = {{ IC_us_buildup < {k} }} }}"] + lines_ + [f"add_manpower = -{mp_}", "}"]
     D("IC_usa_send_reinforcements", "USA", W, "generic_army_support", "Send More Troops",
       "General Westmoreland asks for more men. Each request brings the next wave of the build-up: American divisions and brigades, "
       "and the Korean, Australian and New Zealand contingents Washington pays for. The manpower comes from the draft.",
@@ -595,14 +643,13 @@ def build(c):
               "if = { limit = { NOT = { has_war_with = VIN } NOT = { has_war_with = NLF } }",
               "if = { limit = { RVN = { has_war_with = VIN } } add_to_war = { targeted_alliance = RVN enemy = VIN hostility_reason = asked_to_join } }",
               "else = { add_to_war = { targeted_alliance = RVN enemy = NLF hostility_reason = asked_to_join } }", "}",
-              "SIA = { load_oob = \"SIA_cobras\" }"],
+              ] + spawns["SIA_cobras"][0],
       ai_base=0.5, ai=["factor = 3 country_exists = USA USA = { check_variable = { IC_aid_SIA > 1 } }"])
     D("IC_sia_black_panthers", "SIA", W, "generic_military", "The Black Panther Division",
       "Replace the Cobras with a full volunteer division.",
       visible=[f"has_global_flag = {done('IC_sia_send_the_cobras')}", "NOT = { has_global_flag = IC_us_left_war }"],
       available=["OR = { has_war_with = VIN has_war_with = NLF }"], hist="1968.7.15",
-      effect=['delete_units = { division_template = "RTA Volunteer Regiment" disband = yes }',     # the Cobras and the division at home (its regiments)
-              "SIA = { load_oob = \"SIA_black_panthers\" }"])
+      effect=['delete_units = { division_template = "RTA Volunteer Regiment" disband = yes }'] + spawns["SIA_black_panthers"][0])   # the Cobras and the division at home (its regiments)
 
     # ---------------------------------------------------------------- South Vietnam
     D("IC_rvn_break_the_sects", "RVN", SG, "generic_police_action", "Break the Sects",
@@ -618,7 +665,11 @@ def build(c):
     D("IC_rvn_proclaim_the_republic", "RVN", SG, "generic_political_rally", "Proclaim the Republic",
       "Depose Bao Dai by referendum and proclaim the Republic of Vietnam, with Diem as its president.",
       visible=["has_cosmetic_tag = RVN_SOV"], available=["NOT = { has_idea = IC_the_sects }"], cost=50, hist="1955.10.26",
-      effect=["drop_cosmetic_tag = yes", "set_party_name = { ideology = neutrality long_name = RVN_neutrality_party_1963_long name = RVN_neutrality_party_1963 }",
+      effect=["drop_cosmetic_tag = yes",
+              "# Diem leads both parties (characters file): the Republic makes his authoritarian democracy the ruling one",
+              "if = { limit = { has_character = RVN_ngo_dinh_diem }",
+              "set_politics = { ruling_party = authoritarian_democracy elections_allowed = no }", set_pops(POP_AFTER["RVN_republic"]),
+              "promote_character = { character = RVN_ngo_dinh_diem ideology = authoritarianism }", "}",
               "add_stability = 0.05", "add_war_support = 0.03"], ai_base=3)
     D("IC_rvn_send_the_french_home", "RVN", SG, "generic_break_treaty", "Send the French Home",
       "Ask France to withdraw the Expeditionary Corps. The Americans will train the army instead.",
@@ -635,7 +686,7 @@ def build(c):
       "The young generals end the coups: Nguyen Van Thieu as head of state, Nguyen Cao Ky as prime minister, and a new constitution to follow.",
       visible=["has_idea = IC_juntas"], available=["NOT = { has_country_flag = IC_junta_years }"], cost=50, hist="1965.6.19",
       effect=["remove_ideas = IC_juntas", "IC_install_RVN_nguyen_van_thieu = yes",
-              "set_party_name = { ideology = neutrality long_name = RVN_neutrality_party_1968_long name = RVN_neutrality_party_1968 }", "add_stability = 0.1"],
+              "set_party_name = { ideology = military long_name = RVN_military_party_1968_long name = RVN_military_party_1968 }", "add_stability = 0.1"],
       ai_base=3)
     D("IC_rvn_general_mobilization", "RVN", SG, "generic_nationalism", "General Mobilization",
       "After Tet, call up every man from eighteen to thirty-eight.",
@@ -785,6 +836,13 @@ def build(c):
                   f"delete_unit = {{ state = {st} disband = yes }} {log('[Root.GetName]: American troops leave state ' + str(st))} }}")
     wd += ["else = { clr_global_flag = IC_us_withdrawing set_global_flag = IC_withdrawal_complete }", "}"]
     on_add("on_monthly_USA", fmt(wd))
+    on_add("on_monthly_USA", fmt(["# while the AI fights in Vietnam, the divisions it raises at the Pacific bases (its capital) land at Saigon:",
+                                  "# the island is off the map, and the AI left its new divisions there (December 2026)",
+                                  "if = {", "limit = {", "is_ai = yes", us_war, "NOT = { has_global_flag = IC_us_withdrawing }",
+                                  "NOT = { has_global_flag = IC_us_left_war }", f"divisions_in_state = {{ state = {ISLAND_STATE} size > 0 }}",
+                                  f"{SAIGON} = {{ OR = {{ is_controlled_by = RVN is_controlled_by = USA }} }}", "}",
+                                  f"{ISLAND_STATE} = {{ teleport_armies = {{ to_state = {SAIGON} limit = {{ original_tag = USA }} }} }}",
+                                  log("[Root.GetName]: new divisions from the Pacific bases land at Saigon"), "}"]))
     on_add("on_monthly_USA", fmt(["# war weariness", "if = {", f"limit = {{ {us_war} }}", f"add_war_support = -{US_WAR_WEARINESS:g}",
                                   f"if = {{ limit = {{ IC_north_bombed = yes }} add_war_support = -{US_BOMBING_WEARINESS:g} }}",
                                   "if = { limit = { has_war_support < 0.3 NOT = { has_global_flag = IC_antiwar_movement } }",

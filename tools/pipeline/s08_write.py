@@ -10,6 +10,7 @@ from scen_data import *
 from s06_scenario import island_coords
 import retime
 import war
+import ideology
 import tutorial
 import forces
 from war_data import LAWS
@@ -527,13 +528,20 @@ type={{
     # ---- characters ---------------------------------------------------------------------------------------
     C = ["characters = {"]
     for tok, (nm, ideo) in LEADER_CHARS.items():
-        C += [f"\t{tok} = {{", f"\t\tname = {tok}", "\t\tcountry_leader = {", f"\t\t\tideology = {ideo}", '\t\t\texpire = "1990.1.1.1"', "\t\t\tid = -1", "\t\t}", "\t}"]
+        C += [f"\t{tok} = {{", f"\t\tname = {tok}"]
+        for one_ in ((ideo,) if isinstance(ideo, str) else ideo):   # a leader of several parties has one role each
+            C += ["\t\tcountry_leader = {", f"\t\t\tideology = {one_}", '\t\t\texpire = "1990.1.1.1"', "\t\t\tid = -1", "\t\t}"]
+        C.append("\t}")
     for tok, (nm, tag, role, dts, (sk, at, de, pl, lo)) in GENERALS.items():
         C += [f"\t{tok} = {{", f"\t\tname = {tok}", f"\t\t{role} = {{", f"\t\t\ttraits = {{ {' '.join(GENERAL_TRAITS.get(tok, []))} }}".replace("{  }", "{ }"),
               f"\t\t\tskill = {sk}", f"\t\t\tattack_skill = {at}",
               f"\t\t\tdefense_skill = {de}", f"\t\t\tplanning_skill = {pl}", f"\t\t\tlogistics_skill = {lo}", "\t\t}", "\t}"]
     C.append("}")
     w("common/characters/indochina_characters.txt", "\n".join(C) + "\n", crlf=True)
+
+    # ---- ideologies: Bloodlines 0.2's six groups, four of them on the base game's keys (ideology.py) ------------------
+    w("common/ideologies/00_ideologies.txt", ideology.ideologies_file(), crlf=True)
+    w("interface/indochina_ideologies.gfx", ideology.sprites_gfx(), crlf=True)
 
     # ---- orders of battle ------------------------------------------------------------------------------------
     XP = {"VIN": 0.5, "NLF": 0.4, "PTL": 0.3, "USA": 0.35, "RVN": 0.2, "SIA": 0.15, "PRC": 0.3, "LAO": 0.1, "CAM": 0.1, "KHR": 0.2}
@@ -638,6 +646,16 @@ type={{
                 field_files[(tag, d_)] = name + "_field"
 
     # ---- history/countries ----------------------------------------------------------------------------------
+    def promote_line(tok, party):
+        """promote_character; a leader of several parties needs the sub-ideology of the role (the game's rule)."""
+        ideo = LEADER_CHARS[tok][1]
+        if isinstance(ideo, str):
+            assert ideology.GROUP_OF[ideo] == party, (tok, ideo, party)
+            return f"promote_character = {tok}"
+        role = [t for t in ideo if ideology.GROUP_OF[t] == party]
+        assert len(role) == 1, (tok, party)
+        return f"promote_character = {{ character = {tok} ideology = {role[0]} }}"
+
     def politics_lines(tag, d_, ind):
         party, pop, stab, ws = POLITICS[tag][d_]
         last = LAST_ELECTION.get(tag, {}).get(d_, "1950.1.1")
@@ -668,6 +686,7 @@ type={{
         h += retime.marker_lines(tag, YEAR[D54], "", retime.fallback_lines(era_spec, f"{tag} {YEAR[D54]}")) + [""]
         h += politics_lines(tag, D54, "")
         h.append(f"recruit_character = {LEADERS[tag][D54]}")
+        h.append(promote_line(LEADERS[tag][D54], POLITICS[tag][D54][0]))   # head of the ruling party (Diem leads two)
         gens = {tok: g for tok, g in GENERALS.items() if g[1] == tag}
         for tok, g in gens.items():
             if D54 in g[3]:
@@ -689,7 +708,13 @@ type={{
             b += retime.marker_lines(tag, YEAR[d_], "\t", retime.fallback_lines(era_spec, f"{tag} {YEAR[d_]}"))
             b += politics_lines(tag, d_, "\t")
             if LEADERS[tag][d_] != LEADERS[tag][prev]:
-                b += [f"\tretire_character = {LEADERS[tag][prev]}", f"\trecruit_character = {LEADERS[tag][d_]}"]
+                # as the base game does it (ARG 1939): recruit, promote, then retire. Retiring first left the ruling party
+                # without a leader, and the game made up a generic one (the 1963 and 1968 US and South Vietnamese leaders)
+                b += [f"\trecruit_character = {LEADERS[tag][d_]}", "\t" + promote_line(LEADERS[tag][d_], POLITICS[tag][d_][0]),
+                      f"\tretire_character = {LEADERS[tag][prev]}"]
+            elif POLITICS[tag][d_][0] != POLITICS[tag][prev][0]:
+                # the same leader heads the new ruling party (Diem: the State of Vietnam, then his Republic)
+                b.append("\t" + promote_line(LEADERS[tag][d_], POLITICS[tag][d_][0]))
             for tok, g in gens.items():
                 was = any(x in g[3] for x in DATES[:DATES.index(d_)])
                 if d_ in g[3] and prev not in g[3]:
@@ -765,10 +790,12 @@ type={{
     found_control = ["NLF = { " + " ".join(f"set_province_controller = {x}" for x in found_ids[i:i + 10]) + " }" for i in range(0, len(found_ids), 10)]
     rk = sid("Ratanakiri")
     lon_nol = ["set_global_flag = indochina_lon_nol_coup", "set_cosmetic_tag = CAM_KHR",
-               "add_country_leader_role = { character = CAM_lon_nol promote_leader = yes country_leader = { ideology = despotism expire = \"1990.1.1.1\" traits = { } } }",
+               "set_politics = { ruling_party = fascism elections_allowed = no }",
+               war.set_pops(POP_AFTER["CAM_lon_nol"]),
+               f"add_country_leader_role = {{ character = CAM_lon_nol promote_leader = yes country_leader = {{ ideology = {COUP_IDEOLOGY['CAM_lon_nol']} expire = \"1990.1.1.1\" traits = {{ }} }} }}",
                "if = { limit = { has_character = CAM_norodom_sihanouk } retire_character = CAM_norodom_sihanouk }"]
     lon_nol += [f"if = {{ limit = {{ NOT = {{ has_character = {g} }} }} recruit_character = {g} }}" for g in COUP_GENERALS]
-    lon_nol += ["set_party_name = { ideology = neutrality long_name = CAM_neutrality_party_1970_long name = CAM_neutrality_party_1970 }",
+    lon_nol += ["set_party_name = { ideology = fascism long_name = CAM_fascism_party_1970_long name = CAM_fascism_party_1970 }",
                 "add_stability = -0.1", "add_war_support = 0.15",
                 "if = { limit = { country_exists = USA } give_military_access = USA }", "if = { limit = { country_exists = RVN } give_military_access = RVN }",
                 "# the Khmer Rouge rise now if they have not already",
@@ -786,7 +813,8 @@ type={{
     from types import SimpleNamespace
     ctx = SimpleNamespace(sid=sid, pockets=POCKETS, w=w, template_text=template_text, units_text=units_text, found_control=found_control,
                           lon_nol_effect=lon_nol, state_of=lambda pid: P[pid - 1]["state"], rvn_safe=safe_for("RVN"), lao_safe=safe_for("LAO"),
-                          vin_safe=safe_for("VIN"))
+                          vin_safe=safe_for("VIN"), xp=XP,
+                          state_at=lambda la, lo: P[place(la, lo, lambda pid: True, {}, 999) - 1]["state"])
     WAR = war.build(ctx)
 
     def naval_base(state_id, d_):
@@ -1136,7 +1164,7 @@ end
         loc(f"VICTORY_POINTS_{pid}", nm)
 
     def country_loc(tag, name, long, adj):
-        for ideo in ("communism", "democratic", "neutrality", "fascism"):
+        for ideo in ideology.ORDER:
             loc(f"{tag}_{ideo}", name)
             loc(f"{tag}_{ideo}_DEF", long)
             loc(f"{tag}_{ideo}_ADJ", adj)
@@ -1147,8 +1175,10 @@ end
         country_loc(tag, d["name"], d["long"], d["adj"])
     country_loc("RVN_SOV", "State of Vietnam", "the State of Vietnam", "Vietnamese")
     country_loc("CAM_KHR", "Khmer Republic", "the Khmer Republic", "Khmer")
-    loc("CAM_neutrality_party_1970", COUP_PARTY[0])
-    loc("CAM_neutrality_party_1970_long", COUP_PARTY[1])
+    loc("CAM_fascism_party_1970", COUP_PARTY[0])
+    loc("CAM_fascism_party_1970_long", COUP_PARTY[1])
+    for k, v in ideology.loc_entries():   # the ideology groups (0.2's names), their modifiers and sub-ideologies
+        loc(k, v)
     for k, v in WAR["loc"]:   # the war layer's rules, decisions, spirits and events
         loc(k, v)
     for k, (nm, ds) in list(IDEA_TEXT.items()) + list(UNIT_TEXT.items()):

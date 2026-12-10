@@ -1,0 +1,10 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_ideology_authoritarian_democracy_group"
+		texturefile = "gfx/interface/ideologies/authoritarian_democracy_group.dds"
+	}
+	spriteType = {
+		name = "GFX_ideology_military_group"
+		texturefile = "gfx/interface/ideologies/military_group.dds"
+	}
+}

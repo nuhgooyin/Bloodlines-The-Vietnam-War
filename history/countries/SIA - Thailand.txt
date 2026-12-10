@@ -19,18 +19,21 @@ set_technology = {
 set_stability = 0.6
 set_war_support = 0.4
 set_politics = {
-	ruling_party = neutrality
+	ruling_party = military
 	last_election = "1950.1.1"
 	election_frequency = 48
 	elections_allowed = no
 }
 set_popularities = {
-	neutrality = 65
-	democratic = 25
+	democratic = 20
+	authoritarian_democracy = 0
 	communism = 5
-	fascism = 5
+	fascism = 0
+	military = 60
+	neutrality = 15
 }
 recruit_character = SIA_plaek_phibunsongkhram
+promote_character = SIA_plaek_phibunsongkhram
 add_ideas = { limited_conscription civilian_economy }   # conscription and economy laws
 # navy: hulls and designs with Man the Guns, the old ship types without
 if = {
@@ -86,20 +89,23 @@ if = {
 	set_stability = 0.65
 	set_war_support = 0.45
 	set_politics = {
-		ruling_party = neutrality
+		ruling_party = military
 		last_election = "1950.1.1"
 		election_frequency = 48
 		elections_allowed = no
 	}
 	set_popularities = {
-		neutrality = 65
-		democratic = 25
+		democratic = 20
+		authoritarian_democracy = 0
 		communism = 5
-		fascism = 5
+		fascism = 0
+		military = 60
+		neutrality = 15
 	}
-	set_party_name = { ideology = neutrality long_name = SIA_neutrality_party_1963_long name = SIA_neutrality_party_1963 }
-	retire_character = SIA_plaek_phibunsongkhram
+	set_party_name = { ideology = military long_name = SIA_military_party_1963_long name = SIA_military_party_1963 }
 	recruit_character = SIA_sarit_thanarat
+	promote_character = SIA_sarit_thanarat
+	retire_character = SIA_plaek_phibunsongkhram
 	recruit_character = SIA_praphas_charusathien
 	# navy: hulls and designs with Man the Guns, the old ship types without
 	if = {
@@ -140,20 +146,23 @@ if = {
 	set_stability = 0.6
 	set_war_support = 0.55
 	set_politics = {
-		ruling_party = neutrality
+		ruling_party = military
 		last_election = "1950.1.1"
 		election_frequency = 48
 		elections_allowed = no
 	}
 	set_popularities = {
-		neutrality = 65
-		democratic = 25
+		democratic = 20
+		authoritarian_democracy = 0
 		communism = 5
-		fascism = 5
+		fascism = 0
+		military = 60
+		neutrality = 15
 	}
-	set_party_name = { ideology = neutrality long_name = SIA_neutrality_party_1968_long name = SIA_neutrality_party_1968 }
-	retire_character = SIA_sarit_thanarat
+	set_party_name = { ideology = military long_name = SIA_military_party_1968_long name = SIA_military_party_1968 }
 	recruit_character = SIA_thanom_kittikachorn
+	promote_character = SIA_thanom_kittikachorn
+	retire_character = SIA_sarit_thanarat
 	add_ideas = { low_economic_mobilisation }
 	# navy: hulls and designs with Man the Guns, the old ship types without
 	if = {

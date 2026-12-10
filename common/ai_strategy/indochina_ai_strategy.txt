@@ -1,0 +1,22 @@
+# The war layer's AI strategies (war.py).
+
+IC_usa_fight_in_vietnam = {
+	allowed = { original_tag = USA }
+	enable = { IC_usa_fighting_in_vietnam = yes }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = front_unit_request tag = NLF value = 200 }
+	ai_strategy = { type = front_unit_request tag = VIN value = 150 }
+	ai_strategy = { type = front_unit_request tag = PTL value = 50 }
+	ai_strategy = { type = theatre_distribution_demand_increase id = 50 value = 60 }
+	ai_strategy = { type = theatre_distribution_demand_increase id = 31 value = 40 }
+	ai_strategy = { type = theatre_distribution_demand_increase id = 35 value = 30 }
+}
+
+IC_sia_fight_in_vietnam = {
+	allowed = { original_tag = SIA }
+	enable = { country_exists = RVN OR = { has_war_with = NLF has_war_with = VIN } }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = front_unit_request tag = NLF value = 60 }
+	ai_strategy = { type = front_unit_request tag = VIN value = 40 }
+}
+

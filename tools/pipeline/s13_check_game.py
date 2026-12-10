@@ -300,7 +300,7 @@ class Walker:
                 continue
             if lk in ARG_KEYS or lk in ("factor", "add", "base"):
                 continue
-            if lk not in self.trg and not re.fullmatch(r"(democratic|communism|fascism|neutrality)", lk):
+            if lk not in self.trg and not re.fullmatch(r"(democratic|communism|fascism|neutrality|authoritarian_democracy|military)", lk):
                 self.note(k, where, "trigger")
 
     def ai(self, items, where):
@@ -472,6 +472,18 @@ def check(mod, game_root):
     notes.append(f"game: {len(G.effects)} effects, {len(G.triggers)} triggers, {len(G.modifiers)} modifiers documented; "
                  f"{len(G.techs)} technologies, {len(G.equipment)} equipment, {len(G.subunits)} sub-units, {len(G.sprites)} sprites")
     M = Game(mod)  # the same reader over the mod's own files
+    # the ideologies in play: a mod file replaces the game's file of the same name (the mod's 00_ideologies.txt does)
+    ideo_files = {os.path.relpath(f, game_root): f for f in files(game_root, "common/ideologies/*.txt")}
+    ideo_files.update({os.path.relpath(f, mod): f for f in files(mod, "common/ideologies/*.txt")})
+    IDEO = {}
+    for fn in ideo_files.values():
+        for k, _, v in parse_file(fn):
+            if low(k) == "ideologies" and isinstance(v, list):
+                for ik, _, iv in v:
+                    if ik and isinstance(iv, list):
+                        IDEO[ik] = {tk for b in blocks(iv, "types") for tk, _, tv in b if tk}
+    IDEO_TYPES = set().union(*IDEO.values()) if IDEO else set()
+    notes.append(f"ideologies in play: {', '.join(sorted(IDEO))} ({len(IDEO_TYPES)} sub-ideologies)")
     tags = set()
     for fn in files(mod, "common/country_tags/*.txt"):
         tags |= {k for k, _, v in parse_file(fn) if k and re.fullmatch(r"[A-Z][A-Z0-9]{2}", k)}
@@ -519,6 +531,23 @@ def check(mod, game_root):
                          "common/bookmarks/*.txt", "common/characters/*.txt", "common/ai_templates/*.txt")
     for fn in script_files:
         refs(os.path.relpath(fn, mod), parse_file(fn))
+    # the AI strategies: types the game documents (common/ai_strategy/_documentation.md), targets that exist
+    doc_ = os.path.join(game_root, "common", "ai_strategy", "_documentation.md")
+    strat_types = set(re.findall(r"^- `(\w+)`", read(doc_), flags=re.M)) if os.path.isfile(doc_) else set()
+    for fn in files(mod, "common/ai_strategy/*.txt"):
+        for sk, _, sv in parse_file(fn):
+            if not isinstance(sv, list):
+                continue
+            for k, _, v in sv:
+                if k == "ai_strategy" and isinstance(v, list):
+                    ty = next((R.uq(x) for kk, _, x in v if kk == "type"), None)
+                    if strat_types and ty not in strat_types:
+                        err(f"{os.path.relpath(fn, mod)}: {sk}: AI strategy type {ty} is not one the game documents")
+                    for kk, _, x in v:
+                        if kk == "tag" and x not in tags:
+                            err(f"{os.path.relpath(fn, mod)}: {sk}: tag {x} is not a country of the mod")
+    if files(mod, "common/ai_strategy/*.txt") and not strat_types:
+        warn("AI strategies: the game's common/ai_strategy/_documentation.md was not found, types not checked")
     # the AI templates: each for one of the mod's countries, each role once per country (the game's rule)
     seen_roles = set()
     for fn in files(mod, "common/ai_templates/*.txt"):
@@ -575,8 +604,8 @@ def check(mod, game_root):
                         err(f"{os.path.relpath(fn, mod)}: trait {tv} does not exist")
                     elif isinstance(tv, str) and ok_types and tv in G.trait_types and not (G.trait_types[tv] & ok_types):
                         err(f"{os.path.relpath(fn, mod)}: trait {tv} is a {'/'.join(sorted(G.trait_types[tv]))} trait, not for a {role}")
-            elif lk == "ideology" and isinstance(v, str) and "country_leader" in [low(x) for x in p] and v not in G.ideology_types:
-                err(f"{os.path.relpath(fn, mod)}: leader ideology {v} is not a sub-ideology of the game")
+            elif lk == "ideology" and isinstance(v, str) and "country_leader" in [low(x) for x in p] and v not in IDEO_TYPES:
+                err(f"{os.path.relpath(fn, mod)}: leader ideology {v} is not a sub-ideology in play")
             elif lk in ("large", "small") and isinstance(v, str) and R.uq(v).lower().endswith((".png", ".dds", ".tga")):
                 pth = R.uq(v)
                 if not os.path.isfile(os.path.join(mod, pth)) and pth not in G.all_files:
@@ -584,7 +613,10 @@ def check(mod, game_root):
         walk(parse_file(fn), f)
 
     # ---- politics -----------------------------------------------------------------------------------------------
-    ideos = set(G.ideologies) | set(M.ideologies)
+    ideos = set(IDEO)
+    for g in sorted(ideos):   # the politics screen draws each group's icon by name
+        if f"GFX_ideology_{g}_group" not in sprites:
+            err(f"ideology {g} has no icon: no sprite GFX_ideology_{g}_group")
     for fn in files(mod, "history/countries/*.txt", "events/*.txt", "common/national_focus/*.txt", "common/decisions/*.txt",
                     "common/scripted_effects/*.txt", "common/on_actions/*.txt"):
         def f(k, op, v, p, fn=fn):
@@ -599,6 +631,12 @@ def check(mod, game_root):
                 for ik in values(v, "ideology"):
                     if ik not in ideos:
                         err(f"{os.path.relpath(fn, mod)}: {k} for unknown ideology {ik}")
+            elif lk == "promote_character" and isinstance(v, list):
+                for ik in values(v, "ideology"):
+                    if ik not in IDEO_TYPES:
+                        err(f"{os.path.relpath(fn, mod)}: promote_character with unknown sub-ideology {ik}")
+            elif lk == "ideology" and isinstance(v, str) and "country_leader" in [low(x) for x in p] and v not in IDEO_TYPES:
+                err(f"{os.path.relpath(fn, mod)}: leader role with unknown sub-ideology {v}")
         walk(parse_file(fn), f)
 
     # ---- states: categories, buildings, resources ---------------------------------------------------------------
@@ -952,6 +990,18 @@ def check(mod, game_root):
         for name_, tex in re.findall(r'name\s*=\s*"([^"]+)"\s*texturefile\s*=\s*"([^"]+)"', read(fn)):
             if not os.path.isfile(os.path.join(mod, tex)) and tex not in G.all_files:
                 err(f"{os.path.relpath(fn, mod)}: sprite {name_} points at {tex}, which neither the mod nor the game has")
+
+    # ---- loading-screen tips: a mod that replaces some must replace every one of the game's, or the game's still show --------
+    game_tips = set()
+    for fn in files(game_root, "localisation/english/*.yml"):
+        game_tips |= set(re.findall(r"^\s*(LOADING_TIP_\d+):", read(fn), flags=re.M))
+    mod_tips = set()
+    for fn in files(mod, "localisation/**/*.yml"):
+        mod_tips |= set(re.findall(r"^\s*(LOADING_TIP_\d+):", read(fn), flags=re.M))
+    if mod_tips and game_tips - mod_tips:
+        err(f"the mod replaces {len(mod_tips)} loading-screen tips but not {len(game_tips - mod_tips)} of the game's, e.g. {sorted(game_tips - mod_tips)[:3]}")
+    if mod_tips:
+        notes.append(f"loading-screen tips: the mod's in all {len(game_tips)} of the game's slots")
 
     # ---- events: every event fired exists ----------------------------------------------------------------------------------
     ev_ids = set()

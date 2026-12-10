@@ -9,32 +9,36 @@ DATES = [D54, D63, D68]
 ISLAND = "ISLAND"           # placeholder latitude: the off-map US base island
 
 # ------------------------------------------------------------------ characters
-# token: (name, ideology) for country leaders
+# token: (name, ideology) for country leaders; the ideology is a sub-ideology (ideology.py), or a tuple of them for a
+# leader of more than one party. Diem leads Bao Dai's State of Vietnam (constitutional monarchy, as prime minister) and,
+# once he has proclaimed the Republic, its authoritarian democracy.
 LEADER_CHARS = {
-    "VIN_ho_chi_minh": ("Ho Chi Minh", "leninism"),
-    "RVN_ngo_dinh_diem": ("Ngo Dinh Diem", "despotism"),
-    "RVN_nguyen_van_thieu": ("Nguyen Van Thieu", "despotism"),
+    "VIN_ho_chi_minh": ("Ho Chi Minh", "marxist_leninist"),
+    "RVN_ngo_dinh_diem": ("Ngo Dinh Diem", ("despotism", "authoritarianism")),
+    "RVN_nguyen_van_thieu": ("Nguyen Van Thieu", "authoritarian"),
     "LAO_souvanna_phouma": ("Souvanna Phouma", "moderatism"),
-    "PTL_souphanouvong": ("Souphanouvong", "marxism"),
-    "CAM_norodom_sihanouk": ("Norodom Sihanouk", "oligarchism"),
-    "SIA_plaek_phibunsongkhram": ("Plaek Phibunsongkhram", "despotism"),
-    "SIA_sarit_thanarat": ("Sarit Thanarat", "despotism"),
-    "SIA_thanom_kittikachorn": ("Thanom Kittikachorn", "despotism"),
-    "PRC_mao_zedong": ("Mao Zedong", "marxism"),
+    "PTL_souphanouvong": ("Souphanouvong", "marxist_leninist"),
+    "CAM_norodom_sihanouk": ("Norodom Sihanouk", "royalists"),
+    "SIA_plaek_phibunsongkhram": ("Plaek Phibunsongkhram", "militarism"),
+    "SIA_sarit_thanarat": ("Sarit Thanarat", "dictatorship"),
+    "SIA_thanom_kittikachorn": ("Thanom Kittikachorn", "authoritarian"),
+    "PRC_mao_zedong": ("Mao Zedong", "maoism"),
     "USA_dwight_d_eisenhower": ("Dwight D. Eisenhower", "conservatism"),
     "USA_john_f_kennedy": ("John F. Kennedy", "liberalism"),
     "USA_lyndon_b_johnson": ("Lyndon B. Johnson", "liberalism"),
-    "NLF_nguyen_huu_tho": ("Nguyen Huu Tho", "marxism"),
-    "KHR_pol_pot": ("Pol Pot", "stalinism"),
+    "NLF_nguyen_huu_tho": ("Nguyen Huu Tho", "marxist_leninist"),
+    "KHR_pol_pot": ("Pol Pot", "maoism"),
     # leaders the war's events can bring in (elections, deaths, Watergate)
     "USA_richard_nixon": ("Richard Nixon", "conservatism"),
     "USA_barry_goldwater": ("Barry Goldwater", "conservatism"),
     "USA_hubert_humphrey": ("Hubert Humphrey", "liberalism"),
     "USA_george_mcgovern": ("George McGovern", "liberalism"),
     "USA_gerald_ford": ("Gerald Ford", "conservatism"),
-    "VIN_le_duan": ("Le Duan", "leninism"),
-    "VIN_truong_chinh": ("Truong Chinh", "marxism"),
+    "VIN_le_duan": ("Le Duan", "marxist_leninist"),
+    "VIN_truong_chinh": ("Truong Chinh", "maoism"),
 }
+# sub-ideologies the war's coups give to the generals who make them (add_country_leader_role)
+COUP_IDEOLOGY = {"RVN_duong_van_minh": "authoritarian", "CAM_lon_nol": "khmer_nationalism"}
 LEADERS = {
     "VIN": {D54: "VIN_ho_chi_minh", D63: "VIN_ho_chi_minh", D68: "VIN_ho_chi_minh"},
     "RVN": {D54: "RVN_ngo_dinh_diem", D63: "RVN_ngo_dinh_diem", D68: "RVN_nguyen_van_thieu"},
@@ -142,23 +146,40 @@ GENERAL_TRAITS = {
 }
 
 # ------------------------------------------------------------------ politics
-P_COM = dict(communism=80, neutrality=12, democratic=8, fascism=0)
+# Six ideology groups (ideology.py): democratic = constitutional republic, authoritarian_democracy, communism =
+# Marxism-Leninism, fascism = nationalism, military, neutrality = constitutional monarchy. Popularities add up to 100.
+def _pop(**kw):
+    p = dict(democratic=0, authoritarian_democracy=0, communism=0, fascism=0, military=0, neutrality=0)
+    p.update(kw)
+    assert sum(p.values()) == 100, kw
+    return p
+
+
 POLITICS = {
     #       date: (ruling party, popularities, stability, war support)
-    "VIN": {D54: ("communism", P_COM, 0.70, 0.65), D63: ("communism", P_COM, 0.70, 0.75), D68: ("communism", dict(communism=85, neutrality=10, democratic=5, fascism=0), 0.65, 0.85)},
-    "RVN": {D54: ("neutrality", dict(neutrality=50, democratic=30, communism=15, fascism=5), 0.30, 0.35),
-            D63: ("neutrality", dict(neutrality=55, democratic=25, communism=15, fascism=5), 0.25, 0.40),
-            D68: ("neutrality", dict(neutrality=50, democratic=30, communism=15, fascism=5), 0.40, 0.45)},
-    "LAO": {d: ("neutrality", dict(neutrality=60, democratic=25, communism=15, fascism=0), s, ws) for d, s, ws in ((D54, 0.45, 0.35), (D63, 0.35, 0.45), (D68, 0.35, 0.50))},
-    "PTL": {d: ("communism", dict(communism=80, neutrality=20, democratic=0, fascism=0), 0.60, 0.70) for d in DATES},
-    "CAM": {d: ("neutrality", dict(neutrality=70, democratic=15, communism=15, fascism=0), s, 0.30) for d, s in ((D54, 0.65), (D63, 0.70), (D68, 0.55))},
-    "SIA": {d: ("neutrality", dict(neutrality=65, democratic=25, communism=5, fascism=5), s, ws) for d, s, ws in ((D54, 0.60, 0.40), (D63, 0.65, 0.45), (D68, 0.60, 0.55))},
-    "PRC": {d: ("communism", dict(communism=90, neutrality=5, democratic=5, fascism=0), s, 0.60) for d, s in ((D54, 0.75), (D63, 0.65), (D68, 0.45))},
-    "USA": {D54: ("democratic", dict(democratic=85, neutrality=12, communism=1, fascism=2), 0.80, 0.45),
-            D63: ("democratic", dict(democratic=85, neutrality=12, communism=1, fascism=2), 0.75, 0.40),
-            D68: ("democratic", dict(democratic=80, neutrality=15, communism=2, fascism=3), 0.55, 0.45)},
-    "NLF": {d: ("communism", dict(communism=75, neutrality=15, democratic=10, fascism=0), 0.70, 0.90) for d in DATES},
-    "KHR": {d: ("communism", dict(communism=90, neutrality=10, democratic=0, fascism=0), 0.50, 0.80) for d in DATES},
+    "VIN": {D54: ("communism", _pop(communism=80, fascism=8, democratic=6, neutrality=6), 0.70, 0.65),
+            D63: ("communism", _pop(communism=80, fascism=8, democratic=6, neutrality=6), 0.70, 0.75),
+            D68: ("communism", _pop(communism=85, fascism=6, democratic=5, neutrality=4), 0.65, 0.85)},
+    # Bao Dai's State of Vietnam, then Diem's Republic (decision, October 1955), then the generals
+    "RVN": {D54: ("neutrality", _pop(neutrality=40, authoritarian_democracy=20, communism=15, fascism=10, democratic=10, military=5), 0.30, 0.35),
+            D63: ("authoritarian_democracy", _pop(authoritarian_democracy=45, military=15, communism=15, fascism=10, democratic=10, neutrality=5), 0.25, 0.40),
+            D68: ("military", _pop(military=45, authoritarian_democracy=15, democratic=15, communism=15, fascism=10), 0.40, 0.45)},
+    "LAO": {d: ("neutrality", _pop(neutrality=55, democratic=15, communism=15, military=10, fascism=5), s, ws) for d, s, ws in ((D54, 0.45, 0.35), (D63, 0.35, 0.45), (D68, 0.35, 0.50))},
+    "PTL": {d: ("communism", _pop(communism=80, neutrality=10, fascism=10), 0.60, 0.70) for d in DATES},
+    "CAM": {d: ("neutrality", _pop(neutrality=65, communism=15, democratic=10, fascism=10), s, 0.30) for d, s in ((D54, 0.65), (D63, 0.70), (D68, 0.55))},
+    "SIA": {d: ("military", _pop(military=60, democratic=20, neutrality=15, communism=5), s, ws) for d, s, ws in ((D54, 0.60, 0.40), (D63, 0.65, 0.45), (D68, 0.60, 0.55))},
+    "PRC": {d: ("communism", _pop(communism=90, democratic=5, neutrality=5), s, 0.60) for d, s in ((D54, 0.75), (D63, 0.65), (D68, 0.45))},
+    "USA": {D54: ("democratic", _pop(democratic=90, fascism=6, communism=2, military=2), 0.80, 0.45),
+            D63: ("democratic", _pop(democratic=90, fascism=6, communism=2, military=2), 0.75, 0.40),
+            D68: ("democratic", _pop(democratic=85, fascism=11, communism=2, military=2), 0.55, 0.45)},
+    "NLF": {d: ("communism", _pop(communism=80, democratic=12, fascism=8), 0.70, 0.90) for d in DATES},
+    "KHR": {d: ("communism", _pop(communism=90, fascism=10), 0.50, 0.80) for d in DATES},
+}
+# popularities a regime change sets (decisions and events of the war layer)
+POP_AFTER = {
+    "RVN_republic": _pop(authoritarian_democracy=50, communism=15, neutrality=10, fascism=10, democratic=10, military=5),
+    "RVN_coup": _pop(military=50, communism=15, authoritarian_democracy=10, fascism=10, democratic=10, neutrality=5),
+    "CAM_lon_nol": _pop(fascism=55, communism=15, neutrality=15, democratic=10, military=5),
 }
 LAST_ELECTION = {"USA": {D54: "1952.11.4", D63: "1960.11.8", D68: "1964.11.3"}}
 RESEARCH_SLOTS = {"USA": 5, "PRC": 4, "VIN": 3, "SIA": 3, "RVN": 2, "LAO": 2, "CAM": 2, "PTL": 1, "NLF": 1, "KHR": 1}
@@ -166,30 +187,39 @@ CONVOYS = {"USA": 300, "PRC": 40, "SIA": 30, "RVN": 30, "VIN": 20, "CAM": 10, "L
 
 # party names: (short, long) per ideology, and per-date overrides of the ruling party's name
 PARTY = {
-    "VIN": {"communism": ("Lao Dong", "Workers' Party of Vietnam")},
-    "RVN": {"neutrality": ("National Government", "Government of the State of Vietnam"), "democratic": ("Opposition", "Democratic opposition")},
-    "LAO": {"neutrality": ("Royal Government", "Royal Lao Government")},
+    "VIN": {"communism": ("Lao Dong", "Workers' Party of Vietnam"), "democratic": ("Democratic Party", "Democratic Party of Vietnam"),
+            "fascism": ("VNQDD", "Viet Nam Quoc Dan Dang")},
+    "RVN": {"neutrality": ("National Government", "Government of the State of Vietnam"),
+            "authoritarian_democracy": ("Can Lao", "Personalist Labour Revolutionary Party"),
+            "military": ("Revolutionary Council", "Military Revolutionary Council"),
+            "fascism": ("Dai Viet", "Dai Viet Nationalist Party"), "democratic": ("Opposition", "Democratic opposition")},
+    "LAO": {"neutrality": ("Royal Government", "Royal Lao Government"), "military": ("CDNI", "Committee for the Defence of National Interests")},
     "PTL": {"communism": ("Neo Lao Issara", "Lao Freedom Front")},
-    "CAM": {"neutrality": ("Royal Government", "Royal Government of Cambodia")},
-    "SIA": {"neutrality": ("Coup Group", "Coup Group of 1947")},
-    "PRC": {"communism": ("CCP", "Communist Party of China")},
-    "USA": {"democratic": ("Republican Party", "Republican Party"), "neutrality": ("Independents", "Independent candidates")},
-    "NLF": {"communism": ("NLF", "National Liberation Front of South Vietnam")},
+    "CAM": {"neutrality": ("Royal Government", "Royal Government of Cambodia"), "democratic": ("Democratic Party", "Democratic Party"),
+            "communism": ("Pracheachon", "Pracheachon Group")},
+    "SIA": {"military": ("Coup Group", "Coup Group of 1947"), "democratic": ("Democrat Party", "Democrat Party"),
+            "neutrality": ("Royalists", "Royalist notables"), "communism": ("CPT", "Communist Party of Thailand")},
+    "PRC": {"communism": ("CCP", "Communist Party of China"), "democratic": ("Democratic League", "China Democratic League")},
+    "USA": {"democratic": ("Republican Party", "Republican Party"), "fascism": ("States' Rights", "States' Rights Democratic Party"),
+            "communism": ("CPUSA", "Communist Party USA")},
+    "NLF": {"communism": ("NLF", "National Liberation Front of South Vietnam"),
+            "democratic": ("Democratic Party", "Democratic Party of South Vietnam")},
     "KHR": {"communism": ("CPK", "Communist Party of Kampuchea")},
 }
-# party name Cambodia takes after the Lon Nol coup decision (set by the decision, not by a date)
+# party name Cambodia takes after the Lon Nol coup decision (set by the decision, not by a date): nationalism
 COUP_PARTY = ("Salvation Government", "Government of National Salvation")
 PARTY_DATED = {   # tag: {date: {ideology: (short, long)}} applied with set_party_name in the dated history blocks
-    "RVN": {D63: {"neutrality": ("Can Lao", "Personalist Labour Revolutionary Party")},
-            D68: {"neutrality": ("Second Republic", "Government of the Second Republic of Vietnam")}},
+    "RVN": {D68: {"military": ("Second Republic", "Government of the Second Republic of Vietnam")}},
     "PTL": {D63: {"communism": ("Neo Lao Hak Xat", "Lao Patriotic Front")}, D68: {"communism": ("Neo Lao Hak Xat", "Lao Patriotic Front")}},
     "CAM": {D63: {"neutrality": ("Sangkum", "Sangkum Reastr Niyum")}, D68: {"neutrality": ("Sangkum", "Sangkum Reastr Niyum")}},
-    "SIA": {D63: {"neutrality": ("Military Government", "Military Government of Thailand")},
-            D68: {"neutrality": ("Military Government", "Military Government of Thailand")}},
-    "USA": {D63: {"democratic": ("Democratic Party", "Democratic Party")}, D68: {"democratic": ("Democratic Party", "Democratic Party")}},
+    "SIA": {D63: {"military": ("Military Government", "Military Government of Thailand")},
+            D68: {"military": ("Military Government", "Military Government of Thailand")}},
+    "USA": {D63: {"democratic": ("Democratic Party", "Democratic Party")},
+            D68: {"democratic": ("Democratic Party", "Democratic Party"), "fascism": ("AIP", "American Independent Party")}},
 }
-GENERIC_PARTY = {"democratic": ("Democrats", "Democratic opposition"), "communism": ("Communists", "Communist underground"),
-                 "fascism": ("Nationalists", "Nationalist movement"), "neutrality": ("Independents", "Non-aligned notables")}
+GENERIC_PARTY = {"democratic": ("Democrats", "Democratic opposition"), "authoritarian_democracy": ("National Front", "National Unity Front"),
+                 "communism": ("Communists", "Communist underground"), "fascism": ("Nationalists", "Nationalist movement"),
+                 "military": ("Officers", "Officers' Council"), "neutrality": ("Royalists", "Royalist notables")}
 
 # ------------------------------------------------------------------ technology
 T54 = ["infantry_weapons", "infantry_weapons1", "tech_support", "tech_engineers", "tech_recon", "gw_artillery"]

@@ -25,12 +25,15 @@ set_politics = {
 	elections_allowed = no
 }
 set_popularities = {
-	neutrality = 70
-	democratic = 15
+	democratic = 10
+	authoritarian_democracy = 0
 	communism = 15
-	fascism = 0
+	fascism = 10
+	military = 0
+	neutrality = 65
 }
 recruit_character = CAM_norodom_sihanouk
+promote_character = CAM_norodom_sihanouk
 recruit_character = CAM_lon_nol
 add_ideas = { volunteer_only civilian_economy }   # conscription and economy laws
 
@@ -53,10 +56,12 @@ add_ideas = { volunteer_only civilian_economy }   # conscription and economy law
 		elections_allowed = no
 	}
 	set_popularities = {
-		neutrality = 70
-		democratic = 15
+		democratic = 10
+		authoritarian_democracy = 0
 		communism = 15
-		fascism = 0
+		fascism = 10
+		military = 0
+		neutrality = 65
 	}
 	set_party_name = { ideology = neutrality long_name = CAM_neutrality_party_1963_long name = CAM_neutrality_party_1963 }
 	# air force: airframes and designs with By Blood Alone, the old plane types without
@@ -87,10 +92,12 @@ add_ideas = { volunteer_only civilian_economy }   # conscription and economy law
 		elections_allowed = no
 	}
 	set_popularities = {
-		neutrality = 70
-		democratic = 15
+		democratic = 10
+		authoritarian_democracy = 0
 		communism = 15
-		fascism = 0
+		fascism = 10
+		military = 0
+		neutrality = 65
 	}
 	set_party_name = { ideology = neutrality long_name = CAM_neutrality_party_1968_long name = CAM_neutrality_party_1968 }
 	add_ideas = { limited_conscription }

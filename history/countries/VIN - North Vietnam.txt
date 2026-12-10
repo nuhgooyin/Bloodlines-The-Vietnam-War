@@ -25,12 +25,15 @@ set_politics = {
 	elections_allowed = no
 }
 set_popularities = {
+	democratic = 6
+	authoritarian_democracy = 0
 	communism = 80
-	neutrality = 12
-	democratic = 8
-	fascism = 0
+	fascism = 8
+	military = 0
+	neutrality = 6
 }
 recruit_character = VIN_ho_chi_minh
+promote_character = VIN_ho_chi_minh
 recruit_character = VIN_vo_nguyen_giap
 recruit_character = VIN_van_tien_dung
 recruit_character = VIN_hoang_van_thai
@@ -55,10 +58,12 @@ add_ideas = { extensive_conscription low_economic_mobilisation }   # conscriptio
 		elections_allowed = no
 	}
 	set_popularities = {
+		democratic = 6
+		authoritarian_democracy = 0
 		communism = 80
-		neutrality = 12
-		democratic = 8
-		fascism = 0
+		fascism = 8
+		military = 0
+		neutrality = 6
 	}
 	recruit_character = VIN_nguyen_huu_an
 	add_ideas = { partial_economic_mobilisation }
@@ -114,10 +119,12 @@ add_ideas = { extensive_conscription low_economic_mobilisation }   # conscriptio
 		elections_allowed = no
 	}
 	set_popularities = {
-		communism = 85
-		neutrality = 10
 		democratic = 5
-		fascism = 0
+		authoritarian_democracy = 0
+		communism = 85
+		fascism = 6
+		military = 0
+		neutrality = 4
 	}
 	add_ideas = { service_by_requirement war_economy }
 	# navy: hulls and designs with Man the Guns, the old ship types without

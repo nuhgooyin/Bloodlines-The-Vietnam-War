@@ -5,9 +5,10 @@
 Takes this pipeline's build (stages 1-13) as the base and borrows from Bloodlines 0.2 (the master branch of
 github.com/nuhgooyin/Bloodlines-The-Vietnam-War): its leader and general portraits (and the generals added to
 scen_data.py from it), its Vietnamese and Khmer name lists, its division-name prefixes, the main-menu logo, the bookmark
-pictures, the loading screens, the event pictures (kept for later events), the thumbnail and the credits. The rest of
-0.2 stays on master: its map and history, events, focus trees, national spirits, decisions, custom ideologies, the
-copies of 1.8 base-game files, the militia units and the radio stations. INTEGRATION.md in the output says why.
+pictures, the loading screens and their quotations, the event pictures, its six ideology groups (names and icons; the
+groups themselves are in ideology.py), the thumbnail and the credits. The rest of 0.2 stays on master: its map and
+history, events, focus trees, national spirits, decisions, politics screen, the copies of 1.8 base-game files, the
+militia units and the radio stations. INTEGRATION.md in the output says why.
 
 The output is the repository's new working tree: the mod at the top, the tools in tools/."""
 import json
@@ -18,6 +19,7 @@ import subprocess
 import sys
 
 from cfg import BUILD, MOD_NAME, ROOT
+import ideology
 import portraits
 from scen_data import GENERALS, LEADER_CHARS, ERA_ANCHORS, ERA_PACE
 from war import PICTURES
@@ -45,6 +47,7 @@ def pipeline_files():
     return sorted(f for f in os.listdir(HERE) if f.endswith((".py", ".sh", ".npz")) or f == "README.md")
 SRC = os.path.join(BUILD, MOD_NAME)
 
+N_LOADING_TIPS = 163                        # LOADING_TIP_0..162 in the 1.20 game (s13 checks the count)
 TITLE = "Bloodlines: The Vietnam War"
 FOLDER = "bloodlinesthevietnamwar"          # the mod folder name Bloodlines has always used
 WORKSHOP_ID = "1952898975"                  # Bloodlines 0.2's Steam Workshop item
@@ -215,6 +218,23 @@ def main():
             gfx = gfx.replace(old_, f'name = "GFX_IC_event_{key}"\r\n\t\ttexturefile = "gfx/event_pictures/{ours}.dds"')
     with open(gfx_path, "w", encoding="utf-8", newline="") as f_:
         f_.write(gfx)
+
+    # ---- ideologies: 0.2's icons for its six groups; four of them go over the base game's icons of the same name -------
+    os.makedirs(os.path.join(OUT, "gfx", "interface", "ideologies"), exist_ok=True)
+    for g in ideology.ORDER:
+        shutil.copyfile(os.path.join(OLD, "gfx", "interface", "ideologies", ideology.ICON_02[g] + "_group.dds"),
+                        os.path.join(OUT, "gfx", "interface", "ideologies", g + "_group.dds"))
+    write("interface/indochina_ideologies.gfx", ideology.sprites_gfx(lambda g: g + "_group"), crlf=True)
+
+    # ---- loading screens: 0.2's quotations in every one of the base game's tip slots -------------------------------------
+    old_tips = open(os.path.join(OLD, "localisation", "loading_tips_l_english.yml"), encoding="utf-8-sig").read().replace("\r", "")
+    tips = re.findall(r'^ LOADING_TIP_\d+:\d* "(.*)"\s*$', old_tips, flags=re.M)
+    assert len(tips) == 9, len(tips)
+    tip_lines = ["l_english:", f"# Bloodlines 0.2's loading-screen quotations, repeated through all {N_LOADING_TIPS} of the base game's tip",
+                 "# slots so that its own tips never show."]
+    tip_lines += [f' LOADING_TIP_{i}:0 "{tips[i % len(tips)]}"' for i in range(N_LOADING_TIPS)]
+    for rel in ("localisation/english/replace/bloodlines_loading_tips_l_english.yml", "localisation/replace/bloodlines_loading_tips_l_english.yml"):
+        write(rel, "\n".join(tip_lines) + "\n", bom=True)
 
     # ---- portraits: the 0.2 pictures, by character, built into the mod -------------------------------------------------
     pics = os.path.join(OUT, "tools", "portraits")
@@ -407,6 +427,8 @@ and province numbers, which this map replaces.
 | Vietnamese and Khmer name lists | `common/names/zz_bloodlines_names.txt` (RVN, NLF, KHR) |
 | Division-name prefixes (ARVN, Viet Cong, Pathet Lao, RLA, KRA; FARK and, after the coup, FANK) | `common/units/names_divisions/*_bloodlines_names_divisions.txt` |
 | Main-menu logo, bookmark pictures, loading screens, thumbnail | `gfx/interface`, `gfx/loadingscreens`, `thumbnail.png` |
+| Loading-screen quotations (Nixon, Diem, Ho Chi Minh, Thieu and others) | `localisation/english/replace/bloodlines_loading_tips_l_english.yml`, in all {N_LOADING_TIPS} of the game's tip slots |
+| The six ideology groups: Constitutional Republic, Authoritarian Democracy, Marxism-Leninism, Nationalism, Military Rule, Constitutional Monarchy, with their sub-ideologies (Maoism, Khmer nationalism, royalism and others), colours and icons | `common/ideologies/00_ideologies.txt` (made by `tools/pipeline/ideology.py`), `gfx/interface/ideologies`, `interface/indochina_ideologies.gfx`. Four groups keep the base game's keys (democratic, communism, fascism, neutrality) under 0.2's names, so the game's laws and scripts that test those keys still work |
 | Event pictures | `gfx/event_pictures`; the war's events use them (elections, Kennedy, the coup, Tet, aid, Paris, the Buddhist crisis) through `interface/indochina_events.gfx` |
 | Credits | `interface/credits.txt` |
 
@@ -417,7 +439,7 @@ and province numbers, which this map replaces.
 | Map (`map/`), states, history, orders of battle, bookmarks | Made for the base game's world map; replaced by the Indochina map and its three bookmarks |
 | Events | Built on the 1959 bookmark, 0.2's custom ideologies, numbered 1.8 unit leaders and the old state numbers; several share event ids. Replaced by the war layer's events and decisions (`events/indochina_war.txt`), which reuse 0.2's pictures |
 | Focus trees (South Vietnam, Khmer Rouge), national spirits, decisions | Tied to those events and ideologies |
-| Custom ideologies (constitutional republic, marxism-leninism, nationalism, military, ...) and the politics screen | The game's four ideologies are used here; 0.2's ideology file and politics screen are 1.8 copies that would break the 1.20 interface |
+| 0.2's ideology file itself and its politics screen | 1.8 copies: the file renames the base game's four groups (its laws, AI peace and scripts test them by name) and uses modifiers 1.20 has dropped, and the screen would break the 1.20 interface. Its groups, names and icons are used instead (above) |
 | Copies of 1.8 base-game files (defines, game rules, traits, opinion modifiers, generic decisions and ideas, AI peace, ideas and texticon sprite files, menu and in-game menu screens, localisation) | A copy from 1.8 replaces the 1.20 file of the same name and drops everything added since; with a full 1.8 defines file the game may not start |
 | Militia units and the regiment changes | Edits to a 1.8 copy of the base game's infantry file |
 | Radio stations (America, World, North and South Vietnam) | The tracks are commercial recordings (Creedence Clearwater Revival, Nancy Sinatra and others), which a mod cannot share without the rights; the station files also empty the base game's own |

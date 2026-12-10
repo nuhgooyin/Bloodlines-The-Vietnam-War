@@ -25,12 +25,15 @@ set_politics = {
 	elections_allowed = no
 }
 set_popularities = {
-	neutrality = 50
-	democratic = 30
+	democratic = 10
+	authoritarian_democracy = 20
 	communism = 15
-	fascism = 5
+	fascism = 10
+	military = 5
+	neutrality = 40
 }
 recruit_character = RVN_ngo_dinh_diem
+promote_character = { character = RVN_ngo_dinh_diem ideology = despotism }
 recruit_character = RVN_nguyen_van_hinh
 set_cosmetic_tag = RVN_SOV
 add_ideas = { limited_conscription civilian_economy }   # conscription and economy laws
@@ -88,18 +91,20 @@ if = {
 	set_stability = 0.25
 	set_war_support = 0.4
 	set_politics = {
-		ruling_party = neutrality
+		ruling_party = authoritarian_democracy
 		last_election = "1950.1.1"
 		election_frequency = 48
 		elections_allowed = no
 	}
 	set_popularities = {
-		neutrality = 55
-		democratic = 25
+		democratic = 10
+		authoritarian_democracy = 45
 		communism = 15
-		fascism = 5
+		fascism = 10
+		military = 15
+		neutrality = 5
 	}
-	set_party_name = { ideology = neutrality long_name = RVN_neutrality_party_1963_long name = RVN_neutrality_party_1963 }
+	promote_character = { character = RVN_ngo_dinh_diem ideology = authoritarianism }
 	retire_character = RVN_nguyen_van_hinh
 	recruit_character = RVN_duong_van_minh
 	recruit_character = RVN_nguyen_khanh
@@ -150,20 +155,23 @@ if = {
 	set_stability = 0.4
 	set_war_support = 0.45
 	set_politics = {
-		ruling_party = neutrality
+		ruling_party = military
 		last_election = "1950.1.1"
 		election_frequency = 48
 		elections_allowed = no
 	}
 	set_popularities = {
-		neutrality = 50
-		democratic = 30
+		democratic = 15
+		authoritarian_democracy = 15
 		communism = 15
-		fascism = 5
+		fascism = 10
+		military = 45
+		neutrality = 0
 	}
-	set_party_name = { ideology = neutrality long_name = RVN_neutrality_party_1968_long name = RVN_neutrality_party_1968 }
-	retire_character = RVN_ngo_dinh_diem
+	set_party_name = { ideology = military long_name = RVN_military_party_1968_long name = RVN_military_party_1968 }
 	recruit_character = RVN_nguyen_van_thieu
+	promote_character = RVN_nguyen_van_thieu
+	retire_character = RVN_ngo_dinh_diem
 	retire_character = RVN_duong_van_minh
 	retire_character = RVN_nguyen_khanh
 	recruit_character = RVN_cao_van_vien

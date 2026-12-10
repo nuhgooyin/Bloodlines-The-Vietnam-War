@@ -33,7 +33,7 @@ bookmarks = {
 		}
 		"SIA" = {
 			history = "SIA_1954_DESC"
-			ideology = neutrality
+			ideology = military
 			ideas = { }
 			focuses = { }
 		}
@@ -66,7 +66,7 @@ bookmarks = {
 
 		"RVN" = {
 			history = "RVN_1963_DESC"
-			ideology = neutrality
+			ideology = authoritarian_democracy
 			ideas = { }
 			focuses = { }
 		}
@@ -96,7 +96,7 @@ bookmarks = {
 		}
 		"SIA" = {
 			history = "SIA_1963_DESC"
-			ideology = neutrality
+			ideology = military
 			ideas = { }
 			focuses = { }
 		}
@@ -123,7 +123,7 @@ bookmarks = {
 
 		"RVN" = {
 			history = "RVN_1968_DESC"
-			ideology = neutrality
+			ideology = military
 			ideas = { }
 			focuses = { }
 		}
@@ -153,7 +153,7 @@ bookmarks = {
 		}
 		"SIA" = {
 			history = "SIA_1968_DESC"
-			ideology = neutrality
+			ideology = military
 			ideas = { }
 			focuses = { }
 		}

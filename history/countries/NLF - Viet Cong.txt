@@ -24,12 +24,15 @@ set_politics = {
 	elections_allowed = no
 }
 set_popularities = {
-	communism = 75
-	neutrality = 15
-	democratic = 10
-	fascism = 0
+	democratic = 12
+	authoritarian_democracy = 0
+	communism = 80
+	fascism = 8
+	military = 0
+	neutrality = 0
 }
 recruit_character = NLF_nguyen_huu_tho
+promote_character = NLF_nguyen_huu_tho
 add_ideas = { IC_peoples_war IC_ho_chi_minh_trail }
 add_ideas = { service_by_requirement war_economy }   # conscription and economy laws
 
@@ -51,10 +54,12 @@ add_ideas = { service_by_requirement war_economy }   # conscription and economy 
 		elections_allowed = no
 	}
 	set_popularities = {
-		communism = 75
-		neutrality = 15
-		democratic = 10
-		fascism = 0
+		democratic = 12
+		authoritarian_democracy = 0
+		communism = 80
+		fascism = 8
+		military = 0
+		neutrality = 0
 	}
 	recruit_character = NLF_tran_van_tra
 }
@@ -76,10 +81,12 @@ add_ideas = { service_by_requirement war_economy }   # conscription and economy 
 		elections_allowed = no
 	}
 	set_popularities = {
-		communism = 75
-		neutrality = 15
-		democratic = 10
-		fascism = 0
+		democratic = 12
+		authoritarian_democracy = 0
+		communism = 80
+		fascism = 8
+		military = 0
+		neutrality = 0
 	}
 	recruit_character = NLF_le_duc_anh
 }

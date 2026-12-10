@@ -194,12 +194,15 @@ IC_french_leave = {
 }
 
 IC_rvn_coup_succeeds = {
+	# the generals rule: military rule, with Duong Van Minh at the head of the Revolutionary Council
+	set_politics = { ruling_party = military elections_allowed = no }
+	set_popularities = { democratic = 10 authoritarian_democracy = 10 communism = 15 fascism = 10 military = 50 neutrality = 5 }
 	if = { limit = { NOT = { has_character = RVN_duong_van_minh } } recruit_character = RVN_duong_van_minh }
 	add_country_leader_role = {
 		character = RVN_duong_van_minh
 		promote_leader = yes
 		country_leader = {
-			ideology = despotism
+			ideology = authoritarian
 			expire = "1990.1.1.1"
 			traits = { }
 		}
@@ -210,7 +213,7 @@ IC_rvn_coup_succeeds = {
 	if = { limit = { has_idea = IC_without_the_nhus } remove_ideas = IC_without_the_nhus }
 	add_ideas = IC_juntas
 	set_country_flag = { flag = IC_junta_years days = 540 value = 1 }
-	set_party_name = { ideology = neutrality long_name = RVN_neutrality_party_coup_long name = RVN_neutrality_party_coup }
+	set_party_name = { ideology = military long_name = RVN_military_party_coup_long name = RVN_military_party_coup }
 	add_stability = 0.05
 	set_global_flag = IC_done_rvn_coup
 	news_event = { id = indochina.11 hours = 6 }
@@ -267,10 +270,262 @@ IC_do_usa_commit_combat_forces = {
 }
 
 IC_do_usa_send_reinforcements = {
-	if = { limit = { check_variable = { IC_us_buildup < 1 } } USA = { load_oob = "USA_buildup_1" } add_manpower = -30100 }
-	else_if = { limit = { check_variable = { IC_us_buildup < 2 } } USA = { load_oob = "USA_buildup_2" } add_manpower = -25800 }
-	else_if = { limit = { check_variable = { IC_us_buildup < 3 } } USA = { load_oob = "USA_buildup_3" } add_manpower = -34800 }
-	else_if = { limit = { check_variable = { IC_us_buildup < 4 } } USA = { load_oob = "USA_buildup_4" } add_manpower = -17200 }
+	if = {
+		limit = { check_variable = { IC_us_buildup < 1 } }
+		if = { limit = { NOT = { has_template = "Infantry Brigade" } }
+			division_template = {
+				name = "Infantry Brigade"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					artillery_brigade = { x = 1 y = 0 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					recon = { x = 0 y = 1 }
+				}
+			}
+		}
+		if = { limit = { NOT = { has_template = "Airborne Brigade" } }
+			division_template = {
+				name = "Airborne Brigade"
+				regiments = {
+					paratrooper = { x = 0 y = 0 }
+					paratrooper = { x = 0 y = 1 }
+					paratrooper = { x = 0 y = 2 }
+					artillery_brigade = { x = 1 y = 0 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					recon = { x = 0 y = 1 }
+				}
+			}
+		}
+		if = { limit = { NOT = { has_template = "ROK Infantry Regiment" } }
+			division_template = {
+				name = "ROK Infantry Regiment"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					artillery_brigade = { x = 1 y = 0 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					recon = { x = 0 y = 1 }
+				}
+			}
+		}
+		if = { limit = { 47 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 47 = { create_unit = { division = "name = \"1st Brigade, 1st Infantry Division\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else_if = { limit = { 50 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 50 = { create_unit = { division = "name = \"1st Brigade, 1st Infantry Division\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else = { random_state = { limit = { OR = { is_controlled_by = RVN is_controlled_by = USA } } create_unit = { division = "name = \"1st Brigade, 1st Infantry Division\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		if = { limit = { 47 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 47 = { create_unit = { division = "name = \"2nd Brigade, 1st Infantry Division\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else_if = { limit = { 50 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 50 = { create_unit = { division = "name = \"2nd Brigade, 1st Infantry Division\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else = { random_state = { limit = { OR = { is_controlled_by = RVN is_controlled_by = USA } } create_unit = { division = "name = \"2nd Brigade, 1st Infantry Division\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		if = { limit = { 47 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 47 = { create_unit = { division = "name = \"3rd Brigade, 1st Infantry Division\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else_if = { limit = { 50 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 50 = { create_unit = { division = "name = \"3rd Brigade, 1st Infantry Division\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else = { random_state = { limit = { OR = { is_controlled_by = RVN is_controlled_by = USA } } create_unit = { division = "name = \"3rd Brigade, 1st Infantry Division\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		if = { limit = { 40 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 40 = { create_unit = { division = "name = \"1st Brigade, 101st Airborne\" division_template = \"Airborne Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else_if = { limit = { 50 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 50 = { create_unit = { division = "name = \"1st Brigade, 101st Airborne\" division_template = \"Airborne Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else = { random_state = { limit = { OR = { is_controlled_by = RVN is_controlled_by = USA } } create_unit = { division = "name = \"1st Brigade, 101st Airborne\" division_template = \"Airborne Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		if = { limit = { 35 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 35 = { create_unit = { division = "name = \"Cavalry Regiment, ROK Capital Division\" division_template = \"ROK Infantry Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else_if = { limit = { 50 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 50 = { create_unit = { division = "name = \"Cavalry Regiment, ROK Capital Division\" division_template = \"ROK Infantry Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else = { random_state = { limit = { OR = { is_controlled_by = RVN is_controlled_by = USA } } create_unit = { division = "name = \"Cavalry Regiment, ROK Capital Division\" division_template = \"ROK Infantry Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		if = { limit = { 35 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 35 = { create_unit = { division = "name = \"1st Regiment, ROK Capital Division\" division_template = \"ROK Infantry Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else_if = { limit = { 50 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 50 = { create_unit = { division = "name = \"1st Regiment, ROK Capital Division\" division_template = \"ROK Infantry Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else = { random_state = { limit = { OR = { is_controlled_by = RVN is_controlled_by = USA } } create_unit = { division = "name = \"1st Regiment, ROK Capital Division\" division_template = \"ROK Infantry Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		if = { limit = { 35 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 35 = { create_unit = { division = "name = \"26th Regiment, ROK Capital Division\" division_template = \"ROK Infantry Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else_if = { limit = { 50 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 50 = { create_unit = { division = "name = \"26th Regiment, ROK Capital Division\" division_template = \"ROK Infantry Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else = { random_state = { limit = { OR = { is_controlled_by = RVN is_controlled_by = USA } } create_unit = { division = "name = \"26th Regiment, ROK Capital Division\" division_template = \"ROK Infantry Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		add_manpower = -30100
+	}
+	else_if = {
+		limit = { check_variable = { IC_us_buildup < 2 } }
+		if = { limit = { NOT = { has_template = "Infantry Brigade" } }
+			division_template = {
+				name = "Infantry Brigade"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					artillery_brigade = { x = 1 y = 0 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					recon = { x = 0 y = 1 }
+				}
+			}
+		}
+		if = { limit = { NOT = { has_template = "Australian Task Force" } }
+			division_template = {
+				name = "Australian Task Force"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					artillery_brigade = { x = 1 y = 0 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					recon = { x = 0 y = 1 }
+				}
+			}
+		}
+		if = { limit = { NOT = { has_template = "ROK Marine Brigade" } }
+			division_template = {
+				name = "ROK Marine Brigade"
+				regiments = {
+					marine = { x = 0 y = 0 }
+					marine = { x = 0 y = 1 }
+					marine = { x = 0 y = 2 }
+					artillery_brigade = { x = 1 y = 0 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					recon = { x = 0 y = 1 }
+				}
+			}
+		}
+		if = { limit = { 36 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 36 = { create_unit = { division = "name = \"1st Brigade, 4th Infantry Division\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else_if = { limit = { 50 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 50 = { create_unit = { division = "name = \"1st Brigade, 4th Infantry Division\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else = { random_state = { limit = { OR = { is_controlled_by = RVN is_controlled_by = USA } } create_unit = { division = "name = \"1st Brigade, 4th Infantry Division\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		if = { limit = { 36 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 36 = { create_unit = { division = "name = \"2nd Brigade, 4th Infantry Division\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else_if = { limit = { 50 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 50 = { create_unit = { division = "name = \"2nd Brigade, 4th Infantry Division\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else = { random_state = { limit = { OR = { is_controlled_by = RVN is_controlled_by = USA } } create_unit = { division = "name = \"2nd Brigade, 4th Infantry Division\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		if = { limit = { 36 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 36 = { create_unit = { division = "name = \"3rd Brigade, 4th Infantry Division\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else_if = { limit = { 50 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 50 = { create_unit = { division = "name = \"3rd Brigade, 4th Infantry Division\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else = { random_state = { limit = { OR = { is_controlled_by = RVN is_controlled_by = USA } } create_unit = { division = "name = \"3rd Brigade, 4th Infantry Division\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		if = { limit = { 46 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 46 = { create_unit = { division = "name = \"196th Light Infantry Brigade\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else_if = { limit = { 50 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 50 = { create_unit = { division = "name = \"196th Light Infantry Brigade\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else = { random_state = { limit = { OR = { is_controlled_by = RVN is_controlled_by = USA } } create_unit = { division = "name = \"196th Light Infantry Brigade\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		if = { limit = { 53 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 53 = { create_unit = { division = "name = \"1st Australian Task Force\" division_template = \"Australian Task Force\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else_if = { limit = { 50 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 50 = { create_unit = { division = "name = \"1st Australian Task Force\" division_template = \"Australian Task Force\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else = { random_state = { limit = { OR = { is_controlled_by = RVN is_controlled_by = USA } } create_unit = { division = "name = \"1st Australian Task Force\" division_template = \"Australian Task Force\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		if = { limit = { 32 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 32 = { create_unit = { division = "name = \"ROK 2nd Marine Brigade\" division_template = \"ROK Marine Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else_if = { limit = { 50 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 50 = { create_unit = { division = "name = \"ROK 2nd Marine Brigade\" division_template = \"ROK Marine Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else = { random_state = { limit = { OR = { is_controlled_by = RVN is_controlled_by = USA } } create_unit = { division = "name = \"ROK 2nd Marine Brigade\" division_template = \"ROK Marine Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		add_manpower = -25800
+	}
+	else_if = {
+		limit = { check_variable = { IC_us_buildup < 3 } }
+		if = { limit = { NOT = { has_template = "Infantry Brigade" } }
+			division_template = {
+				name = "Infantry Brigade"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					artillery_brigade = { x = 1 y = 0 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					recon = { x = 0 y = 1 }
+				}
+			}
+		}
+		if = { limit = { NOT = { has_template = "Armored Cavalry Regiment" } }
+			division_template = {
+				name = "Armored Cavalry Regiment"
+				regiments = {
+					motorized = { x = 0 y = 0 }
+					motorized = { x = 0 y = 1 }
+					motorized = { x = 0 y = 2 }
+				}
+				support = {
+					recon = { x = 0 y = 0 }
+					artillery = { x = 0 y = 1 }
+					engineer = { x = 0 y = 2 }
+				}
+			}
+		}
+		if = { limit = { NOT = { has_template = "ROK Infantry Regiment" } }
+			division_template = {
+				name = "ROK Infantry Regiment"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					artillery_brigade = { x = 1 y = 0 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					recon = { x = 0 y = 1 }
+				}
+			}
+		}
+		if = { limit = { 55 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 55 = { create_unit = { division = "name = \"1st Brigade, 9th Infantry Division\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else_if = { limit = { 50 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 50 = { create_unit = { division = "name = \"1st Brigade, 9th Infantry Division\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else = { random_state = { limit = { OR = { is_controlled_by = RVN is_controlled_by = USA } } create_unit = { division = "name = \"1st Brigade, 9th Infantry Division\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		if = { limit = { 55 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 55 = { create_unit = { division = "name = \"2nd Brigade, 9th Infantry Division\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else_if = { limit = { 50 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 50 = { create_unit = { division = "name = \"2nd Brigade, 9th Infantry Division\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else = { random_state = { limit = { OR = { is_controlled_by = RVN is_controlled_by = USA } } create_unit = { division = "name = \"2nd Brigade, 9th Infantry Division\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		if = { limit = { 55 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 55 = { create_unit = { division = "name = \"3rd Brigade, 9th Infantry Division\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else_if = { limit = { 50 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 50 = { create_unit = { division = "name = \"3rd Brigade, 9th Infantry Division\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else = { random_state = { limit = { OR = { is_controlled_by = RVN is_controlled_by = USA } } create_unit = { division = "name = \"3rd Brigade, 9th Infantry Division\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		if = { limit = { 49 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 49 = { create_unit = { division = "name = \"199th Light Infantry Brigade\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else_if = { limit = { 50 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 50 = { create_unit = { division = "name = \"199th Light Infantry Brigade\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else = { random_state = { limit = { OR = { is_controlled_by = RVN is_controlled_by = USA } } create_unit = { division = "name = \"199th Light Infantry Brigade\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		if = { limit = { 49 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 49 = { create_unit = { division = "name = \"11th Armored Cavalry Regiment\" division_template = \"Armored Cavalry Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else_if = { limit = { 50 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 50 = { create_unit = { division = "name = \"11th Armored Cavalry Regiment\" division_template = \"Armored Cavalry Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else = { random_state = { limit = { OR = { is_controlled_by = RVN is_controlled_by = USA } } create_unit = { division = "name = \"11th Armored Cavalry Regiment\" division_template = \"Armored Cavalry Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		if = { limit = { 40 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 40 = { create_unit = { division = "name = \"28th Regiment, ROK 9th Infantry Division\" division_template = \"ROK Infantry Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else_if = { limit = { 50 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 50 = { create_unit = { division = "name = \"28th Regiment, ROK 9th Infantry Division\" division_template = \"ROK Infantry Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else = { random_state = { limit = { OR = { is_controlled_by = RVN is_controlled_by = USA } } create_unit = { division = "name = \"28th Regiment, ROK 9th Infantry Division\" division_template = \"ROK Infantry Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		if = { limit = { 40 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 40 = { create_unit = { division = "name = \"29th Regiment, ROK 9th Infantry Division\" division_template = \"ROK Infantry Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else_if = { limit = { 50 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 50 = { create_unit = { division = "name = \"29th Regiment, ROK 9th Infantry Division\" division_template = \"ROK Infantry Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else = { random_state = { limit = { OR = { is_controlled_by = RVN is_controlled_by = USA } } create_unit = { division = "name = \"29th Regiment, ROK 9th Infantry Division\" division_template = \"ROK Infantry Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		if = { limit = { 40 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 40 = { create_unit = { division = "name = \"30th Regiment, ROK 9th Infantry Division\" division_template = \"ROK Infantry Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else_if = { limit = { 50 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 50 = { create_unit = { division = "name = \"30th Regiment, ROK 9th Infantry Division\" division_template = \"ROK Infantry Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else = { random_state = { limit = { OR = { is_controlled_by = RVN is_controlled_by = USA } } create_unit = { division = "name = \"30th Regiment, ROK 9th Infantry Division\" division_template = \"ROK Infantry Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		add_manpower = -34800
+	}
+	else_if = {
+		limit = { check_variable = { IC_us_buildup < 4 } }
+		if = { limit = { NOT = { has_template = "Infantry Brigade" } }
+			division_template = {
+				name = "Infantry Brigade"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					artillery_brigade = { x = 1 y = 0 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					recon = { x = 0 y = 1 }
+				}
+			}
+		}
+		if = { limit = { NOT = { has_template = "Airborne Brigade" } }
+			division_template = {
+				name = "Airborne Brigade"
+				regiments = {
+					paratrooper = { x = 0 y = 0 }
+					paratrooper = { x = 0 y = 1 }
+					paratrooper = { x = 0 y = 2 }
+					artillery_brigade = { x = 1 y = 0 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					recon = { x = 0 y = 1 }
+				}
+			}
+		}
+		if = { limit = { 32 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 32 = { create_unit = { division = "name = \"11th Light Infantry Brigade\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else_if = { limit = { 50 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 50 = { create_unit = { division = "name = \"11th Light Infantry Brigade\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else = { random_state = { limit = { OR = { is_controlled_by = RVN is_controlled_by = USA } } create_unit = { division = "name = \"11th Light Infantry Brigade\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		if = { limit = { 33 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 33 = { create_unit = { division = "name = \"198th Light Infantry Brigade\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else_if = { limit = { 50 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 50 = { create_unit = { division = "name = \"198th Light Infantry Brigade\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else = { random_state = { limit = { OR = { is_controlled_by = RVN is_controlled_by = USA } } create_unit = { division = "name = \"198th Light Infantry Brigade\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		if = { limit = { 49 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 49 = { create_unit = { division = "name = \"2nd Brigade, 101st Airborne Division\" division_template = \"Airborne Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else_if = { limit = { 50 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 50 = { create_unit = { division = "name = \"2nd Brigade, 101st Airborne Division\" division_template = \"Airborne Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else = { random_state = { limit = { OR = { is_controlled_by = RVN is_controlled_by = USA } } create_unit = { division = "name = \"2nd Brigade, 101st Airborne Division\" division_template = \"Airborne Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		if = { limit = { 49 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 49 = { create_unit = { division = "name = \"3rd Brigade, 101st Airborne Division\" division_template = \"Airborne Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else_if = { limit = { 50 = { OR = { is_controlled_by = RVN is_controlled_by = USA } } } 50 = { create_unit = { division = "name = \"3rd Brigade, 101st Airborne Division\" division_template = \"Airborne Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		else = { random_state = { limit = { OR = { is_controlled_by = RVN is_controlled_by = USA } } create_unit = { division = "name = \"3rd Brigade, 101st Airborne Division\" division_template = \"Airborne Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0" owner = USA allow_spawning_on_enemy_provs = no } } }
+		add_manpower = -17200
+	}
 	add_to_variable = { IC_us_buildup = 1 }
 	add_war_support = -0.02
 	log = "[GetDateText]: [Root.GetName]: IC_usa_send_reinforcements"
@@ -492,14 +747,46 @@ IC_do_sia_send_the_cobras = {
 		if = { limit = { RVN = { has_war_with = VIN } } add_to_war = { targeted_alliance = RVN enemy = VIN hostility_reason = asked_to_join } }
 		else = { add_to_war = { targeted_alliance = RVN enemy = NLF hostility_reason = asked_to_join } }
 	}
-	SIA = { load_oob = "SIA_cobras" }
+	if = { limit = { NOT = { has_template = "RTA Volunteer Regiment" } }
+		division_template = {
+			name = "RTA Volunteer Regiment"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				artillery_brigade = { x = 1 y = 0 }
+			}
+		}
+	}
+	if = { limit = { 49 = { OR = { is_controlled_by = RVN is_controlled_by = USA is_controlled_by = SIA } } } 49 = { create_unit = { division = "name = \"Queen's Cobras Regiment\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
+	else_if = { limit = { 50 = { OR = { is_controlled_by = RVN is_controlled_by = USA is_controlled_by = SIA } } } 50 = { create_unit = { division = "name = \"Queen's Cobras Regiment\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
+	else = { random_state = { limit = { OR = { is_controlled_by = RVN is_controlled_by = USA is_controlled_by = SIA } } create_unit = { division = "name = \"Queen's Cobras Regiment\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
 	set_global_flag = IC_done_sia_send_the_cobras
 	log = "[GetDateText]: [Root.GetName]: IC_sia_send_the_cobras"
 }
 
 IC_do_sia_black_panthers = {
 	delete_units = { division_template = "RTA Volunteer Regiment" disband = yes }
-	SIA = { load_oob = "SIA_black_panthers" }
+	if = { limit = { NOT = { has_template = "RTA Volunteer Regiment" } }
+		division_template = {
+			name = "RTA Volunteer Regiment"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				artillery_brigade = { x = 1 y = 0 }
+			}
+		}
+	}
+	if = { limit = { 49 = { OR = { is_controlled_by = RVN is_controlled_by = USA is_controlled_by = SIA } } } 49 = { create_unit = { division = "name = \"1st Regiment, Black Panther Division\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
+	else_if = { limit = { 50 = { OR = { is_controlled_by = RVN is_controlled_by = USA is_controlled_by = SIA } } } 50 = { create_unit = { division = "name = \"1st Regiment, Black Panther Division\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
+	else = { random_state = { limit = { OR = { is_controlled_by = RVN is_controlled_by = USA is_controlled_by = SIA } } create_unit = { division = "name = \"1st Regiment, Black Panther Division\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
+	if = { limit = { 49 = { OR = { is_controlled_by = RVN is_controlled_by = USA is_controlled_by = SIA } } } 49 = { create_unit = { division = "name = \"2nd Regiment, Black Panther Division\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
+	else_if = { limit = { 50 = { OR = { is_controlled_by = RVN is_controlled_by = USA is_controlled_by = SIA } } } 50 = { create_unit = { division = "name = \"2nd Regiment, Black Panther Division\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
+	else = { random_state = { limit = { OR = { is_controlled_by = RVN is_controlled_by = USA is_controlled_by = SIA } } create_unit = { division = "name = \"2nd Regiment, Black Panther Division\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
+	if = { limit = { 49 = { OR = { is_controlled_by = RVN is_controlled_by = USA is_controlled_by = SIA } } } 49 = { create_unit = { division = "name = \"3rd Regiment, Black Panther Division\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
+	else_if = { limit = { 50 = { OR = { is_controlled_by = RVN is_controlled_by = USA is_controlled_by = SIA } } } 50 = { create_unit = { division = "name = \"3rd Regiment, Black Panther Division\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
+	else = { random_state = { limit = { OR = { is_controlled_by = RVN is_controlled_by = USA is_controlled_by = SIA } } create_unit = { division = "name = \"3rd Regiment, Black Panther Division\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
 	set_global_flag = IC_done_sia_black_panthers
 	log = "[GetDateText]: [Root.GetName]: IC_sia_black_panthers"
 }
@@ -524,7 +811,12 @@ IC_do_rvn_buy_off_the_sects = {
 
 IC_do_rvn_proclaim_the_republic = {
 	drop_cosmetic_tag = yes
-	set_party_name = { ideology = neutrality long_name = RVN_neutrality_party_1963_long name = RVN_neutrality_party_1963 }
+	# Diem leads both parties (characters file): the Republic makes his authoritarian democracy the ruling one
+	if = { limit = { has_character = RVN_ngo_dinh_diem }
+		set_politics = { ruling_party = authoritarian_democracy elections_allowed = no }
+		set_popularities = { democratic = 10 authoritarian_democracy = 50 communism = 15 fascism = 10 military = 5 neutrality = 10 }
+		promote_character = { character = RVN_ngo_dinh_diem ideology = authoritarianism }
+	}
 	add_stability = 0.05
 	add_war_support = 0.03
 	set_global_flag = IC_done_rvn_proclaim_the_republic
@@ -549,7 +841,7 @@ IC_do_rvn_reconcile_the_buddhists = {
 IC_do_rvn_national_leadership_council = {
 	remove_ideas = IC_juntas
 	IC_install_RVN_nguyen_van_thieu = yes
-	set_party_name = { ideology = neutrality long_name = RVN_neutrality_party_1968_long name = RVN_neutrality_party_1968 }
+	set_party_name = { ideology = military long_name = RVN_military_party_1968_long name = RVN_military_party_1968 }
 	add_stability = 0.1
 	set_global_flag = IC_done_rvn_national_leadership_council
 	log = "[GetDateText]: [Root.GetName]: IC_rvn_national_leadership_council"
@@ -613,11 +905,13 @@ IC_do_cam_sihanouk_trail = {
 IC_do_cam_lon_nol_coup = {
 	set_global_flag = indochina_lon_nol_coup
 	set_cosmetic_tag = CAM_KHR
-	add_country_leader_role = { character = CAM_lon_nol promote_leader = yes country_leader = { ideology = despotism expire = "1990.1.1.1" traits = { } } }
+	set_politics = { ruling_party = fascism elections_allowed = no }
+	set_popularities = { democratic = 10 authoritarian_democracy = 0 communism = 15 fascism = 55 military = 5 neutrality = 15 }
+	add_country_leader_role = { character = CAM_lon_nol promote_leader = yes country_leader = { ideology = khmer_nationalism expire = "1990.1.1.1" traits = { } } }
 	if = { limit = { has_character = CAM_norodom_sihanouk } retire_character = CAM_norodom_sihanouk }
 	if = { limit = { NOT = { has_character = CAM_sak_sutsakhan } } recruit_character = CAM_sak_sutsakhan }
 	if = { limit = { NOT = { has_character = CAM_dien_del } } recruit_character = CAM_dien_del }
-	set_party_name = { ideology = neutrality long_name = CAM_neutrality_party_1970_long name = CAM_neutrality_party_1970 }
+	set_party_name = { ideology = fascism long_name = CAM_fascism_party_1970_long name = CAM_fascism_party_1970 }
 	add_stability = -0.1
 	add_war_support = 0.15
 	if = { limit = { country_exists = USA } give_military_access = USA }

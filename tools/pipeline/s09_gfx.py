@@ -6,6 +6,7 @@ import numpy as np
 from scipy import ndimage as ndi
 from PIL import Image, ImageDraw
 from cfg import *
+import ideology
 from s05_attributes import T_PLAINS, T_FOREST, T_HILLS, T_MOUNTAIN, T_JUNGLE, T_MARSH, T_URBAN, T_FARM
 
 PAL = np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "palettes.npz"))
@@ -376,7 +377,7 @@ def main():
             d = os.path.join(MOD, "gfx", "flags", sub)
             os.makedirs(d, exist_ok=True)
             img = fn(fw, fh)
-            for suffix in ("", "_communism", "_democratic", "_fascism", "_neutrality"):
+            for suffix in [""] + ["_" + g for g in ideology.ORDER]:
                 tga32(os.path.join(d, f"{tag}{suffix}.tga"), img)
         Image.fromarray(fn(164, 104)).save(cpath(f"dbg_flag_{tag}.png"))
 

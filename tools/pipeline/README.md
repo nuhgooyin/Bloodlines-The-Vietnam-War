@@ -24,7 +24,7 @@ None of these are in the repository: stages 1-7 need the data below, stages 8-14
 | 11 | s11_preview.py | preview images, one political map per start date |
 | 12 | s12_test_retime.py | runs `retime_tech.py` against a mock installation and checks what it writes |
 | 13 | s13_check_game.py | checks the mod against a copy of the game's files (`HOI4_GAME`, or `game/` folder as 2nd argument) |
-| 14 | s14_bloodlines.py | the Bloodlines repository's tree: the build plus what is borrowed from `master` (portraits, names, pictures) |
+| 14 | s14_bloodlines.py | the Bloodlines repository's tree: the build plus what is borrowed from `master` (portraits, names, pictures, ideology icons, loading-screen quotations) |
 
 Main settings:
 - `cfg.py`: map size, bounds, province spacing and density (with the supply defines scaled to it), the US island, folders.
@@ -49,6 +49,10 @@ Main settings:
   historical mode (factor 100 on it, 0 on the others), so players choose freely and observer runs stay historical.
 - `forces.py`: air forces and navies per country and date, the plane and ship designs (By Blood Alone and Man the
   Guns) and the base-game types used without those DLC, and the technologies the designs need.
+- `ideology.py`: the six ideology groups of Bloodlines 0.2 (Constitutional Republic, Authoritarian Democracy,
+  Marxism-Leninism, Nationalism, Military Rule, Constitutional Monarchy) and their sub-ideologies. Four keep the base
+  game's keys (democratic, communism, fascism, neutrality), which its laws and scripts test by name; it writes
+  `common/ideologies/00_ideologies.txt` (replacing the game's file), the icons' sprites and the names.
 - `tutorial.py`: the base game's `tutorial/tutorial.txt` with its places moved onto this map. The game reads that file by
   name at every game start, whatever the replace_path lines say, and looks up its places; the base game's names
   Eritrea (state 550) and crashed 1.20.1 at the start of the first two launches.
