@@ -1,28 +1,32 @@
 division_template = {
-	name = "RTA Volunteer Division"
+	name = "RTA Volunteer Regiment"
 	regiments = {
 		infantry = { x = 0 y = 0 }
 		infantry = { x = 0 y = 1 }
 		infantry = { x = 0 y = 2 }
-		infantry = { x = 1 y = 0 }
-		infantry = { x = 1 y = 1 }
-		infantry = { x = 1 y = 2 }
-		infantry = { x = 2 y = 0 }
-		infantry = { x = 2 y = 1 }
-		infantry = { x = 2 y = 2 }
-		artillery_brigade = { x = 3 y = 0 }
-	}
-	support = {
-		engineer = { x = 0 y = 0 }
-		recon = { x = 0 y = 1 }
+		artillery_brigade = { x = 1 y = 0 }
 	}
 }
 
 units = {
 	division = {
-		name = "Black Panther Division"
+		name = "1st Regiment, Black Panther Division"
 		location = 1507
-		division_template = "RTA Volunteer Division"
+		division_template = "RTA Volunteer Regiment"
+		start_experience_factor = 0.15
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2nd Regiment, Black Panther Division"
+		location = 1507
+		division_template = "RTA Volunteer Regiment"
+		start_experience_factor = 0.15
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Regiment, Black Panther Division"
+		location = 1504
+		division_template = "RTA Volunteer Regiment"
 		start_experience_factor = 0.15
 		start_equipment_factor = 1.0
 	}

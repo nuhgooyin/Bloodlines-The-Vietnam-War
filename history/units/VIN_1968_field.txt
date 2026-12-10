@@ -1,50 +1,148 @@
 units = {
 	division = {
-		name = "304th Infantry Division"
+		name = "9th Regiment, 304th Infantry Division"
 		location = 2541
-		division_template = "PAVN Infantry Division"
+		division_template = "PAVN Regiment"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "325C Infantry Division"
+		name = "24th Regiment, 304th Infantry Division"
+		location = 2541
+		division_template = "PAVN Regiment"
+		start_experience_factor = 0.5
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "66th Regiment, 304th Infantry Division"
+		location = 2548
+		division_template = "PAVN Regiment"
+		start_experience_factor = 0.5
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "29th Regiment, 325C Infantry Division"
 		location = 2469
-		division_template = "PAVN Infantry Division"
+		division_template = "PAVN Regiment"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "316th Infantry Division"
+		name = "95C Regiment, 325C Infantry Division"
+		location = 2469
+		division_template = "PAVN Regiment"
+		start_experience_factor = 0.5
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "101D Regiment, 325C Infantry Division"
+		location = 2457
+		division_template = "PAVN Regiment"
+		start_experience_factor = 0.5
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "1st Regiment, 316th Infantry Division"
 		location = 1942
-		division_template = "PAVN Infantry Division"
+		division_template = "PAVN Regiment"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "2nd Infantry Division"
+		name = "2nd Regiment, 316th Infantry Division"
+		location = 1942
+		division_template = "PAVN Regiment"
+		start_experience_factor = 0.5
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Regiment, 316th Infantry Division"
+		location = 1944
+		division_template = "PAVN Regiment"
+		start_experience_factor = 0.5
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "1st Regiment, 2nd Infantry Division"
 		location = 974
-		division_template = "PAVN Infantry Division"
+		division_template = "PAVN Regiment"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "3rd Infantry Division"
+		name = "2nd Regiment, 2nd Infantry Division"
+		location = 974
+		division_template = "PAVN Regiment"
+		start_experience_factor = 0.5
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Regiment, 2nd Infantry Division"
+		location = 985
+		division_template = "PAVN Regiment"
+		start_experience_factor = 0.5
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2nd Regiment, 3rd Infantry Division"
 		location = 1055
-		division_template = "PAVN Infantry Division"
+		division_template = "PAVN Regiment"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "1st Infantry Division"
+		name = "18th Regiment, 3rd Infantry Division"
+		location = 1055
+		division_template = "PAVN Regiment"
+		start_experience_factor = 0.5
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "22nd Regiment, 3rd Infantry Division"
+		location = 1067
+		division_template = "PAVN Regiment"
+		start_experience_factor = 0.5
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "32nd Regiment, 1st Infantry Division"
 		location = 2985
-		division_template = "PAVN Infantry Division"
+		division_template = "PAVN Regiment"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "7th Infantry Division"
+		name = "66th Regiment, 1st Infantry Division"
+		location = 2985
+		division_template = "PAVN Regiment"
+		start_experience_factor = 0.5
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "174th Regiment, 1st Infantry Division"
+		location = 2992
+		division_template = "PAVN Regiment"
+		start_experience_factor = 0.5
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "141st Regiment, 7th Infantry Division"
 		location = 1324
-		division_template = "PAVN Infantry Division"
+		division_template = "PAVN Regiment"
+		start_experience_factor = 0.5
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "165th Regiment, 7th Infantry Division"
+		location = 1324
+		division_template = "PAVN Regiment"
+		start_experience_factor = 0.5
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "209th Regiment, 7th Infantry Division"
+		location = 1341
+		division_template = "PAVN Regiment"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}

@@ -805,6 +805,16 @@ def main():
             tmpl[nm] = types_
         divs = [(one(dv, "name"), int(one(dv, "location")), one(dv, "division_template")) for un in vals(top, "units") for dv in vals(un, "division")]
         return dict(templates=tmpl, divisions=divs)
+    # the units are brigades and regiments since December 2026 (scen_data.SPLIT): no template of more than six line battalions
+    n_units = 0
+    for fn in sorted(glob.glob(os.path.join(MOD, "history", "units", "*.txt"))):
+        top = parse(open(fn, encoding="utf-8").read())
+        big = {one(t, "name"): len(one(t, "regiments", [])) for t in vals(top, "division_template") if len(one(t, "regiments", [])) > 6}
+        used_big = [dv for un in vals(top, "units") for dv in vals(un, "division") if one(dv, "division_template") in big]
+        n_units += sum(1 for un in vals(top, "units") for dv in vals(un, "division"))
+        if used_big:
+            err(f"history/units/{os.path.basename(fn)}: {len(used_big)} units are division-sized ({big}); the mod's units are brigades and regiments")
+    notes.append(f"history/units: {n_units} units in all files (start-up and decisions)")
     hist = {}
 
     def else_outside_if(items, parent, where):

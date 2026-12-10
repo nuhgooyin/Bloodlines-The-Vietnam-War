@@ -1,22 +1,4 @@
 division_template = {
-	name = "Main Force Division"
-	regiments = {
-		infantry = { x = 0 y = 0 }
-		infantry = { x = 0 y = 1 }
-		infantry = { x = 0 y = 2 }
-		infantry = { x = 1 y = 0 }
-		infantry = { x = 1 y = 1 }
-		infantry = { x = 1 y = 2 }
-		ic_guerrilla = { x = 2 y = 0 }
-		ic_guerrilla = { x = 2 y = 1 }
-		ic_guerrilla = { x = 2 y = 2 }
-	}
-	support = {
-		recon = { x = 0 y = 0 }
-	}
-}
-
-division_template = {
 	name = "Main Force Regiment"
 	regiments = {
 		ic_guerrilla = { x = 0 y = 0 }
@@ -43,16 +25,37 @@ division_template = {
 
 units = {
 	division = {
-		name = "9th Main Force Division"
+		name = "271st Regiment, 9th Main Force Division"
 		location = 1422
-		division_template = "Main Force Division"
+		division_template = "Main Force Regiment"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "5th Main Force Division"
+		name = "272nd Regiment, 9th Main Force Division"
+		location = 1422
+		division_template = "Main Force Regiment"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "273rd Regiment, 9th Main Force Division"
+		location = 1415
+		division_template = "Main Force Regiment"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "274th Regiment, 5th Main Force Division"
 		location = 1317
-		division_template = "Main Force Division"
+		division_template = "Main Force Regiment"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "275th Regiment, 5th Main Force Division"
+		location = 1317
+		division_template = "Main Force Regiment"
 		start_experience_factor = 0.4
 		start_equipment_factor = 1.0
 	}

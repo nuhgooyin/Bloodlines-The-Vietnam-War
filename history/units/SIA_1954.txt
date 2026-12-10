@@ -1,24 +1,4 @@
 division_template = {
-	name = "RTA Infantry Division"
-	regiments = {
-		infantry = { x = 0 y = 0 }
-		infantry = { x = 0 y = 1 }
-		infantry = { x = 0 y = 2 }
-		infantry = { x = 1 y = 0 }
-		infantry = { x = 1 y = 1 }
-		infantry = { x = 1 y = 2 }
-		infantry = { x = 2 y = 0 }
-		infantry = { x = 2 y = 1 }
-		infantry = { x = 2 y = 2 }
-		artillery_brigade = { x = 3 y = 0 }
-	}
-	support = {
-		engineer = { x = 0 y = 0 }
-		recon = { x = 0 y = 1 }
-	}
-}
-
-division_template = {
 	name = "RTA Regiment"
 	regiments = {
 		infantry = { x = 0 y = 0 }
@@ -30,23 +10,65 @@ division_template = {
 
 units = {
 	division = {
-		name = "1st Infantry Division"
+		name = "1st Regiment, 1st Infantry Division"
 		location = 5960
-		division_template = "RTA Infantry Division"
+		division_template = "RTA Regiment"
 		start_experience_factor = 0.15
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "2nd Infantry Division"
+		name = "2nd Regiment, 1st Infantry Division"
+		location = 5960
+		division_template = "RTA Regiment"
+		start_experience_factor = 0.15
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Regiment, 1st Infantry Division"
+		location = 5957
+		division_template = "RTA Regiment"
+		start_experience_factor = 0.15
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "1st Regiment, 2nd Infantry Division"
 		location = 5885
-		division_template = "RTA Infantry Division"
+		division_template = "RTA Regiment"
 		start_experience_factor = 0.15
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "3rd Infantry Division"
+		name = "2nd Regiment, 2nd Infantry Division"
+		location = 5885
+		division_template = "RTA Regiment"
+		start_experience_factor = 0.15
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Regiment, 2nd Infantry Division"
+		location = 5876
+		division_template = "RTA Regiment"
+		start_experience_factor = 0.15
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "1st Regiment, 3rd Infantry Division"
 		location = 5529
-		division_template = "RTA Infantry Division"
+		division_template = "RTA Regiment"
+		start_experience_factor = 0.15
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2nd Regiment, 3rd Infantry Division"
+		location = 5529
+		division_template = "RTA Regiment"
+		start_experience_factor = 0.15
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Regiment, 3rd Infantry Division"
+		location = 5771
+		division_template = "RTA Regiment"
 		start_experience_factor = 0.15
 		start_equipment_factor = 1.0
 	}

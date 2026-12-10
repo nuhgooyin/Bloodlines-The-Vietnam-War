@@ -19,6 +19,13 @@ NDefines.NSupply.SUPPLY_FLOW_DIST_LOGISTICS_FALLOFF_K = 0.7156		-- base game 1.3
 NDefines.NSupply.SUPPLY_FLOW_DIST_LOGISTICS_FALLOFF_MIDPOINT = 4.1782		-- base game 2.3
 NDefines.NSupply.NUM_RAILWAYS_TRAIN_FACTOR = 0.0165		-- base game 0.03
 
+-- The units are brigades and regiments, about a third of a division: commanders lead 3 times as many, and the stacking
+-- penalty in a battle starts at 3 times as many units, so the same number of battalions behaves as with divisions.
+NDefines.NMilitary.CORPS_COMMANDER_DIVISIONS_CAP = 72		-- base game 24
+NDefines.NMilitary.FIELD_MARSHAL_DIVISIONS_CAP = 72		-- base game 24
+NDefines.NMilitary.COMBAT_STACKING_START = 15		-- base game 5
+NDefines.NMilitary.COMBAT_STACKING_EXTRA = 9		-- base game 3
+
 -- The map is only 1792 px wide and wraps horizontally: keep the camera low enough that it is never seen twice,
 -- and point the main-menu camera at Indochina. Guarded so a renamed table can never break the defines.
 if NDefines_Graphics ~= nil and NDefines_Graphics.NFrontend ~= nil then

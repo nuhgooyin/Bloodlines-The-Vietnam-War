@@ -1,0 +1,195 @@
+# What each AI aims for when it upgrades its division templates: brigades and regiments, like its starting units.
+# Written by the Indochina map pipeline (s08_write.py, scen_data.AI_TEMPLATES).
+
+IC_infantry_USA = {
+	available_for = { USA }
+	role = infantry
+	upgrade_prio = { base = 1 }
+	IC_infantry_USA_brigade = {
+		upgrade_prio = { base = 1 }
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+			}
+			regiments = {
+				infantry = 3
+				artillery_brigade = 1
+			}
+		}
+	}
+}
+
+IC_marines_USA = {
+	available_for = { USA }
+	role = marines
+	upgrade_prio = { base = 1 }
+	IC_marines_USA_brigade = {
+		upgrade_prio = { base = 1 }
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+			}
+			regiments = {
+				marine = 3
+				artillery_brigade = 1
+			}
+		}
+	}
+}
+
+IC_paratroopers_USA = {
+	available_for = { USA }
+	role = paratroopers
+	upgrade_prio = { base = 1 }
+	IC_paratroopers_USA_brigade = {
+		upgrade_prio = { base = 1 }
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+			}
+			regiments = {
+				paratrooper = 3
+				artillery_brigade = 1
+			}
+		}
+	}
+}
+
+IC_infantry_RVN = {
+	available_for = { RVN }
+	role = infantry
+	upgrade_prio = { base = 1 }
+	IC_infantry_RVN_brigade = {
+		upgrade_prio = { base = 1 }
+		target_template = {
+			support = {
+				artillery = 1
+			}
+			regiments = {
+				infantry = 3
+			}
+		}
+	}
+}
+
+IC_infantry_VIN = {
+	available_for = { VIN }
+	role = infantry
+	upgrade_prio = { base = 1 }
+	IC_infantry_VIN_brigade = {
+		upgrade_prio = { base = 1 }
+		target_template = {
+			regiments = {
+				infantry = 3
+			}
+		}
+	}
+}
+
+IC_infantry_NLF = {
+	available_for = { NLF }
+	role = infantry
+	upgrade_prio = { base = 1 }
+	IC_infantry_NLF_brigade = {
+		upgrade_prio = { base = 1 }
+		target_template = {
+			regiments = {
+				infantry = 2
+				ic_guerrilla = 2
+			}
+		}
+	}
+}
+
+IC_infantry_PRC = {
+	available_for = { PRC }
+	role = infantry
+	upgrade_prio = { base = 1 }
+	IC_infantry_PRC_brigade = {
+		upgrade_prio = { base = 1 }
+		target_template = {
+			support = {
+				artillery = 1
+			}
+			regiments = {
+				infantry = 3
+			}
+		}
+	}
+}
+
+IC_infantry_SIA = {
+	available_for = { SIA }
+	role = infantry
+	upgrade_prio = { base = 1 }
+	IC_infantry_SIA_brigade = {
+		upgrade_prio = { base = 1 }
+		target_template = {
+			regiments = {
+				infantry = 3
+				artillery_brigade = 1
+			}
+		}
+	}
+}
+
+IC_infantry_LAO = {
+	available_for = { LAO }
+	role = infantry
+	upgrade_prio = { base = 1 }
+	IC_infantry_LAO_brigade = {
+		upgrade_prio = { base = 1 }
+		target_template = {
+			regiments = {
+				infantry = 3
+				artillery_brigade = 1
+			}
+		}
+	}
+}
+
+IC_infantry_CAM = {
+	available_for = { CAM }
+	role = infantry
+	upgrade_prio = { base = 1 }
+	IC_infantry_CAM_brigade = {
+		upgrade_prio = { base = 1 }
+		target_template = {
+			regiments = {
+				infantry = 3
+				artillery_brigade = 1
+			}
+		}
+	}
+}
+
+IC_infantry_PTL = {
+	available_for = { PTL }
+	role = infantry
+	upgrade_prio = { base = 1 }
+	IC_infantry_PTL_brigade = {
+		upgrade_prio = { base = 1 }
+		target_template = {
+			regiments = {
+				infantry = 3
+			}
+		}
+	}
+}
+
+IC_infantry_KHR = {
+	available_for = { KHR }
+	role = infantry
+	upgrade_prio = { base = 1 }
+	IC_infantry_KHR_brigade = {
+		upgrade_prio = { base = 1 }
+		target_template = {
+			regiments = {
+				infantry = 3
+			}
+		}
+	}
+}

@@ -83,7 +83,9 @@ US_BUILDUP = [
                   ("1st Australian Task Force", "Australian Task Force", 10.60, 107.22), ("ROK 2nd Marine Brigade", "ROK Marine Brigade", 15.88, 108.30)]),
     ("1966.9.15", [("9th Infantry Division", "Infantry Division", 10.33, 106.27), ("199th Light Infantry Brigade", "Infantry Brigade", 10.93, 106.88),
                    ("11th Armored Cavalry Regiment", "Armored Cavalry Regiment", 10.93, 107.24), ("ROK 9th Infantry Division", "ROK Infantry Division", 12.55, 109.10)]),
-    ("1967.9.25", [("23rd Infantry Division (Americal)", "Infantry Division", 15.41, 108.70), ("101st Airborne Division", "Airborne Division", 10.95, 106.82)]),
+    # the Americal's 196th Brigade and the 101st's 1st Brigade came earlier (1966 and 1965): only the rest come now
+    ("1967.9.25", [("11th Light Infantry Brigade", "Infantry Brigade", 15.41, 108.70), ("198th Light Infantry Brigade", "Infantry Brigade", 15.30, 108.80),
+                   ("2nd Brigade, 101st Airborne Division", "Airborne Brigade", 10.95, 106.82), ("3rd Brigade, 101st Airborne Division", "Airborne Brigade", 10.95, 106.82)]),
 ]
 # order in which Vietnamization takes the Americans out: every 60 days the American divisions in the first state of this
 # list that still has any go home (the 9th Division left the delta first, in July 1969; Saigon is last)

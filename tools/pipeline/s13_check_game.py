@@ -516,9 +516,24 @@ def check(mod, game_root):
 
     script_files = files(mod, "history/countries/*.txt", "history/units/*.txt", "common/on_actions/*.txt", "common/decisions/**/*.txt",
                          "common/scripted_effects/*.txt", "events/*.txt", "common/national_focus/*.txt", "common/ideas/*.txt",
-                         "common/bookmarks/*.txt", "common/characters/*.txt")
+                         "common/bookmarks/*.txt", "common/characters/*.txt", "common/ai_templates/*.txt")
     for fn in script_files:
         refs(os.path.relpath(fn, mod), parse_file(fn))
+    # the AI templates: each for one of the mod's countries, each role once per country (the game's rule)
+    seen_roles = set()
+    for fn in files(mod, "common/ai_templates/*.txt"):
+        for rk, _, rv in parse_file(fn):
+            if not isinstance(rv, list):
+                continue
+            role = next((R.uq(v) for k, _, v in rv if k == "role"), None)
+            for k, _, v in rv:
+                if k == "available_for" and isinstance(v, list):
+                    for _, _, tg in v:
+                        if tg not in tags:
+                            err(f"{os.path.relpath(fn, mod)}: {rk} is for {tg}, which is not a country of the mod")
+                        elif (tg, role) in seen_roles:
+                            err(f"{os.path.relpath(fn, mod)}: {tg} has two AI templates for the role {role}")
+                        seen_roles.add((tg, role))
 
     # ---- idea pictures and decision icons -----------------------------------------------------------------------
     for idea, pic in M.idea_pics.items():
@@ -620,6 +635,13 @@ def check(mod, game_root):
             warn(f"defines: {name} not found in the game's 00_defines.lua")
         elif int(m_.group(1)) != mine:
             err(f"defines: the game's NBuildings.{name} is {m_.group(1)}, cfg.py says {mine}")
+    # the unit defines the mod scales for brigade-sized units (cfg.UNIT_DEFINES_BASE) must start from the game's values
+    for name, mine in cfg.UNIT_DEFINES_BASE.items():
+        m_ = re.search(r"\b%s\s*=\s*(-?\d+)" % name.split(".")[1], dtext)
+        if not m_:
+            warn(f"defines: {name} not found in the game's 00_defines.lua")
+        elif int(m_.group(1)) != mine:
+            warn(f"defines: the game's {name} is {m_.group(1)}, cfg.UNIT_DEFINES_BASE says {mine}: the mod scales the wrong base value")
     # the supply defines the mod scales for its province density (cfg.SUPPLY_DEFINES_BASE) must start from the game's values
     for name, (mine, _) in cfg.SUPPLY_DEFINES_BASE.items():
         m_ = re.search(r"\b%s\s*=\s*([0-9.]+)" % name, dtext)

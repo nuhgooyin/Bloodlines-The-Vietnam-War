@@ -9,7 +9,7 @@ How historical mode works
   history changes what follows). Decisions with no historical date ("never") are left alone in historical mode. In free
   mode the AI weighs each decision against the situation. Every decision and event writes a line to game.log.
 """
-from scen_data import D54, D63, D68, DATES, KINDS, TEMPLATES
+from scen_data import D54, D63, D68, DATES, KINDS, TEMPLATES, split_units
 from war_data import (LAWS, NLF_START_MANPOWER, RULE_TAGS, RULE_OF, USA_EXTRA_OPTIONS, AID_PAIRS, AID_AMOUNTS, AID_PP_COST, AID_START,
                       AID_HISTORY, AID_NAMES, AID_IDEA_TEXT, US_BUILDUP, WITHDRAWAL_STATES, WITHDRAWAL_DAYS, VIETNAMIZATION_GIFT, ELECTIONS,
                       US_WAR_WEARINESS, US_BOMBING_WEARINESS, PTL_SUPPORT, SIHANOUK_TRAIL, CATEGORIES, RULE_TEXT, BATTALION_MANPOWER)
@@ -340,6 +340,7 @@ def build(c):
     oobs = {}
 
     def oob(tag, name, units, ok):
+        units = split_units(tag, units)          # divisions become their brigades or regiments
         o = []
         for tn in dict.fromkeys(u[1] for u in units):
             o += c.template_text(tag, tn)
@@ -357,11 +358,11 @@ def build(c):
         lambda pid: c.state_of(pid) == xk)
     oob("LAO", "LAO_secret_war_vientiane", [("Vang Pao's Special Guerrilla Units", "Special Guerrilla Unit", 18.95, 102.45),
                                             ("Sam Thong Special Guerrilla Unit", "Special Guerrilla Unit", 18.95, 102.45)], c.lao_safe)
-    PD, PH = "PAVN Infantry Division", "PAVN Heavy Division"
+    PD, PA = "PAVN Infantry Division", "PAVN Armoured Regiment"
     oob("VIN", "VIN_easter_offensive", [("320B Infantry Division", PD, 17.05, 106.95), ("711th Infantry Division", PD, 17.48, 106.55),
-                                        ("202nd Armoured Regiment", PH, 17.30, 106.70)], c.vin_safe)
+                                        ("202nd Armoured Regiment", PA, 17.30, 106.70)], c.vin_safe)
     oob("VIN", "VIN_final_offensive", [("10th Infantry Division", PD, 17.05, 106.95), ("968th Infantry Division", PD, 17.48, 106.55),
-                                       ("3rd Corps Infantry Division", PD, 17.70, 106.40), ("203rd Armoured Brigade", PH, 17.30, 106.70)], c.vin_safe)
+                                       ("3rd Corps Infantry Division", PD, 17.70, 106.40), ("203rd Armoured Brigade", PA, 17.30, 106.70)], c.vin_safe)
 
     # =========================================================================================== decisions
     W = "IC_vietnam_war_category"
@@ -600,8 +601,8 @@ def build(c):
       "Replace the Cobras with a full volunteer division.",
       visible=[f"has_global_flag = {done('IC_sia_send_the_cobras')}", "NOT = { has_global_flag = IC_us_left_war }"],
       available=["OR = { has_war_with = VIN has_war_with = NLF }"], hist="1968.7.15",
-      effect=['delete_units = { division_template = "RTA Volunteer Division" disband = yes }',
-              'delete_units = { division_template = "RTA Volunteer Regiment" disband = yes }', "SIA = { load_oob = \"SIA_black_panthers\" }"])
+      effect=['delete_units = { division_template = "RTA Volunteer Regiment" disband = yes }',     # the Cobras and the division at home (its regiments)
+              "SIA = { load_oob = \"SIA_black_panthers\" }"])
 
     # ---------------------------------------------------------------- South Vietnam
     D("IC_rvn_break_the_sects", "RVN", SG, "generic_police_action", "Break the Sects",

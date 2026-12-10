@@ -253,7 +253,7 @@ KINDS = {
     "us_div": ([["infantry"] * 3] * 3 + [["artillery_brigade"] * 3], ["engineer", "recon", "artillery", "field_hospital", "logistics_company"]),
     "us_mar": ([["marine"] * 3] * 3 + [["artillery_brigade"] * 3], ["engineer", "recon", "artillery", "field_hospital", "logistics_company"]),
     "us_abn": ([["paratrooper"] * 3] * 3 + [["artillery_brigade"] * 2], ["engineer", "recon", "artillery", "field_hospital"]),
-    "us_bde": ([["infantry"] * 3, ["artillery_brigade"]], ["engineer", "recon", "artillery"]),
+    "us_bde": ([["infantry"] * 3, ["artillery_brigade"]], ["engineer", "recon"]),
     "us_abn_bde": ([["paratrooper"] * 3, ["artillery_brigade"]], ["engineer", "recon"]),
     "us_mar_rgt": ([["marine"] * 3, ["artillery_brigade"]], ["engineer", "recon"]),
     "us_acr": ([["motorized"] * 3], ["recon", "artillery", "engineer"]),
@@ -263,23 +263,30 @@ KINDS = {
     "arvn_div": ([["infantry"] * 3] * 3 + [["artillery_brigade"] * 2], ["engineer", "recon"]),
     "pavn_div": ([["infantry"] * 3] * 3 + [["artillery_brigade"]], ["engineer"]),
     "fr_gm": ([["infantry"] * 3, ["artillery_brigade"]], ["recon"]),
+    # December 2026: brigade and regiment-sized units (see SPLIT below)
+    "inf3s": ([["infantry"] * 3], ["artillery"]),                       # ARVN and PLA regiments: the division's guns as a support company
+    "art2i1": ([["artillery_brigade"] * 2, ["infantry"]], []),           # PAVN artillery regiment
+    "cav3": ([["cavalry"] * 3], ["recon"]),                            # Thai cavalry regiment
 }
 TEMPLATES = {
-    "VIN": {"PAVN Infantry Division": "pavn_div", "PAVN Heavy Division": "heavy", "PAVN Regiment": "inf3"},
+    "VIN": {"PAVN Infantry Division": "pavn_div", "PAVN Heavy Division": "heavy", "PAVN Regiment": "inf3", "PAVN Artillery Regiment": "art2i1",
+            "PAVN Armoured Regiment": "heavy"},
     "NLF": {"Main Force Division": "i6g3", "Main Force Regiment": "g2i2", "Main Force Battalion": "g2", "Local Force Battalion": "g1"},
     "RVN": {"VNA Mobile Group": "inf3a", "VNA Light Group": "inf2", "ARVN Infantry Division": "arvn_div", "ARVN Airborne Division": "inf9",
-            "ARVN Airborne Brigade": "inf3a", "ARVN Marine Brigade": "inf3a", "ARVN Ranger Group": "inf3",
+            "ARVN Airborne Brigade": "inf3a", "ARVN Marine Brigade": "inf3a", "ARVN Ranger Group": "inf3", "ARVN Infantry Regiment": "inf3s",
             "French Mobile Group": "fr_gm", "Sect Army": "inf2"},
     "LAO": {"Lao National Army Group": "inf3", "FAR Mobile Group": "inf3a", "Neutralist Battalion Group": "inf3", "Special Guerrilla Unit": "inf3"},
     "PTL": {"Pathet Lao Battalion Group": "inf3", "Neutralist Battalion Group": "inf3"},
     "KHR": {"Khmer Rouge Battalion Group": "inf3"},
     "CAM": {"FARK Infantry Brigade": "inf3a"},
-    "SIA": {"RTA Infantry Division": "inf9a", "RTA Cavalry Division": "cav6", "RTA Regiment": "inf3a", "RTA Volunteer Regiment": "inf3a", "RTA Volunteer Division": "inf9a"},
-    "PRC": {"PLA Infantry Division": "inf9a", "PLA Border Regiment": "inf3"},
+    "SIA": {"RTA Infantry Division": "inf9a", "RTA Cavalry Division": "cav6", "RTA Regiment": "inf3a", "RTA Volunteer Regiment": "inf3a", "RTA Volunteer Division": "inf9a",
+            "RTA Cavalry Regiment": "cav3"},
+    "PRC": {"PLA Infantry Division": "inf9a", "PLA Border Regiment": "inf3", "PLA Infantry Regiment": "inf3s"},
     "USA": {"Infantry Division": "us_div", "Marine Division": "us_mar", "Airmobile Division": "us_div", "Airborne Division": "us_abn",
             "Infantry Brigade": "us_bde", "Airborne Brigade": "us_abn_bde", "Marine Regiment": "us_mar_rgt", "Armored Cavalry Regiment": "us_acr",
             # the allied contingents the United States paid for and supplied: run as American units
-            "ROK Infantry Division": "allied_div", "ROK Marine Brigade": "allied_mar_bde", "Australian Task Force": "allied_bde"},
+            "ROK Infantry Division": "allied_div", "ROK Marine Brigade": "allied_mar_bde", "Australian Task Force": "allied_bde",
+            "Airmobile Brigade": "us_bde", "ROK Infantry Regiment": "allied_bde"},
 }
 
 
@@ -452,6 +459,116 @@ OOB = {
                   field_ok=["RVN"], stock=dict(inf=40000, art=4000, sup=3000, mot=3000)),
     },
 }
+
+# ------------------------------------------------------------------ brigades and regiments (December 2026)
+# With provinces about 14 km across, the standard unit is a brigade or regiment (3-4 battalions), about a third of a
+# division: SPLIT turns every division of the orders of battle above (and of the war layer's) into its parts. A division
+# becomes N units of the part template, named by SUBUNITS where its parts are known (a shorter list gives fewer parts),
+# otherwise "1st Regiment, <division>" and so on. Parts start at the division's position; placement spreads them over
+# the provinces around it (at most two units a province).
+SPLIT = {   # division template -> (part template, number of parts)
+    "PAVN Infantry Division": ("PAVN Regiment", 3),
+    "PAVN Heavy Division": ("PAVN Artillery Regiment", 2),
+    "Main Force Division": ("Main Force Regiment", 3),
+    "ARVN Infantry Division": ("ARVN Infantry Regiment", 3),
+    "ARVN Airborne Division": ("ARVN Airborne Brigade", 3),
+    "RTA Infantry Division": ("RTA Regiment", 3),
+    "RTA Volunteer Division": ("RTA Volunteer Regiment", 3),
+    "RTA Cavalry Division": ("RTA Cavalry Regiment", 2),
+    "PLA Infantry Division": ("PLA Infantry Regiment", 3),
+    "Infantry Division": ("Infantry Brigade", 3),
+    "Airmobile Division": ("Airmobile Brigade", 3),
+    "Airborne Division": ("Airborne Brigade", 3),
+    "Marine Division": ("Marine Regiment", 3),
+    "ROK Infantry Division": ("ROK Infantry Regiment", 3),
+}
+
+
+def _of(div, parts):
+    return [f"{p}, {div}" for p in parts]
+
+
+_ARVN = {"1st": ("1st", "2nd", "3rd"), "2nd": ("4th", "5th", "6th"), "5th": ("7th", "8th", "9th"), "7th": ("10th", "11th", "12th"),
+         "9th": ("14th", "15th", "16th"), "18th": ("43rd", "48th", "52nd"), "21st": ("31st", "32nd", "33rd"), "22nd": ("40th", "41st", "42nd"),
+         "23rd": ("44th", "45th", "53rd"), "25th": ("46th", "49th", "50th")}
+# (tag, division name) or (tag, division name, date) -> names of its parts; a dated entry wins on that date
+SUBUNITS = {("RVN", f"{d} Infantry Division"): _of(f"{d} Infantry Division", [f"{r} Regiment" for r in rs]) for d, rs in _ARVN.items()}
+SUBUNITS.update({
+    ("RVN", "Airborne Division"): ["1st Airborne Brigade", "2nd Airborne Brigade", "3rd Airborne Brigade"],
+    # PAVN: the regiments of the divisions where they are well attested
+    ("VIN", "308th Infantry Division"): _of("308th Infantry Division", ["36th Regiment", "88th Regiment", "102nd Regiment"]),
+    ("VIN", "304th Infantry Division"): _of("304th Infantry Division", ["9th Regiment", "57th Regiment", "66th Regiment"]),
+    ("VIN", "304th Infantry Division", D68): _of("304th Infantry Division", ["9th Regiment", "24th Regiment", "66th Regiment"]),
+    ("VIN", "312th Infantry Division"): _of("312th Infantry Division", ["141st Regiment", "165th Regiment", "209th Regiment"]),
+    ("VIN", "312th Infantry Division", D68): _of("312th Infantry Division", ["1st Regiment", "2nd Regiment", "3rd Regiment"]),   # its regiments went south
+    ("VIN", "316th Infantry Division"): _of("316th Infantry Division", ["98th Regiment", "174th Regiment", "176th Regiment"]),
+    ("VIN", "316th Infantry Division", D68): _of("316th Infantry Division", ["1st Regiment", "2nd Regiment", "3rd Regiment"]),
+    ("VIN", "320th Infantry Division"): _of("320th Infantry Division", ["48th Regiment", "52nd Regiment", "64th Regiment"]),
+    ("VIN", "325th Infantry Division"): _of("325th Infantry Division", ["18th Regiment", "95th Regiment", "101st Regiment"]),
+    ("VIN", "324th Infantry Division"): _of("324th Infantry Division", ["90th Regiment", "803rd Regiment", "812th Regiment"]),
+    ("VIN", "324B Infantry Division"): _of("324B Infantry Division", ["90th Regiment", "803rd Regiment", "812th Regiment"]),
+    ("VIN", "325C Infantry Division"): _of("325C Infantry Division", ["29th Regiment", "95C Regiment", "101D Regiment"]),
+    ("VIN", "1st Infantry Division"): _of("1st Infantry Division", ["32nd Regiment", "66th Regiment", "174th Regiment"]),
+    ("VIN", "3rd Infantry Division"): _of("3rd Infantry Division", ["2nd Regiment", "18th Regiment", "22nd Regiment"]),
+    ("VIN", "7th Infantry Division"): _of("7th Infantry Division", ["141st Regiment", "165th Regiment", "209th Regiment"]),
+    ("VIN", "351st Heavy Division"): ["45th Artillery Regiment", "675th Artillery Regiment"],
+    ("NLF", "9th Main Force Division"): _of("9th Main Force Division", ["271st Regiment", "272nd Regiment", "273rd Regiment"]),
+    ("NLF", "5th Main Force Division"): _of("5th Main Force Division", ["274th Regiment", "275th Regiment"]),
+    # the US Army had regiments until 1957 (then battle groups, and brigades from 1963); the Marines always regiments
+    ("USA", "1st Cavalry Division", D54): ["5th Cavalry Regiment", "7th Cavalry Regiment", "8th Cavalry Regiment"],
+    ("USA", "7th Infantry Division", D54): ["17th Infantry Regiment", "31st Infantry Regiment", "32nd Infantry Regiment"],
+    ("USA", "24th Infantry Division", D54): ["19th Infantry Regiment", "21st Infantry Regiment", "34th Infantry Regiment"],
+    ("USA", "25th Infantry Division", D54): ["14th Infantry Regiment", "27th Infantry Regiment", "35th Infantry Regiment"],
+    ("USA", "1st Marine Division"): ["1st Marine Regiment", "5th Marine Regiment", "7th Marine Regiment"],
+    ("USA", "3rd Marine Division"): ["3rd Marine Regiment", "4th Marine Regiment", "9th Marine Regiment"],
+    ("USA", "5th Marine Division"): ["27th Marine Regiment", "28th Marine Regiment"],       # its 26th is listed on its own (Khe Sanh)
+    ("USA", "23rd Infantry Division (Americal)"): ["11th Light Infantry Brigade", "196th Light Infantry Brigade", "198th Light Infantry Brigade"],
+    ("USA", "ROK Capital Division"): _of("ROK Capital Division", ["Cavalry Regiment", "1st Regiment", "26th Regiment"]),
+    ("USA", "ROK 9th Infantry Division"): _of("ROK 9th Infantry Division", ["28th Regiment", "29th Regiment", "30th Regiment"]),
+})
+_ORD = ["1st", "2nd", "3rd", "4th", "5th"]
+
+
+def split_units(tag, units, date=None):
+    """The units with every division (SPLIT) replaced by its brigades or regiments."""
+    out = []
+    for nm, tn, la, lo in units:
+        if tn not in SPLIT:
+            out.append((nm, tn, la, lo))
+            continue
+        part, n = SPLIT[tn]
+        assert part in TEMPLATES[tag], (tag, part)
+        names = SUBUNITS.get((tag, nm, date)) or SUBUNITS.get((tag, nm))
+        if not names:
+            kind = "Brigade" if part.endswith("Brigade") else "Cavalry Regiment" if "Cavalry" in part else "Regiment"
+            names = [f"{_ORD[k]} {kind}, {nm}" for k in range(n)]
+        out += [(pn, part, la, lo) for pn in names]
+    return out
+
+
+# What each AI designs when it spends army experience on its templates (common/ai_templates): brigade or regiment-sized,
+# like its starting units. The base game's folder is replaced, since its targets are full divisions (and three of its
+# files are for our USA, SIA and PRC). role -> (line battalions, support companies).
+AI_TEMPLATES = {
+    "USA": dict(infantry=(dict(infantry=3, artillery_brigade=1), dict(engineer=1, recon=1)),
+                marines=(dict(marine=3, artillery_brigade=1), dict(engineer=1, recon=1)),
+                paratroopers=(dict(paratrooper=3, artillery_brigade=1), dict(engineer=1, recon=1))),
+    "RVN": dict(infantry=(dict(infantry=3), dict(artillery=1))),
+    "VIN": dict(infantry=(dict(infantry=3), {})),
+    "NLF": dict(infantry=(dict(infantry=2, ic_guerrilla=2), {})),
+    "PRC": dict(infantry=(dict(infantry=3), dict(artillery=1))),
+    "SIA": dict(infantry=(dict(infantry=3, artillery_brigade=1), {})),
+    "LAO": dict(infantry=(dict(infantry=3, artillery_brigade=1), {})),
+    "CAM": dict(infantry=(dict(infantry=3, artillery_brigade=1), {})),
+    "PTL": dict(infantry=(dict(infantry=3), {})),
+    "KHR": dict(infantry=(dict(infantry=3), {})),
+}
+
+for _tag, _by_date in OOB.items():
+    for _d, _spec in _by_date.items():
+        for _k in ("home", "field"):
+            if _spec.get(_k):
+                _spec[_k] = split_units(_tag, _spec[_k], _d)
 
 # ------------------------------------------------------------------ texts
 BOOKMARKS = {

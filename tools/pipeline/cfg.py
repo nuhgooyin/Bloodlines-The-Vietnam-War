@@ -69,6 +69,18 @@ SUPPLY_DEFINES_BASE = {
 }
 
 
+# Units are brigades and regiments, about a third of a division (scen_data.SPLIT, December 2026). The commander limits and
+# the battle stacking penalty count units, so they are scaled by UNIT_SCALE to let the same number of battalions behave as
+# with divisions. Base values from the game's 00_defines.lua (1.20.1); stage 13 checks they are still the game's.
+UNIT_SCALE = 3
+UNIT_DEFINES_BASE = {
+    "NMilitary.CORPS_COMMANDER_DIVISIONS_CAP": 24,
+    "NMilitary.FIELD_MARSHAL_DIVISIONS_CAP": 24,
+    "NMilitary.COMBAT_STACKING_START": 5,
+    "NMilitary.COMBAT_STACKING_EXTRA": 3,
+}
+
+
 def supply_defines():
     """{name: scaled value} for the NSupply defines above."""
     return {k: (v / LIN_DENSITY if s < 0 else v * LIN_DENSITY) for k, (v, s) in SUPPLY_DEFINES_BASE.items()}

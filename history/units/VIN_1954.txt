@@ -1,38 +1,4 @@
 division_template = {
-	name = "PAVN Infantry Division"
-	regiments = {
-		infantry = { x = 0 y = 0 }
-		infantry = { x = 0 y = 1 }
-		infantry = { x = 0 y = 2 }
-		infantry = { x = 1 y = 0 }
-		infantry = { x = 1 y = 1 }
-		infantry = { x = 1 y = 2 }
-		infantry = { x = 2 y = 0 }
-		infantry = { x = 2 y = 1 }
-		infantry = { x = 2 y = 2 }
-		artillery_brigade = { x = 3 y = 0 }
-	}
-	support = {
-		engineer = { x = 0 y = 0 }
-	}
-}
-
-division_template = {
-	name = "PAVN Heavy Division"
-	regiments = {
-		artillery_brigade = { x = 0 y = 0 }
-		artillery_brigade = { x = 0 y = 1 }
-		artillery_brigade = { x = 1 y = 0 }
-		artillery_brigade = { x = 1 y = 1 }
-		infantry = { x = 2 y = 0 }
-		infantry = { x = 2 y = 1 }
-	}
-	support = {
-		engineer = { x = 0 y = 0 }
-	}
-}
-
-division_template = {
 	name = "PAVN Regiment"
 	regiments = {
 		infantry = { x = 0 y = 0 }
@@ -41,53 +7,153 @@ division_template = {
 	}
 }
 
+division_template = {
+	name = "PAVN Artillery Regiment"
+	regiments = {
+		artillery_brigade = { x = 0 y = 0 }
+		artillery_brigade = { x = 0 y = 1 }
+		infantry = { x = 1 y = 0 }
+	}
+}
+
 units = {
 	division = {
-		name = "308th Infantry Division"
+		name = "36th Regiment, 308th Infantry Division"
 		location = 510
-		division_template = "PAVN Infantry Division"
+		division_template = "PAVN Regiment"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "304th Infantry Division"
+		name = "88th Regiment, 308th Infantry Division"
+		location = 510
+		division_template = "PAVN Regiment"
+		start_experience_factor = 0.5
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "102nd Regiment, 308th Infantry Division"
+		location = 495
+		division_template = "PAVN Regiment"
+		start_experience_factor = 0.5
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9th Regiment, 304th Infantry Division"
 		location = 668
-		division_template = "PAVN Infantry Division"
+		division_template = "PAVN Regiment"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "312th Infantry Division"
+		name = "57th Regiment, 304th Infantry Division"
+		location = 668
+		division_template = "PAVN Regiment"
+		start_experience_factor = 0.5
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "66th Regiment, 304th Infantry Division"
+		location = 623
+		division_template = "PAVN Regiment"
+		start_experience_factor = 0.5
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "141st Regiment, 312th Infantry Division"
 		location = 406
-		division_template = "PAVN Infantry Division"
+		division_template = "PAVN Regiment"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "316th Infantry Division"
+		name = "165th Regiment, 312th Infantry Division"
+		location = 406
+		division_template = "PAVN Regiment"
+		start_experience_factor = 0.5
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "209th Regiment, 312th Infantry Division"
+		location = 410
+		division_template = "PAVN Regiment"
+		start_experience_factor = 0.5
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "98th Regiment, 316th Infantry Division"
 		location = 457
-		division_template = "PAVN Infantry Division"
+		division_template = "PAVN Regiment"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "320th Infantry Division"
+		name = "174th Regiment, 316th Infantry Division"
+		location = 457
+		division_template = "PAVN Regiment"
+		start_experience_factor = 0.5
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "176th Regiment, 316th Infantry Division"
+		location = 413
+		division_template = "PAVN Regiment"
+		start_experience_factor = 0.5
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "48th Regiment, 320th Infantry Division"
 		location = 634
-		division_template = "PAVN Infantry Division"
+		division_template = "PAVN Regiment"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "325th Infantry Division"
+		name = "52nd Regiment, 320th Infantry Division"
+		location = 634
+		division_template = "PAVN Regiment"
+		start_experience_factor = 0.5
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "64th Regiment, 320th Infantry Division"
+		location = 657
+		division_template = "PAVN Regiment"
+		start_experience_factor = 0.5
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "18th Regiment, 325th Infantry Division"
 		location = 831
-		division_template = "PAVN Infantry Division"
+		division_template = "PAVN Regiment"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "351st Heavy Division"
+		name = "95th Regiment, 325th Infantry Division"
+		location = 831
+		division_template = "PAVN Regiment"
+		start_experience_factor = 0.5
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "101st Regiment, 325th Infantry Division"
+		location = 806
+		division_template = "PAVN Regiment"
+		start_experience_factor = 0.5
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "45th Artillery Regiment"
 		location = 349
-		division_template = "PAVN Heavy Division"
+		division_template = "PAVN Artillery Regiment"
+		start_experience_factor = 0.5
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "675th Artillery Regiment"
+		location = 349
+		division_template = "PAVN Artillery Regiment"
 		start_experience_factor = 0.5
 		start_equipment_factor = 1.0
 	}

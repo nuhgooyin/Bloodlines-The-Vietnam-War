@@ -1,21 +1,12 @@
 division_template = {
-	name = "ARVN Infantry Division"
+	name = "ARVN Infantry Regiment"
 	regiments = {
 		infantry = { x = 0 y = 0 }
 		infantry = { x = 0 y = 1 }
 		infantry = { x = 0 y = 2 }
-		infantry = { x = 1 y = 0 }
-		infantry = { x = 1 y = 1 }
-		infantry = { x = 1 y = 2 }
-		infantry = { x = 2 y = 0 }
-		infantry = { x = 2 y = 1 }
-		infantry = { x = 2 y = 2 }
-		artillery_brigade = { x = 3 y = 0 }
-		artillery_brigade = { x = 3 y = 1 }
 	}
 	support = {
-		engineer = { x = 0 y = 0 }
-		recon = { x = 0 y = 1 }
+		artillery = { x = 0 y = 0 }
 	}
 }
 
@@ -50,65 +41,191 @@ division_template = {
 
 units = {
 	division = {
-		name = "1st Infantry Division"
+		name = "1st Regiment, 1st Infantry Division"
 		location = 898
-		division_template = "ARVN Infantry Division"
+		division_template = "ARVN Infantry Regiment"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "2nd Infantry Division"
+		name = "2nd Regiment, 1st Infantry Division"
+		location = 898
+		division_template = "ARVN Infantry Regiment"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Regiment, 1st Infantry Division"
+		location = 894
+		division_template = "ARVN Infantry Regiment"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4th Regiment, 2nd Infantry Division"
 		location = 938
-		division_template = "ARVN Infantry Division"
+		division_template = "ARVN Infantry Regiment"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "25th Infantry Division"
+		name = "5th Regiment, 2nd Infantry Division"
+		location = 938
+		division_template = "ARVN Infantry Regiment"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6th Regiment, 2nd Infantry Division"
+		location = 952
+		division_template = "ARVN Infantry Regiment"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "46th Regiment, 25th Infantry Division"
 		location = 1066
-		division_template = "ARVN Infantry Division"
+		division_template = "ARVN Infantry Regiment"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "22nd Infantry Division"
+		name = "49th Regiment, 25th Infantry Division"
+		location = 1066
+		division_template = "ARVN Infantry Regiment"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "50th Regiment, 25th Infantry Division"
+		location = 1062
+		division_template = "ARVN Infantry Regiment"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "40th Regiment, 22nd Infantry Division"
 		location = 1023
-		division_template = "ARVN Infantry Division"
+		division_template = "ARVN Infantry Regiment"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "23rd Infantry Division"
+		name = "41st Regiment, 22nd Infantry Division"
+		location = 1023
+		division_template = "ARVN Infantry Regiment"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "42nd Regiment, 22nd Infantry Division"
+		location = 1022
+		division_template = "ARVN Infantry Regiment"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "44th Regiment, 23rd Infantry Division"
 		location = 1240
-		division_template = "ARVN Infantry Division"
+		division_template = "ARVN Infantry Regiment"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "9th Infantry Division"
+		name = "45th Regiment, 23rd Infantry Division"
+		location = 1240
+		division_template = "ARVN Infantry Regiment"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "53rd Regiment, 23rd Infantry Division"
+		location = 1216
+		division_template = "ARVN Infantry Regiment"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14th Regiment, 9th Infantry Division"
 		location = 1618
-		division_template = "ARVN Infantry Division"
+		division_template = "ARVN Infantry Regiment"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "5th Infantry Division"
+		name = "15th Regiment, 9th Infantry Division"
+		location = 1618
+		division_template = "ARVN Infantry Regiment"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "16th Regiment, 9th Infantry Division"
+		location = 1605
+		division_template = "ARVN Infantry Regiment"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7th Regiment, 5th Infantry Division"
 		location = 1516
-		division_template = "ARVN Infantry Division"
+		division_template = "ARVN Infantry Regiment"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "7th Infantry Division"
+		name = "8th Regiment, 5th Infantry Division"
+		location = 1516
+		division_template = "ARVN Infantry Regiment"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9th Regiment, 5th Infantry Division"
+		location = 1439
+		division_template = "ARVN Infantry Regiment"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10th Regiment, 7th Infantry Division"
 		location = 1599
-		division_template = "ARVN Infantry Division"
+		division_template = "ARVN Infantry Regiment"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "21st Infantry Division"
+		name = "11th Regiment, 7th Infantry Division"
+		location = 1599
+		division_template = "ARVN Infantry Regiment"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12th Regiment, 7th Infantry Division"
+		location = 1628
+		division_template = "ARVN Infantry Regiment"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "31st Regiment, 21st Infantry Division"
 		location = 1722
-		division_template = "ARVN Infantry Division"
+		division_template = "ARVN Infantry Regiment"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "32nd Regiment, 21st Infantry Division"
+		location = 1722
+		division_template = "ARVN Infantry Regiment"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "33rd Regiment, 21st Infantry Division"
+		location = 1715
+		division_template = "ARVN Infantry Regiment"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}

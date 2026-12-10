@@ -1,8 +1,22 @@
 units = {
 	division = {
-		name = "3rd Marine Division"
+		name = "3rd Marine Regiment"
 		location = 873
-		division_template = "Marine Division"
+		division_template = "Marine Regiment"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4th Marine Regiment"
+		location = 873
+		division_template = "Marine Regiment"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9th Marine Regiment"
+		location = 860
+		division_template = "Marine Regiment"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
@@ -14,30 +28,86 @@ units = {
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "1st Marine Division"
+		name = "1st Marine Regiment"
 		location = 900
-		division_template = "Marine Division"
+		division_template = "Marine Regiment"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "23rd Infantry Division (Americal)"
+		name = "5th Marine Regiment"
+		location = 900
+		division_template = "Marine Regiment"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7th Marine Regiment"
+		location = 903
+		division_template = "Marine Regiment"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11th Light Infantry Brigade"
 		location = 906
-		division_template = "Infantry Division"
+		division_template = "Infantry Brigade"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "1st Cavalry Division (Airmobile)"
+		name = "196th Light Infantry Brigade"
+		location = 906
+		division_template = "Infantry Brigade"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "198th Light Infantry Brigade"
+		location = 982
+		division_template = "Infantry Brigade"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "1st Brigade, 1st Cavalry Division (Airmobile)"
 		location = 1140
-		division_template = "Airmobile Division"
+		division_template = "Airmobile Brigade"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "4th Infantry Division"
+		name = "2nd Brigade, 1st Cavalry Division (Airmobile)"
+		location = 1140
+		division_template = "Airmobile Brigade"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Brigade, 1st Cavalry Division (Airmobile)"
+		location = 1130
+		division_template = "Airmobile Brigade"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "1st Brigade, 4th Infantry Division"
 		location = 1096
-		division_template = "Infantry Division"
+		division_template = "Infantry Brigade"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2nd Brigade, 4th Infantry Division"
+		location = 1096
+		division_template = "Infantry Brigade"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Brigade, 4th Infantry Division"
+		location = 1074
+		division_template = "Infantry Brigade"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
@@ -49,23 +119,65 @@ units = {
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "1st Infantry Division"
+		name = "1st Brigade, 1st Infantry Division"
 		location = 1449
-		division_template = "Infantry Division"
+		division_template = "Infantry Brigade"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "25th Infantry Division"
+		name = "2nd Brigade, 1st Infantry Division"
+		location = 1449
+		division_template = "Infantry Brigade"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Brigade, 1st Infantry Division"
+		location = 1441
+		division_template = "Infantry Brigade"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "1st Brigade, 25th Infantry Division"
 		location = 1529
-		division_template = "Infantry Division"
+		division_template = "Infantry Brigade"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "101st Airborne Division"
+		name = "2nd Brigade, 25th Infantry Division"
+		location = 1529
+		division_template = "Infantry Brigade"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Brigade, 25th Infantry Division"
+		location = 1526
+		division_template = "Infantry Brigade"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "1st Brigade, 101st Airborne Division"
 		location = 1320
-		division_template = "Airborne Division"
+		division_template = "Airborne Brigade"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2nd Brigade, 101st Airborne Division"
+		location = 1320
+		division_template = "Airborne Brigade"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Brigade, 101st Airborne Division"
+		location = 1441
+		division_template = "Airborne Brigade"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
@@ -84,23 +196,65 @@ units = {
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "9th Infantry Division"
+		name = "1st Brigade, 9th Infantry Division"
 		location = 1601
-		division_template = "Infantry Division"
+		division_template = "Infantry Brigade"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "ROK Capital Division"
+		name = "2nd Brigade, 9th Infantry Division"
+		location = 1601
+		division_template = "Infantry Brigade"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Brigade, 9th Infantry Division"
+		location = 1624
+		division_template = "Infantry Brigade"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Cavalry Regiment, ROK Capital Division"
 		location = 1064
-		division_template = "ROK Infantry Division"
+		division_template = "ROK Infantry Regiment"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "ROK 9th Infantry Division"
+		name = "1st Regiment, ROK Capital Division"
+		location = 1064
+		division_template = "ROK Infantry Regiment"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "26th Regiment, ROK Capital Division"
+		location = 1071
+		division_template = "ROK Infantry Regiment"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "28th Regiment, ROK 9th Infantry Division"
 		location = 1273
-		division_template = "ROK Infantry Division"
+		division_template = "ROK Infantry Regiment"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "29th Regiment, ROK 9th Infantry Division"
+		location = 1273
+		division_template = "ROK Infantry Regiment"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "30th Regiment, ROK 9th Infantry Division"
+		location = 1275
+		division_template = "ROK Infantry Regiment"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}

@@ -1,119 +1,307 @@
 division_template = {
-	name = "PLA Infantry Division"
+	name = "PLA Infantry Regiment"
 	regiments = {
 		infantry = { x = 0 y = 0 }
 		infantry = { x = 0 y = 1 }
 		infantry = { x = 0 y = 2 }
-		infantry = { x = 1 y = 0 }
-		infantry = { x = 1 y = 1 }
-		infantry = { x = 1 y = 2 }
-		infantry = { x = 2 y = 0 }
-		infantry = { x = 2 y = 1 }
-		infantry = { x = 2 y = 2 }
-		artillery_brigade = { x = 3 y = 0 }
 	}
 	support = {
-		engineer = { x = 0 y = 0 }
-		recon = { x = 0 y = 1 }
+		artillery = { x = 0 y = 0 }
 	}
 }
 
 units = {
 	division = {
-		name = "Kunming Division"
+		name = "1st Regiment, Kunming Division"
 		location = 7055
-		division_template = "PLA Infantry Division"
+		division_template = "PLA Infantry Regiment"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "Yuxi Division"
+		name = "2nd Regiment, Kunming Division"
+		location = 7055
+		division_template = "PLA Infantry Regiment"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Regiment, Kunming Division"
+		location = 6997
+		division_template = "PLA Infantry Regiment"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "1st Regiment, Yuxi Division"
 		location = 7775
-		division_template = "PLA Infantry Division"
+		division_template = "PLA Infantry Regiment"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "Mengzi Division"
+		name = "2nd Regiment, Yuxi Division"
+		location = 7775
+		division_template = "PLA Infantry Regiment"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Regiment, Yuxi Division"
+		location = 7810
+		division_template = "PLA Infantry Regiment"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "1st Regiment, Mengzi Division"
 		location = 8008
-		division_template = "PLA Infantry Division"
+		division_template = "PLA Infantry Regiment"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "Dali Division"
+		name = "2nd Regiment, Mengzi Division"
+		location = 8008
+		division_template = "PLA Infantry Regiment"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Regiment, Mengzi Division"
+		location = 7994
+		division_template = "PLA Infantry Regiment"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "1st Regiment, Dali Division"
 		location = 6789
-		division_template = "PLA Infantry Division"
+		division_template = "PLA Infantry Regiment"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "Simao Division"
+		name = "2nd Regiment, Dali Division"
+		location = 6789
+		division_template = "PLA Infantry Regiment"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Regiment, Dali Division"
+		location = 6765
+		division_template = "PLA Infantry Regiment"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "1st Regiment, Simao Division"
 		location = 8384
-		division_template = "PLA Infantry Division"
+		division_template = "PLA Infantry Regiment"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "Wenshan Division"
+		name = "2nd Regiment, Simao Division"
+		location = 8384
+		division_template = "PLA Infantry Regiment"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Regiment, Simao Division"
+		location = 8427
+		division_template = "PLA Infantry Regiment"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "1st Regiment, Wenshan Division"
 		location = 8240
-		division_template = "PLA Infantry Division"
+		division_template = "PLA Infantry Regiment"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "Nanning Division"
+		name = "2nd Regiment, Wenshan Division"
+		location = 8240
+		division_template = "PLA Infantry Regiment"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Regiment, Wenshan Division"
+		location = 8271
+		division_template = "PLA Infantry Regiment"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "1st Regiment, Nanning Division"
 		location = 8494
-		division_template = "PLA Infantry Division"
+		division_template = "PLA Infantry Regiment"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "Liuzhou Division"
+		name = "2nd Regiment, Nanning Division"
+		location = 8494
+		division_template = "PLA Infantry Regiment"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Regiment, Nanning Division"
+		location = 8452
+		division_template = "PLA Infantry Regiment"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "1st Regiment, Liuzhou Division"
 		location = 7914
-		division_template = "PLA Infantry Division"
+		division_template = "PLA Infantry Regiment"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "Guilin Division"
+		name = "2nd Regiment, Liuzhou Division"
+		location = 7914
+		division_template = "PLA Infantry Regiment"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Regiment, Liuzhou Division"
+		location = 7888
+		division_template = "PLA Infantry Regiment"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "1st Regiment, Guilin Division"
 		location = 6706
-		division_template = "PLA Infantry Division"
+		division_template = "PLA Infantry Regiment"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "Canton Division"
+		name = "2nd Regiment, Guilin Division"
+		location = 6706
+		division_template = "PLA Infantry Regiment"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Regiment, Guilin Division"
+		location = 6749
+		division_template = "PLA Infantry Regiment"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "1st Regiment, Canton Division"
 		location = 8355
-		division_template = "PLA Infantry Division"
+		division_template = "PLA Infantry Regiment"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "Shaoguan Division"
+		name = "2nd Regiment, Canton Division"
+		location = 8355
+		division_template = "PLA Infantry Regiment"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Regiment, Canton Division"
+		location = 8351
+		division_template = "PLA Infantry Regiment"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "1st Regiment, Shaoguan Division"
 		location = 7276
-		division_template = "PLA Infantry Division"
+		division_template = "PLA Infantry Regiment"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "Zhanjiang Division"
+		name = "2nd Regiment, Shaoguan Division"
+		location = 7276
+		division_template = "PLA Infantry Regiment"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Regiment, Shaoguan Division"
+		location = 7303
+		division_template = "PLA Infantry Regiment"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "1st Regiment, Zhanjiang Division"
 		location = 9038
-		division_template = "PLA Infantry Division"
+		division_template = "PLA Infantry Regiment"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "Haikou Division"
+		name = "2nd Regiment, Zhanjiang Division"
+		location = 9038
+		division_template = "PLA Infantry Regiment"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Regiment, Zhanjiang Division"
+		location = 9011
+		division_template = "PLA Infantry Regiment"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "1st Regiment, Haikou Division"
 		location = 9084
-		division_template = "PLA Infantry Division"
+		division_template = "PLA Infantry Regiment"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "Sanya Division"
+		name = "2nd Regiment, Haikou Division"
+		location = 9084
+		division_template = "PLA Infantry Regiment"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Regiment, Haikou Division"
+		location = 9060
+		division_template = "PLA Infantry Regiment"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "1st Regiment, Sanya Division"
 		location = 9163
-		division_template = "PLA Infantry Division"
+		division_template = "PLA Infantry Regiment"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2nd Regiment, Sanya Division"
+		location = 9163
+		division_template = "PLA Infantry Regiment"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Regiment, Sanya Division"
+		location = 9141
+		division_template = "PLA Infantry Regiment"
 		start_experience_factor = 0.3
 		start_equipment_factor = 1.0
 	}

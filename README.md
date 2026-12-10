@@ -125,8 +125,9 @@ THE THREE BOOKMARKS
                                 how pockets replace losses;
                               - more state supply in the countryside (shared by everyone in a state,
                                 split by who holds its provinces).
-  Divisions on the map: 66 (1954), 121 (1963), 158 (1968). The full list, with locations,
-  is in order_of_battle.csv next to this file.
+  Units on the map: 125 (1954), 205 (1963), 282 (1968). They are brigades and regiments of
+  3-4 battalions (about a third of a division; the game still calls them divisions): each division of the period is
+  there as its brigades or regiments. The full list, with locations, is in order_of_battle.csv next to this file.
 
   Countries: North Vietnam VIN, South Vietnam RVN, Viet Cong NLF, Laos LAO, Pathet Lao PTL,
   Cambodia CAM, Thailand SIA, China PRC (Yunnan, Guangxi, Guangdong, Hainan) and the United States USA.
@@ -240,7 +241,7 @@ KNOWN LIMITS OF THIS BUILD
   * The war layer has not been played through yet: dates, costs and AI weights are first guesses.
   * The Soviet Union is not on the map: China is North Vietnam's only supplier.
   * Carriers start without aircraft on board; the planes are land-based at the Pacific bases.
-  * Division names and locations are historical where known; Chinese divisions are named after
+  * Unit names and locations are historical where known; Chinese divisions are named after
     their garrison towns because their 1950s-60s locations are approximate. The South Korean and
     Australian contingents are American units (the United States paid for and supplied them).
   * Resources and state categories are single values for all three dates (population, factories,

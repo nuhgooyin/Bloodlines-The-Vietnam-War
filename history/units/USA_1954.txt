@@ -1,93 +1,155 @@
 division_template = {
-	name = "Infantry Division"
+	name = "Infantry Brigade"
 	regiments = {
 		infantry = { x = 0 y = 0 }
 		infantry = { x = 0 y = 1 }
 		infantry = { x = 0 y = 2 }
-		infantry = { x = 1 y = 0 }
-		infantry = { x = 1 y = 1 }
-		infantry = { x = 1 y = 2 }
-		infantry = { x = 2 y = 0 }
-		infantry = { x = 2 y = 1 }
-		infantry = { x = 2 y = 2 }
-		artillery_brigade = { x = 3 y = 0 }
-		artillery_brigade = { x = 3 y = 1 }
-		artillery_brigade = { x = 3 y = 2 }
+		artillery_brigade = { x = 1 y = 0 }
 	}
 	support = {
 		engineer = { x = 0 y = 0 }
 		recon = { x = 0 y = 1 }
-		artillery = { x = 0 y = 2 }
-		field_hospital = { x = 0 y = 3 }
-		logistics_company = { x = 0 y = 4 }
 	}
 }
 
 division_template = {
-	name = "Marine Division"
+	name = "Marine Regiment"
 	regiments = {
 		marine = { x = 0 y = 0 }
 		marine = { x = 0 y = 1 }
 		marine = { x = 0 y = 2 }
-		marine = { x = 1 y = 0 }
-		marine = { x = 1 y = 1 }
-		marine = { x = 1 y = 2 }
-		marine = { x = 2 y = 0 }
-		marine = { x = 2 y = 1 }
-		marine = { x = 2 y = 2 }
-		artillery_brigade = { x = 3 y = 0 }
-		artillery_brigade = { x = 3 y = 1 }
-		artillery_brigade = { x = 3 y = 2 }
+		artillery_brigade = { x = 1 y = 0 }
 	}
 	support = {
 		engineer = { x = 0 y = 0 }
 		recon = { x = 0 y = 1 }
-		artillery = { x = 0 y = 2 }
-		field_hospital = { x = 0 y = 3 }
-		logistics_company = { x = 0 y = 4 }
 	}
 }
 
 units = {
 	division = {
-		name = "1st Cavalry Division"
+		name = "5th Cavalry Regiment"
 		location = 9171
-		division_template = "Infantry Division"
+		division_template = "Infantry Brigade"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "7th Infantry Division"
+		name = "7th Cavalry Regiment"
 		location = 9171
-		division_template = "Infantry Division"
+		division_template = "Infantry Brigade"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "24th Infantry Division"
+		name = "8th Cavalry Regiment"
 		location = 9181
-		division_template = "Infantry Division"
+		division_template = "Infantry Brigade"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "25th Infantry Division"
+		name = "17th Infantry Regiment"
 		location = 9181
-		division_template = "Infantry Division"
+		division_template = "Infantry Brigade"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "1st Marine Division"
+		name = "31st Infantry Regiment"
 		location = 9179
-		division_template = "Marine Division"
+		division_template = "Infantry Brigade"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "3rd Marine Division"
+		name = "32nd Infantry Regiment"
 		location = 9179
-		division_template = "Marine Division"
+		division_template = "Infantry Brigade"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "19th Infantry Regiment"
+		location = 9178
+		division_template = "Infantry Brigade"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "21st Infantry Regiment"
+		location = 9178
+		division_template = "Infantry Brigade"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "34th Infantry Regiment"
+		location = 9183
+		division_template = "Infantry Brigade"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14th Infantry Regiment"
+		location = 9183
+		division_template = "Infantry Brigade"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "27th Infantry Regiment"
+		location = 9175
+		division_template = "Infantry Brigade"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "35th Infantry Regiment"
+		location = 9175
+		division_template = "Infantry Brigade"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "1st Marine Regiment"
+		location = 9174
+		division_template = "Marine Regiment"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5th Marine Regiment"
+		location = 9174
+		division_template = "Marine Regiment"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7th Marine Regiment"
+		location = 9177
+		division_template = "Marine Regiment"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Marine Regiment"
+		location = 9177
+		division_template = "Marine Regiment"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4th Marine Regiment"
+		location = 9182
+		division_template = "Marine Regiment"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9th Marine Regiment"
+		location = 9182
+		division_template = "Marine Regiment"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}

@@ -267,10 +267,10 @@ IC_do_usa_commit_combat_forces = {
 }
 
 IC_do_usa_send_reinforcements = {
-	if = { limit = { check_variable = { IC_us_buildup < 1 } } USA = { load_oob = "USA_buildup_1" } add_manpower = -28000 }
+	if = { limit = { check_variable = { IC_us_buildup < 1 } } USA = { load_oob = "USA_buildup_1" } add_manpower = -30100 }
 	else_if = { limit = { check_variable = { IC_us_buildup < 2 } } USA = { load_oob = "USA_buildup_2" } add_manpower = -25800 }
-	else_if = { limit = { check_variable = { IC_us_buildup < 3 } } USA = { load_oob = "USA_buildup_3" } add_manpower = -33000 }
-	else_if = { limit = { check_variable = { IC_us_buildup < 4 } } USA = { load_oob = "USA_buildup_4" } add_manpower = -24200 }
+	else_if = { limit = { check_variable = { IC_us_buildup < 3 } } USA = { load_oob = "USA_buildup_3" } add_manpower = -34800 }
+	else_if = { limit = { check_variable = { IC_us_buildup < 4 } } USA = { load_oob = "USA_buildup_4" } add_manpower = -17200 }
 	add_to_variable = { IC_us_buildup = 1 }
 	add_war_support = -0.02
 	log = "[GetDateText]: [Root.GetName]: IC_usa_send_reinforcements"
@@ -447,7 +447,7 @@ IC_do_vin_paris_talks = {
 IC_do_vin_easter_offensive = {
 	add_timed_idea = { idea = IC_easter_offensive days = 120 }
 	VIN = { load_oob = "VIN_easter_offensive" }
-	add_manpower = -23900
+	add_manpower = -22300
 	add_war_support = -0.02
 	set_global_flag = IC_done_vin_easter_offensive
 	log = "[GetDateText]: [Root.GetName]: IC_vin_easter_offensive"
@@ -456,7 +456,7 @@ IC_do_vin_easter_offensive = {
 IC_do_vin_final_offensive = {
 	add_timed_idea = { idea = IC_final_offensive days = 150 }
 	VIN = { load_oob = "VIN_final_offensive" }
-	add_manpower = -33700
+	add_manpower = -31300
 	if = { limit = { country_exists = USA USA = { check_variable = { IC_aid_RVN < 2 } } } RVN = { add_timed_idea = { idea = IC_southern_collapse days = 90 } } }
 	set_global_flag = IC_done_vin_final_offensive
 	log = "[GetDateText]: [Root.GetName]: IC_vin_final_offensive"
@@ -498,7 +498,6 @@ IC_do_sia_send_the_cobras = {
 }
 
 IC_do_sia_black_panthers = {
-	delete_units = { division_template = "RTA Volunteer Division" disband = yes }
 	delete_units = { division_template = "RTA Volunteer Regiment" disband = yes }
 	SIA = { load_oob = "SIA_black_panthers" }
 	set_global_flag = IC_done_sia_black_panthers

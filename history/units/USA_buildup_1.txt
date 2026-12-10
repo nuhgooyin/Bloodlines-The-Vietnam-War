@@ -1,25 +1,14 @@
 division_template = {
-	name = "Infantry Division"
+	name = "Infantry Brigade"
 	regiments = {
 		infantry = { x = 0 y = 0 }
 		infantry = { x = 0 y = 1 }
 		infantry = { x = 0 y = 2 }
-		infantry = { x = 1 y = 0 }
-		infantry = { x = 1 y = 1 }
-		infantry = { x = 1 y = 2 }
-		infantry = { x = 2 y = 0 }
-		infantry = { x = 2 y = 1 }
-		infantry = { x = 2 y = 2 }
-		artillery_brigade = { x = 3 y = 0 }
-		artillery_brigade = { x = 3 y = 1 }
-		artillery_brigade = { x = 3 y = 2 }
+		artillery_brigade = { x = 1 y = 0 }
 	}
 	support = {
 		engineer = { x = 0 y = 0 }
 		recon = { x = 0 y = 1 }
-		artillery = { x = 0 y = 2 }
-		field_hospital = { x = 0 y = 3 }
-		logistics_company = { x = 0 y = 4 }
 	}
 }
 
@@ -38,32 +27,38 @@ division_template = {
 }
 
 division_template = {
-	name = "ROK Infantry Division"
+	name = "ROK Infantry Regiment"
 	regiments = {
 		infantry = { x = 0 y = 0 }
 		infantry = { x = 0 y = 1 }
 		infantry = { x = 0 y = 2 }
-		infantry = { x = 1 y = 0 }
-		infantry = { x = 1 y = 1 }
-		infantry = { x = 1 y = 2 }
-		infantry = { x = 2 y = 0 }
-		infantry = { x = 2 y = 1 }
-		infantry = { x = 2 y = 2 }
-		artillery_brigade = { x = 3 y = 0 }
-		artillery_brigade = { x = 3 y = 1 }
+		artillery_brigade = { x = 1 y = 0 }
 	}
 	support = {
 		engineer = { x = 0 y = 0 }
 		recon = { x = 0 y = 1 }
-		artillery = { x = 0 y = 2 }
 	}
 }
 
 units = {
 	division = {
-		name = "1st Infantry Division"
+		name = "1st Brigade, 1st Infantry Division"
 		location = 1449
-		division_template = "Infantry Division"
+		division_template = "Infantry Brigade"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2nd Brigade, 1st Infantry Division"
+		location = 1449
+		division_template = "Infantry Brigade"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Brigade, 1st Infantry Division"
+		location = 1441
+		division_template = "Infantry Brigade"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}
@@ -75,9 +70,23 @@ units = {
 		start_equipment_factor = 1.0
 	}
 	division = {
-		name = "ROK Capital Division"
+		name = "Cavalry Regiment, ROK Capital Division"
 		location = 1064
-		division_template = "ROK Infantry Division"
+		division_template = "ROK Infantry Regiment"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "1st Regiment, ROK Capital Division"
+		location = 1064
+		division_template = "ROK Infantry Regiment"
+		start_experience_factor = 0.35
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "26th Regiment, ROK Capital Division"
+		location = 1071
+		division_template = "ROK Infantry Regiment"
 		start_experience_factor = 0.35
 		start_equipment_factor = 1.0
 	}

@@ -1072,6 +1072,7 @@ sub_units = {
 
     cam_x, cam_z = world(*[float(v) for v in ll2xy(105.2, 14.6)])
     supply_lines = "\n".join(f"NDefines.NSupply.{k} = {v:.4f}\t\t-- base game {SUPPLY_DEFINES_BASE[k][0]}" for k, v in supply_defines().items())
+    unit_lines = "\n".join(f"NDefines.{k} = {v * UNIT_SCALE}\t\t-- base game {v}" for k, v in UNIT_DEFINES_BASE.items())
     defines = f'''-- Indochina map: start date, map scale and menu camera
 NDefines.NGame.START_DATE = "{D54}.12"
 NDefines.NGame.END_DATE = "1980.1.1.1"
@@ -1082,6 +1083,10 @@ NDefines.NGame.MAP_SCALE_PIXEL_TO_KM = {KM_PER_PX:.3f}			-- one pixel of this ma
 -- {PROV_SPACING_KM / LIN_DENSITY:.0f} km across, so the per-province falloff is scaled by {LIN_DENSITY:.3f} to keep each supply hub's reach on
 -- the map what it was with 25 km provinces.
 {supply_lines}
+
+-- The units are brigades and regiments, about a third of a division: commanders lead {UNIT_SCALE} times as many, and the stacking
+-- penalty in a battle starts at {UNIT_SCALE} times as many units, so the same number of battalions behaves as with divisions.
+{unit_lines}
 
 -- The map is only {W} px wide and wraps horizontally: keep the camera low enough that it is never seen twice,
 -- and point the main-menu camera at Indochina. Guarded so a renamed table can never break the defines.
@@ -1209,6 +1214,20 @@ end
     with open(os.path.join(BUILD, "retime_tech.py"), "w", newline="\n") as f:
         f.write(src)
 
+    # =============================== AI templates ==========================================================
+    # brigade and regiment-sized targets for every army (scen_data.AI_TEMPLATES); the base game's folder is replaced
+    at = ["# What each AI aims for when it upgrades its division templates: brigades and regiments, like its starting units.",
+          "# Written by the Indochina map pipeline (s08_write.py, scen_data.AI_TEMPLATES).", ""]
+    for t_, roles in AI_TEMPLATES.items():
+        for role, (regs, sup) in roles.items():
+            key = f"IC_{role}_{t_}"
+            at += [f"{key} = {{", f"\tavailable_for = {{ {t_} }}", f"\trole = {role}", "\tupgrade_prio = { base = 1 }",
+                   f"\t{key}_brigade = {{", "\t\tupgrade_prio = { base = 1 }", "\t\ttarget_template = {"]
+            if sup:
+                at += ["\t\t\tsupport = {"] + [f"\t\t\t\t{k} = {v}" for k, v in sup.items()] + ["\t\t\t}"]
+            at += ["\t\t\tregiments = {"] + [f"\t\t\t\t{k} = {v}" for k, v in regs.items()] + ["\t\t\t}", "\t\t}", "\t}", "}", ""]
+    w("common/ai_templates/indochina_templates.txt", "\n".join(at), crlf=True)
+
     # =============================== descriptor ===========================================================
     # Folders this mod replaces with its own files (some left empty). The base game's AI strategies and strategy plans are
     # left out because they name places this map does not have: the generic default_area_priority (every country) asks
@@ -1216,10 +1235,11 @@ end
     # map has 43). Its general history (generic advisors) and focus inlay windows are for its own countries and focus
     # trees. The two first launches (1.20.1) ran with all of these empty up to the tutorial, which was their crash
     # (tutorial.py); the tutorial folder is replaced too, though the game reads tutorial/tutorial.txt by name anyway.
+    # Its AI templates aim at full divisions (three of its files are for our USA, SIA and PRC): the mod ships its own.
     replace = ["history/states", "history/countries", "history/units", "history/general", "map/strategicregions", "map/supplyareas", "events",
                "common/on_actions", "common/national_focus", "common/focus_inlay_windows", "common/decisions", "common/decisions/categories",
                "common/bookmarks", "common/country_tags", "common/countries", "common/characters", "common/ai_areas", "common/ai_strategy",
-               "common/ai_strategy_plans", "common/achievements", "common/difficulty_settings", "tutorial",
+               "common/ai_strategy_plans", "common/achievements", "common/difficulty_settings", "common/ai_templates", "tutorial",
                "tests", "scenario_tests", "scenario_tests/effects", "scenario_tests/tests", "scenario_tests/triggers"]
     desc = [f'version="{VERSION}"', "tags={", '\t"Map"', '\t"Historical"', "}", f'name="{MOD_TITLE}"', 'picture="thumbnail.png"',
             'supported_version="1.20.*"']
@@ -1362,8 +1382,9 @@ THE THREE BOOKMARKS
                                 how pockets replace losses;
                               - more state supply in the countryside (shared by everyone in a state,
                                 split by who holds its provinces).
-  Divisions on the map: {n_div[D54]} (1954), {n_div[D63]} (1963), {n_div[D68]} (1968). The full list, with locations,
-  is in order_of_battle.csv next to this file.
+  Units on the map: {n_div[D54]} (1954), {n_div[D63]} (1963), {n_div[D68]} (1968). They are brigades and regiments of
+  3-4 battalions (about a third of a division; the game still calls them divisions): each division of the period is
+  there as its brigades or regiments. The full list, with locations, is in order_of_battle.csv next to this file.
 
   Countries: North Vietnam VIN, South Vietnam RVN, Viet Cong NLF, Laos LAO, Pathet Lao PTL,
   Cambodia CAM, Thailand SIA, China PRC (Yunnan, Guangxi, Guangdong, Hainan) and the United States USA.
@@ -1471,7 +1492,7 @@ KNOWN LIMITS OF THIS BUILD
   * The war layer has not been played through yet: dates, costs and AI weights are first guesses.
   * The Soviet Union is not on the map: China is North Vietnam's only supplier.
   * Carriers start without aircraft on board; the planes are land-based at the Pacific bases.
-  * Division names and locations are historical where known; Chinese divisions are named after
+  * Unit names and locations are historical where known; Chinese divisions are named after
     their garrison towns because their 1950s-60s locations are approximate. The South Korean and
     Australian contingents are American units (the United States paid for and supplied them).
   * Resources and state categories are single values for all three dates (population, factories,
