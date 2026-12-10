@@ -912,6 +912,8 @@ PICTURES = {
     "buddhists": ("report_event_JAP_communists_arrested", "report_event_VIN_buddhistcrackdown"),
 }
 VANILLA_PIC_PATH = "gfx/event_pictures/{}.dds"
+# option keys: <event>.a, .b, .c, then .e: .d is the event's description and .t its title
+OPTION_LETTERS = "abcefghijklmnopqrsuvwxyz"
 
 
 def events(c, loc):
@@ -936,7 +938,7 @@ def events(c, loc):
         o += ["immediate = {", log(f"event {eid}")] + list(immediate or []) + ["}"]
         for k, opt in enumerate(options):
             oname, eff, ai = opt[:3]
-            ok = f"{eid}.{chr(97 + k)}"
+            ok = f"{eid}.{OPTION_LETTERS[k]}"
             loc(ok, oname)
             o += ["option = {", f"name = {ok}"]
             if len(opt) > 3 and opt[3]:            # the option's own trigger: shown only when it holds

@@ -1068,12 +1068,15 @@ end
 
     # =============================== localisation =========================================================
     L = ["l_english:"]
-    seen = set()
+    seen = {}
+    clashes = []          # one key asked to carry two different texts: the game would show only one of them
 
     def loc(k, v):
         if k in seen:
+            if seen[k] != v:
+                clashes.append(k)
             return
-        seen.add(k)
+        seen[k] = v
         v = v.replace('"', "'")
         L.append(f' {k}:0 "{v}"')
     for s in states:
@@ -1127,6 +1130,7 @@ end
         loc(k + "_desc", "Placeholder focus for the map sandbox.")
     for t_ in ("VIN", "RVN", "USA", "NLF"):
         loc(f"difficulty_adjustment_{t_.lower()}", f"Strengthen {TAGS[t_]['name']}")
+    assert not clashes, f"localisation keys given two different texts: {sorted(set(clashes))}"
     text = "\n".join(L) + "\n"
     w("localisation/english/replace/indochina_map_l_english.yml", text, bom=True)
     w("localisation/replace/indochina_map_replace_l_english.yml", text, bom=True)
