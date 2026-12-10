@@ -37,8 +37,10 @@ LEADER_CHARS = {
     "VIN_le_duan": ("Le Duan", "marxist_leninist"),
     "VIN_truong_chinh": ("Truong Chinh", "maoism"),
 }
-# sub-ideologies the war's coups give to the generals who make them (add_country_leader_role)
-COUP_IDEOLOGY = {"RVN_duong_van_minh": "authoritarian", "CAM_lon_nol": "khmer_nationalism"}
+# sub-ideologies the war's coups give to the generals who make them (add_country_leader_role); the coup makes that
+# sub-ideology's group the ruling party: the Saigon generals' junta is military rule (Dan, 10 Dec 2026), Lon Nol's
+# Khmer Republic an authoritarian democracy (Dan, 10 Dec 2026)
+COUP_IDEOLOGY = {"RVN_duong_van_minh": "authoritarian", "CAM_lon_nol": "authoritarianism"}
 LEADERS = {
     "VIN": {D54: "VIN_ho_chi_minh", D63: "VIN_ho_chi_minh", D68: "VIN_ho_chi_minh"},
     "RVN": {D54: "RVN_ngo_dinh_diem", D63: "RVN_ngo_dinh_diem", D68: "RVN_nguyen_van_thieu"},
@@ -179,7 +181,7 @@ POLITICS = {
 POP_AFTER = {
     "RVN_republic": _pop(authoritarian_democracy=50, communism=15, neutrality=10, fascism=10, democratic=10, military=5),
     "RVN_coup": _pop(military=50, communism=15, authoritarian_democracy=10, fascism=10, democratic=10, neutrality=5),
-    "CAM_lon_nol": _pop(fascism=55, communism=15, neutrality=15, democratic=10, military=5),
+    "CAM_lon_nol": _pop(authoritarian_democracy=50, communism=15, neutrality=15, democratic=10, fascism=5, military=5),
 }
 LAST_ELECTION = {"USA": {D54: "1952.11.4", D63: "1960.11.8", D68: "1964.11.3"}}
 RESEARCH_SLOTS = {"USA": 5, "PRC": 4, "VIN": 3, "SIA": 3, "RVN": 2, "LAO": 2, "CAM": 2, "PTL": 1, "NLF": 1, "KHR": 1}
@@ -206,7 +208,7 @@ PARTY = {
             "democratic": ("Democratic Party", "Democratic Party of South Vietnam")},
     "KHR": {"communism": ("CPK", "Communist Party of Kampuchea")},
 }
-# party name Cambodia takes after the Lon Nol coup decision (set by the decision, not by a date): nationalism
+# party name Cambodia takes after the Lon Nol coup decision (set by the decision, not by a date): authoritarian democracy
 COUP_PARTY = ("Salvation Government", "Government of National Salvation")
 PARTY_DATED = {   # tag: {date: {ideology: (short, long)}} applied with set_party_name in the dated history blocks
     "RVN": {D68: {"military": ("Second Republic", "Government of the Second Republic of Vietnam")}},

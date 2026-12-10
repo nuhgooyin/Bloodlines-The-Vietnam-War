@@ -739,6 +739,34 @@ def main():
         for cl in vals(c, "country_leader"):
             if one(cl, "ideology") not in GROUP:
                 err(f"character {tok}: unknown ideology {one(cl, 'ideology')}")
+    # regime changes (coups, the Republic): a leader put in charge must head the party the same effect makes the ruling
+    # one, or the country is left with a made-up leader (the Saigon junta is military rule, Lon Nol's republic an
+    # authoritarian democracy)
+    def regime_parts(items, roles, parties):
+        for k, _, v in items:
+            if not isinstance(v, list):
+                continue
+            if k == "add_country_leader_role" and one(v, "promote_leader") == "yes":
+                roles.append((one(v, "character"), one(one(v, "country_leader", []), "ideology")))
+            elif k == "promote_character" and one(v, "ideology"):
+                roles.append((one(v, "character"), one(v, "ideology")))
+            elif k == "set_politics":
+                parties.append(one(v, "ruling_party"))
+            regime_parts(v, roles, parties)
+    n_regime = 0
+    for fn in glob.glob(os.path.join(MOD, "common", "scripted_effects", "*.txt")) + glob.glob(os.path.join(MOD, "common", "decisions", "*.txt")):
+        for name, _, body in parse(open(fn, encoding="utf-8").read()):
+            if not isinstance(body, list):
+                continue
+            for sub_name, _, sub in ([(name, None, body)] if "scripted_effects" in fn else [(k, None, v) for k, _, v in body if isinstance(v, list)]):
+                roles, parties = [], []
+                regime_parts(sub, roles, parties)
+                for who, sub_ideo in roles:
+                    n_regime += 1
+                    if GROUP.get(sub_ideo) not in parties:
+                        err(f"{sub_name}: puts {who} in charge with the leader role {sub_ideo} ({GROUP.get(sub_ideo)}) without "
+                            f"making {GROUP.get(sub_ideo)} the ruling party")
+    notes.append(f"regime changes checked: {n_regime} leaders put in charge by scripted effects and decisions")
     # portraits: civilian for leaders, army for generals; every file named must exist at the game's size
     from PIL import Image as PILImage
     PSIZE = {"large": (156, 210), "small": (65, 67)}

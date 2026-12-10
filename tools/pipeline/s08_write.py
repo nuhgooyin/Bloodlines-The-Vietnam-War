@@ -789,13 +789,14 @@ type={{
     found_ids = sorted(pk_prov[FOUNDING])
     found_control = ["NLF = { " + " ".join(f"set_province_controller = {x}" for x in found_ids[i:i + 10]) + " }" for i in range(0, len(found_ids), 10)]
     rk = sid("Ratanakiri")
+    lng = ideology.GROUP_OF[COUP_IDEOLOGY["CAM_lon_nol"]]   # the Khmer Republic's ruling party: authoritarian democracy
     lon_nol = ["set_global_flag = indochina_lon_nol_coup", "set_cosmetic_tag = CAM_KHR",
-               "set_politics = { ruling_party = fascism elections_allowed = no }",
+               f"set_politics = {{ ruling_party = {lng} elections_allowed = no }}",
                war.set_pops(POP_AFTER["CAM_lon_nol"]),
                f"add_country_leader_role = {{ character = CAM_lon_nol promote_leader = yes country_leader = {{ ideology = {COUP_IDEOLOGY['CAM_lon_nol']} expire = \"1990.1.1.1\" traits = {{ }} }} }}",
                "if = { limit = { has_character = CAM_norodom_sihanouk } retire_character = CAM_norodom_sihanouk }"]
     lon_nol += [f"if = {{ limit = {{ NOT = {{ has_character = {g} }} }} recruit_character = {g} }}" for g in COUP_GENERALS]
-    lon_nol += ["set_party_name = { ideology = fascism long_name = CAM_fascism_party_1970_long name = CAM_fascism_party_1970 }",
+    lon_nol += [f"set_party_name = {{ ideology = {lng} long_name = CAM_{lng}_party_1970_long name = CAM_{lng}_party_1970 }}",
                 "add_stability = -0.1", "add_war_support = 0.15",
                 "if = { limit = { country_exists = USA } give_military_access = USA }", "if = { limit = { country_exists = RVN } give_military_access = RVN }",
                 "# the Khmer Rouge rise now if they have not already",
@@ -1175,8 +1176,9 @@ end
         country_loc(tag, d["name"], d["long"], d["adj"])
     country_loc("RVN_SOV", "State of Vietnam", "the State of Vietnam", "Vietnamese")
     country_loc("CAM_KHR", "Khmer Republic", "the Khmer Republic", "Khmer")
-    loc("CAM_fascism_party_1970", COUP_PARTY[0])
-    loc("CAM_fascism_party_1970_long", COUP_PARTY[1])
+    lng = ideology.GROUP_OF[COUP_IDEOLOGY["CAM_lon_nol"]]
+    loc(f"CAM_{lng}_party_1970", COUP_PARTY[0])
+    loc(f"CAM_{lng}_party_1970_long", COUP_PARTY[1])
     for k, v in ideology.loc_entries():   # the ideology groups (0.2's names), their modifiers and sub-ideologies
         loc(k, v)
     for k, v in WAR["loc"]:   # the war layer's rules, decisions, spirits and events

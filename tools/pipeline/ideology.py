@@ -7,10 +7,10 @@ counterpart for, authoritarian democracy and military rule, are added as groups 
 
     key (in the files)          shown as                    who
     democratic                  Constitutional Republic     the United States
-    authoritarian_democracy     Authoritarian Democracy     Diem's Republic of Vietnam
+    authoritarian_democracy     Authoritarian Democracy     Diem's Republic of Vietnam, Lon Nol's Khmer Republic
     communism                   Marxism-Leninism            North Vietnam, the Viet Cong, the Pathet Lao, China, the Khmer Rouge
-    fascism                     Nationalism                 the Khmer Republic (Lon Nol)
-    military                    Military Rule               Thailand, the South Vietnamese juntas and Thieu
+    fascism                     Nationalism                 none at the start (the nationalist parties: Dai Viet, VNQDD...)
+    military                    Military Rule               Thailand, the South Vietnamese juntas (every coup) and Thieu
     neutrality                  Constitutional Monarchy     Laos, Sihanouk's Cambodia, Bao Dai's State of Vietnam
 
 The anti-communist groups use the base game's democratic AI (ai_democratic): the base game's fascist AI would
@@ -202,7 +202,7 @@ BODY = {
 		faction_modifiers = {
 		}
 		ai_give_core_state_control_threshold = 10""",
-    # the base game's fascism without its fascist AI (which would turn the Khmer Republic against the United States)
+    # the base game's fascism without its fascist AI (which would turn a nationalist ally against the United States)
     "fascism": """		dynamic_faction_names = {
 			"FACTION_NAME_FASCIST_1"
 			"FACTION_NAME_FASCIST_2"

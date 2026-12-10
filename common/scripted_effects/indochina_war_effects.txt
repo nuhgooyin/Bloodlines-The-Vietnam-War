@@ -840,6 +840,8 @@ IC_do_rvn_reconcile_the_buddhists = {
 
 IC_do_rvn_national_leadership_council = {
 	remove_ideas = IC_juntas
+	# the generals' council is a junta: military rule, whatever came before
+	set_politics = { ruling_party = military elections_allowed = no }
 	IC_install_RVN_nguyen_van_thieu = yes
 	set_party_name = { ideology = military long_name = RVN_military_party_1968_long name = RVN_military_party_1968 }
 	add_stability = 0.1
@@ -905,13 +907,13 @@ IC_do_cam_sihanouk_trail = {
 IC_do_cam_lon_nol_coup = {
 	set_global_flag = indochina_lon_nol_coup
 	set_cosmetic_tag = CAM_KHR
-	set_politics = { ruling_party = fascism elections_allowed = no }
-	set_popularities = { democratic = 10 authoritarian_democracy = 0 communism = 15 fascism = 55 military = 5 neutrality = 15 }
-	add_country_leader_role = { character = CAM_lon_nol promote_leader = yes country_leader = { ideology = khmer_nationalism expire = "1990.1.1.1" traits = { } } }
+	set_politics = { ruling_party = authoritarian_democracy elections_allowed = no }
+	set_popularities = { democratic = 10 authoritarian_democracy = 50 communism = 15 fascism = 5 military = 5 neutrality = 15 }
+	add_country_leader_role = { character = CAM_lon_nol promote_leader = yes country_leader = { ideology = authoritarianism expire = "1990.1.1.1" traits = { } } }
 	if = { limit = { has_character = CAM_norodom_sihanouk } retire_character = CAM_norodom_sihanouk }
 	if = { limit = { NOT = { has_character = CAM_sak_sutsakhan } } recruit_character = CAM_sak_sutsakhan }
 	if = { limit = { NOT = { has_character = CAM_dien_del } } recruit_character = CAM_dien_del }
-	set_party_name = { ideology = fascism long_name = CAM_fascism_party_1970_long name = CAM_fascism_party_1970 }
+	set_party_name = { ideology = authoritarian_democracy long_name = CAM_authoritarian_democracy_party_1970_long name = CAM_authoritarian_democracy_party_1970 }
 	add_stability = -0.1
 	add_war_support = 0.15
 	if = { limit = { country_exists = USA } give_military_access = USA }

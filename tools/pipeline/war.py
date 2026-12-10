@@ -9,10 +9,12 @@ How historical mode works
   history changes what follows). Decisions with no historical date ("never") are left alone in historical mode. In free
   mode the AI weighs each decision against the situation. Every decision and event writes a line to game.log.
 """
-from scen_data import D54, D63, D68, DATES, KINDS, TEMPLATES, split_units, POP_AFTER, COUP_IDEOLOGY
+from scen_data import D54, D63, D68, DATES, KINDS, TEMPLATES, split_units, POP_AFTER, COUP_IDEOLOGY, LEADER_CHARS
+import ideology
 from war_data import (LAWS, NLF_START_MANPOWER, RULE_TAGS, RULE_OF, USA_EXTRA_OPTIONS, AID_PAIRS, AID_AMOUNTS, AID_PP_COST, AID_START,
                       AID_HISTORY, AID_NAMES, AID_IDEA_TEXT, US_BUILDUP, WITHDRAWAL_STATES, WITHDRAWAL_DAYS, VIETNAMIZATION_GIFT, ELECTIONS,
                       US_WAR_WEARINESS, US_BOMBING_WEARINESS, PTL_SUPPORT, SIHANOUK_TRAIL, CATEGORIES, RULE_TEXT, BATTALION_MANPOWER)
+LEADER_IDEOLOGY = {k: v[1] for k, v in LEADER_CHARS.items()}   # character: sub-ideology of its leader role
 
 YEAR = {D54: "1954", D63: "1963", D68: "1968"}
 DEM = {"USA_john_f_kennedy", "USA_lyndon_b_johnson", "USA_hubert_humphrey", "USA_george_mcgovern"}
@@ -331,7 +333,7 @@ def build(c):
     # the generals' coup succeeds (event, either the American-backed one or one of their own)
     effects += fmt(["IC_rvn_coup_succeeds = {",
                     "# the generals rule: military rule, with Duong Van Minh at the head of the Revolutionary Council",
-                    "set_politics = { ruling_party = military elections_allowed = no }",
+                    f"set_politics = {{ ruling_party = {ideology.GROUP_OF[COUP_IDEOLOGY['RVN_duong_van_minh']]} elections_allowed = no }}",
                     set_pops(POP_AFTER["RVN_coup"]),
                     "if = { limit = { NOT = { has_character = RVN_duong_van_minh } } recruit_character = RVN_duong_van_minh }",
                     "add_country_leader_role = {", "character = RVN_duong_van_minh", "promote_leader = yes",
@@ -685,7 +687,9 @@ def build(c):
     D("IC_rvn_national_leadership_council", "RVN", SG, "generic_political_address", "The National Leadership Council",
       "The young generals end the coups: Nguyen Van Thieu as head of state, Nguyen Cao Ky as prime minister, and a new constitution to follow.",
       visible=["has_idea = IC_juntas"], available=["NOT = { has_country_flag = IC_junta_years }"], cost=50, hist="1965.6.19",
-      effect=["remove_ideas = IC_juntas", "IC_install_RVN_nguyen_van_thieu = yes",
+      effect=["remove_ideas = IC_juntas", "# the generals' council is a junta: military rule, whatever came before",
+              f"set_politics = {{ ruling_party = {ideology.GROUP_OF[LEADER_IDEOLOGY['RVN_nguyen_van_thieu']]} elections_allowed = no }}",
+              "IC_install_RVN_nguyen_van_thieu = yes",
               "set_party_name = { ideology = military long_name = RVN_military_party_1968_long name = RVN_military_party_1968 }", "add_stability = 0.1"],
       ai_base=3)
     D("IC_rvn_general_mobilization", "RVN", SG, "generic_nationalism", "General Mobilization",
