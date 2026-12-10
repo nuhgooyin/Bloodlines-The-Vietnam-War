@@ -1,8 +1,8 @@
 air_wings = {
 	248 = {   # U.S. Pacific Bases
-		fighter_equipment_2 = { owner = "USA" amount = 150 }   # F-100 Super Sabre
-		CAS_equipment_2 = { owner = "USA" amount = 75 }   # A-1 Skyraider
-		tac_bomber_equipment_2 = { owner = "USA" amount = 50 }   # B-57 Canberra
-		strat_bomber_equipment_2 = { owner = "USA" amount = 40 }   # B-52 Stratofortress
+		fighter_equipment_2 = { owner = "USA" creator = "USA" amount = 150 }   # F-100 Super Sabre
+		CAS_equipment_2 = { owner = "USA" creator = "USA" amount = 75 }   # A-1 Skyraider
+		tac_bomber_equipment_2 = { owner = "USA" creator = "USA" amount = 50 }   # B-57 Canberra
+		strat_bomber_equipment_2 = { owner = "USA" creator = "USA" amount = 40 }   # B-52 Stratofortress
 	}
 }

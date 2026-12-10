@@ -334,6 +334,11 @@ type={{
         t += ["\t}", "}"]
         w(f"map/strategicregions/{rg['id']}-{safe(rg['name'])}.txt", "\n".join(t) + "\n", crlf=True)
 
+    # supply areas: the supply system no longer uses them, but the base game (1.20.1) still ships one placeholder area and
+    # the engine expects at least one. This mod replaces the folder (the base game's names states it does not have), so it
+    # ships one of its own, like the base game's.
+    w("map/supplyareas/1-SupplyArea.txt", 'supply_area={\n\tid=1\n\tname="SUPPLYAREA_1"\n\tvalue=12\n\tstates={\n\t\t1\n\t}\n}\n', crlf=True)
+
     # =============================== scenario helpers ==================================================
     (ILAT, ILON), _ = island_coords()
     st_by_name = {s["name"]: s for s in states}
@@ -879,30 +884,30 @@ sub_units = {
 		}
 		jungle = {
 			attack = 0.15
-			defense = 0.3
+			defence = 0.3
 			movement = 0.2
 		}
 		marsh = {
 			attack = 0.1
-			defense = 0.25
+			defence = 0.25
 			movement = 0.2
 		}
 		forest = {
 			attack = 0.05
-			defense = 0.2
+			defence = 0.2
 			movement = 0.1
 		}
 		hills = {
-			defense = 0.15
+			defence = 0.15
 			movement = 0.1
 		}
 		mountain = {
-			defense = 0.15
+			defence = 0.15
 			movement = 0.1
 		}
 		plains = {
 			attack = -0.15
-			defense = -0.1
+			defence = -0.1
 		}
 		urban = {
 			attack = -0.1
@@ -1166,11 +1171,13 @@ end
         f.write(src)
 
     # =============================== descriptor ===========================================================
-    replace = ["history/states", "history/countries", "history/units", "history/general", "map/strategicregions", "map/supplyareas", "events", "common/on_actions",
+    # Folders this mod replaces with its own files. The base game's AI strategies and plans, focus inlay windows,
+    # tutorial and general history (generic advisors) are kept: an empty folder where the engine expects content is a
+    # crash risk (1.20.1 crashed at game start with the first builds), and their errors about absent countries are harmless.
+    replace = ["history/states", "history/countries", "history/units", "map/strategicregions", "map/supplyareas", "events", "common/on_actions",
                "common/national_focus", "common/decisions", "common/decisions/categories", "common/bookmarks", "common/country_tags", "common/countries",
-               "common/characters", "common/ai_strategy", "common/ai_strategy_plans", "common/ai_areas", "common/focus_inlay_windows",
-               "common/achievements", "common/difficulty_settings",
-               "tutorial", "tests", "scenario_tests", "scenario_tests/effects", "scenario_tests/tests", "scenario_tests/triggers"]
+               "common/characters", "common/ai_areas", "common/achievements", "common/difficulty_settings",
+               "tests", "scenario_tests", "scenario_tests/effects", "scenario_tests/tests", "scenario_tests/triggers"]
     desc = [f'version="{VERSION}"', "tags={", '\t"Map"', '\t"Historical"', "}", f'name="{MOD_TITLE}"', 'picture="thumbnail.png"',
             'supported_version="1.20.*"']
     desc += [f'replace_path="{r}"' for r in replace]

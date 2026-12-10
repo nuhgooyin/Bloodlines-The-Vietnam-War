@@ -470,6 +470,17 @@ def main():
     if stateless:
         err(f"{len(stateless)} land provinces are not in any state, e.g. {stateless[:5]}")
     notes.append(f"{len(states)} states ({sum(1 for s in states.values() if s['impassable'])} impassable)")
+    # supply areas: unused by the supply system, but the base game still ships one and the engine expects at least one;
+    # a mod that replaces the folder must bring its own (an empty folder was a suspect for the 1.20.1 crash at game start)
+    if 'replace_path="map/supplyareas"' in open(os.path.join(MOD, "descriptor.mod"), encoding="utf-8").read():
+        sa_files = glob.glob(os.path.join(MOD, "map", "supplyareas", "*.txt"))
+        if not sa_files:
+            err("descriptor.mod replaces map/supplyareas but the mod has no supply area: the game needs at least one")
+        for fn in sa_files:
+            for sa in vals(parse(open(fn, encoding="utf-8").read()), "supply_area"):
+                bad = [v for _, _, v in one(sa, "states", []) if int(v) not in states]
+                if bad:
+                    err(f"{os.path.basename(fn)}: supply area names states that do not exist: {bad}")
 
     # ---------------- strategic regions -------------------------------------------------------------------
     prov_reg = {}

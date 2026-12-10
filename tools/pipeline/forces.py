@@ -264,7 +264,7 @@ def write(w, sid, naval_base):
                         if kind == "bba":
                             o.append(f'\t\t{AIRFRAME[dz]} = {{ owner = "{tag}" amount = {n} creator = "{MAKER[dz]}" version_name = "{dz}" }}')
                         else:
-                            o.append(f'\t\t{LEGACY_PLANE[dz]} = {{ owner = "{tag}" amount = {n} }}   # {dz}')
+                            o.append(f'\t\t{LEGACY_PLANE[dz]} = {{ owner = "{tag}" creator = "{MAKER[dz]}" amount = {n} }}   # {dz}')
                     o.append("\t}")
                 o.append("}")
                 name = f"{tag}_{YEAR[d_]}_air_{kind}"

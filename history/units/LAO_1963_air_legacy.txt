@@ -1,5 +1,5 @@
 air_wings = {
 	79 = {   # Vientiane
-		CAS_equipment_1 = { owner = "LAO" amount = 6 }   # T-28 Trojan
+		CAS_equipment_1 = { owner = "LAO" creator = "USA" amount = 6 }   # T-28 Trojan
 	}
 }

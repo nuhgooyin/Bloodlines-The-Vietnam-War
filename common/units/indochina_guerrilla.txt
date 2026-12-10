@@ -29,30 +29,30 @@ sub_units = {
 		}
 		jungle = {
 			attack = 0.15
-			defense = 0.3
+			defence = 0.3
 			movement = 0.2
 		}
 		marsh = {
 			attack = 0.1
-			defense = 0.25
+			defence = 0.25
 			movement = 0.2
 		}
 		forest = {
 			attack = 0.05
-			defense = 0.2
+			defence = 0.2
 			movement = 0.1
 		}
 		hills = {
-			defense = 0.15
+			defence = 0.15
 			movement = 0.1
 		}
 		mountain = {
-			defense = 0.15
+			defence = 0.15
 			movement = 0.1
 		}
 		plains = {
 			attack = -0.15
-			defense = -0.1
+			defence = -0.1
 		}
 		urban = {
 			attack = -0.1

@@ -1,11 +1,11 @@
 air_wings = {
 	49 = {   # Bien Hoa
-		CAS_equipment_2 = { owner = "RVN" amount = 60 }   # A-1 Skyraider
+		CAS_equipment_2 = { owner = "RVN" creator = "USA" amount = 60 }   # A-1 Skyraider
 	}
 	31 = {   # Da Nang
-		CAS_equipment_2 = { owner = "RVN" amount = 40 }   # A-1 Skyraider
+		CAS_equipment_2 = { owner = "RVN" creator = "USA" amount = 40 }   # A-1 Skyraider
 	}
 	50 = {   # Saigon
-		fighter_equipment_2 = { owner = "RVN" amount = 20 }   # F-5 Freedom Fighter
+		fighter_equipment_2 = { owner = "RVN" creator = "USA" amount = 20 }   # F-5 Freedom Fighter
 	}
 }

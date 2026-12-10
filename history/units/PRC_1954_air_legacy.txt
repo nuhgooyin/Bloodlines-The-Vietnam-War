@@ -1,8 +1,8 @@
 air_wings = {
 	230 = {   # Canton
-		fighter_equipment_1 = { owner = "PRC" amount = 100 }   # MiG-15
+		fighter_equipment_1 = { owner = "PRC" creator = "PRC" amount = 100 }   # MiG-15
 	}
 	205 = {   # Kunming
-		tac_bomber_equipment_1 = { owner = "PRC" amount = 30 }   # Il-28
+		tac_bomber_equipment_1 = { owner = "PRC" creator = "PRC" amount = 30 }   # Il-28
 	}
 }

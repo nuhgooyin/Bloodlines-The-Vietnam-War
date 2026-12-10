@@ -1,8 +1,8 @@
 air_wings = {
 	248 = {   # U.S. Pacific Bases
-		fighter_equipment_3 = { owner = "USA" amount = 300 }   # F-4 Phantom II
-		CAS_equipment_3 = { owner = "USA" amount = 150 }   # A-4 Skyhawk
-		tac_bomber_equipment_2 = { owner = "USA" amount = 150 }   # F-105 Thunderchief
-		strat_bomber_equipment_2 = { owner = "USA" amount = 60 }   # B-52 Stratofortress
+		fighter_equipment_3 = { owner = "USA" creator = "USA" amount = 300 }   # F-4 Phantom II
+		CAS_equipment_3 = { owner = "USA" creator = "USA" amount = 150 }   # A-4 Skyhawk
+		tac_bomber_equipment_2 = { owner = "USA" creator = "USA" amount = 150 }   # F-105 Thunderchief
+		strat_bomber_equipment_2 = { owner = "USA" creator = "USA" amount = 60 }   # B-52 Stratofortress
 	}
 }

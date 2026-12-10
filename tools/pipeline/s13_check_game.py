@@ -683,6 +683,63 @@ def check(mod, game_root):
         walk(parse_file(fn), f)
     notes.append(f"{sum(len(x) for x in made.values())} designs; {n_wing} air wings and {n_ship} ships checked")
 
+    # ---- formats the first launch (1.20.1) showed up ---------------------------------------------------------------------
+    # sub-unit terrain blocks take only the keys the base game uses (it spells defence with a c: "defense" was an
+    # "unexpected token")
+    def terrain_blocks(root_):
+        for fn in files(root_, "common/units/*.txt"):
+            for k, _, v in parse_file(fn):
+                if low(k) == "sub_units" and isinstance(v, list):
+                    for sk, _, sv in v:
+                        if isinstance(sv, list):
+                            for tk, _, tv in sv:
+                                if tk in G.terrain and isinstance(tv, list):
+                                    yield fn, sk, tk, tv
+    terr_keys = {x for _, _, _, tv in terrain_blocks(game_root) for x, _, _ in tv if x}
+    for fn, sk, tk, tv in terrain_blocks(mod):
+        for x, _, _ in tv:
+            if x and x not in terr_keys:
+                err(f"{os.path.relpath(fn, mod)}: {sk}, {tk}: {x} is not a key the game uses in a sub-unit's terrain block")
+    # game rules: a rule takes the base game's rule keys, an option its option keys (a rule-level desc was rejected)
+    rule_keys, opt_keys = set(), set()
+    for fn in files(game_root, "common/game_rules/*.txt"):
+        for rk, _, rv in parse_file(fn):
+            if rk and isinstance(rv, list):
+                rule_keys |= {x for x, _, _ in rv if x}
+                opt_keys |= {x for b in blocks(rv, "option") + blocks(rv, "default") for x, _, _ in b if x}
+    for fn in files(mod, "common/game_rules/*.txt"):
+        for rk, _, rv in parse_file(fn):
+            if rk and isinstance(rv, list):
+                for x in sorted({x for x, _, _ in rv if x} - rule_keys):
+                    err(f"{os.path.relpath(fn, mod)}: rule {rk} uses {x}, which the game's rules do not take")
+                for x in sorted({x for b in blocks(rv, "option") + blocks(rv, "default") for x, _, _ in b if x} - opt_keys):
+                    err(f"{os.path.relpath(fn, mod)}: an option of {rk} uses {x}, which the game's options do not take")
+    # old-style planes (without By Blood Alone): whoever makes them (creator, else the owner) needs a technology that
+    # unlocks that plane in its history ("does not have any equipment variant ... Could not set pool equipment")
+    enables = collections.defaultdict(set)
+    for tk, tv in G.techs.items():
+        for b in blocks(tv, "enable_equipments"):
+            for x, _, y in b:
+                enables[x or y].add(tk)
+    has_tech = collections.defaultdict(set)
+    for fn in files(mod, "history/countries/*.txt"):
+        tag_ = os.path.basename(fn)[:3]
+        walk(parse_file(fn), lambda k, op, v, p, t_=tag_: has_tech[t_].add(k) if p and low(p[-1]) == "set_technology" and k else None)
+    n_legacy = 0
+    for fn in files(mod, "history/units/*.txt"):
+        rel = os.path.relpath(fn, mod)
+        for k, _, v in parse_file(fn):
+            if low(k) != "air_wings" or not isinstance(v, list):
+                continue
+            for _, _, sv in v:
+                for ek, _, ev in (sv if isinstance(sv, list) else []):
+                    if ek in enables and isinstance(ev, list):
+                        n_legacy += 1
+                        maker = R.uq((values(ev, "creator") or values(ev, "owner") or [""])[0])
+                        if not enables[ek] & has_tech[maker]:
+                            err(f"{rel}: {ek} made by {maker}, whose history has none of {sorted(enables[ek])}")
+    notes.append(f"old-style air wings checked: {n_legacy}; terrain keys {sorted(terr_keys)}")
+
     # ---- game rules: every has_game_rule names a rule and one of its options ---------------------------------------------
     rules = {}
     for root_ in (game_root, mod):

@@ -85,14 +85,14 @@ def build(c):
     rules = ["# The Vietnam War's own game rules: which countries follow history. DEFAULT follows the game's Historical Focus",
              "# setting (in the game rules screen too). Read through the IC_hist_<TAG> triggers in common/scripted_triggers.", ""]
     for t in RULE_TAGS:
-        rules += [f"IC_{t}_ai = {{", f'\tname = "IC_RULE_{t}"', '\tgroup = "IC_RULE_GROUP"', f'\tdesc = "IC_RULE_{t}_DESC"',
+        # a rule takes name, group, icon and required_dlc; only its options take desc (1.20.1 rejects a rule-level desc)
+        rules += [f"IC_{t}_ai = {{", f'\tname = "IC_RULE_{t}"', '\tgroup = "IC_RULE_GROUP"',
                   "\tdefault = {", "\t\tname = DEFAULT", '\t\ttext = "IC_RULE_OPTION_DEFAULT"', '\t\tdesc = "IC_RULE_OPTION_DEFAULT_DESC"', "\t}"]
         for opt in ["HISTORICAL", "DYNAMIC"] + (USA_EXTRA_OPTIONS if t == "USA" else []):
             rules += ["\toption = {", f"\t\tname = {opt}", f'\t\ttext = "IC_RULE_OPTION_{opt}"', f'\t\tdesc = "IC_RULE_OPTION_{opt}_DESC"', "\t}"]
         rules += ["}", ""]
         loc(f"IC_RULE_{t}", {"USA": "United States", "VIN": "North Vietnam (with the Viet Cong and the Pathet Lao)", "RVN": "South Vietnam",
                               "PRC": "China (with the Khmer Rouge)", "CAM": "Cambodia", "LAO": "Laos", "SIA": "Thailand"}[t])
-        loc(f"IC_RULE_{t}_DESC", "How this country's AI makes the war's big choices: at their historical dates, or as the situation suggests.")
     loc("IC_RULE_GROUP", RULE_TEXT["group"][0])
     for opt in ["DEFAULT", "HISTORICAL", "DYNAMIC"] + USA_EXTRA_OPTIONS:
         loc(f"IC_RULE_OPTION_{opt}", RULE_TEXT[opt][0])
