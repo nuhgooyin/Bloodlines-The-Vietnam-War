@@ -123,7 +123,7 @@ bookmarks = {
 
 		"RVN" = {
 			history = "RVN_1968_DESC"
-			ideology = military
+			ideology = authoritarian_democracy
 			ideas = { }
 			focuses = { }
 		}

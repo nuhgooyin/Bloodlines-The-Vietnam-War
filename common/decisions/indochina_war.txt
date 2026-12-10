@@ -773,6 +773,30 @@ IC_saigon_category = {
 		}
 	}
 
+	IC_rvn_second_republic = {
+		icon = generic_political_rally
+		allowed = { original_tag = RVN }
+		visible = {
+			NOT = { has_global_flag = IC_done_rvn_second_republic }
+			has_government = military
+			has_character = RVN_nguyen_van_thieu
+			has_global_flag = IC_done_rvn_national_leadership_council
+		}
+		available = {
+			date > 1967.3.31
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_rvn_second_republic = yes
+		}
+		ai_will_do = {
+			base = 2
+			modifier = { factor = 0 IC_hist_RVN = yes }
+			modifier = { factor = 2 has_stability > 0.4 }
+		}
+	}
+
 	IC_rvn_general_mobilization = {
 		icon = generic_nationalism
 		allowed = { original_tag = RVN }

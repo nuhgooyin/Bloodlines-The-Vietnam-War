@@ -57,6 +57,11 @@ characters = {
 			expire = "1990.1.1.1"
 			id = -1
 		}
+		country_leader = {
+			ideology = authoritarianism
+			expire = "1990.1.1.1"
+			id = -1
+		}
 	}
 	LAO_souvanna_phouma = {
 		name = LAO_souvanna_phouma

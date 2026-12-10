@@ -155,22 +155,22 @@ if = {
 	set_stability = 0.4
 	set_war_support = 0.45
 	set_politics = {
-		ruling_party = military
+		ruling_party = authoritarian_democracy
 		last_election = "1950.1.1"
 		election_frequency = 48
 		elections_allowed = no
 	}
 	set_popularities = {
 		democratic = 15
-		authoritarian_democracy = 15
+		authoritarian_democracy = 45
 		communism = 15
 		fascism = 10
-		military = 45
+		military = 15
 		neutrality = 0
 	}
-	set_party_name = { ideology = military long_name = RVN_military_party_1968_long name = RVN_military_party_1968 }
+	set_party_name = { ideology = authoritarian_democracy long_name = RVN_authoritarian_democracy_party_1968_long name = RVN_authoritarian_democracy_party_1968 }
 	recruit_character = RVN_nguyen_van_thieu
-	promote_character = RVN_nguyen_van_thieu
+	promote_character = { character = RVN_nguyen_van_thieu ideology = authoritarianism }
 	retire_character = RVN_ngo_dinh_diem
 	retire_character = RVN_duong_van_minh
 	retire_character = RVN_nguyen_khanh

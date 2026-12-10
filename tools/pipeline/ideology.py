@@ -7,10 +7,10 @@ counterpart for, authoritarian democracy and military rule, are added as groups 
 
     key (in the files)          shown as                    who
     democratic                  Constitutional Republic     the United States
-    authoritarian_democracy     Authoritarian Democracy     Diem's Republic of Vietnam, Lon Nol's Khmer Republic
+    authoritarian_democracy     Authoritarian Democracy     Diem's Republic, Thieu's Second Republic (1967), Lon Nol's Khmer Republic
     communism                   Marxism-Leninism            North Vietnam, the Viet Cong, the Pathet Lao, China, the Khmer Rouge
     fascism                     Nationalism                 none at the start (the nationalist parties: Dai Viet, VNQDD...)
-    military                    Military Rule               Thailand, the South Vietnamese juntas (every coup) and Thieu
+    military                    Military Rule               Thailand, the South Vietnamese juntas (the coup, the generals' council)
     neutrality                  Constitutional Monarchy     Laos, Sihanouk's Cambodia, Bao Dai's State of Vietnam
 
 The anti-communist groups use the base game's democratic AI (ai_democratic): the base game's fascist AI would

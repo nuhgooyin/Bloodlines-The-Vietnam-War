@@ -11,11 +11,12 @@ ISLAND = "ISLAND"           # placeholder latitude: the off-map US base island
 # ------------------------------------------------------------------ characters
 # token: (name, ideology) for country leaders; the ideology is a sub-ideology (ideology.py), or a tuple of them for a
 # leader of more than one party. Diem leads Bao Dai's State of Vietnam (constitutional monarchy, as prime minister) and,
-# once he has proclaimed the Republic, its authoritarian democracy.
+# once he has proclaimed the Republic, its authoritarian democracy; Thieu the generals' junta (military rule) and, once
+# elected president in 1967, the Second Republic (authoritarian democracy; Dan, 10 Dec 2026).
 LEADER_CHARS = {
     "VIN_ho_chi_minh": ("Ho Chi Minh", "marxist_leninist"),
     "RVN_ngo_dinh_diem": ("Ngo Dinh Diem", ("despotism", "authoritarianism")),
-    "RVN_nguyen_van_thieu": ("Nguyen Van Thieu", "authoritarian"),
+    "RVN_nguyen_van_thieu": ("Nguyen Van Thieu", ("authoritarian", "authoritarianism")),   # the junta, then the Second Republic
     "LAO_souvanna_phouma": ("Souvanna Phouma", "moderatism"),
     "PTL_souphanouvong": ("Souphanouvong", "marxist_leninist"),
     "CAM_norodom_sihanouk": ("Norodom Sihanouk", "royalists"),
@@ -162,10 +163,11 @@ POLITICS = {
     "VIN": {D54: ("communism", _pop(communism=80, fascism=8, democratic=6, neutrality=6), 0.70, 0.65),
             D63: ("communism", _pop(communism=80, fascism=8, democratic=6, neutrality=6), 0.70, 0.75),
             D68: ("communism", _pop(communism=85, fascism=6, democratic=5, neutrality=4), 0.65, 0.85)},
-    # Bao Dai's State of Vietnam, then Diem's Republic (decision, October 1955), then the generals
+    # Bao Dai's State of Vietnam, then Diem's Republic (decision, October 1955), the generals (coup, November 1963), and
+    # Thieu's Second Republic (decision, the election of September 1967)
     "RVN": {D54: ("neutrality", _pop(neutrality=40, authoritarian_democracy=20, communism=15, fascism=10, democratic=10, military=5), 0.30, 0.35),
             D63: ("authoritarian_democracy", _pop(authoritarian_democracy=45, military=15, communism=15, fascism=10, democratic=10, neutrality=5), 0.25, 0.40),
-            D68: ("military", _pop(military=45, authoritarian_democracy=15, democratic=15, communism=15, fascism=10), 0.40, 0.45)},
+            D68: ("authoritarian_democracy", _pop(authoritarian_democracy=45, military=15, democratic=15, communism=15, fascism=10), 0.40, 0.45)},
     "LAO": {d: ("neutrality", _pop(neutrality=55, democratic=15, communism=15, military=10, fascism=5), s, ws) for d, s, ws in ((D54, 0.45, 0.35), (D63, 0.35, 0.45), (D68, 0.35, 0.50))},
     "PTL": {d: ("communism", _pop(communism=80, neutrality=10, fascism=10), 0.60, 0.70) for d in DATES},
     "CAM": {d: ("neutrality", _pop(neutrality=65, communism=15, democratic=10, fascism=10), s, 0.30) for d, s in ((D54, 0.65), (D63, 0.70), (D68, 0.55))},
@@ -181,6 +183,7 @@ POLITICS = {
 POP_AFTER = {
     "RVN_republic": _pop(authoritarian_democracy=50, communism=15, neutrality=10, fascism=10, democratic=10, military=5),
     "RVN_coup": _pop(military=50, communism=15, authoritarian_democracy=10, fascism=10, democratic=10, neutrality=5),
+    "RVN_second_republic": _pop(authoritarian_democracy=45, military=15, democratic=15, communism=15, fascism=10),
     "CAM_lon_nol": _pop(authoritarian_democracy=50, communism=15, neutrality=15, democratic=10, fascism=5, military=5),
 }
 LAST_ELECTION = {"USA": {D54: "1952.11.4", D63: "1960.11.8", D68: "1964.11.3"}}
@@ -211,7 +214,7 @@ PARTY = {
 # party name Cambodia takes after the Lon Nol coup decision (set by the decision, not by a date): authoritarian democracy
 COUP_PARTY = ("Salvation Government", "Government of National Salvation")
 PARTY_DATED = {   # tag: {date: {ideology: (short, long)}} applied with set_party_name in the dated history blocks
-    "RVN": {D68: {"military": ("Second Republic", "Government of the Second Republic of Vietnam")}},
+    "RVN": {D68: {"authoritarian_democracy": ("Second Republic", "Government of the Second Republic of Vietnam")}},
     "PTL": {D63: {"communism": ("Neo Lao Hak Xat", "Lao Patriotic Front")}, D68: {"communism": ("Neo Lao Hak Xat", "Lao Patriotic Front")}},
     "CAM": {D63: {"neutrality": ("Sangkum", "Sangkum Reastr Niyum")}, D68: {"neutrality": ("Sangkum", "Sangkum Reastr Niyum")}},
     "SIA": {D63: {"military": ("Military Government", "Military Government of Thailand")},

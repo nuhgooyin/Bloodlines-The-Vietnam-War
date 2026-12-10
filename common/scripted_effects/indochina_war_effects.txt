@@ -151,7 +151,8 @@ IC_install_SIA_thanom_kittikachorn = {
 
 IC_install_RVN_nguyen_van_thieu = {
 	if = { limit = { NOT = { has_character = RVN_nguyen_van_thieu } } recruit_character = RVN_nguyen_van_thieu }
-	promote_character = RVN_nguyen_van_thieu
+	set_politics = { ruling_party = military elections_allowed = no }
+	promote_character = { character = RVN_nguyen_van_thieu ideology = authoritarian }
 	log = "[GetDateText]: [Root.GetName]: RVN_nguyen_van_thieu takes office"
 }
 
@@ -843,10 +844,21 @@ IC_do_rvn_national_leadership_council = {
 	# the generals' council is a junta: military rule, whatever came before
 	set_politics = { ruling_party = military elections_allowed = no }
 	IC_install_RVN_nguyen_van_thieu = yes
-	set_party_name = { ideology = military long_name = RVN_military_party_1968_long name = RVN_military_party_1968 }
+	set_party_name = { ideology = military long_name = RVN_military_party_nlc_long name = RVN_military_party_nlc }
 	add_stability = 0.1
 	set_global_flag = IC_done_rvn_national_leadership_council
 	log = "[GetDateText]: [Root.GetName]: IC_rvn_national_leadership_council"
+}
+
+IC_do_rvn_second_republic = {
+	# a constitution, an assembly and an elected president: Thieu's Second Republic is an authoritarian democracy (Dan, 10 Dec 2026)
+	set_politics = { ruling_party = authoritarian_democracy elections_allowed = no }
+	set_popularities = { democratic = 15 authoritarian_democracy = 45 communism = 15 fascism = 10 military = 15 neutrality = 0 }
+	promote_character = { character = RVN_nguyen_van_thieu ideology = authoritarianism }
+	set_party_name = { ideology = authoritarian_democracy long_name = RVN_authoritarian_democracy_party_1968_long name = RVN_authoritarian_democracy_party_1968 }
+	add_stability = 0.05
+	set_global_flag = IC_done_rvn_second_republic
+	log = "[GetDateText]: [Root.GetName]: IC_rvn_second_republic"
 }
 
 IC_do_rvn_general_mobilization = {
@@ -1083,6 +1095,7 @@ IC_war_setup_1968 = {
 	set_global_flag = IC_done_usa_operation_momentum
 	set_global_flag = IC_done_usa_green_light_coup
 	set_global_flag = IC_done_rvn_national_leadership_council
+	set_global_flag = IC_done_rvn_second_republic
 	set_global_flag = IC_done_usa_tonkin_resolution
 	set_global_flag = IC_done_usa_commit_combat_forces
 	set_global_flag = IC_done_usa_rolling_thunder

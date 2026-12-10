@@ -1071,6 +1071,20 @@ on_actions = {
 				}
 				IC_do_rvn_national_leadership_council = yes
 			}
+			# The Second Republic (1967.9.3)
+			if = {
+				limit = {
+					is_ai = yes
+					IC_hist_RVN = yes
+					date > 1967.9.3
+					NOT = { has_global_flag = IC_done_rvn_second_republic }
+					has_government = military
+					has_character = RVN_nguyen_van_thieu
+					has_global_flag = IC_done_rvn_national_leadership_council
+					date > 1967.3.31
+				}
+				IC_do_rvn_second_republic = yes
+			}
 			# General Mobilization (1968.6.19)
 			if = {
 				limit = {

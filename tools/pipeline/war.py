@@ -290,8 +290,17 @@ def build(c):
         on_add(f"on_monthly_{d_}", fmt(hl))
 
     # =========================================================================================== shared effects
-    def install(tok, party=None):
-        o = [f"IC_install_{tok} = {{", f"if = {{ limit = {{ NOT = {{ has_character = {tok} }} }} recruit_character = {tok} }}", f"promote_character = {tok}"]
+    def install(tok, party=None, role=None):
+        """IC_install_<tok>: recruit (if needed) and promote. A leader of several parties is installed as the leader of
+        one of them (role, a sub-ideology), whose group then rules (the game asks for the role in promote_character)."""
+        o = [f"IC_install_{tok} = {{", f"if = {{ limit = {{ NOT = {{ has_character = {tok} }} }} recruit_character = {tok} }}"]
+        if isinstance(LEADER_IDEOLOGY[tok], str):
+            assert role is None, tok
+            o.append(f"promote_character = {tok}")
+        else:
+            assert role in LEADER_IDEOLOGY[tok], (tok, role)
+            o += [f"set_politics = {{ ruling_party = {ideology.GROUP_OF[role]} elections_allowed = no }}",
+                  f"promote_character = {{ character = {tok} ideology = {role} }}"]
         if party == "D":
             o += ["set_party_name = { ideology = democratic long_name = USA_democratic_party_1963_long name = USA_democratic_party_1963 }",
                   "set_global_flag = IC_usa_dem_in_office"]
@@ -303,8 +312,9 @@ def build(c):
     for tok in PRESIDENTS:
         if tok != "USA_dwight_d_eisenhower":
             effects += install(tok, "D" if tok in DEM else "R")
-    for tok in ("VIN_le_duan", "VIN_truong_chinh", "SIA_thanom_kittikachorn", "RVN_nguyen_van_thieu"):
+    for tok in ("VIN_le_duan", "VIN_truong_chinh", "SIA_thanom_kittikachorn"):
         effects += install(tok)
+    effects += install("RVN_nguyen_van_thieu", role="authoritarian")   # chairman of the generals' National Leadership Council
 
     # the United States (and Thailand, if the AI runs it) leave the war: peace with every communist enemy, troops home
     effects += fmt([
@@ -688,10 +698,25 @@ def build(c):
       "The young generals end the coups: Nguyen Van Thieu as head of state, Nguyen Cao Ky as prime minister, and a new constitution to follow.",
       visible=["has_idea = IC_juntas"], available=["NOT = { has_country_flag = IC_junta_years }"], cost=50, hist="1965.6.19",
       effect=["remove_ideas = IC_juntas", "# the generals' council is a junta: military rule, whatever came before",
-              f"set_politics = {{ ruling_party = {ideology.GROUP_OF[LEADER_IDEOLOGY['RVN_nguyen_van_thieu']]} elections_allowed = no }}",
+              "set_politics = { ruling_party = military elections_allowed = no }",
               "IC_install_RVN_nguyen_van_thieu = yes",
-              "set_party_name = { ideology = military long_name = RVN_military_party_1968_long name = RVN_military_party_1968 }", "add_stability = 0.1"],
+              "set_party_name = { ideology = military long_name = RVN_military_party_nlc_long name = RVN_military_party_nlc }", "add_stability = 0.1"],
       ai_base=3)
+    loc("RVN_military_party_nlc", "Leadership Council")
+    loc("RVN_military_party_nlc_long", "National Leadership Council")
+    D("IC_rvn_second_republic", "RVN", SG, "generic_political_rally", "The Second Republic",
+      "The new constitution calls for an elected president and assembly. Thieu runs with Ky as his running mate, and the "
+      "generals' council gives way to the Second Republic: elections, a legislature and a press, under a president who is "
+      "still a general.",
+      visible=["has_government = military", "has_character = RVN_nguyen_van_thieu", f"has_global_flag = {done('IC_rvn_national_leadership_council')}"],
+      available=["date > 1967.3.31"], cost=50, hist="1967.9.3",
+      effect=["# a constitution, an assembly and an elected president: Thieu's Second Republic is an authoritarian democracy (Dan, 10 Dec 2026)",
+              "set_politics = { ruling_party = authoritarian_democracy elections_allowed = no }", set_pops(POP_AFTER["RVN_second_republic"]),
+              "promote_character = { character = RVN_nguyen_van_thieu ideology = authoritarianism }",
+              "set_party_name = { ideology = authoritarian_democracy long_name = RVN_authoritarian_democracy_party_1968_long "
+              "name = RVN_authoritarian_democracy_party_1968 }",
+              "add_stability = 0.05"],
+      ai_base=2, ai=["factor = 2 has_stability > 0.4"])
     D("IC_rvn_general_mobilization", "RVN", SG, "generic_nationalism", "General Mobilization",
       "After Tet, call up every man from eighteen to thirty-eight.",
       available=["OR = { has_war_with = NLF has_war_with = VIN }", f"OR = {{ has_global_flag = {done('IC_vin_general_offensive')} has_war_support > 0.5 }}"],
@@ -911,7 +936,7 @@ def build(c):
     # =========================================================================================== start-up state per bookmark
     done_by = {D54: [], D63: ["IC_vin_found_the_nlf", "IC_rvn_break_the_sects", "IC_rvn_proclaim_the_republic", "IC_rvn_send_the_french_home",
                               "IC_ptl_armed_struggle", "IC_lao_geneva_neutralisation", "IC_ptl_leave_the_coalition", "IC_usa_operation_momentum"]}
-    done_by[D68] = done_by[D63] + ["IC_usa_green_light_coup", "IC_rvn_national_leadership_council", "IC_usa_tonkin_resolution",
+    done_by[D68] = done_by[D63] + ["IC_usa_green_light_coup", "IC_rvn_national_leadership_council", "IC_rvn_second_republic", "IC_usa_tonkin_resolution",
                                    "IC_usa_commit_combat_forces", "IC_usa_rolling_thunder", "IC_vin_open_southern_front", "IC_prc_support_troops",
                                    "IC_cam_renounce_us_aid", "IC_cam_sihanouk_trail", "IC_sia_send_the_cobras"]
     buddhist_flags = ["IC_buddhist_crisis_began", "IC_communique_event", "IC_raids_event", "IC_pagoda_raids"]
