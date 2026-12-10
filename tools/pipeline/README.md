@@ -1,4 +1,4 @@
-# Indochina map pipeline (v0.4.3)
+# Indochina map pipeline (v0.4.4)
 
 The Python that builds this mod's map, states, history, armies, characters and the two tools in `tools/` from open
 geographic data. The game never reads this folder.
@@ -45,6 +45,8 @@ Main settings:
   texts. Historical mode: each decision's AI weight is 0 while the country follows history (the game's Historical
   Focus setting or the country's own game rule); `on_weekly_<TAG>` takes it for an AI country after its historical
   date instead. Decisions call `IC_do_<name>` scripted effects; every bookmark's start-up calls `IC_war_setup_<year>`.
+  Events that put a choice to a country have an option per path; the historical one gets all the AI weight in
+  historical mode (factor 100 on it, 0 on the others), so players choose freely and observer runs stay historical.
 - `forces.py`: air forces and navies per country and date, the plane and ship designs (By Blood Alone and Man the
   Guns) and the base-game types used without those DLC, and the technologies the designs need.
 - `portraits.py` becomes `tools/add_portraits.py`; `retime.py` becomes `tools/retime_tech.py` with this build's

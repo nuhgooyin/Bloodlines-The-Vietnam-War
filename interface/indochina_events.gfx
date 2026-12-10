@@ -8,8 +8,16 @@ spriteTypes = {
 		texturefile = "gfx/event_pictures/report_event_usmilitaryaide1.dds"
 	}
 	spriteType = {
+		name = "GFX_IC_event_buddhist_protest"
+		texturefile = "gfx/event_pictures/report_event_1963_buddhist_crisis.dds"
+	}
+	spriteType = {
 		name = "GFX_IC_event_buddhists"
 		texturefile = "gfx/event_pictures/report_event_VIN_buddhistcrackdown.dds"
+	}
+	spriteType = {
+		name = "GFX_IC_event_communique"
+		texturefile = "gfx/event_pictures/report_event_generic_sign_treaty1.dds"
 	}
 	spriteType = {
 		name = "GFX_IC_event_coup"
@@ -41,7 +49,7 @@ spriteTypes = {
 	}
 	spriteType = {
 		name = "GFX_IC_event_nlf_losses"
-		texturefile = "gfx/event_pictures/report_event_peoplesarmy.dds"
+		texturefile = "gfx/event_pictures/report_event_VIN_vietconguprising.dds"
 	}
 	spriteType = {
 		name = "GFX_IC_event_protest"

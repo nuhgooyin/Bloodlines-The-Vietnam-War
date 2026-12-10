@@ -170,10 +170,27 @@ country_event = {
 	}
 	option = {
 		name = indochina.7.a
+		ai_chance = {
+			base = 70
+			modifier = { factor = 100 IC_hist_VIN = yes }
+		}
 		IC_install_VIN_le_duan = yes
 		retire_character = VIN_ho_chi_minh
 		add_war_support = 0.05
 		add_stability = -0.03
+	}
+	option = {
+		name = indochina.7.b
+		ai_chance = {
+			base = 30
+			modifier = { factor = 0 IC_hist_VIN = yes }
+			modifier = { factor = 2 has_war_support < 0.4 }
+		}
+		IC_install_VIN_truong_chinh = yes
+		retire_character = VIN_ho_chi_minh
+		add_stability = 0.03
+		add_timed_idea = { idea = IC_north_first days = 730 }
+		set_country_flag = IC_north_first
 	}
 }
 
@@ -267,7 +284,23 @@ country_event = {
 	}
 	option = {
 		name = indochina.12.a
+		ai_chance = {
+			base = 50
+			modifier = { factor = 3 IC_USA_hawk = yes }
+			modifier = { factor = 0.3 IC_USA_dove = yes }
+		}
 		add_war_support = -0.02
+		if = { limit = { country_exists = RVN } RVN = { add_stability = 0.03 } }
+	}
+	option = {
+		name = indochina.12.b
+		ai_chance = {
+			base = 50
+			modifier = { factor = 3 IC_USA_dove = yes }
+			modifier = { factor = 0.3 IC_USA_hawk = yes }
+		}
+		if = { limit = { check_variable = { IC_aid_RVN > 0 } } add_to_variable = { IC_aid_RVN = -1 } IC_refresh_aid_RVN = yes }
+		if = { limit = { country_exists = RVN } RVN = { add_stability = -0.05 } }
 	}
 }
 
@@ -275,14 +308,106 @@ country_event = {
 	id = indochina.13
 	title = indochina.13.t
 	desc = indochina.13.d
-	picture = GFX_IC_event_buddhists
+	picture = GFX_IC_event_buddhist_protest
 	is_triggered_only = yes
 	immediate = {
 		log = "[GetDateText]: event indochina.13"
 	}
 	option = {
 		name = indochina.13.a
+		ai_chance = {
+			base = 60
+			modifier = { factor = 100 IC_hist_RVN = yes }
+		}
+		add_ideas = IC_buddhist_protests
+	}
+	option = {
+		name = indochina.13.b
+		ai_chance = {
+			base = 40
+			modifier = { factor = 0 IC_hist_RVN = yes }
+			modifier = { factor = 1.5 has_political_power > 100 }
+		}
+		add_political_power = -50
+		set_global_flag = IC_buddhists_reconciled
+	}
+}
+
+country_event = {
+	id = indochina.14
+	title = indochina.14.t
+	desc = indochina.14.d
+	picture = GFX_IC_event_communique
+	is_triggered_only = yes
+	trigger = {
+		has_idea = IC_buddhist_protests
+	}
+	immediate = {
+		log = "[GetDateText]: event indochina.14"
+	}
+	option = {
+		name = indochina.14.a
+		ai_chance = {
+			base = 50
+			modifier = { factor = 100 IC_hist_RVN = yes }
+		}
+		remove_ideas = IC_buddhist_protests
 		add_ideas = IC_buddhist_crisis
+	}
+	option = {
+		name = indochina.14.b
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0 IC_hist_RVN = yes }
+			modifier = { factor = 1.5 has_political_power > 75 }
+		}
+		remove_ideas = IC_buddhist_protests
+		add_political_power = -75
+		add_stability = -0.03
+		set_global_flag = IC_buddhists_reconciled
+	}
+}
+
+country_event = {
+	id = indochina.15
+	title = indochina.15.t
+	desc = indochina.15.d
+	picture = GFX_IC_event_buddhists
+	is_triggered_only = yes
+	trigger = {
+		has_idea = IC_buddhist_crisis
+	}
+	immediate = {
+		log = "[GetDateText]: event indochina.15"
+	}
+	option = {
+		name = indochina.15.a
+		ai_chance = {
+			base = 40
+			modifier = { factor = 100 IC_hist_RVN = yes }
+		}
+		add_stability = -0.05
+		add_war_support = -0.03
+		set_global_flag = IC_pagoda_raids
+	}
+	option = {
+		name = indochina.15.b
+		ai_chance = {
+			base = 30
+			modifier = { factor = 0 IC_hist_RVN = yes }
+		}
+		add_political_power = -50
+	}
+	option = {
+		name = indochina.15.c
+		ai_chance = {
+			base = 30
+			modifier = { factor = 0 IC_hist_RVN = yes }
+			modifier = { factor = 2 has_stability < 0.3 }
+		}
+		remove_ideas = IC_buddhist_crisis
+		add_timed_idea = { idea = IC_without_the_nhus days = 365 }
+		set_global_flag = IC_buddhists_reconciled
 	}
 }
 
@@ -362,6 +487,21 @@ country_event = {
 	}
 	option = {
 		name = indochina.23.a
+		ai_chance = {
+			base = 60
+			modifier = { factor = 100 IC_hist_NLF = yes }
+		}
+		add_timed_idea = { idea = IC_cost_of_tet days = 180 }
+		add_manpower = -5000
+		if = { limit = { NOT = { has_idea = IC_northern_cadres } } add_ideas = IC_northern_cadres }
+		if = { limit = { country_exists = VIN } VIN = { add_manpower = -10000 } }
+	}
+	option = {
+		name = indochina.23.b
+		ai_chance = {
+			base = 40
+			modifier = { factor = 0 IC_hist_NLF = yes }
+		}
 		add_timed_idea = { idea = IC_cost_of_tet days = 365 }
 		add_manpower = -15000
 	}
@@ -500,6 +640,7 @@ country_event = {
 		ai_chance = {
 			base = 70
 			modifier = { factor = 100 IC_hist_VIN = yes }
+			modifier = { factor = 3 has_country_flag = IC_north_first }
 		}
 		IC_paris_accords_signed = yes
 	}
@@ -583,7 +724,48 @@ country_event = {
 	}
 	option = {
 		name = indochina.50.a
+		ai_chance = {
+			base = 50
+			modifier = { factor = 100 IC_hist_USA = yes }
+		}
 		add_stability = -0.03
+	}
+	option = {
+		name = indochina.50.b
+		ai_chance = {
+			base = 20
+			modifier = { factor = 0 IC_hist_USA = yes }
+			modifier = { factor = 3 IC_USA_hawk = yes }
+			modifier = { factor = 0 IC_USA_dove = yes }
+		}
+		add_stability = -0.06
+		add_war_support = 0.03
+	}
+	option = {
+		name = indochina.50.c
+		ai_chance = {
+			base = 20
+			modifier = { factor = 0 IC_hist_USA = yes }
+			modifier = { factor = 4 IC_USA_dove = yes }
+			modifier = { factor = 0.2 IC_USA_hawk = yes }
+		}
+		add_war_support = 0.05
+		set_global_flag = IC_us_seeks_talks
+	}
+	option = {
+		name = indochina.50.d
+		trigger = {
+			NOT = { has_idea = volunteer_only }
+		}
+		ai_chance = {
+			base = 10
+			modifier = { factor = 0 IC_hist_USA = yes }
+			modifier = { factor = 3 IC_USA_dove = yes }
+			modifier = { factor = 0 IC_USA_hawk = yes }
+		}
+		add_ideas = volunteer_only
+		add_war_support = 0.08
+		add_stability = 0.02
 	}
 }
 

@@ -26,6 +26,7 @@ Hubert Humphrey        USA_hubert_humphrey        United States  leader
 George McGovern        USA_george_mcgovern        United States  leader
 Gerald Ford            USA_gerald_ford            United States  leader
 Le Duan                VIN_le_duan                North Vietnam  leader
+Truong Chinh           VIN_truong_chinh           North Vietnam  leader
 Vo Nguyen Giap         VIN_vo_nguyen_giap         North Vietnam  field marshal
 Van Tien Dung          VIN_van_tien_dung          North Vietnam  general
 Hoang Van Thai         VIN_hoang_van_thai         North Vietnam  general

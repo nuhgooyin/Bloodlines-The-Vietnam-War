@@ -45,7 +45,7 @@ SPEC = json.loads(r"""
 {
  "mod_name": "bloodlinesthevietnamwar",
  "mod_title": "Bloodlines: The Vietnam War",
- "version": "0.4.3",
+ "version": "0.4.4",
  "anchors": [[1918, 1945], [1936, 1950], [1946, 1975]],
  "pace": 2.5,
  "lags": {

@@ -377,6 +377,24 @@ characters = {
 			id = -1
 		}
 	}
+	VIN_truong_chinh = {
+		name = VIN_truong_chinh
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/indochina/unknown_civilian.png"
+				small = "gfx/advisors/indochina/unknown_civilian.png"
+			}
+			army = {
+				large = "gfx/leaders/indochina/unknown_army.png"
+				small = "gfx/advisors/indochina/unknown_army.png"
+			}
+		}
+		country_leader = {
+			ideology = marxism
+			expire = "1990.1.1.1"
+			id = -1
+		}
+	}
 	VIN_vo_nguyen_giap = {
 		name = VIN_vo_nguyen_giap
 		portraits = {

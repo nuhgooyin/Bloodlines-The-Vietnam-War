@@ -33,6 +33,7 @@ LEADER_CHARS = {
     "USA_george_mcgovern": ("George McGovern", "liberalism"),
     "USA_gerald_ford": ("Gerald Ford", "conservatism"),
     "VIN_le_duan": ("Le Duan", "leninism"),
+    "VIN_truong_chinh": ("Truong Chinh", "marxism"),
 }
 LEADERS = {
     "VIN": {D54: "VIN_ho_chi_minh", D63: "VIN_ho_chi_minh", D68: "VIN_ho_chi_minh"},

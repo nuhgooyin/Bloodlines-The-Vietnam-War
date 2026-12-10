@@ -137,6 +137,12 @@ IC_install_VIN_le_duan = {
 	log = "[GetDateText]: [Root.GetName]: VIN_le_duan takes office"
 }
 
+IC_install_VIN_truong_chinh = {
+	if = { limit = { NOT = { has_character = VIN_truong_chinh } } recruit_character = VIN_truong_chinh }
+	promote_character = VIN_truong_chinh
+	log = "[GetDateText]: [Root.GetName]: VIN_truong_chinh takes office"
+}
+
 IC_install_SIA_thanom_kittikachorn = {
 	if = { limit = { NOT = { has_character = SIA_thanom_kittikachorn } } recruit_character = SIA_thanom_kittikachorn }
 	promote_character = SIA_thanom_kittikachorn
@@ -200,6 +206,8 @@ IC_rvn_coup_succeeds = {
 	}
 	if = { limit = { has_character = RVN_ngo_dinh_diem } retire_character = RVN_ngo_dinh_diem }
 	if = { limit = { has_idea = IC_buddhist_crisis } remove_ideas = IC_buddhist_crisis }
+	if = { limit = { has_idea = IC_buddhist_protests } remove_ideas = IC_buddhist_protests }
+	if = { limit = { has_idea = IC_without_the_nhus } remove_ideas = IC_without_the_nhus }
 	add_ideas = IC_juntas
 	set_country_flag = { flag = IC_junta_years days = 540 value = 1 }
 	set_party_name = { ideology = neutrality long_name = RVN_neutrality_party_coup_long name = RVN_neutrality_party_coup }
@@ -526,7 +534,8 @@ IC_do_rvn_send_the_french_home = {
 }
 
 IC_do_rvn_reconcile_the_buddhists = {
-	remove_ideas = IC_buddhist_crisis
+	if = { limit = { has_idea = IC_buddhist_crisis } remove_ideas = IC_buddhist_crisis }
+	if = { limit = { has_idea = IC_buddhist_protests } remove_ideas = IC_buddhist_protests }
 	add_stability = 0.05
 	set_global_flag = IC_buddhists_reconciled
 	set_global_flag = IC_done_rvn_reconcile_the_buddhists
@@ -744,6 +753,9 @@ IC_war_setup_1963 = {
 	set_global_flag = IC_election_1960
 	set_global_flag = IC_usa_dem_in_office
 	set_global_flag = IC_buddhist_crisis_began
+	set_global_flag = IC_communique_event
+	set_global_flag = IC_raids_event
+	set_global_flag = IC_pagoda_raids
 	if = { limit = { country_exists = USA } USA = { set_variable = { IC_aid_RVN = 3 } IC_refresh_aid_RVN = yes } }
 	if = { limit = { country_exists = USA } USA = { set_variable = { IC_aid_LAO = 2 } IC_refresh_aid_LAO = yes } }
 	if = { limit = { country_exists = USA } USA = { set_variable = { IC_aid_SIA = 2 } IC_refresh_aid_SIA = yes } }
@@ -783,10 +795,13 @@ IC_war_setup_1968 = {
 	set_global_flag = IC_kennedy_shot
 	set_global_flag = IC_sarit_died
 	set_global_flag = IC_done_rvn_coup
-	set_global_flag = IC_buddhist_crisis_began
 	set_global_flag = IC_rolling_thunder_on
 	set_global_flag = IC_cam_refused_us_aid
 	set_global_flag = IC_sihanouk_trail_open
+	set_global_flag = IC_buddhist_crisis_began
+	set_global_flag = IC_communique_event
+	set_global_flag = IC_raids_event
+	set_global_flag = IC_pagoda_raids
 	if = { limit = { country_exists = USA } USA = { set_variable = { IC_aid_RVN = 3 } IC_refresh_aid_RVN = yes } }
 	if = { limit = { country_exists = USA } USA = { set_variable = { IC_aid_LAO = 3 } IC_refresh_aid_LAO = yes } }
 	if = { limit = { country_exists = USA } USA = { set_variable = { IC_aid_SIA = 3 } IC_refresh_aid_SIA = yes } }

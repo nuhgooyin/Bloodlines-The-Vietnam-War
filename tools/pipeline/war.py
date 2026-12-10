@@ -1,4 +1,4 @@
-"""The war layer (0.4.3): historical mode, foreign aid, the war's decisions and events, and the start-up state that goes
+"""The war layer (0.4.3; event choices 0.4.4): historical mode, foreign aid, the war's decisions and events, and the start-up state that goes
 with each bookmark. Called by s08_write.py with its helpers; writes its own files and returns the localisation, the
 on_action lines and the start-up calls for s08 to merge into its own files.
 
@@ -143,8 +143,14 @@ def build(c):
          "The government must break them or buy them.")
     idea("IC_sect_payments", "generic_foreign_capital", dict(consumer_goods_factor=0.05, political_power_gain=-0.1), "Payments to the Sects",
          "The sect leaders keep their fiefs and their armies fight for the government, at a price.")
+    idea("IC_buddhist_protests", "generic_democratic_opposition", dict(stability_factor=-0.05, political_power_gain=-0.1), "The Buddhist Protests",
+         "The shootings in Hue have brought the monks into the streets. They want an apology, compensation for the families and the "
+         "right to fly their flag.")
     idea("IC_buddhist_crisis", "JAP_buddhist_socialism", dict(stability_factor=-0.15, war_support_factor=-0.1, political_power_gain=-0.15),
-         "The Buddhist Crisis", "Pagoda raids, burning monks and student strikes: the Catholic-led regime has turned the cities against it.")
+         "The Buddhist Crisis", "Monks and students march, strike and fast in every city. The Catholic-led regime has turned the towns against it.")
+    idea("IC_without_the_nhus", "generic_disjointed_gov", dict(political_power_gain=-0.3, stability_factor=-0.05), "Without the Nhus",
+         "Ngo Dinh Nhu and his wife have gone into exile. The Buddhists are calm, but Diem has lost the man who ran his party, his police "
+         "and his special forces.")
     idea("IC_juntas", "generic_spy_coup", dict(stability_factor=-0.10, political_power_gain=-0.25, army_org_factor=-0.05, command_power_gain_mult=-0.2),
          "Revolving-Door Juntas", "Coup follows coup in Saigon. The generals purge each other while the war goes on without them.")
     idea("IC_vietnamization", "generic_army_asia_3", dict(training_time_army_factor=-0.15, experience_gain_army_factor=0.10, conscription_factor=0.10),
@@ -167,7 +173,14 @@ def build(c):
     idea("IC_general_offensive", "generic_guerilla_warfare", dict(army_attack_factor=0.2, breakthrough_factor=0.2, army_morale_factor=0.1),
          "General Offensive, General Uprising", "Every unit attacks at once, in every city of the South.")
     idea("IC_cost_of_tet", "generic_army_problems", dict(army_org_factor=-0.15, army_attack_factor=-0.1, recruitable_population_factor=-0.2),
-         "The Cost of Tet", "The uprising never came. The best southern cadres died in the cities and the North must refill the ranks.")
+         "The Cost of Tet", "The uprising never came. The best southern cadres died in the cities and the ranks must be refilled.")
+    idea("IC_northern_cadres", "generic_communist_army", dict(army_attack_factor=0.05, recruitable_population_factor=-0.1), "Northern Cadres",
+         "Northern officers and soldiers fill the Viet Cong's battalions. They fight well, but the Party in Hanoi now decides what the "
+         "southern movement does, and fewer villagers join it.")
+    idea("IC_north_first", "generic_production_bonus",
+         dict(stability_factor=0.05, war_support_factor=-0.1, production_speed_buildings_factor=0.1),
+         "The North First", "Truong Chinh's Politburo puts the building of socialism in the North first. The war in the South goes on, "
+         "but at a pace the North can bear, and Hanoi will listen to offers in Paris.")
     idea("IC_easter_offensive", "generic_armor", dict(army_attack_factor=0.15, breakthrough_factor=0.15), "The Easter Offensive",
          "Tanks and artillery, in the open: the People's Army attacks across the DMZ, in the highlands and towards Saigon at once.")
     idea("IC_final_offensive", "generic_morale_bonus", dict(army_attack_factor=0.2, breakthrough_factor=0.2, army_speed_factor=0.15),
@@ -259,7 +272,7 @@ def build(c):
     for tok in PRESIDENTS:
         if tok != "USA_dwight_d_eisenhower":
             effects += install(tok, "D" if tok in DEM else "R")
-    for tok in ("VIN_le_duan", "SIA_thanom_kittikachorn", "RVN_nguyen_van_thieu"):
+    for tok in ("VIN_le_duan", "VIN_truong_chinh", "SIA_thanom_kittikachorn", "RVN_nguyen_van_thieu"):
         effects += install(tok)
 
     # the United States (and Thailand, if the AI runs it) leave the war: peace with every communist enemy, troops home
@@ -293,6 +306,8 @@ def build(c):
                     "country_leader = {", "ideology = despotism", 'expire = "1990.1.1.1"', "traits = { }", "}", "}",
                     "if = { limit = { has_character = RVN_ngo_dinh_diem } retire_character = RVN_ngo_dinh_diem }",
                     "if = { limit = { has_idea = IC_buddhist_crisis } remove_ideas = IC_buddhist_crisis }",
+                    "if = { limit = { has_idea = IC_buddhist_protests } remove_ideas = IC_buddhist_protests }",
+                    "if = { limit = { has_idea = IC_without_the_nhus } remove_ideas = IC_without_the_nhus }",
                     "add_ideas = IC_juntas",
                     "set_country_flag = { flag = IC_junta_years days = 540 value = 1 }",
                     "set_party_name = { ideology = neutrality long_name = RVN_neutrality_party_coup_long name = RVN_neutrality_party_coup }",
@@ -372,7 +387,7 @@ def build(c):
                f"NOT = {{ has_global_flag = {done('IC_usa_stand_by_diem')} }}"],
       available=["RVN = { OR = { has_idea = IC_buddhist_crisis has_stability < 0.3 } }"], cost=50, hist="1963.10.5",
       effect=["RVN = { set_country_flag = { flag = IC_coup_pending days = 60 value = 1 } country_event = { id = indochina.10 days = 27 } }"],
-      ai=["factor = 3 RVN = { has_stability < 0.2 }"])
+      ai=["factor = 3 RVN = { has_stability < 0.2 }", "factor = 3 has_global_flag = IC_pagoda_raids"])
     D("IC_usa_stand_by_diem", "USA", W, "generic_civil_support", "Stand by Diem",
       "Sink or swim with Ngo Dinh Diem. The plotters will get no encouragement from the embassy, and Saigon a vote of confidence.",
       visible=["country_exists = RVN", "RVN = { has_country_leader = { character = RVN_ngo_dinh_diem ruling_only = yes } }",
@@ -525,17 +540,18 @@ def build(c):
       "Agree to talk with the Americans in Paris, and keep fighting while the talks go on.",
       visible=["country_exists = USA", "NOT = { has_global_flag = IC_paris_talks }"],
       available=["USA = { IC_usa_fighting_in_vietnam = yes }",
-                 f"OR = {{ has_global_flag = IC_us_seeks_talks has_global_flag = {done('IC_vin_general_offensive')} USA = {{ has_war_support < 0.35 }} }}"],
+                 f"OR = {{ has_global_flag = IC_us_seeks_talks has_global_flag = {done('IC_vin_general_offensive')} USA = {{ has_war_support < 0.35 }} "
+                 "has_country_flag = IC_north_first }"],
       hist="1968.5.13",
       effect=["set_global_flag = IC_paris_talks", "add_political_power = 50", "USA = { add_war_support = 0.03 }"],
-      ai=["factor = 3 has_war_support < 0.5"])
+      ai=["factor = 3 has_war_support < 0.5", "factor = 3 has_country_flag = IC_north_first"])
     D("IC_vin_easter_offensive", "VIN", W, "generic_operation", "The Nguyen Hue Offensive",
       "With the Americans leaving, attack in the open: tanks across the DMZ, in the highlands and up Route 13 towards Saigon.",
       visible=["country_exists = RVN"], available=["has_war_with = RVN", f"OR = {{ has_global_flag = {done('IC_usa_vietnamization')} has_global_flag = IC_us_left_war date > 1971.6.1 }}"],
       cost=50, hist="1972.3.30",
       effect=["add_timed_idea = { idea = IC_easter_offensive days = 120 }", "VIN = { load_oob = \"VIN_easter_offensive\" }",
               f"add_manpower = -{oobs['VIN_easter_offensive']}", "add_war_support = -0.02"],
-      ai=["factor = 3 NOT = { USA = { has_war_with = VIN } }"])
+      ai=["factor = 3 NOT = { USA = { has_war_with = VIN } }", "factor = 0.3 has_country_flag = IC_north_first"])
     D("IC_vin_final_offensive", "VIN", W, "generic_operation", "The Ho Chi Minh Campaign",
       "The Americans are gone and will not come back. Take Ban Me Thuot, cut the South in two and drive on Saigon.",
       visible=["country_exists = RVN"],
@@ -544,7 +560,7 @@ def build(c):
       effect=["add_timed_idea = { idea = IC_final_offensive days = 150 }", "VIN = { load_oob = \"VIN_final_offensive\" }",
               f"add_manpower = -{oobs['VIN_final_offensive']}",
               "if = { limit = { country_exists = USA USA = { check_variable = { IC_aid_RVN < 2 } } } RVN = { add_timed_idea = { idea = IC_southern_collapse days = 90 } } }"],
-      ai_base=2)
+      ai_base=2, ai=["factor = 0.5 has_country_flag = IC_north_first"])
 
     # ---------------------------------------------------------------- China
     D("IC_prc_support_troops", "PRC", W, "generic_army_support", "Send Support Troops",
@@ -604,9 +620,11 @@ def build(c):
       visible=["has_idea = IC_french_corps"], hist="1956.4.28", effect=["IC_french_leave = yes"],
       ai=["factor = 3 NOT = { has_idea = IC_the_sects }"])
     D("IC_rvn_reconcile_the_buddhists", "RVN", SG, "generic_civil_support", "Reconcile with the Buddhists",
-      "Free the arrested monks, punish the pagoda raids and send Madame Nhu abroad. Diem keeps power, if not face.",
-      visible=["has_idea = IC_buddhist_crisis"], cost=100,
-      effect=["remove_ideas = IC_buddhist_crisis", "add_stability = 0.05", "set_global_flag = IC_buddhists_reconciled"],
+      "Free the arrested monks, lift the flag ban and meet the Buddhists' demands. Diem keeps power, if not face.",
+      visible=["OR = { has_idea = IC_buddhist_crisis has_idea = IC_buddhist_protests }"], cost=100,
+      effect=["if = { limit = { has_idea = IC_buddhist_crisis } remove_ideas = IC_buddhist_crisis }",
+              "if = { limit = { has_idea = IC_buddhist_protests } remove_ideas = IC_buddhist_protests }",
+              "add_stability = 0.05", "set_global_flag = IC_buddhists_reconciled"],
       ai=["factor = 2 has_political_power > 120"])
     D("IC_rvn_national_leadership_council", "RVN", SG, "generic_political_address", "The National Leadership Council",
       "The young generals end the coups: Nguyen Van Thieu as head of state, Nguyen Cao Ky as prime minister, and a new constitution to follow.",
@@ -786,7 +804,15 @@ def build(c):
                              "set_global_flag = IC_sarit_died", "country_event = { id = indochina.8 }", "}"])
     ev_weekly["RVN"] += fmt(["# the Buddhist crisis: the Hue shootings of 8 May 1963, under Diem", "if = {", "limit = {", "date > 1963.5.7",
                              "NOT = { has_global_flag = IC_buddhist_crisis_began }", "has_country_leader = { character = RVN_ngo_dinh_diem ruling_only = yes }", "}",
-                             "set_global_flag = IC_buddhist_crisis_began", "country_event = { id = indochina.13 }", "}"])
+                             "set_global_flag = IC_buddhist_crisis_began", "country_event = { id = indochina.13 }", "}",
+                             "# the joint communique of 16 June 1963, if the protests go on",
+                             "if = {", "limit = {", "date > 1963.6.15", "NOT = { has_global_flag = IC_communique_event }", "has_idea = IC_buddhist_protests",
+                             "has_country_leader = { character = RVN_ngo_dinh_diem ruling_only = yes }", "}",
+                             "set_global_flag = IC_communique_event", "country_event = { id = indochina.14 }", "}",
+                             "# Nhu's pagoda raids of 21 August 1963, if the crisis goes on",
+                             "if = {", "limit = {", "date > 1963.8.20", "NOT = { has_global_flag = IC_raids_event }", "has_idea = IC_buddhist_crisis",
+                             "has_country_leader = { character = RVN_ngo_dinh_diem ruling_only = yes }", "}",
+                             "set_global_flag = IC_raids_event", "country_event = { id = indochina.15 }", "}"])
     ev_weekly["RVN"] += fmt(["# France takes its last troops home by 1957 at the latest", "if = {", "limit = {", "date > 1956.12.31", "has_idea = IC_french_corps", "}",
                              "IC_french_leave = yes", "country_event = { id = indochina.9 }", "}"])
     for t in set(weekly) | set(ev_weekly):
@@ -821,10 +847,10 @@ def build(c):
     done_by[D68] = done_by[D63] + ["IC_usa_green_light_coup", "IC_rvn_national_leadership_council", "IC_usa_tonkin_resolution",
                                    "IC_usa_commit_combat_forces", "IC_usa_rolling_thunder", "IC_vin_open_southern_front", "IC_prc_support_troops",
                                    "IC_cam_renounce_us_aid", "IC_cam_sihanouk_trail", "IC_sia_send_the_cobras"]
-    flags_by = {D54: [], D63: ["IC_election_1960", "IC_usa_dem_in_office", "IC_buddhist_crisis_began"],
+    buddhist_flags = ["IC_buddhist_crisis_began", "IC_communique_event", "IC_raids_event", "IC_pagoda_raids"]
+    flags_by = {D54: [], D63: ["IC_election_1960", "IC_usa_dem_in_office"] + buddhist_flags,
                 D68: ["IC_election_1960", "IC_election_1964", "IC_usa_dem_in_office", "IC_kennedy_shot", "IC_sarit_died", "IC_done_rvn_coup",
-                      "IC_buddhist_crisis_began",
-                      "IC_rolling_thunder_on", "IC_cam_refused_us_aid", "IC_sihanouk_trail_open"]}
+                      "IC_rolling_thunder_on", "IC_cam_refused_us_aid", "IC_sihanouk_trail_open"] + buddhist_flags}
     ideas_by = {D54: {"RVN": ["IC_french_corps", "IC_the_sects"], "PTL": ["IC_hanoi_support"]},
                 D63: {"RVN": ["IC_buddhist_crisis"], "PTL": ["IC_hanoi_support"], "LAO": ["IC_secret_war"]},
                 D68: {"PTL": ["IC_hanoi_support"], "LAO": ["IC_secret_war"], "VIN": ["IC_under_the_bombs", "IC_chinese_support_troops"],
@@ -875,13 +901,15 @@ PICTURES = {
     "tet_usa": ("report_event_chinese_soldiers_fighting", "report_event_us_embassy_attack_tet"),
     "tet": ("report_event_chinese_soldiers_fighting", "report_event_tet_offensive"),
     "rvn_rally": ("report_event_soldiers_marching", "report_event_VIN_generalstaff"),
-    "nlf_losses": ("report_event_dead_soldiers", "report_event_peoplesarmy"),
+    "nlf_losses": ("report_event_dead_soldiers", "report_event_VIN_vietconguprising"),
     "aid_usa": ("report_event_generic_lend_lease", "report_event_usmilitaryaide1"),
     "aid_prc": ("report_event_generic_lend_lease", "report_event_prcmilitaryaide1"),
     "talks": ("report_event_generic_sign_treaty1", "report_event_parispeaceaccords"),
     "war_goes_on": ("report_event_chinese_soldiers", "report_event_warcontinues1"),
     "protest": ("report_event_gathering_protest", "report_event_uncle_sam"),
-    "buddhists": ("report_event_gathering_protest", "report_event_VIN_buddhistcrackdown"),
+    "buddhist_protest": ("report_event_india_protests2", "report_event_1963_buddhist_crisis"),
+    "communique": ("report_event_generic_sign_treaty1", None),
+    "buddhists": ("report_event_JAP_communists_arrested", "report_event_VIN_buddhistcrackdown"),
 }
 VANILLA_PIC_PATH = "gfx/event_pictures/{}.dds"
 
@@ -906,10 +934,13 @@ def events(c, loc):
         if tag_trigger:
             o += ["trigger = {"] + tag_trigger + ["}"]
         o += ["immediate = {", log(f"event {eid}")] + list(immediate or []) + ["}"]
-        for k, (oname, eff, ai) in enumerate(options):
+        for k, opt in enumerate(options):
+            oname, eff, ai = opt[:3]
             ok = f"{eid}.{chr(97 + k)}"
             loc(ok, oname)
             o += ["option = {", f"name = {ok}"]
+            if len(opt) > 3 and opt[3]:            # the option's own trigger: shown only when it holds
+                o += ["trigger = {"] + list(opt[3]) + ["}"]
             if ai:
                 o += ["ai_chance = {"] + ai + ["}"]
             o += list(eff) + ["}"]
@@ -964,10 +995,16 @@ def events(c, loc):
     ev(6, "Nixon Resigns", "Facing impeachment over Watergate, President Nixon resigns. Gerald Ford becomes president.",
        "scandal", [("Our long national nightmare is over", ["IC_install_USA_gerald_ford = yes", "retire_character = USA_richard_nixon", "add_stability = -0.1",
                                                             "add_war_support = -0.05"], [])])
-    ev(7, "Uncle Ho Is Dead", "Ho Chi Minh has died in Hanoi. The Politburo rules collectively; Le Duan, the party's first secretary, leads it. "
-                              "His testament asks the nation to fight on until the South is free.",
-       "funeral_asia", [("We will carry out his testament", ["IC_install_VIN_le_duan = yes", "retire_character = VIN_ho_chi_minh", "add_war_support = 0.05",
-                                                             "add_stability = -0.03"], [])])
+    ev(7, "Uncle Ho Is Dead", "Ho Chi Minh has died in Hanoi. His testament asks the nation to fight on until the South is free, but the "
+                              "Politburo must decide who leads it and what comes first: Le Duan, the party's first secretary, who has always "
+                              "put the South first, or Truong Chinh, who would build socialism in the North before anything else.",
+       "funeral_asia",
+       [("Le Duan: the South first", ["IC_install_VIN_le_duan = yes", "retire_character = VIN_ho_chi_minh", "add_war_support = 0.05",
+                                      "add_stability = -0.03"],
+         ["base = 70", "modifier = { factor = 100 IC_hist_VIN = yes }"]),
+        ("Truong Chinh: the North first", ["IC_install_VIN_truong_chinh = yes", "retire_character = VIN_ho_chi_minh", "add_stability = 0.03",
+                                           "add_timed_idea = { idea = IC_north_first days = 730 }", "set_country_flag = IC_north_first"],
+         ["base = 30", "modifier = { factor = 0 IC_hist_VIN = yes }", "modifier = { factor = 2 has_war_support < 0.4 }"])])
     ev(8, "Sarit Is Dead", "Field Marshal Sarit Thanarat has died. Thanom Kittikachorn succeeds him as prime minister.",
        "funeral", [("Thanom takes over", ["IC_install_SIA_thanom_kittikachorn = yes", "retire_character = SIA_sarit_thanarat"], [])])
     # ---- South Vietnam (9-12)
@@ -984,12 +1021,40 @@ def events(c, loc):
     ev(11, "Diem Overthrown", "President Ngo Dinh Diem and his brother Nhu have been killed after a military coup in Saigon. A council of generals "
                               "under Duong Van Minh takes power.", "GFX_news_event_saf_coup",
        [("The war goes on", [], [])], news=True, major=True)
-    ev(12, "Diem Survives", "The coup in Saigon has failed. Diem knows who encouraged the plotters.", "coup",
-       [("Unfortunate", ["add_war_support = -0.02"], [])])
+    ev(12, "Diem Survives", "The coup in Saigon has failed, and Diem knows who encouraged the plotters. Washington must make its peace "
+                            "with him or keep up the pressure.", "coup",
+       [("Work with him after all", ["add_war_support = -0.02", "if = { limit = { country_exists = RVN } RVN = { add_stability = 0.03 } }"],
+         ["base = 50", "modifier = { factor = 3 IC_USA_hawk = yes }", "modifier = { factor = 0.3 IC_USA_dove = yes }"]),
+        ("Cut aid until he reforms", ["if = { limit = { check_variable = { IC_aid_RVN > 0 } } add_to_variable = { IC_aid_RVN = -1 } IC_refresh_aid_RVN = yes }",
+                                      "if = { limit = { country_exists = RVN } RVN = { add_stability = -0.05 } }"],
+         ["base = 50", "modifier = { factor = 3 IC_USA_dove = yes }", "modifier = { factor = 0.3 IC_USA_hawk = yes }"])])
     # ---- Tet (20-23)
-    ev(13, "Vesak in Hue", "Government troops have fired on Buddhists protesting a ban on their flags in Hue on the Buddha's birthday. Monks are "
-                           "fasting and marching across the South, and the government calls them communist dupes.", "buddhists",
-       [("Order must be kept", ["add_ideas = IC_buddhist_crisis"], [])])
+    ev(13, "Vesak in Hue", "Government troops have fired on Buddhists protesting a ban on their flags in Hue on the Buddha's birthday. The "
+                           "monks want an apology, compensation for the families and the right to fly their flag. The government says a Viet "
+                           "Cong grenade did the killing.", "buddhist_protest",
+       [("Blame the Viet Cong", ["add_ideas = IC_buddhist_protests"],
+         ["base = 60", "modifier = { factor = 100 IC_hist_RVN = yes }"]),
+        ("Lift the flag ban and compensate the families", ["add_political_power = -50", "set_global_flag = IC_buddhists_reconciled"],
+         ["base = 40", "modifier = { factor = 0 IC_hist_RVN = yes }", "modifier = { factor = 1.5 has_political_power > 100 }"])])
+    ev(14, "The Joint Communique", "After weeks of marches and hunger strikes, the government and the Buddhist leaders have agreed a joint "
+                                   "communique: the flag ban lifted, the arrested freed, the families compensated. Ngo Dinh Nhu calls it a "
+                                   "surrender.", "communique",
+       [("Sign it and stall", ["remove_ideas = IC_buddhist_protests", "add_ideas = IC_buddhist_crisis"],
+         ["base = 50", "modifier = { factor = 100 IC_hist_RVN = yes }"]),
+        ("Sign it and keep it", ["remove_ideas = IC_buddhist_protests", "add_political_power = -75", "add_stability = -0.03",
+                                 "set_global_flag = IC_buddhists_reconciled"],
+         ["base = 50", "modifier = { factor = 0 IC_hist_RVN = yes }", "modifier = { factor = 1.5 has_political_power > 75 }"])],
+       tag_trigger=["has_idea = IC_buddhist_protests"])
+    ev(15, "Nhu's Plan", "Ngo Dinh Nhu wants to end the protests in a single night: martial law, then his Special Forces into Xa Loi and the "
+                         "other pagodas to arrest the monks. The Americans will be furious.", "buddhists",
+       [("Let Nhu clear the pagodas", ["add_stability = -0.05", "add_war_support = -0.03", "set_global_flag = IC_pagoda_raids"],
+         ["base = 40", "modifier = { factor = 100 IC_hist_RVN = yes }"]),
+        ("Rein him in", ["add_political_power = -50"],
+         ["base = 30", "modifier = { factor = 0 IC_hist_RVN = yes }"]),
+        ("Send the Nhus abroad", ["remove_ideas = IC_buddhist_crisis", "add_timed_idea = { idea = IC_without_the_nhus days = 365 }",
+                                  "set_global_flag = IC_buddhists_reconciled"],
+         ["base = 30", "modifier = { factor = 0 IC_hist_RVN = yes }", "modifier = { factor = 2 has_stability < 0.3 }"])],
+       tag_trigger=["has_idea = IC_buddhist_crisis"])
     ev(20, "The Tet Offensive", "In the first hours of the lunar new year, Viet Cong and North Vietnamese troops attacked more than a hundred towns "
                                 "across South Vietnam, and fought their way into the grounds of the American embassy in Saigon.",
        "GFX_news_event_chinese_soldiers_march", [("The war has come to the cities", [], [])], news=True, major=True)
@@ -1003,8 +1068,15 @@ def events(c, loc):
        immediate=["add_war_support = -0.1"])
     ev(22, "The South Stands", "The uprising the communists expected never came. Shocked and angry, South Vietnamese rally to the government.",
        "rvn_rally", [("They did not rise", ["add_war_support = 0.1", "add_stability = 0.05"], [])])
-    ev(23, "The Cost of Tet", "The general offensive has bled the southern main forces white. Northern soldiers will have to fill the Viet Cong battalions.",
-       "nlf_losses", [("We will rebuild", ["add_timed_idea = { idea = IC_cost_of_tet days = 365 }", "add_manpower = -15000"], [])])
+    ev(23, "The Cost of Tet", "The general offensive has bled the southern main forces white. The battalions must be refilled: quickly, "
+                              "with soldiers from the North, or slowly, from the villages of the South.",
+       "nlf_losses",
+       [("Northern regulars fill the ranks", ["add_timed_idea = { idea = IC_cost_of_tet days = 180 }", "add_manpower = -5000",
+                                              "if = { limit = { NOT = { has_idea = IC_northern_cadres } } add_ideas = IC_northern_cadres }",
+                                              "if = { limit = { country_exists = VIN } VIN = { add_manpower = -10000 } }"],
+         ["base = 60", "modifier = { factor = 100 IC_hist_NLF = yes }"]),
+        ("Rebuild from the villages", ["add_timed_idea = { idea = IC_cost_of_tet days = 365 }", "add_manpower = -15000"],
+         ["base = 40", "modifier = { factor = 0 IC_hist_NLF = yes }"])])
     # ---- aid requests (30-35)
     for base, donor, pic in ((30, "USA", "aid_usa"), (33, "PRC", "aid_prc")):
         recips = [r for d_, r in AID_PAIRS if d_ == donor]
@@ -1025,7 +1097,8 @@ def events(c, loc):
     # ---- the end of the American war (40-44)
     ev(40, "The Americans Offer Terms", "In Paris, Kissinger offers a cease-fire: the Americans leave within sixty days and the prisoners are exchanged. "
                                         "Our troops stay where they stand in the South, and Thieu stays in Saigon.", "talks",
-       [("Sign", ["IC_paris_accords_signed = yes"], ["base = 70", "modifier = { factor = 100 IC_hist_VIN = yes }"]),
+       [("Sign", ["IC_paris_accords_signed = yes"], ["base = 70", "modifier = { factor = 100 IC_hist_VIN = yes }",
+                                                     "modifier = { factor = 3 has_country_flag = IC_north_first }"]),
         ("Fight on", ["FROM = { country_event = { id = indochina.42 } }"], ["base = 30", "modifier = { factor = 0 IC_hist_VIN = yes }"])])
     ev(41, "The Paris Peace Accords", "The United States, both Vietnams and the Provisional Revolutionary Government have signed an agreement on "
                                       "ending the war and restoring peace in Vietnam. The last American troops are going home. The war between "
@@ -1037,7 +1110,15 @@ def events(c, loc):
                                             "President to take all necessary measures in Southeast Asia.", "GFX_news_event_generic_usa_treaty",
        [("A blank cheque", [], [])], news=True, major=True)
     ev(50, "The Movement", "Hundreds of thousands march against the war in Washington and on the campuses. Draft cards burn and the casualty lists "
-                           "lead the evening news.", "protest", [("The silent majority is still with us", ["add_stability = -0.03"], [])])
+                           "lead the evening news.", "protest",
+       [("The silent majority is still with us", ["add_stability = -0.03"], ["base = 50", "modifier = { factor = 100 IC_hist_USA = yes }"]),
+        ("Crack down on the protests", ["add_stability = -0.06", "add_war_support = 0.03"],
+         ["base = 20", "modifier = { factor = 0 IC_hist_USA = yes }", "modifier = { factor = 3 IC_USA_hawk = yes }", "modifier = { factor = 0 IC_USA_dove = yes }"]),
+        ("Promise a way out", ["add_war_support = 0.05", "set_global_flag = IC_us_seeks_talks"],
+         ["base = 20", "modifier = { factor = 0 IC_hist_USA = yes }", "modifier = { factor = 4 IC_USA_dove = yes }", "modifier = { factor = 0.2 IC_USA_hawk = yes }"]),
+        ("End the draft", ["add_ideas = volunteer_only", "add_war_support = 0.08", "add_stability = 0.02"],
+         ["base = 10", "modifier = { factor = 0 IC_hist_USA = yes }", "modifier = { factor = 3 IC_USA_dove = yes }", "modifier = { factor = 0 IC_USA_hawk = yes }"],
+         ["NOT = { has_idea = volunteer_only }"])])
     ev(61, "China Enters the War", "Chinese divisions are crossing into North Vietnam to fight the Americans and their allies.",
        "GFX_news_event_chinese_soldiers_mountain", [("Korea all over again", [], [])], news=True, major=True)
     # sprites: vanilla pictures in this build; s14 points them at Bloodlines' own pictures

@@ -79,6 +79,14 @@ ideas = {
 				political_power_gain = -0.1
 			}
 		}
+		IC_buddhist_protests = {
+			picture = generic_democratic_opposition
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.05
+				political_power_gain = -0.1
+			}
+		}
 		IC_buddhist_crisis = {
 			picture = JAP_buddhist_socialism
 			removal_cost = -1
@@ -86,6 +94,14 @@ ideas = {
 				stability_factor = -0.15
 				war_support_factor = -0.1
 				political_power_gain = -0.15
+			}
+		}
+		IC_without_the_nhus = {
+			picture = generic_disjointed_gov
+			removal_cost = -1
+			modifier = {
+				political_power_gain = -0.3
+				stability_factor = -0.05
 			}
 		}
 		IC_juntas = {
@@ -171,6 +187,23 @@ ideas = {
 				army_org_factor = -0.15
 				army_attack_factor = -0.1
 				recruitable_population_factor = -0.2
+			}
+		}
+		IC_northern_cadres = {
+			picture = generic_communist_army
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.05
+				recruitable_population_factor = -0.1
+			}
+		}
+		IC_north_first = {
+			picture = generic_production_bonus
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				war_support_factor = -0.1
+				production_speed_buildings_factor = 0.1
 			}
 		}
 		IC_easter_offensive = {

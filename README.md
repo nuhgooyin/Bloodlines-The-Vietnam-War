@@ -1,6 +1,6 @@
 # Bloodlines: The Vietnam War
 
-A Hearts of Iron IV (1.20.*) total conversion of the Vietnam War, version 0.4.3, on the Indochina map:
+A Hearts of Iron IV (1.20.*) total conversion of the Vietnam War, version 0.4.4, on the Indochina map:
 a regional map of mainland Southeast Asia at about 25 km per province, three bookmarks (22 July 1954, 1 October 1963,
 1 January 1968), Viet Cong base areas inside South Vietnam, the Khmer Rouge and the Khmer Republic as decisions, and
 the technology tree moved onto 1945-1975.
@@ -134,7 +134,8 @@ THE THREE BOOKMARKS
   All are playable; the bookmark screen lists seven per date, the others can be picked on the map.
   Leaders per date (Diem, Thieu; Eisenhower, Kennedy, Johnson; Phibun, Sarit, Thanom; Ho, Mao,
   Souvanna Phouma, Souphanouvong, Sihanouk, Nguyen Huu Tho) and a few generals per country; events
-  bring in the rest (Duong Van Minh, Nixon, Goldwater, Humphrey, McGovern, Ford, Le Duan, Lon Nol).
+  bring in the rest (Duong Van Minh, Nixon, Goldwater, Humphrey, McGovern, Ford, Le Duan, Truong Chinh,
+  Lon Nol).
   Laws per country and date (conscription and economy: North Vietnam on extensive conscription from
   1954 and service by requirement and a war economy by 1968, South Vietnam from limited conscription
   to extensive, the Viet Cong and Khmer Rouge all-out, Cambodia and Laos on volunteers at first).
@@ -146,7 +147,9 @@ THE WAR: HISTORICAL MODE, DECISIONS AND EVENTS
   follows (the AI only takes a historical decision once it could really be taken).
   Historical mode is the game's own "Historical Focus" setting (game rules screen). The "Vietnam War"
   rules override it per country: Historical, Free, or follow the setting; the United States also has
-  Hawk and Dove. Every decision and event writes a line to game.log, so a run can be checked.
+  Hawk and Dove. Events that put a choice to a country offer its player the alternatives too; in
+  historical mode the AI takes the historical option. Every decision and event writes a line to
+  game.log, so a run can be checked.
   Foreign aid      The United States aids South Vietnam, Laos, Thailand and Cambodia, China aids North
                    Vietnam, each at a level of 0-3 (a national spirit on the receiver): equipment every
                    month, paid for in political power. Donors raise or cut it with decisions,
@@ -162,21 +165,29 @@ THE WAR: HISTORICAL MODE, DECISIONS AND EVENTS
                    (1972), terms in Paris (1973: the Americans leave the war); and, off history's path,
                    bring the boys home without a treaty, or go back in when Saigon is falling.
                    War weariness costs war support every month while Americans fight, more while the
-                   North is bombed. Presidential elections in 1960, 1964, 1968 and 1972 (events; in
+                   North is bombed; when it falls below 30 % the antiwar movement forces a choice (the
+                   silent majority, a crackdown, a promise of a way out that opens the Paris talks, or
+                   the end of the draft). Presidential elections in 1960, 1964, 1968 and 1972 (events; in
                    historical mode Kennedy, Johnson, Nixon twice); Kennedy's assassination and Nixon's
-                   resignation in historical mode.
+                   resignation in historical mode. If a coup against Diem fails, Washington works with
+                   him again or cuts his aid.
   North Vietnam    Found the NLF (1960), open the southern front (1964), the Tet general offensive
                    (1968: offensive spirits for 60 days, the Viet Cong raise more battalions, then pay for
                    it; the Americans lose heart, Saigon rallies), talks in Paris (1968), the Easter
                    offensive (1972) and the Ho Chi Minh Campaign (1975; South Vietnam collapses faster if
-                   American aid has been cut). Ho Chi Minh dies in 1969 and Le Duan leads. The bombing
-                   damages a factory or a railway every month; Chinese support troops (1965-70) help
-                   with the repairs and the anti-aircraft guns.
+                   American aid has been cut). Ho Chi Minh dies in 1969: Le Duan leads and puts the
+                   South first, as in history, or Truong Chinh puts the North first (more stability,
+                   less war support, readier to talk). After Tet the Viet Cong refill their ranks with
+                   northern regulars (as in history: quick, but Hanoi runs the movement) or from the
+                   villages (slower). The bombing damages a factory or a railway every month; Chinese
+                   support troops (1965-70) help with the repairs and the anti-aircraft guns.
   South Vietnam    Break the sects or buy them (1955), proclaim the Republic (1955), send the French
-                   home (1956, by 1957 at the latest), reconcile with the Buddhists (off history's path),
-                   the generals' coup (an event after the Americans' green light, or on its own if Diem's
-                   regime is collapsing), the National Leadership Council (Thieu, 1965), general
-                   mobilization (1968), Land to the Tiller (1970).
+                   home (1956, by 1957 at the latest), the Buddhist crisis of 1963 (three events, each
+                   with a way out: the Hue shootings in May, the joint communique in June, Nhu's plan to
+                   raid the pagodas in August; or reconcile with the Buddhists by decision), the
+                   generals' coup (an event after the Americans' green light, or on its own if Diem's
+                   regime is collapsing; a Diem who defuses the crisis may never face it), the National
+                   Leadership Council (Thieu, 1965), general mobilization (1968), Land to the Tiller (1970).
   China            Support troops for the North (1965) and their withdrawal (1970), the Khmer Rouge
                    uprising (1968), and, off history's path, entering the war if American or South
                    Vietnamese troops occupy North Vietnamese territory.
