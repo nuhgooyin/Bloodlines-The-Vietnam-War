@@ -291,10 +291,48 @@ GSHHG and WDBII rivers via GMT
 geoBoundaries (CC BY 4.0)
 KDE Marble Atlas elevation (public domain)
 
+#Population and towns
+North Vietnam: census of 1 March 1960
+South Vietnam: Laenderbericht Sued-Vietnam 1972
+Laos: provincial estimates of 1962
+Cambodia: census of 1962, estimate of 1971
+Thailand: censuses of 1960 and 1970
+China: censuses of 1953, 1964 and 1982
+Town figures: populstat.info
+
+#From Bloodlines 0.2
+Leader and general portraits
+Generals
+Vietnamese and Khmer name lists
+Division names
+Main menu logo and loading screens
+Bookmark and event pictures
+
+#Bookmarks
+22 July 1954
+1 October 1963
+1 January 1968
+
+#Countries
+North Vietnam
+South Vietnam
+Viet Cong
+Laos
+Pathet Lao
+Cambodia
+Khmer Rouge
+Thailand
+China
+United States
+
 #Hearts of Iron IV
 Paradox Development Studio
 Published by Paradox Interactive
 """, bom=True)
+    # the base game's credits screen reads its first 35 entries whether the file has them or not: with 17 it read past
+    # the end and once crashed the main menu ("operator new" on a garbage length, 9 December 2026); s10 checks the count
+    n_cred = sum(1 for x in open(os.path.join(OUT, "interface", "credits.txt"), encoding="utf-8-sig").read().splitlines() if x.strip())
+    assert n_cred >= 40, n_cred
 
     # ---- README.md (the repository's front page) and INTEGRATION.md ------------------------------------------------------
     readme = open(os.path.join(SRC, "README.txt"), encoding="utf-8").read().replace("\r\n", "\n")

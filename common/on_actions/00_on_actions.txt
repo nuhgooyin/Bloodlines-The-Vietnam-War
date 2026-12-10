@@ -9,7 +9,7 @@ on_actions = {
 					limit = { date < 1963.9.30 }
 					RVN = { give_military_access = USA }
 					SIA = { give_military_access = USA }
-					IC_war_setup_1954 = yes
+					USA = { IC_war_setup_1954 = yes }
 				}
 				# 1 October 1963: the Viet Cong at war with Saigon, the Pathet Lao with Vientiane
 				if = {
@@ -104,7 +104,7 @@ on_actions = {
 					230 = { add_manpower = 811500 } 231 = { add_manpower = 124900 } 232 = { add_manpower = 122200 } 233 = { add_manpower = 523000 } 234 = { add_manpower = 81100 } 235 = { add_manpower = 69300 }
 					236 = { add_manpower = 94600 } 237 = { add_manpower = 633600 } 238 = { add_manpower = 67700 } 239 = { add_manpower = 70800 } 240 = { add_manpower = 725800 } 241 = { add_manpower = 34900 }
 					242 = { add_manpower = 151900 } 243 = { add_manpower = 615400 } 244 = { add_manpower = 298100 } 245 = { add_manpower = 107400 } 246 = { add_manpower = 99400 }
-					IC_war_setup_1963 = yes
+					USA = { IC_war_setup_1963 = yes }
 				}
 				if = {
 					limit = { date > 1967.12.31 }
@@ -149,7 +149,7 @@ on_actions = {
 					230 = { add_manpower = 1221800 } 231 = { add_manpower = 230500 } 232 = { add_manpower = 404100 } 233 = { add_manpower = 787400 } 234 = { add_manpower = 149700 } 235 = { add_manpower = 127900 }
 					236 = { add_manpower = 312900 } 237 = { add_manpower = 953900 } 238 = { add_manpower = 224000 } 239 = { add_manpower = 234200 } 240 = { add_manpower = 1092800 } 241 = { add_manpower = 64300 }
 					242 = { add_manpower = 280300 } 243 = { add_manpower = 926600 } 244 = { add_manpower = 448900 } 245 = { add_manpower = 161600 } 246 = { add_manpower = 149700 }
-					IC_war_setup_1968 = yes
+					USA = { IC_war_setup_1968 = yes }
 				}
 			}
 		}

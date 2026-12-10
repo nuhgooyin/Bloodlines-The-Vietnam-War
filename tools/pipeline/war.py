@@ -881,7 +881,9 @@ def build(c):
             o += [f"{S(n)} = {{ damage_building = {{ type = {b} damage = {v} }} }}" for n, b, v in damage68]
         o += [log(f"the war layer's {YEAR[d_]} start is set up"), "}"]
         effects += fmt(o) + [""]
-        setup[d_] = [f"IC_war_setup_{YEAR[d_]} = yes"]
+        # on_startup runs without a scope and a scripted effect needs one (1.20.1: "IC_war_setup_1954: Invalid Scope", and
+        # the setup never ran); the United States always exists, and every line inside names its own country
+        setup[d_] = [f"USA = {{ IC_war_setup_{YEAR[d_]} = yes }}"]
     files["common/scripted_effects/indochina_war_effects.txt"] = "# The war layer's effects (war.py): decisions (IC_do_*), aid, leaders, start-up.\n\n" + "\n".join(effects) + "\n"
 
     # =========================================================================================== events

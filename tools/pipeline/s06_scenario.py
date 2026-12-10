@@ -349,26 +349,39 @@ def main():
             regions[r]["states"].append(s["id"])
             regions[r]["provinces"].extend(s["provinces"])
             reg_of_state[s["id"]] = r
-    # lakes and walls: the region of their land or sea neighbours
+    # lakes and walls: the land region of their neighbours (or of a neighbouring lake that has one), never a sea region.
+    # The base game puts no lake in a sea region, and its naval AI takes any province of a sea region as a place for a
+    # fleet: a task force in a lake has no sea zone, and 1.20.1 crashed setting a new fleet's home base (December 2026).
+    # Lakes with only sea around them (the wall strips at the map's west and east edges) get lake-only regions, like the
+    # base game's Caspian Sea (no naval terrain).
     prov_region = {}
     for r, rg in enumerate(regions):
         for pid in rg["provinces"]:
             prov_region[pid] = r
     pending = [p["id"] for p in P if p["type"] == "lake"]
-    for _ in range(6):
+    for _ in range(40):
         rest = []
         for pid in pending:
-            nb = [prov_region[j] for j in adj[pid] if j in prov_region]
+            nb = [prov_region[j] for j in adj[pid] if j in prov_region and regions[prov_region[j]]["kind"] == "land"]
             if nb:
                 r = collections.Counter(nb).most_common(1)[0][0]
                 prov_region[pid] = r
                 regions[r]["provinces"].append(pid)
             else:
                 rest.append(pid)
-        pending = rest
-        if not pending:
+        if len(rest) == len(pending):
             break
-    assert not pending
+        pending = rest
+    for side, on_side in (("West Map Edge", lambda p_: P[p_ - 1]["cx"] < W / 2), ("East Map Edge", lambda p_: P[p_ - 1]["cx"] >= W / 2)):
+        provs = [pid for pid in pending if on_side(pid)]
+        if not provs:
+            continue
+        seas = [prov_region[j] for pid in provs for j in adj[pid] if j in prov_region and regions[prov_region[j]]["kind"] == "sea"]
+        clim = regions[collections.Counter(seas).most_common(1)[0][0]]["climate"] if seas else regions[0]["climate"]
+        regions.append(dict(name=side, climate=clim, states=[], provinces=provs, naval_terrain=None, kind="lake"))
+        for pid in provs:
+            prov_region[pid] = len(regions) - 1
+    assert all(pid in prov_region for pid in pending)
     regions = [rg for rg in regions if rg["provinces"]]
     for i, rg in enumerate(regions, start=1):
         rg["id"] = i

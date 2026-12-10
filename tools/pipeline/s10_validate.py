@@ -496,6 +496,16 @@ def main():
             err(f"tutorial/tutorial.txt names places not on this map: states {sorted(tst - set(states))}, "
                 f"provinces {sorted(tpv - set(defs))}, countries {sorted(ttg - mod_tags)}")
         notes.append(f"tutorial: states {sorted(tst)}, provinces {sorted(tpv)}, countries {sorted(ttg)}")
+    # the credits: the base game's credits screen reads its first 35 entries whether the file has them or not (a
+    # 17-line file once crashed the main menu, 9 December 2026)
+    cred = os.path.join(MOD, "interface", "credits.txt")
+    if os.path.isfile(cred):
+        raw = open(cred, "rb").read()
+        n_cred = sum(1 for x in raw.decode("utf-8-sig").splitlines() if x.strip())
+        if n_cred < 35:
+            err(f"interface/credits.txt has {n_cred} entries; the game's credits screen reads 35")
+        if not raw.startswith(b"\xef\xbb\xbf"):
+            err("interface/credits.txt must be UTF-8 with a BOM (the game says so in its log)")
 
     # ---------------- strategic regions -------------------------------------------------------------------
     prov_reg = {}
@@ -524,6 +534,18 @@ def main():
         if len(rs) != 1:
             err(f"state {sid} spans strategic regions {rs}")
     notes.append(f"{len(regs)} strategic regions")
+    # no lake in a sea region: the base game has none, and its naval AI takes any province of a sea region as a place for
+    # a fleet; a task force in a lake has no sea zone (1.20.1 crashed setting a new fleet's home base, December 2026).
+    # Sea regions have a naval terrain, the others none (the base game's lake-only Caspian region has none).
+    for fn in glob.glob(os.path.join(M, "strategicregions", "*.txt")):
+        t = strip_comments(open(fn, encoding="utf-8").read())
+        rid = int(re.search(r"\bid\s*=\s*(\d+)", t).group(1))
+        kinds = collections.Counter(defs[p]["type"] for p in regs.get(rid, []) if p in defs)
+        naval = re.search(r"\bnaval_terrain\s*=", t) is not None
+        if kinds["lake"] and (naval or kinds["sea"]):
+            err(f"strategic region {rid} puts lakes in with the sea: {dict(kinds)}")
+        if naval != bool(kinds["sea"]):
+            err(f"strategic region {rid}: naval_terrain {'set' if naval else 'missing'} with {dict(kinds)}")
     wp = collections.Counter()
     for ln in open(os.path.join(M, "weatherpositions.txt")).read().split():
         f = ln.split(";")
@@ -793,6 +815,23 @@ def main():
     # start-up script: per date, the effects of the branches whose date limits hold
     oa = parse(open(os.path.join(MOD, "common", "on_actions", "00_on_actions.txt"), encoding="utf-8").read())
     startup = [e for blk in vals(one(oa, "on_actions", []), "on_startup") for e in vals(blk, "effect")]
+    # on_startup runs without a scope: a scripted effect called there outside a country or state scope is refused
+    # ("IC_war_setup_1954: Invalid Scope", 1.20.1) and never runs
+    se_names = set()
+    for fn in glob.glob(os.path.join(MOD, "common", "scripted_effects", "*.txt")):
+        se_names |= set(re.findall(r"^(\w+)\s*=\s*\{", strip_comments(open(fn, encoding="utf-8").read()), flags=re.M))
+
+    def unscoped_calls(items, scoped):
+        for k, op, v in items:
+            if not isinstance(k, str):
+                continue
+            if k in se_names and not scoped:
+                err(f"on_startup calls the scripted effect {k} without a scope: the game refuses it (Invalid Scope)")
+            if isinstance(v, list):
+                inner = scoped or k in real or k.isdigit() or k.startswith(("every_", "random_", "any_")) or k in ("ROOT", "FROM", "PREV", "THIS")
+                unscoped_calls(v, inner)
+    for e in startup:
+        unscoped_calls(e, False)
 
     def branch_items(items, d):
         """Flatten if-blocks whose date limits hold on date d."""
