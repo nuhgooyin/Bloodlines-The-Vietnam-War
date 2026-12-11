@@ -984,6 +984,35 @@ sub_units = {
 	}
 }
 ''', crlf=True)
+    # The battalion's icons: the game looks them up by the battalion's name (GFX_unit_<name>_icon_medium in the division
+    # designer and the unit view, _icon_medium_white, and the text icons GFX_unit_<name>_icon_small and
+    # GFX_nato_unit_<name>_icon_small in tooltips), so a battalion of the mod's own needs sprites of its own. The base
+    # game's irregular infantry pictures. Without them: blank icons and "Couldnt find texticon: unit_ic_guerrilla_icon_small".
+    w("interface/indochina_units.gfx", '''# Icons of the mod's guerrilla battalion (common/units/indochina_guerrilla.txt): the base game's irregular infantry.
+spriteTypes = {
+	spriteType = {
+		name = "GFX_unit_ic_guerrilla_icon_medium"
+		textureFile = "gfx/interface/counters/divisions_large/unit_irregular_infantry_icon.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_ic_guerrilla_icon_medium_white"
+		textureFile = "gfx/interface/counters/divisions_small/onmap_unit_irregular_infantry_icon.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_ic_guerrilla_icon_small"
+		texturefile = "gfx/texticons/unit_irregular_infantry_icon_small.dds"
+		legacy_lazy_load = no
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_nato_unit_ic_guerrilla_icon_small"
+		texturefile = "gfx/texticons/nato_unit_irregular_infantry_icon_small.dds"
+		legacy_lazy_load = no
+	}
+}
+''', crlf=True)
     w("common/ideas/indochina_ideas.txt", '''ideas = {
 	country = {
 		IC_peoples_war = {

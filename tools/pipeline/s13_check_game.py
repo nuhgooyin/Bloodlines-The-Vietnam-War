@@ -1030,9 +1030,21 @@ def check(mod, game_root):
 
     # ---- the mod's own sprites: their pictures exist ----------------------------------------------------------------------
     for fn in files(mod, "interface/*.gfx"):
-        for name_, tex in re.findall(r'name\s*=\s*"([^"]+)"\s*texturefile\s*=\s*"([^"]+)"', read(fn)):
+        for name_, tex in re.findall(r'name\s*=\s*"([^"]+)"\s*texturefile\s*=\s*"([^"]+)"', read(fn), flags=re.I):
             if not os.path.isfile(os.path.join(mod, tex)) and tex not in G.all_files:
                 err(f"{os.path.relpath(fn, mod)}: sprite {name_} points at {tex}, which neither the mod nor the game has")
+
+    # ---- the mod's own battalions: their icons. The game looks them up by the battalion's name (division designer, unit
+    # view, tooltips); without them the icons are blank and error.log has "Couldnt find texticon: unit_<name>_icon_small".
+    n_icons = 0
+    for key in sorted(M.subunits - G.subunits):
+        for spr in (f"GFX_unit_{key}_icon_medium", f"GFX_unit_{key}_icon_medium_white", f"GFX_unit_{key}_icon_small",
+                    f"GFX_nato_unit_{key}_icon_small"):
+            n_icons += 1
+            if spr not in sprites:
+                err(f"battalion {key}: no sprite {spr} (interface/*.gfx)")
+    if M.subunits - G.subunits:
+        notes.append(f"battalions of the mod's own: {len(M.subunits - G.subunits)}, {n_icons} icon sprites")
 
     # ---- loading-screen tips: a mod that replaces some must replace every one of the game's, or the game's still show --------
     game_tips = set()
