@@ -783,7 +783,7 @@ type={{
            access("NLF", "VIN"), access("PTL", "VIN", "NLF"), access("CAM", "VIN", "NLF"), access("VIN", "NLF", "PTL"),
            "VIN = { declare_war_on = { target = RVN type = annex_everything } }",
            join("NLF", "VIN", "RVN"), join("PTL", "VIN", "RVN"), join("USA", "RVN", "VIN"), join("SIA", "RVN", "VIN"), join("LAO", "RVN", "VIN"),
-           # the Free World Forces before the armies are loaded: the game places units only where their owner or an ally
+           # the Anti-communist Forces before the armies are loaded: the game places units only where their owner or an ally
            # (same faction) holds the province, and the American and Thai divisions stand in South Vietnam (war.py)
            "USA = { IC_free_world_form = yes IC_free_world_add_SIA = yes }"
            ] + control(D68) + corridor(D68) + loads(D68)
@@ -1515,7 +1515,7 @@ HOW IT IS SET UP (for when you extend it)
   * Wars, occupied states, military access and the troops standing in other countries' territory
     are created once at game start by common/on_actions/00_on_actions.txt. History files cannot
     declare these because the wars do not exist yet when the history is read.
-  * The United States fights in a faction of the mod's own, the Free World Forces (common/factions), formed by
+  * The United States fights in a faction of the mod's own, the Anti-communist Forces (common/factions), formed by
     script when it commits its combat forces (and at the 1968 start), joined by Thailand with its volunteers
     and dismantled when the United States leaves the war. The game creates and moves units only into
     provinces held by their owner or an ally (same faction, or overlord and subject); military access and

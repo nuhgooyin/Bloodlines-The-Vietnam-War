@@ -550,7 +550,7 @@ def check(mod, game_root):
                             err(f"{os.path.relpath(fn, mod)}: {sk}: id {x} is not a country of the mod")
     if files(mod, "common/ai_strategy/*.txt") and not strat_types:
         warn("AI strategies: the game's common/ai_strategy/_documentation.md was not found, types not checked")
-    # factions (the Free World Forces): the templates the script creates exist, and their manifest, goals, rules and icon
+    # factions (the Anti-communist Forces): the templates the script creates exist, and their manifest, goals, rules and icon
     fac = {}
     for part in ("templates", "goals", "rules"):
         fac[part] = Game.top_keys(files(game_root, f"common/factions/{part}/*.txt") + files(mod, f"common/factions/{part}/*.txt"))

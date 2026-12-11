@@ -849,7 +849,7 @@ on_actions = {
 				limit = { has_idea = IC_vc_base_areas NOT = { country_exists = NLF } }
 				remove_ideas = IC_vc_base_areas
 			}
-			# fighting in Vietnam without the Free World Forces (a game saved before they existed, or a war entered without
+			# fighting in Vietnam without the Anti-communist Forces (a game saved before they existed, or a war entered without
 			# committing the forces): form them once. A player who dismantles them later is left to it (the flag stays).
 			if = {
 				limit = {
@@ -863,7 +863,7 @@ on_actions = {
 			}
 			# while the AI fights in Vietnam, the divisions it raises at the Pacific bases (its capital) land at Saigon:
 			# the island is off the map, and the AI left its new divisions there (December 2026). The teleport needs
-			# the Free World Forces: the game moves units only to provinces held by their owner or an ally.
+			# the Anti-communist Forces: the game moves units only to provinces held by their owner or an ally.
 			if = {
 				limit = {
 					is_ai = yes

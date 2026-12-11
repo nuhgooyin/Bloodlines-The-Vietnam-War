@@ -1,4 +1,4 @@
-# The manifest of the Free World Forces (war.py): the share of South Vietnam's states held by the faction. No modifiers.
+# The manifest of the Anti-communist Forces (war.py): the share of South Vietnam's states held by the faction. No modifiers.
 IC_free_world_manifest = {
 	name = IC_free_world_manifest_name
 	description = IC_free_world_manifest_desc

@@ -20,7 +20,7 @@ IC_sia_fight_in_vietnam = {
 	ai_strategy = { type = front_unit_request tag = VIN value = 40 }
 }
 
-# The Free World Forces are joined by decision only: the AI neither invites nor asks.
+# The Anti-communist Forces are joined by decision only: the AI neither invites nor asks.
 IC_usa_free_world_closed = {
 	allowed = { original_tag = USA }
 	enable = { always = yes }

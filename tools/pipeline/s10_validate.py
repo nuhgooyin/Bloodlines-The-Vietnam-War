@@ -1337,7 +1337,7 @@ def main():
     n_icons = len(set(re.findall(r"^\tIC_base_area_(\d+) = ", dec_text, flags=re.M)))
     notes.append(f"base areas on the map: {n_ba} areas, {n_icons} state icons")
 
-    # ---- the Free World Forces: units created in, loaded into or teleported to the provinces of another country --------
+    # ---- the Anti-communist Forces: units created in, loaded into or teleported to the provinces of another country --------
     # The game puts such a unit only in a province held by its owner or an ally (same faction, or overlord and subject):
     # military access and a shared war are not enough (1.20.1; the American build-up never appeared and the troops sent
     # from the Pacific bases went back to them, December 2026). So every create_unit is guarded by an allied-controller
@@ -1377,7 +1377,7 @@ def main():
             elif k == "teleport_armies" and isinstance(v, list) and (one(v, "to_state") or one(v, "to_province")):
                 fw_count["teleports"] += 1
                 if not formed:
-                    err(f"{where}: teleport_armies to {one(v, 'to_state') or one(v, 'to_province')} before the Free World Forces are formed "
+                    err(f"{where}: teleport_armies to {one(v, 'to_state') or one(v, 'to_province')} before the Anti-communist Forces are formed "
                         "(the units would go back to their capital)")
             elif k == "create_unit":
                 fw_count["created units"] += 1
@@ -1386,7 +1386,7 @@ def main():
             elif k == "load_oob" and scope in ("USA", "SIA"):
                 fw_count["start-up armies"] += 1
                 if not formed:
-                    err(f"{where}: {scope} loads {v} before the Free World Forces are formed")
+                    err(f"{where}: {scope} loads {v} before the Anti-communist Forces are formed")
             if isinstance(v, list) and k != "limit":
                 lim = one(v, "limit")
                 guard = formed or k == "capital_scope" or (isinstance(lim, list) and has_key(lim, "is_in_faction_with"))
@@ -1405,8 +1405,8 @@ def main():
         idx = [i for i, (k, _, v) in enumerate(leave) if k == "IC_free_world_dissolve" or (isinstance(v, list) and has_key(v, "IC_free_world_dissolve"))]
         wp = [i for i, (k, _, v) in enumerate(leave) if k == "white_peace" or (isinstance(v, list) and has_key(v, "white_peace"))]
         if not idx or (wp and idx[0] > wp[0]):
-            err("IC_us_leave_the_war: the Free World Forces must be dismantled before the peace")
-    notes.append("Free World Forces: " + ", ".join(f"{n} {k}" for k, n in sorted(fw_count.items())) + " placed only where an ally holds")
+            err("IC_us_leave_the_war: the Anti-communist Forces must be dismantled before the peace")
+    notes.append("Anti-communist Forces: " + ", ".join(f"{n} {k}" for k, n in sorted(fw_count.items())) + " placed only where an ally holds")
 
     # ---- starting-technology markers and the shipped retime_tech.py ---------------------------------------------
     check_retime()

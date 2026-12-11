@@ -1,4 +1,4 @@
-# The Free World Forces (war.py; war_data.FREE_WORLD): the United States and South Vietnam, and Thailand once it sends troops.
+# The Anti-communist Forces (war.py; war_data.FREE_WORLD): the United States and South Vietnam, and Thailand once it sends troops.
 # Created by script only (IC_free_world_form), dismantled when the United States leaves the war.
 IC_faction_template_free_world = {
 	name = IC_free_world_faction

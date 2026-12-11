@@ -156,7 +156,7 @@ IC_install_RVN_nguyen_van_thieu = {
 	log = "[GetDateText]: [Root.GetName]: RVN_nguyen_van_thieu takes office"
 }
 
-# The United States and South Vietnam form the Free World Forces (scope: the United States). The game creates, loads and
+# The United States and South Vietnam form the Anti-communist Forces (scope: the United States). The game creates, loads and
 # teleports units only into provinces held by their owner or an ally (same faction, or overlord and subject).
 IC_free_world_form = {
 	if = {
@@ -172,11 +172,11 @@ IC_free_world_form = {
 			set_global_flag = IC_free_world_created
 		}
 		add_to_faction = RVN
-		log = "[GetDateText]: the United States and South Vietnam form the Free World Forces"
+		log = "[GetDateText]: the United States and South Vietnam form the Anti-communist Forces"
 	}
 	if = { limit = { country_exists = RVN is_in_faction_with = RVN } set_global_flag = IC_free_world }
 }
-# Thailand joins the Free World Forces once it fights beside them (scope: the United States, leading them with South Vietnam)
+# Thailand joins the Anti-communist Forces once it fights beside them (scope: the United States, leading them with South Vietnam)
 IC_free_world_add_SIA = {
 	if = {
 		limit = {
@@ -187,10 +187,10 @@ IC_free_world_add_SIA = {
 		}
 		add_to_faction = SIA
 		set_global_flag = IC_free_world_sia
-		log = "[GetDateText]: Thailand joins the Free World Forces"
+		log = "[GetDateText]: Thailand joins the Anti-communist Forces"
 	}
 }
-# The United States leaves the war: the Free World Forces are dismantled (scope: the United States)
+# The United States leaves the war: the Anti-communist Forces are dismantled (scope: the United States)
 IC_free_world_dissolve = {
 	if = {
 		limit = { has_global_flag = IC_free_world_created is_faction_leader = yes }
@@ -205,14 +205,14 @@ IC_free_world_dissolve = {
 		limit = { has_global_flag = IC_free_world country_exists = RVN is_in_faction_with = RVN }
 		leave_faction = yes
 	}
-	if = { limit = { has_global_flag = IC_free_world } log = "[GetDateText]: the Free World Forces are dissolved" }
+	if = { limit = { has_global_flag = IC_free_world } log = "[GetDateText]: the Anti-communist Forces are dissolved" }
 	clr_global_flag = IC_free_world
 	clr_global_flag = IC_free_world_created
 	clr_global_flag = IC_free_world_sia
 }
 
 # The United States leaves the war in Vietnam (Paris accords or a unilateral withdrawal). Thailand goes too unless a player runs it.
-# The Free World Forces are dismantled first, so the peace and the journey home concern the United States alone.
+# The Anti-communist Forces are dismantled first, so the peace and the journey home concern the United States alone.
 IC_us_leave_the_war = {
 	if = { limit = { country_exists = USA } USA = { IC_free_world_dissolve = yes } }
 	every_country = {
