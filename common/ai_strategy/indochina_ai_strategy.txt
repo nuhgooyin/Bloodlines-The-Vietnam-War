@@ -54,3 +54,27 @@ IC_sia_free_world_stay_out = {
 	ai_strategy = { type = alliance id = USA value = -200 }
 }
 
+# South Vietnam's AI keeps part of its army in the Saigon state, fronts there or not.
+IC_rvn_hold_saigon = {
+	allowed = { original_tag = RVN }
+	enable = { 50 = { is_controlled_by = RVN } }
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = put_unit_buffers
+		ratio = 0.04
+		states = { 50 }
+		area = asia
+		subtract_invasions_from_need = no
+		subtract_fronts_from_need = no
+	}
+}
+
+# ... and trains units while at war.
+IC_rvn_build_army = {
+	allowed = { original_tag = RVN }
+	enable = { has_war = yes }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = force_build_armies value = 100 }
+	ai_strategy = { type = ai_wanted_divisions_factor value = 100 }
+}
+

@@ -14,7 +14,7 @@ import ideology
 from war_data import (LAWS, NLF_START_MANPOWER, RULE_TAGS, RULE_OF, USA_EXTRA_OPTIONS, AID_PAIRS, AID_AMOUNTS, AID_PP_COST, AID_START,
                       AID_HISTORY, AID_NAMES, AID_IDEA_TEXT, US_BUILDUP, WITHDRAWAL_STATES, WITHDRAWAL_DAYS, VIETNAMIZATION_GIFT, ELECTIONS,
                       US_WAR_WEARINESS, US_BOMBING_WEARINESS, PTL_SUPPORT, SIHANOUK_TRAIL, CATEGORIES, RULE_TEXT, BATTALION_MANPOWER,
-                      NUMBER_WORDS, FREE_WORLD, FREE_WORLD_CLOSED)
+                      NUMBER_WORDS, FREE_WORLD, FREE_WORLD_CLOSED, RVN_ARMY)
 LEADER_IDEOLOGY = {k: v[1] for k, v in LEADER_CHARS.items()}   # character: sub-ideology of its leader role
 
 YEAR = {D54: "1954", D63: "1963", D68: "1968"}
@@ -158,6 +158,18 @@ def build(c):
                   "\tai_strategy = { type = alliance id = USA value = -200 }", "}", ""]
     strat += ["IC_sia_free_world_stay_out = {", "\tallowed = { original_tag = SIA }", f"\tenable = {{ NOT = {{ has_global_flag = {cobras} }} }}",
               "\tabort_when_not_enabled = yes", "\tai_strategy = { type = alliance id = USA value = -200 }", "}", ""]
+    # South Vietnam's AI (Dan, 11 Dec 2026: it left Saigon empty and did not train): a garrison in the capital, more units
+    # while at war. The monthly checks on RVN back both up (war_data.RVN_ARMY).
+    ra = RVN_ARMY
+    strat += ["# South Vietnam's AI keeps part of its army in the Saigon state, fronts there or not.",
+              "IC_rvn_hold_saigon = {", "\tallowed = { original_tag = RVN }", f"\tenable = {{ {SAIGON} = {{ is_controlled_by = RVN }} }}",
+              "\tabort_when_not_enabled = yes", "\tai_strategy = {", "\t\ttype = put_unit_buffers", f"\t\tratio = {ra['saigon_buffer']}",
+              f"\t\tstates = {{ {SAIGON} }}", "\t\tarea = asia", "\t\tsubtract_invasions_from_need = no", "\t\tsubtract_fronts_from_need = no",
+              "\t}", "}", "",
+              "# ... and trains units while at war.",
+              "IC_rvn_build_army = {", "\tallowed = { original_tag = RVN }", "\tenable = { has_war = yes }", "\tabort_when_not_enabled = yes",
+              "\tai_strategy = { type = force_build_armies value = 100 }",
+              f"\tai_strategy = {{ type = ai_wanted_divisions_factor value = {ra['wanted_divisions']} }}", "}", ""]
     files["common/ai_strategy/indochina_ai_strategy.txt"] = "\n".join(strat) + "\n"
 
     # =========================================================================================== the Anti-communist Forces
@@ -1077,6 +1089,34 @@ def build(c):
                                   "has_idea = IC_buddhist_crisis", "NOT = { has_country_flag = IC_coup_pending }", "}",
                                   "random = {", "chance = 10", "set_country_flag = { flag = IC_coup_pending days = 60 value = 1 }",
                                   "country_event = { id = indochina.10 days = 7 }", "}", "}"]))
+    # South Vietnam's AI army (war_data.RVN_ARMY): a regiment raised in Saigon whenever the capital is left empty, and new
+    # regiments from manpower and rifles the AI leaves unused. They start part-strength and fill up from the manpower pool
+    # and the stockpile, as trained units do.
+    tmpl = ra["template"]
+    tdef = [f'if = {{ limit = {{ NOT = {{ has_template = "{tmpl}" }} }}'] + [x for x in c.template_text("RVN", tmpl) if x] + ["}"]
+
+    def raise_unit(strength):
+        return (f'create_unit = {{ division = "division_template = \\"{tmpl}\\" start_experience_factor = 0.1 '
+                f'start_equipment_factor = {strength} start_manpower_factor = {strength}" owner = RVN allow_spawning_on_enemy_provs = no }}')
+
+    def raise_in_rear(strength):
+        cu = raise_unit(strength)
+        return [f"if = {{ limit = {{ {SAIGON} = {{ is_controlled_by = RVN }} }} {SAIGON} = {{ {cu} }} }}",
+                "else_if = { limit = { any_state = { is_core_of = RVN is_controlled_by = RVN } } "
+                f"random_state = {{ limit = {{ is_core_of = RVN is_controlled_by = RVN }} {cu} }} }}",
+                f"else = {{ capital_scope = {{ {cu} }} }}"]
+    on_add("on_monthly_RVN", fmt([
+        "# the AI: a regiment for an empty Saigon", "if = {", "limit = {", "is_ai = yes", "has_war = yes",
+        f"{SAIGON} = {{ is_controlled_by = RVN }}", f"NOT = {{ divisions_in_state = {{ state = {SAIGON} size > 0 }} }}",
+        f"NOT = {{ USA = {{ divisions_in_state = {{ state = {SAIGON} size > 0 }} }} }}", f"has_manpower > {ra['garrison_manpower']}", "}"]
+        + tdef + [f"{SAIGON} = {{ {raise_unit(ra['garrison_strength'])} }}",
+                  log("[Root.GetName]: a regiment is raised to hold Saigon"), "}",
+                  "# the AI: unused manpower and rifles become new regiments", "if = {", "limit = {", "is_ai = yes", "has_war = yes",
+                  f"has_manpower > {ra['raise_manpower']}", f"has_equipment = {{ infantry_equipment > {ra['raise_rifles']} }}",
+                  f"num_divisions < {ra['max_units']}", "}"]
+        + tdef + raise_in_rear(ra["raise_strength"])
+        + ["if = {", "limit = {", f"has_manpower > {ra['rich_manpower']}", f"has_equipment = {{ infantry_equipment > {ra['rich_rifles']} }}", "}"]
+        + raise_in_rear(ra["raise_strength"]) + ["}", log("[Root.GetName]: new regiments from unused manpower and rifles"), "}"]))
     # North Vietnam under the bombs
     on_add("on_monthly_VIN", fmt(["# American bombing: something is hit every month", "if = {", "limit = { IC_north_bombed = yes }",
                                   "random_owned_controlled_state = { damage_building = { type = infrastructure damage = 1 } }",

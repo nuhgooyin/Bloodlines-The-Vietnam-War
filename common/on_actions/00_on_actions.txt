@@ -601,6 +601,68 @@ on_actions = {
 					country_event = { id = indochina.10 days = 7 }
 				}
 			}
+			# the AI: a regiment for an empty Saigon
+			if = {
+				limit = {
+					is_ai = yes
+					has_war = yes
+					50 = { is_controlled_by = RVN }
+					NOT = { divisions_in_state = { state = 50 size > 0 } }
+					NOT = { USA = { divisions_in_state = { state = 50 size > 0 } } }
+					has_manpower > 5000
+				}
+				if = { limit = { NOT = { has_template = "ARVN Infantry Regiment" } }
+					division_template = {
+						name = "ARVN Infantry Regiment"
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 0 y = 2 }
+						}
+						support = {
+							artillery = { x = 0 y = 0 }
+						}
+					}
+				}
+				50 = { create_unit = { division = "division_template = \"ARVN Infantry Regiment\" start_experience_factor = 0.1 start_equipment_factor = 0.5 start_manpower_factor = 0.5" owner = RVN allow_spawning_on_enemy_provs = no } }
+				log = "[GetDateText]: [Root.GetName]: a regiment is raised to hold Saigon"
+			}
+			# the AI: unused manpower and rifles become new regiments
+			if = {
+				limit = {
+					is_ai = yes
+					has_war = yes
+					has_manpower > 25000
+					has_equipment = { infantry_equipment > 1000 }
+					num_divisions < 150
+				}
+				if = { limit = { NOT = { has_template = "ARVN Infantry Regiment" } }
+					division_template = {
+						name = "ARVN Infantry Regiment"
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 0 y = 2 }
+						}
+						support = {
+							artillery = { x = 0 y = 0 }
+						}
+					}
+				}
+				if = { limit = { 50 = { is_controlled_by = RVN } } 50 = { create_unit = { division = "division_template = \"ARVN Infantry Regiment\" start_experience_factor = 0.1 start_equipment_factor = 0.3 start_manpower_factor = 0.3" owner = RVN allow_spawning_on_enemy_provs = no } } }
+				else_if = { limit = { any_state = { is_core_of = RVN is_controlled_by = RVN } } random_state = { limit = { is_core_of = RVN is_controlled_by = RVN } create_unit = { division = "division_template = \"ARVN Infantry Regiment\" start_experience_factor = 0.1 start_equipment_factor = 0.3 start_manpower_factor = 0.3" owner = RVN allow_spawning_on_enemy_provs = no } } }
+				else = { capital_scope = { create_unit = { division = "division_template = \"ARVN Infantry Regiment\" start_experience_factor = 0.1 start_equipment_factor = 0.3 start_manpower_factor = 0.3" owner = RVN allow_spawning_on_enemy_provs = no } } }
+				if = {
+					limit = {
+						has_manpower > 60000
+						has_equipment = { infantry_equipment > 3000 }
+					}
+					if = { limit = { 50 = { is_controlled_by = RVN } } 50 = { create_unit = { division = "division_template = \"ARVN Infantry Regiment\" start_experience_factor = 0.1 start_equipment_factor = 0.3 start_manpower_factor = 0.3" owner = RVN allow_spawning_on_enemy_provs = no } } }
+					else_if = { limit = { any_state = { is_core_of = RVN is_controlled_by = RVN } } random_state = { limit = { is_core_of = RVN is_controlled_by = RVN } create_unit = { division = "division_template = \"ARVN Infantry Regiment\" start_experience_factor = 0.1 start_equipment_factor = 0.3 start_manpower_factor = 0.3" owner = RVN allow_spawning_on_enemy_provs = no } } }
+					else = { capital_scope = { create_unit = { division = "division_template = \"ARVN Infantry Regiment\" start_experience_factor = 0.1 start_equipment_factor = 0.3 start_manpower_factor = 0.3" owner = RVN allow_spawning_on_enemy_provs = no } } }
+				}
+				log = "[GetDateText]: [Root.GetName]: new regiments from unused manpower and rifles"
+			}
 		}
 	}
 	on_monthly_USA = {

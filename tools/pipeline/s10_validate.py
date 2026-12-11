@@ -1370,7 +1370,16 @@ def main():
         return any(k == key or (isinstance(v, list) and has_key(v, key)) for k, _, v in items)
     fw_count = collections.Counter()
 
-    def walk_fw(items, where, formed, scope):
+    def values_of(items, key):
+        out = set()
+        for k, _, v in items:
+            if k == key and isinstance(v, str):
+                out.add(v)
+            elif isinstance(v, list):
+                out |= values_of(v, key)
+        return out
+
+    def walk_fw(items, where, formed, scope, held=frozenset()):
         for k, _, v in items:
             if k in ("IC_free_world_form", "IC_free_world_add_SIA"):
                 formed = True
@@ -1381,8 +1390,9 @@ def main():
                         "(the units would go back to their capital)")
             elif k == "create_unit":
                 fw_count["created units"] += 1
-                if not formed:
-                    err(f"{where}: create_unit in a state not checked for an allied controller (is_in_faction_with) nor the capital")
+                if not formed and (not isinstance(v, list) or one(v, "owner") not in held):
+                    err(f"{where}: create_unit in a state not checked for an allied controller (is_in_faction_with), "
+                        "nor held by the owner (is_controlled_by), nor the capital")
             elif k == "load_oob" and scope in ("USA", "SIA"):
                 fw_count["start-up armies"] += 1
                 if not formed:
@@ -1390,7 +1400,8 @@ def main():
             if isinstance(v, list) and k != "limit":
                 lim = one(v, "limit")
                 guard = formed or k == "capital_scope" or (isinstance(lim, list) and has_key(lim, "is_in_faction_with"))
-                walk_fw(v, where, guard, k if k and re.fullmatch(r"[A-Z]{3}", k) else scope)
+                own = held | (values_of(lim, "is_controlled_by") if isinstance(lim, list) else set())
+                walk_fw(v, where, guard, k if k and re.fullmatch(r"[A-Z]{3}", k) else scope, frozenset(own))
                 if k not in ("if", "else_if", "else") and has_key(v, "IC_free_world_form"):
                     formed = True
     for sub in (("common", "scripted_effects", "*.txt"), ("common", "decisions", "*.txt"), ("common", "on_actions", "*.txt"), ("events", "*.txt")):
