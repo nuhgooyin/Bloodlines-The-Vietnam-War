@@ -949,6 +949,42 @@ def check(mod, game_root):
                             err(f"{rel}: ship design {vn} is not created in {ow}'s history")
         walk(parse_file(fn), f)
     notes.append(f"{sum(len(x) for x in made.values())} designs; {n_wing} air wings and {n_ship} ships checked")
+    # ships created and destroyed, and planes added, while the game runs (the American commitment, war.py): the equipment
+    # exists, a design is one the creator's history makes, and ships are destroyed by an archetype (ship_hull_light ...)
+    archetypes = set()
+    for fn in files(game_root, "common/units/equipment/*.txt"):
+        for k, _, v in parse_file(fn):
+            if low(k) == "equipments" and isinstance(v, list):
+                archetypes |= {ek for ek, _, ev in v if ek and isinstance(ev, list) and values(ev, "is_archetype") == ["yes"]}
+    n_rt = 0
+    for fn in files(mod, "common/scripted_effects/*.txt", "common/decisions/**/*.txt", "events/*.txt", "common/on_actions/*.txt"):
+        rel = os.path.relpath(fn, mod)
+        def f(k, op, v, p, rel=rel):
+            nonlocal n_rt
+            if not isinstance(v, list):
+                return
+            lk = low(k or "")
+            if lk == "create_ship":
+                n_rt += 1
+                ty, vn = (values(v, "type") or [None])[0], (values(v, "equipment_variant") or [None])[0]
+                cr = R.uq((values(v, "creator") or ["USA"])[0])
+                if ty not in G.equipment:
+                    err(f"{rel}: create_ship of {ty}, which is not equipment of the game")
+                if vn and R.uq(vn) not in made.get(cr, set()):
+                    err(f"{rel}: create_ship design {vn} is not created in {cr}'s history")
+            elif lk == "destroy_ships":
+                n_rt += 1
+                ty = (values(v, "type") or [None])[0]
+                if ty not in archetypes:
+                    err(f"{rel}: destroy_ships of {ty}, which is not a ship archetype of the game ({sorted(a for a in archetypes if a.startswith('ship_hull'))[:5]} ...)")
+            elif lk == "add_equipment_to_stockpile":
+                vn, pr = (values(v, "variant_name") or [None])[0], (values(v, "producer") or [None])[0]
+                if vn and pr:
+                    n_rt += 1
+                    if R.uq(vn) not in made.get(R.uq(pr), set()):
+                        err(f"{rel}: equipment design {vn} by {pr} is not created in {pr}'s history")
+        walk(parse_file(fn), f)
+    notes.append(f"ships created or destroyed and designs added while the game runs: {n_rt} checked")
 
     # ---- formats the first launch (1.20.1) showed up ---------------------------------------------------------------------
     # sub-unit terrain blocks take only the keys the base game uses (it spells defence with a c: "defense" was an

@@ -769,6 +769,49 @@ country_event = {
 	}
 }
 
+country_event = {
+	id = indochina.51
+	title = indochina.51.t
+	desc = indochina.51.d
+	picture = GFX_IC_event_congress
+	is_triggered_only = yes
+	trigger = {
+		check_variable = { IC_us_commitment > 1 }
+	}
+	immediate = {
+		log = "[GetDateText]: event indochina.51"
+	}
+	option = {
+		name = indochina.51.a
+		ai_chance = {
+			base = 60
+			modifier = { factor = 5 IC_USA_dove = yes }
+			modifier = { factor = 0.25 IC_USA_hawk = yes }
+			modifier = { factor = 3 has_stability < 0.3 }
+		}
+		custom_effect_tooltip = IC_us_down_tt
+		hidden_effect = { IC_us_commitment_down = yes }
+		add_war_support = 0.03
+		add_stability = 0.02
+		set_country_flag = { flag = IC_congress_grace days = 90 value = 1 }
+	}
+	option = {
+		name = indochina.51.b
+		trigger = {
+			has_political_power > 74
+		}
+		ai_chance = {
+			base = 40
+			modifier = { factor = 4 IC_USA_hawk = yes }
+			modifier = { factor = 0 IC_USA_dove = yes }
+			modifier = { factor = 0.2 has_stability < 0.3 }
+		}
+		add_political_power = -75
+		add_stability = -0.05
+		set_country_flag = { flag = IC_congress_grace days = 180 value = 1 }
+	}
+}
+
 news_event = {
 	id = indochina.61
 	title = indochina.61.t

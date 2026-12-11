@@ -12,7 +12,8 @@ from scipy import ndimage as ndi
 import cfg  # noqa: E402
 import ideology  # noqa: E402
 from cfg import MOD as BUILT_MOD  # noqa: E402
-from war_data import VANILLA_LAWS, HOSTS, FREE_WORLD  # noqa: E402
+from war_data import VANILLA_LAWS, HOSTS, FREE_WORLD, US_COMMITMENT, US_BUILDUP_LEVEL, US_PLANE_ROLES  # noqa: E402
+from scen_data import D54, D63, D68  # noqa: E402
 MOD = sys.argv[1] if len(sys.argv) > 1 else BUILT_MOD
 errors, warnings, notes = [], [], []
 
@@ -1418,6 +1419,129 @@ def main():
         if not idx or (wp and idx[0] > wp[0]):
             err("IC_us_leave_the_war: the Anti-communist Forces must be dismantled before the peace")
     notes.append("Anti-communist Forces: " + ", ".join(f"{n} {k}" for k, n in sorted(fw_count.items())) + " placed only where an ally holds")
+
+    # ---- the American commitment (war_data.US_COMMITMENT): its steps, what each sends and recalls, who changes it ------------
+    effs = {k: v for k, _, v in parse(eff_text) if k and isinstance(v, list)}
+    decs_all = {}
+    for _, _, cat in parse(dec_text):
+        if isinstance(cat, list):
+            decs_all.update({k: v for k, _, v in cat if k and isinstance(v, list)})
+    nlv = len(US_COMMITMENT)
+    ideas_txt = "".join(strip_comments(open(f, encoding="utf-8").read()) for f in glob.glob(os.path.join(MOD, "common", "ideas", "*.txt")))
+    def flat(items):
+        """A block as one line of words: keys and values, the operators other than =."""
+        return " ".join(" ".join(x for x in (k, op if op != "=" else None, flat(v) if isinstance(v, list) else v) if x) for k, op, v in items)
+    for k in range(nlv):
+        if not re.search(r"^\t\tIC_us_commitment_%d = \{" % k, ideas_txt, flags=re.M):
+            err(f"commitment step {k}: no national spirit IC_us_commitment_{k}")
+        if not re.search(r"value = %d compare = equals \} \} add_ideas = IC_us_commitment_%d set_variable = \{ IC_us_ceiling = %d \}"
+                         % (k, k, US_COMMITMENT[k]["ceiling"]), eff_text):
+            err(f"commitment step {k}: IC_us_commitment_refresh does not give its spirit and its ceiling of {US_COMMITMENT[k]['ceiling']}")
+    to_arch = lambda t: next((a for p_, a in (("ship_hull_carrier", "ship_hull_carrier"), ("ship_hull_cruiser", "ship_hull_cruiser"),   # noqa: E731
+                                                 ("ship_hull_light", "ship_hull_light"), ("carrier", "ship_hull_carrier"),
+                                                 ("heavy_cruiser", "ship_hull_cruiser"), ("light_cruiser", "ship_hull_cruiser"),
+                                                 ("destroyer", "ship_hull_light")) if t.startswith(p_)), None)
+    usa_hist = parse(open(glob.glob(os.path.join(MOD, "history", "countries", "USA*.txt"))[0], encoding="utf-8").read())
+    made_by = {}                         # design -> the first bookmark whose history makes it
+    for d_, (dk, its) in zip((D54, D63, D68), dated(usa_hist)):
+        def mk(items, d_=d_):
+            for k, _, v in items:
+                if k == "create_equipment_variant" and isinstance(v, list):
+                    made_by.setdefault(one(v, "name"), d_)
+                elif isinstance(v, list):
+                    mk(v)
+        mk(its)
+    era_order = [D54, D63, D68]
+    n_ships = n_planes = 0
+    for lv in range(1, nlv):
+        ar, dp = effs.get(f"IC_us_arrive_{lv}"), effs.get(f"IC_us_depart_{lv}")
+        if ar is None or dp is None:
+            err(f"commitment step {lv}: IC_us_arrive_{lv} or IC_us_depart_{lv} is not defined")
+            continue
+        recalled = collections.Counter()
+        for k, _, v in dp:
+            if k == "destroy_ships" and isinstance(v, list):
+                recalled[one(v, "type")] += int(one(v, "count"))
+        # each branch (Man the Guns or not) sends what the step recalls
+        for k, _, v in ar:
+            if k in ("if", "else") and isinstance(v, list) and any(kk == "create_ship" for kk, _, _ in v):
+                sent = collections.Counter(to_arch(one(x, "type")) for kk, _, x in v if kk == "create_ship")
+                n_ships += sum(sent.values())
+                if sent != recalled:
+                    err(f"commitment step {lv}: sends {dict(sent)} but recalls {dict(recalled)}")
+                for kk, _, x in v:
+                    if kk == "create_ship" and one(x, "equipment_variant") and made_by.get(one(x, "equipment_variant")) != D54:
+                        err(f"commitment step {lv}: ship design {one(x, 'equipment_variant')} is not made by every bookmark's history")
+        # aircraft of the designs the game's start provides
+        def planes(items, era):
+            nonlocal n_planes
+            for k, _, v in items:
+                if not isinstance(v, list):
+                    continue
+                lim = one(v, "limit") if k in ("if", "else_if") else None
+                e = era
+                if isinstance(lim, list):
+                    m = re.search(r"has_start_date > (\d+\.\d+\.\d+)", flat(lim))
+                    if m:
+                        e = D68 if dkey(m.group(1)) >= dkey("1967.12.31") else D63 if dkey(m.group(1)) >= dkey("1963.9.30") else D54
+                if k == "add_equipment_to_stockpile" and one(v, "variant_name"):
+                    n_planes += 1
+                    dz = one(v, "variant_name")
+                    if dz not in made_by:
+                        err(f"commitment step {lv}: design {dz} is not made by the history")
+                    elif era_order.index(made_by[dz]) > era_order.index(e):
+                        err(f"commitment step {lv}: design {dz} is sent in games started in {e}, whose history does not make it (from {made_by[dz]})")
+                planes(v, e)
+        planes(ar, D54)
+    up, down, reset = (flat(effs.get(n, [])) for n in ("IC_us_commitment_up", "IC_us_commitment_down", "IC_us_commitment_reset"))
+    for lv in range(1, nlv):
+        if f"IC_us_arrive_{lv} yes" not in up:
+            err(f"IC_us_commitment_up does not send step {lv}'s forces")
+        if f"IC_us_depart_{lv} yes" not in down or f"IC_us_depart_{lv} yes" not in reset:
+            err(f"IC_us_commitment_down or _reset does not recall step {lv}'s forces")
+    if "IC_us_drawdown yes" not in down:
+        err("IC_us_commitment_down does not send the units above the lower ceiling home")
+    if "IC_us_commitment_reset yes" not in flat(effs.get("IC_us_leave_the_war", [])):
+        err("IC_us_leave_the_war does not bring the commitment back to the first step")
+    # the units are counted at the Pacific bases, which are the capital the drawdown sends them to
+    cap = re.search(r"^capital = (\d+)", open(glob.glob(os.path.join(MOD, "history", "countries", "USA*.txt"))[0], encoding="utf-8").read(), flags=re.M)
+    if not cap or f"{cap.group(1)} = {{ every_state_division" not in eff_text:
+        err("IC_us_count_forces does not count the units in the United States' capital state (the Pacific bases)")
+    for d_, lv in ((D54, 0), (D63, 0), (D68, 3)):
+        su = flat(effs.get(f"IC_war_setup_{d_[:4]}", []))
+        if f"set_variable IC_us_commitment {lv}" not in su or "IC_us_commitment_refresh yes" not in su:
+            err(f"IC_war_setup_{d_[:4]}: the commitment does not start at step {lv}")
+    # who changes the step: Commit and Return go up from the first, one decision per step up, Scale Back, Congress
+    def do_text(key):
+        return flat(effs.get("IC_do_" + key[3:], []))
+    for key in ("IC_usa_commit_combat_forces", "IC_usa_return_to_vietnam"):
+        if "IC_us_commitment_up yes" not in do_text(key):
+            err(f"{key} does not raise the commitment")
+    for lv in range(2, nlv):
+        steps = [k for k, v in decs_all.items() if f"var IC_us_commitment value {lv - 1} compare equals" in flat(one(v, "visible", []))
+                 and "IC_us_commitment_up yes" in do_text(k)]
+        if len(steps) != 1:
+            err(f"commitment step {lv}: {len(steps)} decisions take it (expected one)")
+        elif f"has_war_support > {US_COMMITMENT[lv]['escalate']:g}" not in flat(one(decs_all[steps[0]], "available", [])):
+            err(f"{steps[0]}: does not ask for {US_COMMITMENT[lv]['escalate']:.0%} war support")
+    if "IC_us_commitment_down yes" not in do_text("IC_usa_scale_back"):
+        err("IC_usa_scale_back does not lower the commitment")
+    reinf = flat(one(decs_all.get("IC_usa_send_reinforcements", []), "available", []))
+    for k, lv in enumerate(US_BUILDUP_LEVEL):
+        if f"var IC_us_buildup value {k} compare equals check_variable IC_us_commitment > {lv - 1}" not in reinf:
+            err(f"Send More Troops: wave {k + 1} does not need step {lv} ({US_COMMITMENT[lv]['name']})")
+    for key in ("IC_usa_rolling_thunder", "IC_usa_linebacker", "IC_usa_linebacker_two", "IC_usa_interdict_the_trail"):
+        if "IC_us_commitment > 0" not in flat(one(decs_all.get(key, []), "available", [])):
+            err(f"{key}: the bombing campaign does not need the war to be America's (step 1 or more)")
+    ev51 = [v for k, _, v in parse(ev_text_all) if k == "country_event" and one(v, "id") == "indochina.51"]
+    if not ev51 or not any("IC_us_commitment_down yes" in flat(o) for o in vals(ev51[0], "option")):
+        err("Congress (indochina.51): no event, or no option that lowers the commitment")
+    oa_flat = flat(parse(oa_all))
+    for k, cm in enumerate(US_COMMITMENT):
+        if cm["pushback"] and f"var IC_us_commitment value {k} compare equals has_war_support < {cm['pushback']:g}" not in oa_flat:
+            err(f"commitment step {k}: Congress does not push back below {cm['pushback']:.0%} war support")
+    notes.append(f"American commitment: {nlv} steps (ceilings " + ", ".join(str(c_["ceiling"]) for c_ in US_COMMITMENT) +
+                 f"), {n_ships} ships sent and recalled, {n_planes} aircraft deliveries of designs each bookmark makes")
 
     # ---- starting-technology markers and the shipped retime_tech.py ---------------------------------------------
     check_retime()

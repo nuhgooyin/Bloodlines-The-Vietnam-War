@@ -211,6 +211,726 @@ IC_free_world_dissolve = {
 	clr_global_flag = IC_free_world_sia
 }
 
+# Count the American units at the Pacific bases and everywhere else (Indochina, or at sea on the way there).
+IC_us_count_forces = {
+	set_temp_variable = { ic_home = 0 }
+	248 = { every_state_division = { limit = { OWNER = { tag = USA } } add_to_temp_variable = { ic_home = 1 } } }
+	set_variable = { IC_us_at_home = ic_home }
+	set_variable = { IC_us_in_theatre = num_divisions }
+	subtract_from_variable = { IC_us_in_theatre = ic_home }
+	clamp_variable = { var = IC_us_in_theatre min = 0 }
+}
+
+# The American units above the ceiling return to the Pacific bases: the delta first, Saigon last.
+IC_us_drawdown = {
+	IC_us_count_forces = yes
+	if = {
+		limit = { check_variable = { IC_us_in_theatre > IC_us_ceiling } }
+		if = {
+			limit = { check_variable = { IC_us_in_theatre > IC_us_ceiling } divisions_in_state = { state = 55 size > 0 } }
+			set_temp_variable = { ic_before = IC_us_in_theatre }
+			set_temp_variable = { ic_n = 0 }
+			55 = { every_state_division = { limit = { OWNER = { tag = USA } } add_to_temp_variable = { ic_n = 1 } } }
+			55 = { teleport_armies = { limit = { original_tag = USA } } }
+			IC_us_count_forces = yes
+			if = { limit = { check_variable = { var = IC_us_in_theatre value = ic_before compare = equals } } subtract_from_variable = { IC_us_in_theatre = ic_n } add_to_variable = { IC_us_at_home = ic_n } }
+		}
+		if = {
+			limit = { check_variable = { IC_us_in_theatre > IC_us_ceiling } divisions_in_state = { state = 57 size > 0 } }
+			set_temp_variable = { ic_before = IC_us_in_theatre }
+			set_temp_variable = { ic_n = 0 }
+			57 = { every_state_division = { limit = { OWNER = { tag = USA } } add_to_temp_variable = { ic_n = 1 } } }
+			57 = { teleport_armies = { limit = { original_tag = USA } } }
+			IC_us_count_forces = yes
+			if = { limit = { check_variable = { var = IC_us_in_theatre value = ic_before compare = equals } } subtract_from_variable = { IC_us_in_theatre = ic_n } add_to_variable = { IC_us_at_home = ic_n } }
+		}
+		if = {
+			limit = { check_variable = { IC_us_in_theatre > IC_us_ceiling } divisions_in_state = { state = 51 size > 0 } }
+			set_temp_variable = { ic_before = IC_us_in_theatre }
+			set_temp_variable = { ic_n = 0 }
+			51 = { every_state_division = { limit = { OWNER = { tag = USA } } add_to_temp_variable = { ic_n = 1 } } }
+			51 = { teleport_armies = { limit = { original_tag = USA } } }
+			IC_us_count_forces = yes
+			if = { limit = { check_variable = { var = IC_us_in_theatre value = ic_before compare = equals } } subtract_from_variable = { IC_us_in_theatre = ic_n } add_to_variable = { IC_us_at_home = ic_n } }
+		}
+		if = {
+			limit = { check_variable = { IC_us_in_theatre > IC_us_ceiling } divisions_in_state = { state = 60 size > 0 } }
+			set_temp_variable = { ic_before = IC_us_in_theatre }
+			set_temp_variable = { ic_n = 0 }
+			60 = { every_state_division = { limit = { OWNER = { tag = USA } } add_to_temp_variable = { ic_n = 1 } } }
+			60 = { teleport_armies = { limit = { original_tag = USA } } }
+			IC_us_count_forces = yes
+			if = { limit = { check_variable = { var = IC_us_in_theatre value = ic_before compare = equals } } subtract_from_variable = { IC_us_in_theatre = ic_n } add_to_variable = { IC_us_at_home = ic_n } }
+		}
+		if = {
+			limit = { check_variable = { IC_us_in_theatre > IC_us_ceiling } divisions_in_state = { state = 52 size > 0 } }
+			set_temp_variable = { ic_before = IC_us_in_theatre }
+			set_temp_variable = { ic_n = 0 }
+			52 = { every_state_division = { limit = { OWNER = { tag = USA } } add_to_temp_variable = { ic_n = 1 } } }
+			52 = { teleport_armies = { limit = { original_tag = USA } } }
+			IC_us_count_forces = yes
+			if = { limit = { check_variable = { var = IC_us_in_theatre value = ic_before compare = equals } } subtract_from_variable = { IC_us_in_theatre = ic_n } add_to_variable = { IC_us_at_home = ic_n } }
+		}
+		if = {
+			limit = { check_variable = { IC_us_in_theatre > IC_us_ceiling } divisions_in_state = { state = 54 size > 0 } }
+			set_temp_variable = { ic_before = IC_us_in_theatre }
+			set_temp_variable = { ic_n = 0 }
+			54 = { every_state_division = { limit = { OWNER = { tag = USA } } add_to_temp_variable = { ic_n = 1 } } }
+			54 = { teleport_armies = { limit = { original_tag = USA } } }
+			IC_us_count_forces = yes
+			if = { limit = { check_variable = { var = IC_us_in_theatre value = ic_before compare = equals } } subtract_from_variable = { IC_us_in_theatre = ic_n } add_to_variable = { IC_us_at_home = ic_n } }
+		}
+		if = {
+			limit = { check_variable = { IC_us_in_theatre > IC_us_ceiling } divisions_in_state = { state = 56 size > 0 } }
+			set_temp_variable = { ic_before = IC_us_in_theatre }
+			set_temp_variable = { ic_n = 0 }
+			56 = { every_state_division = { limit = { OWNER = { tag = USA } } add_to_temp_variable = { ic_n = 1 } } }
+			56 = { teleport_armies = { limit = { original_tag = USA } } }
+			IC_us_count_forces = yes
+			if = { limit = { check_variable = { var = IC_us_in_theatre value = ic_before compare = equals } } subtract_from_variable = { IC_us_in_theatre = ic_n } add_to_variable = { IC_us_at_home = ic_n } }
+		}
+		if = {
+			limit = { check_variable = { IC_us_in_theatre > IC_us_ceiling } divisions_in_state = { state = 58 size > 0 } }
+			set_temp_variable = { ic_before = IC_us_in_theatre }
+			set_temp_variable = { ic_n = 0 }
+			58 = { every_state_division = { limit = { OWNER = { tag = USA } } add_to_temp_variable = { ic_n = 1 } } }
+			58 = { teleport_armies = { limit = { original_tag = USA } } }
+			IC_us_count_forces = yes
+			if = { limit = { check_variable = { var = IC_us_in_theatre value = ic_before compare = equals } } subtract_from_variable = { IC_us_in_theatre = ic_n } add_to_variable = { IC_us_at_home = ic_n } }
+		}
+		if = {
+			limit = { check_variable = { IC_us_in_theatre > IC_us_ceiling } divisions_in_state = { state = 59 size > 0 } }
+			set_temp_variable = { ic_before = IC_us_in_theatre }
+			set_temp_variable = { ic_n = 0 }
+			59 = { every_state_division = { limit = { OWNER = { tag = USA } } add_to_temp_variable = { ic_n = 1 } } }
+			59 = { teleport_armies = { limit = { original_tag = USA } } }
+			IC_us_count_forces = yes
+			if = { limit = { check_variable = { var = IC_us_in_theatre value = ic_before compare = equals } } subtract_from_variable = { IC_us_in_theatre = ic_n } add_to_variable = { IC_us_at_home = ic_n } }
+		}
+		if = {
+			limit = { check_variable = { IC_us_in_theatre > IC_us_ceiling } divisions_in_state = { state = 61 size > 0 } }
+			set_temp_variable = { ic_before = IC_us_in_theatre }
+			set_temp_variable = { ic_n = 0 }
+			61 = { every_state_division = { limit = { OWNER = { tag = USA } } add_to_temp_variable = { ic_n = 1 } } }
+			61 = { teleport_armies = { limit = { original_tag = USA } } }
+			IC_us_count_forces = yes
+			if = { limit = { check_variable = { var = IC_us_in_theatre value = ic_before compare = equals } } subtract_from_variable = { IC_us_in_theatre = ic_n } add_to_variable = { IC_us_at_home = ic_n } }
+		}
+		if = {
+			limit = { check_variable = { IC_us_in_theatre > IC_us_ceiling } divisions_in_state = { state = 63 size > 0 } }
+			set_temp_variable = { ic_before = IC_us_in_theatre }
+			set_temp_variable = { ic_n = 0 }
+			63 = { every_state_division = { limit = { OWNER = { tag = USA } } add_to_temp_variable = { ic_n = 1 } } }
+			63 = { teleport_armies = { limit = { original_tag = USA } } }
+			IC_us_count_forces = yes
+			if = { limit = { check_variable = { var = IC_us_in_theatre value = ic_before compare = equals } } subtract_from_variable = { IC_us_in_theatre = ic_n } add_to_variable = { IC_us_at_home = ic_n } }
+		}
+		if = {
+			limit = { check_variable = { IC_us_in_theatre > IC_us_ceiling } divisions_in_state = { state = 64 size > 0 } }
+			set_temp_variable = { ic_before = IC_us_in_theatre }
+			set_temp_variable = { ic_n = 0 }
+			64 = { every_state_division = { limit = { OWNER = { tag = USA } } add_to_temp_variable = { ic_n = 1 } } }
+			64 = { teleport_armies = { limit = { original_tag = USA } } }
+			IC_us_count_forces = yes
+			if = { limit = { check_variable = { var = IC_us_in_theatre value = ic_before compare = equals } } subtract_from_variable = { IC_us_in_theatre = ic_n } add_to_variable = { IC_us_at_home = ic_n } }
+		}
+		if = {
+			limit = { check_variable = { IC_us_in_theatre > IC_us_ceiling } divisions_in_state = { state = 62 size > 0 } }
+			set_temp_variable = { ic_before = IC_us_in_theatre }
+			set_temp_variable = { ic_n = 0 }
+			62 = { every_state_division = { limit = { OWNER = { tag = USA } } add_to_temp_variable = { ic_n = 1 } } }
+			62 = { teleport_armies = { limit = { original_tag = USA } } }
+			IC_us_count_forces = yes
+			if = { limit = { check_variable = { var = IC_us_in_theatre value = ic_before compare = equals } } subtract_from_variable = { IC_us_in_theatre = ic_n } add_to_variable = { IC_us_at_home = ic_n } }
+		}
+		if = {
+			limit = { check_variable = { IC_us_in_theatre > IC_us_ceiling } divisions_in_state = { state = 28 size > 0 } }
+			set_temp_variable = { ic_before = IC_us_in_theatre }
+			set_temp_variable = { ic_n = 0 }
+			28 = { every_state_division = { limit = { OWNER = { tag = USA } } add_to_temp_variable = { ic_n = 1 } } }
+			28 = { teleport_armies = { limit = { original_tag = USA } } }
+			IC_us_count_forces = yes
+			if = { limit = { check_variable = { var = IC_us_in_theatre value = ic_before compare = equals } } subtract_from_variable = { IC_us_in_theatre = ic_n } add_to_variable = { IC_us_at_home = ic_n } }
+		}
+		if = {
+			limit = { check_variable = { IC_us_in_theatre > IC_us_ceiling } divisions_in_state = { state = 47 size > 0 } }
+			set_temp_variable = { ic_before = IC_us_in_theatre }
+			set_temp_variable = { ic_n = 0 }
+			47 = { every_state_division = { limit = { OWNER = { tag = USA } } add_to_temp_variable = { ic_n = 1 } } }
+			47 = { teleport_armies = { limit = { original_tag = USA } } }
+			IC_us_count_forces = yes
+			if = { limit = { check_variable = { var = IC_us_in_theatre value = ic_before compare = equals } } subtract_from_variable = { IC_us_in_theatre = ic_n } add_to_variable = { IC_us_at_home = ic_n } }
+		}
+		if = {
+			limit = { check_variable = { IC_us_in_theatre > IC_us_ceiling } divisions_in_state = { state = 36 size > 0 } }
+			set_temp_variable = { ic_before = IC_us_in_theatre }
+			set_temp_variable = { ic_n = 0 }
+			36 = { every_state_division = { limit = { OWNER = { tag = USA } } add_to_temp_variable = { ic_n = 1 } } }
+			36 = { teleport_armies = { limit = { original_tag = USA } } }
+			IC_us_count_forces = yes
+			if = { limit = { check_variable = { var = IC_us_in_theatre value = ic_before compare = equals } } subtract_from_variable = { IC_us_in_theatre = ic_n } add_to_variable = { IC_us_at_home = ic_n } }
+		}
+		if = {
+			limit = { check_variable = { IC_us_in_theatre > IC_us_ceiling } divisions_in_state = { state = 34 size > 0 } }
+			set_temp_variable = { ic_before = IC_us_in_theatre }
+			set_temp_variable = { ic_n = 0 }
+			34 = { every_state_division = { limit = { OWNER = { tag = USA } } add_to_temp_variable = { ic_n = 1 } } }
+			34 = { teleport_armies = { limit = { original_tag = USA } } }
+			IC_us_count_forces = yes
+			if = { limit = { check_variable = { var = IC_us_in_theatre value = ic_before compare = equals } } subtract_from_variable = { IC_us_in_theatre = ic_n } add_to_variable = { IC_us_at_home = ic_n } }
+		}
+		if = {
+			limit = { check_variable = { IC_us_in_theatre > IC_us_ceiling } divisions_in_state = { state = 37 size > 0 } }
+			set_temp_variable = { ic_before = IC_us_in_theatre }
+			set_temp_variable = { ic_n = 0 }
+			37 = { every_state_division = { limit = { OWNER = { tag = USA } } add_to_temp_variable = { ic_n = 1 } } }
+			37 = { teleport_armies = { limit = { original_tag = USA } } }
+			IC_us_count_forces = yes
+			if = { limit = { check_variable = { var = IC_us_in_theatre value = ic_before compare = equals } } subtract_from_variable = { IC_us_in_theatre = ic_n } add_to_variable = { IC_us_at_home = ic_n } }
+		}
+		if = {
+			limit = { check_variable = { IC_us_in_theatre > IC_us_ceiling } divisions_in_state = { state = 39 size > 0 } }
+			set_temp_variable = { ic_before = IC_us_in_theatre }
+			set_temp_variable = { ic_n = 0 }
+			39 = { every_state_division = { limit = { OWNER = { tag = USA } } add_to_temp_variable = { ic_n = 1 } } }
+			39 = { teleport_armies = { limit = { original_tag = USA } } }
+			IC_us_count_forces = yes
+			if = { limit = { check_variable = { var = IC_us_in_theatre value = ic_before compare = equals } } subtract_from_variable = { IC_us_in_theatre = ic_n } add_to_variable = { IC_us_at_home = ic_n } }
+		}
+		if = {
+			limit = { check_variable = { IC_us_in_theatre > IC_us_ceiling } divisions_in_state = { state = 41 size > 0 } }
+			set_temp_variable = { ic_before = IC_us_in_theatre }
+			set_temp_variable = { ic_n = 0 }
+			41 = { every_state_division = { limit = { OWNER = { tag = USA } } add_to_temp_variable = { ic_n = 1 } } }
+			41 = { teleport_armies = { limit = { original_tag = USA } } }
+			IC_us_count_forces = yes
+			if = { limit = { check_variable = { var = IC_us_in_theatre value = ic_before compare = equals } } subtract_from_variable = { IC_us_in_theatre = ic_n } add_to_variable = { IC_us_at_home = ic_n } }
+		}
+		if = {
+			limit = { check_variable = { IC_us_in_theatre > IC_us_ceiling } divisions_in_state = { state = 46 size > 0 } }
+			set_temp_variable = { ic_before = IC_us_in_theatre }
+			set_temp_variable = { ic_n = 0 }
+			46 = { every_state_division = { limit = { OWNER = { tag = USA } } add_to_temp_variable = { ic_n = 1 } } }
+			46 = { teleport_armies = { limit = { original_tag = USA } } }
+			IC_us_count_forces = yes
+			if = { limit = { check_variable = { var = IC_us_in_theatre value = ic_before compare = equals } } subtract_from_variable = { IC_us_in_theatre = ic_n } add_to_variable = { IC_us_at_home = ic_n } }
+		}
+		if = {
+			limit = { check_variable = { IC_us_in_theatre > IC_us_ceiling } divisions_in_state = { state = 45 size > 0 } }
+			set_temp_variable = { ic_before = IC_us_in_theatre }
+			set_temp_variable = { ic_n = 0 }
+			45 = { every_state_division = { limit = { OWNER = { tag = USA } } add_to_temp_variable = { ic_n = 1 } } }
+			45 = { teleport_armies = { limit = { original_tag = USA } } }
+			IC_us_count_forces = yes
+			if = { limit = { check_variable = { var = IC_us_in_theatre value = ic_before compare = equals } } subtract_from_variable = { IC_us_in_theatre = ic_n } add_to_variable = { IC_us_at_home = ic_n } }
+		}
+		if = {
+			limit = { check_variable = { IC_us_in_theatre > IC_us_ceiling } divisions_in_state = { state = 32 size > 0 } }
+			set_temp_variable = { ic_before = IC_us_in_theatre }
+			set_temp_variable = { ic_n = 0 }
+			32 = { every_state_division = { limit = { OWNER = { tag = USA } } add_to_temp_variable = { ic_n = 1 } } }
+			32 = { teleport_armies = { limit = { original_tag = USA } } }
+			IC_us_count_forces = yes
+			if = { limit = { check_variable = { var = IC_us_in_theatre value = ic_before compare = equals } } subtract_from_variable = { IC_us_in_theatre = ic_n } add_to_variable = { IC_us_at_home = ic_n } }
+		}
+		if = {
+			limit = { check_variable = { IC_us_in_theatre > IC_us_ceiling } divisions_in_state = { state = 31 size > 0 } }
+			set_temp_variable = { ic_before = IC_us_in_theatre }
+			set_temp_variable = { ic_n = 0 }
+			31 = { every_state_division = { limit = { OWNER = { tag = USA } } add_to_temp_variable = { ic_n = 1 } } }
+			31 = { teleport_armies = { limit = { original_tag = USA } } }
+			IC_us_count_forces = yes
+			if = { limit = { check_variable = { var = IC_us_in_theatre value = ic_before compare = equals } } subtract_from_variable = { IC_us_in_theatre = ic_n } add_to_variable = { IC_us_at_home = ic_n } }
+		}
+		if = {
+			limit = { check_variable = { IC_us_in_theatre > IC_us_ceiling } divisions_in_state = { state = 49 size > 0 } }
+			set_temp_variable = { ic_before = IC_us_in_theatre }
+			set_temp_variable = { ic_n = 0 }
+			49 = { every_state_division = { limit = { OWNER = { tag = USA } } add_to_temp_variable = { ic_n = 1 } } }
+			49 = { teleport_armies = { limit = { original_tag = USA } } }
+			IC_us_count_forces = yes
+			if = { limit = { check_variable = { var = IC_us_in_theatre value = ic_before compare = equals } } subtract_from_variable = { IC_us_in_theatre = ic_n } add_to_variable = { IC_us_at_home = ic_n } }
+		}
+		if = {
+			limit = { check_variable = { IC_us_in_theatre > IC_us_ceiling } divisions_in_state = { state = 42 size > 0 } }
+			set_temp_variable = { ic_before = IC_us_in_theatre }
+			set_temp_variable = { ic_n = 0 }
+			42 = { every_state_division = { limit = { OWNER = { tag = USA } } add_to_temp_variable = { ic_n = 1 } } }
+			42 = { teleport_armies = { limit = { original_tag = USA } } }
+			IC_us_count_forces = yes
+			if = { limit = { check_variable = { var = IC_us_in_theatre value = ic_before compare = equals } } subtract_from_variable = { IC_us_in_theatre = ic_n } add_to_variable = { IC_us_at_home = ic_n } }
+		}
+		if = {
+			limit = { check_variable = { IC_us_in_theatre > IC_us_ceiling } divisions_in_state = { state = 35 size > 0 } }
+			set_temp_variable = { ic_before = IC_us_in_theatre }
+			set_temp_variable = { ic_n = 0 }
+			35 = { every_state_division = { limit = { OWNER = { tag = USA } } add_to_temp_variable = { ic_n = 1 } } }
+			35 = { teleport_armies = { limit = { original_tag = USA } } }
+			IC_us_count_forces = yes
+			if = { limit = { check_variable = { var = IC_us_in_theatre value = ic_before compare = equals } } subtract_from_variable = { IC_us_in_theatre = ic_n } add_to_variable = { IC_us_at_home = ic_n } }
+		}
+		if = {
+			limit = { check_variable = { IC_us_in_theatre > IC_us_ceiling } divisions_in_state = { state = 53 size > 0 } }
+			set_temp_variable = { ic_before = IC_us_in_theatre }
+			set_temp_variable = { ic_n = 0 }
+			53 = { every_state_division = { limit = { OWNER = { tag = USA } } add_to_temp_variable = { ic_n = 1 } } }
+			53 = { teleport_armies = { limit = { original_tag = USA } } }
+			IC_us_count_forces = yes
+			if = { limit = { check_variable = { var = IC_us_in_theatre value = ic_before compare = equals } } subtract_from_variable = { IC_us_in_theatre = ic_n } add_to_variable = { IC_us_at_home = ic_n } }
+		}
+		if = {
+			limit = { check_variable = { IC_us_in_theatre > IC_us_ceiling } divisions_in_state = { state = 33 size > 0 } }
+			set_temp_variable = { ic_before = IC_us_in_theatre }
+			set_temp_variable = { ic_n = 0 }
+			33 = { every_state_division = { limit = { OWNER = { tag = USA } } add_to_temp_variable = { ic_n = 1 } } }
+			33 = { teleport_armies = { limit = { original_tag = USA } } }
+			IC_us_count_forces = yes
+			if = { limit = { check_variable = { var = IC_us_in_theatre value = ic_before compare = equals } } subtract_from_variable = { IC_us_in_theatre = ic_n } add_to_variable = { IC_us_at_home = ic_n } }
+		}
+		if = {
+			limit = { check_variable = { IC_us_in_theatre > IC_us_ceiling } divisions_in_state = { state = 30 size > 0 } }
+			set_temp_variable = { ic_before = IC_us_in_theatre }
+			set_temp_variable = { ic_n = 0 }
+			30 = { every_state_division = { limit = { OWNER = { tag = USA } } add_to_temp_variable = { ic_n = 1 } } }
+			30 = { teleport_armies = { limit = { original_tag = USA } } }
+			IC_us_count_forces = yes
+			if = { limit = { check_variable = { var = IC_us_in_theatre value = ic_before compare = equals } } subtract_from_variable = { IC_us_in_theatre = ic_n } add_to_variable = { IC_us_at_home = ic_n } }
+		}
+		if = {
+			limit = { check_variable = { IC_us_in_theatre > IC_us_ceiling } divisions_in_state = { state = 38 size > 0 } }
+			set_temp_variable = { ic_before = IC_us_in_theatre }
+			set_temp_variable = { ic_n = 0 }
+			38 = { every_state_division = { limit = { OWNER = { tag = USA } } add_to_temp_variable = { ic_n = 1 } } }
+			38 = { teleport_armies = { limit = { original_tag = USA } } }
+			IC_us_count_forces = yes
+			if = { limit = { check_variable = { var = IC_us_in_theatre value = ic_before compare = equals } } subtract_from_variable = { IC_us_in_theatre = ic_n } add_to_variable = { IC_us_at_home = ic_n } }
+		}
+		if = {
+			limit = { check_variable = { IC_us_in_theatre > IC_us_ceiling } divisions_in_state = { state = 40 size > 0 } }
+			set_temp_variable = { ic_before = IC_us_in_theatre }
+			set_temp_variable = { ic_n = 0 }
+			40 = { every_state_division = { limit = { OWNER = { tag = USA } } add_to_temp_variable = { ic_n = 1 } } }
+			40 = { teleport_armies = { limit = { original_tag = USA } } }
+			IC_us_count_forces = yes
+			if = { limit = { check_variable = { var = IC_us_in_theatre value = ic_before compare = equals } } subtract_from_variable = { IC_us_in_theatre = ic_n } add_to_variable = { IC_us_at_home = ic_n } }
+		}
+		if = {
+			limit = { check_variable = { IC_us_in_theatre > IC_us_ceiling } divisions_in_state = { state = 43 size > 0 } }
+			set_temp_variable = { ic_before = IC_us_in_theatre }
+			set_temp_variable = { ic_n = 0 }
+			43 = { every_state_division = { limit = { OWNER = { tag = USA } } add_to_temp_variable = { ic_n = 1 } } }
+			43 = { teleport_armies = { limit = { original_tag = USA } } }
+			IC_us_count_forces = yes
+			if = { limit = { check_variable = { var = IC_us_in_theatre value = ic_before compare = equals } } subtract_from_variable = { IC_us_in_theatre = ic_n } add_to_variable = { IC_us_at_home = ic_n } }
+		}
+		if = {
+			limit = { check_variable = { IC_us_in_theatre > IC_us_ceiling } divisions_in_state = { state = 44 size > 0 } }
+			set_temp_variable = { ic_before = IC_us_in_theatre }
+			set_temp_variable = { ic_n = 0 }
+			44 = { every_state_division = { limit = { OWNER = { tag = USA } } add_to_temp_variable = { ic_n = 1 } } }
+			44 = { teleport_armies = { limit = { original_tag = USA } } }
+			IC_us_count_forces = yes
+			if = { limit = { check_variable = { var = IC_us_in_theatre value = ic_before compare = equals } } subtract_from_variable = { IC_us_in_theatre = ic_n } add_to_variable = { IC_us_at_home = ic_n } }
+		}
+		if = {
+			limit = { check_variable = { IC_us_in_theatre > IC_us_ceiling } divisions_in_state = { state = 48 size > 0 } }
+			set_temp_variable = { ic_before = IC_us_in_theatre }
+			set_temp_variable = { ic_n = 0 }
+			48 = { every_state_division = { limit = { OWNER = { tag = USA } } add_to_temp_variable = { ic_n = 1 } } }
+			48 = { teleport_armies = { limit = { original_tag = USA } } }
+			IC_us_count_forces = yes
+			if = { limit = { check_variable = { var = IC_us_in_theatre value = ic_before compare = equals } } subtract_from_variable = { IC_us_in_theatre = ic_n } add_to_variable = { IC_us_at_home = ic_n } }
+		}
+		if = {
+			limit = { check_variable = { IC_us_in_theatre > IC_us_ceiling } divisions_in_state = { state = 50 size > 0 } }
+			set_temp_variable = { ic_before = IC_us_in_theatre }
+			set_temp_variable = { ic_n = 0 }
+			50 = { every_state_division = { limit = { OWNER = { tag = USA } } add_to_temp_variable = { ic_n = 1 } } }
+			50 = { teleport_armies = { limit = { original_tag = USA } } }
+			IC_us_count_forces = yes
+			if = { limit = { check_variable = { var = IC_us_in_theatre value = ic_before compare = equals } } subtract_from_variable = { IC_us_in_theatre = ic_n } add_to_variable = { IC_us_at_home = ic_n } }
+		}
+		log = "[GetDateText]: [Root.GetName]: the units above the troop ceiling return to the Pacific bases"
+	}
+}
+
+# The step's national spirit and troop ceiling.
+IC_us_commitment_refresh = {
+	clamp_variable = { var = IC_us_commitment min = 0 max = 4 }
+	if = { limit = { has_idea = IC_us_commitment_0 } remove_ideas = IC_us_commitment_0 }
+	if = { limit = { has_idea = IC_us_commitment_1 } remove_ideas = IC_us_commitment_1 }
+	if = { limit = { has_idea = IC_us_commitment_2 } remove_ideas = IC_us_commitment_2 }
+	if = { limit = { has_idea = IC_us_commitment_3 } remove_ideas = IC_us_commitment_3 }
+	if = { limit = { has_idea = IC_us_commitment_4 } remove_ideas = IC_us_commitment_4 }
+	if = { limit = { check_variable = { var = IC_us_commitment value = 0 compare = equals } } add_ideas = IC_us_commitment_0 set_variable = { IC_us_ceiling = 0 } }
+	else_if = { limit = { check_variable = { var = IC_us_commitment value = 1 compare = equals } } add_ideas = IC_us_commitment_1 set_variable = { IC_us_ceiling = 18 } }
+	else_if = { limit = { check_variable = { var = IC_us_commitment value = 2 compare = equals } } add_ideas = IC_us_commitment_2 set_variable = { IC_us_ceiling = 30 } }
+	else_if = { limit = { check_variable = { var = IC_us_commitment value = 3 compare = equals } } add_ideas = IC_us_commitment_3 set_variable = { IC_us_ceiling = 50 } }
+	else_if = { limit = { check_variable = { var = IC_us_commitment value = 4 compare = equals } } add_ideas = IC_us_commitment_4 set_variable = { IC_us_ceiling = 80 } }
+	IC_us_count_forces = yes
+}
+
+# Limited War: what the step sends to the Pacific bases
+IC_us_arrive_1 = {
+	# carriers, cruisers and destroyers
+	if = { limit = { has_dlc = "Man the Guns" }
+		create_ship = { type = ship_hull_carrier_2 equipment_variant = "Essex Class" creator = USA name = "USS Bon Homme Richard" }
+		create_ship = { type = ship_hull_cruiser_2 equipment_variant = "Baltimore Class" creator = USA name = "USS Saint Paul" }
+		create_ship = { type = ship_hull_light_2 equipment_variant = "Fletcher Class" creator = USA name = "USS Lofberg" }
+		create_ship = { type = ship_hull_light_2 equipment_variant = "Fletcher Class" creator = USA name = "USS John R. Craig" }
+		create_ship = { type = ship_hull_light_2 equipment_variant = "Fletcher Class" creator = USA name = "USS Buck" }
+		create_ship = { type = ship_hull_light_2 equipment_variant = "Fletcher Class" creator = USA name = "USS Bausell" }
+	}
+	else = {
+		create_ship = { type = carrier_2 name = "USS Bon Homme Richard" }
+		create_ship = { type = heavy_cruiser_2 name = "USS Saint Paul" }
+		create_ship = { type = destroyer_2 name = "USS Lofberg" }
+		create_ship = { type = destroyer_2 name = "USS John R. Craig" }
+		create_ship = { type = destroyer_2 name = "USS Buck" }
+		create_ship = { type = destroyer_2 name = "USS Bausell" }
+	}
+	# air wings, the first time only (aircraft are not recalled)
+	if = { limit = { NOT = { has_global_flag = IC_us_planes_1 } }
+		set_global_flag = IC_us_planes_1
+		if = { limit = { has_dlc = "By Blood Alone" }
+			if = { limit = { has_start_date > 1967.12.31 }
+				add_equipment_to_stockpile = { type = small_plane_airframe_3 amount = 50 producer = USA variant_name = "F-4 Phantom II" }
+				add_equipment_to_stockpile = { type = small_plane_cas_airframe_3 amount = 50 producer = USA variant_name = "A-4 Skyhawk" }
+			}
+			else_if = { limit = { has_start_date > 1963.9.30 }
+				add_equipment_to_stockpile = { type = small_plane_airframe_2 amount = 50 producer = USA variant_name = "F-100 Super Sabre" }
+				add_equipment_to_stockpile = { type = small_plane_cas_airframe_2 amount = 50 producer = USA variant_name = "A-1 Skyraider" }
+			}
+			else = {
+				add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 50 producer = USA variant_name = "F-86 Sabre" }
+				add_equipment_to_stockpile = { type = small_plane_cas_airframe_1 amount = 50 producer = USA variant_name = "AD Skyraider" }
+			}
+		}
+		else = {
+			if = { limit = { has_start_date > 1967.12.31 }
+				add_equipment_to_stockpile = { type = fighter_equipment_3 amount = 50 producer = USA }
+				add_equipment_to_stockpile = { type = CAS_equipment_3 amount = 50 producer = USA }
+			}
+			else_if = { limit = { has_start_date > 1963.9.30 }
+				add_equipment_to_stockpile = { type = fighter_equipment_2 amount = 50 producer = USA }
+				add_equipment_to_stockpile = { type = CAS_equipment_2 amount = 50 producer = USA }
+			}
+			else = {
+				add_equipment_to_stockpile = { type = fighter_equipment_1 amount = 50 producer = USA }
+				add_equipment_to_stockpile = { type = CAS_equipment_1 amount = 50 producer = USA }
+			}
+		}
+	}
+}
+
+# Limited War: the step's carrier task force goes home
+IC_us_depart_1 = {
+	destroy_ships = { type = ship_hull_carrier count = 1 }
+	destroy_ships = { type = ship_hull_cruiser count = 1 }
+	destroy_ships = { type = ship_hull_light count = 4 }
+}
+
+# Escalation: what the step sends to the Pacific bases
+IC_us_arrive_2 = {
+	# carriers, cruisers and destroyers
+	if = { limit = { has_dlc = "Man the Guns" }
+		create_ship = { type = ship_hull_carrier_2 equipment_variant = "Essex Class" creator = USA name = "USS Oriskany" }
+		create_ship = { type = ship_hull_cruiser_2 equipment_variant = "Baltimore Class" creator = USA name = "USS Los Angeles" }
+		create_ship = { type = ship_hull_light_2 equipment_variant = "Fletcher Class" creator = USA name = "USS O'Brien" }
+		create_ship = { type = ship_hull_light_2 equipment_variant = "Fletcher Class" creator = USA name = "USS Hollister" }
+		create_ship = { type = ship_hull_light_2 equipment_variant = "Fletcher Class" creator = USA name = "USS Towers" }
+		create_ship = { type = ship_hull_light_2 equipment_variant = "Fletcher Class" creator = USA name = "USS Agerholm" }
+	}
+	else = {
+		create_ship = { type = carrier_2 name = "USS Oriskany" }
+		create_ship = { type = heavy_cruiser_2 name = "USS Los Angeles" }
+		create_ship = { type = destroyer_2 name = "USS O'Brien" }
+		create_ship = { type = destroyer_2 name = "USS Hollister" }
+		create_ship = { type = destroyer_2 name = "USS Towers" }
+		create_ship = { type = destroyer_2 name = "USS Agerholm" }
+	}
+	# air wings, the first time only (aircraft are not recalled)
+	if = { limit = { NOT = { has_global_flag = IC_us_planes_2 } }
+		set_global_flag = IC_us_planes_2
+		if = { limit = { has_dlc = "By Blood Alone" }
+			if = { limit = { has_start_date > 1967.12.31 }
+				add_equipment_to_stockpile = { type = small_plane_airframe_3 amount = 75 producer = USA variant_name = "F-4 Phantom II" }
+				add_equipment_to_stockpile = { type = small_plane_cas_airframe_3 amount = 50 producer = USA variant_name = "A-4 Skyhawk" }
+				add_equipment_to_stockpile = { type = medium_plane_airframe_2 amount = 25 producer = USA variant_name = "F-105 Thunderchief" }
+			}
+			else_if = { limit = { has_start_date > 1963.9.30 }
+				add_equipment_to_stockpile = { type = small_plane_airframe_2 amount = 75 producer = USA variant_name = "F-100 Super Sabre" }
+				add_equipment_to_stockpile = { type = small_plane_cas_airframe_2 amount = 50 producer = USA variant_name = "A-1 Skyraider" }
+				add_equipment_to_stockpile = { type = medium_plane_airframe_2 amount = 25 producer = USA variant_name = "B-57 Canberra" }
+			}
+			else = {
+				add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 75 producer = USA variant_name = "F-86 Sabre" }
+				add_equipment_to_stockpile = { type = small_plane_cas_airframe_1 amount = 50 producer = USA variant_name = "AD Skyraider" }
+				add_equipment_to_stockpile = { type = medium_plane_airframe_1 amount = 25 producer = USA variant_name = "B-26 Invader" }
+			}
+		}
+		else = {
+			if = { limit = { has_start_date > 1967.12.31 }
+				add_equipment_to_stockpile = { type = fighter_equipment_3 amount = 75 producer = USA }
+				add_equipment_to_stockpile = { type = CAS_equipment_3 amount = 50 producer = USA }
+				add_equipment_to_stockpile = { type = tac_bomber_equipment_2 amount = 25 producer = USA }
+			}
+			else_if = { limit = { has_start_date > 1963.9.30 }
+				add_equipment_to_stockpile = { type = fighter_equipment_2 amount = 75 producer = USA }
+				add_equipment_to_stockpile = { type = CAS_equipment_2 amount = 50 producer = USA }
+				add_equipment_to_stockpile = { type = tac_bomber_equipment_2 amount = 25 producer = USA }
+			}
+			else = {
+				add_equipment_to_stockpile = { type = fighter_equipment_1 amount = 75 producer = USA }
+				add_equipment_to_stockpile = { type = CAS_equipment_1 amount = 50 producer = USA }
+				add_equipment_to_stockpile = { type = tac_bomber_equipment_1 amount = 25 producer = USA }
+			}
+		}
+	}
+}
+
+# Escalation: the step's carrier task force goes home
+IC_us_depart_2 = {
+	destroy_ships = { type = ship_hull_carrier count = 1 }
+	destroy_ships = { type = ship_hull_cruiser count = 1 }
+	destroy_ships = { type = ship_hull_light count = 4 }
+}
+
+# Full Commitment: what the step sends to the Pacific bases
+IC_us_arrive_3 = {
+	# carriers, cruisers and destroyers
+	if = { limit = { has_dlc = "Man the Guns" }
+		create_ship = { type = ship_hull_carrier_2 equipment_variant = "Essex Class" creator = USA name = "USS Constellation" }
+		create_ship = { type = ship_hull_cruiser_2 equipment_variant = "Baltimore Class" creator = USA name = "USS Toledo" }
+		create_ship = { type = ship_hull_light_2 equipment_variant = "Fletcher Class" creator = USA name = "USS James E. Kyes" }
+		create_ship = { type = ship_hull_light_2 equipment_variant = "Fletcher Class" creator = USA name = "USS Eversole" }
+		create_ship = { type = ship_hull_light_2 equipment_variant = "Fletcher Class" creator = USA name = "USS Southerland" }
+		create_ship = { type = ship_hull_light_2 equipment_variant = "Fletcher Class" creator = USA name = "USS Uhlmann" }
+		create_ship = { type = ship_hull_light_2 equipment_variant = "Fletcher Class" creator = USA name = "USS Bradford" }
+		create_ship = { type = ship_hull_light_2 equipment_variant = "Fletcher Class" creator = USA name = "USS Taussig" }
+	}
+	else = {
+		create_ship = { type = carrier_2 name = "USS Constellation" }
+		create_ship = { type = heavy_cruiser_2 name = "USS Toledo" }
+		create_ship = { type = destroyer_2 name = "USS James E. Kyes" }
+		create_ship = { type = destroyer_2 name = "USS Eversole" }
+		create_ship = { type = destroyer_2 name = "USS Southerland" }
+		create_ship = { type = destroyer_2 name = "USS Uhlmann" }
+		create_ship = { type = destroyer_2 name = "USS Bradford" }
+		create_ship = { type = destroyer_2 name = "USS Taussig" }
+	}
+	# air wings, the first time only (aircraft are not recalled)
+	if = { limit = { NOT = { has_global_flag = IC_us_planes_3 } }
+		set_global_flag = IC_us_planes_3
+		if = { limit = { has_dlc = "By Blood Alone" }
+			if = { limit = { has_start_date > 1967.12.31 }
+				add_equipment_to_stockpile = { type = small_plane_airframe_3 amount = 75 producer = USA variant_name = "F-4 Phantom II" }
+				add_equipment_to_stockpile = { type = small_plane_cas_airframe_3 amount = 50 producer = USA variant_name = "A-4 Skyhawk" }
+				add_equipment_to_stockpile = { type = medium_plane_airframe_2 amount = 50 producer = USA variant_name = "F-105 Thunderchief" }
+				add_equipment_to_stockpile = { type = large_plane_airframe_2 amount = 20 producer = USA variant_name = "B-52 Stratofortress" }
+			}
+			else_if = { limit = { has_start_date > 1963.9.30 }
+				add_equipment_to_stockpile = { type = small_plane_airframe_2 amount = 75 producer = USA variant_name = "F-100 Super Sabre" }
+				add_equipment_to_stockpile = { type = small_plane_cas_airframe_2 amount = 50 producer = USA variant_name = "A-1 Skyraider" }
+				add_equipment_to_stockpile = { type = medium_plane_airframe_2 amount = 50 producer = USA variant_name = "B-57 Canberra" }
+				add_equipment_to_stockpile = { type = large_plane_airframe_2 amount = 20 producer = USA variant_name = "B-52 Stratofortress" }
+			}
+			else = {
+				add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 75 producer = USA variant_name = "F-86 Sabre" }
+				add_equipment_to_stockpile = { type = small_plane_cas_airframe_1 amount = 50 producer = USA variant_name = "AD Skyraider" }
+				add_equipment_to_stockpile = { type = medium_plane_airframe_1 amount = 50 producer = USA variant_name = "B-26 Invader" }
+				add_equipment_to_stockpile = { type = large_plane_airframe_1 amount = 20 producer = USA variant_name = "B-29 Superfortress" }
+			}
+		}
+		else = {
+			if = { limit = { has_start_date > 1967.12.31 }
+				add_equipment_to_stockpile = { type = fighter_equipment_3 amount = 75 producer = USA }
+				add_equipment_to_stockpile = { type = CAS_equipment_3 amount = 50 producer = USA }
+				add_equipment_to_stockpile = { type = tac_bomber_equipment_2 amount = 50 producer = USA }
+				add_equipment_to_stockpile = { type = strat_bomber_equipment_2 amount = 20 producer = USA }
+			}
+			else_if = { limit = { has_start_date > 1963.9.30 }
+				add_equipment_to_stockpile = { type = fighter_equipment_2 amount = 75 producer = USA }
+				add_equipment_to_stockpile = { type = CAS_equipment_2 amount = 50 producer = USA }
+				add_equipment_to_stockpile = { type = tac_bomber_equipment_2 amount = 50 producer = USA }
+				add_equipment_to_stockpile = { type = strat_bomber_equipment_2 amount = 20 producer = USA }
+			}
+			else = {
+				add_equipment_to_stockpile = { type = fighter_equipment_1 amount = 75 producer = USA }
+				add_equipment_to_stockpile = { type = CAS_equipment_1 amount = 50 producer = USA }
+				add_equipment_to_stockpile = { type = tac_bomber_equipment_1 amount = 50 producer = USA }
+				add_equipment_to_stockpile = { type = strat_bomber_equipment_1 amount = 20 producer = USA }
+			}
+		}
+	}
+}
+
+# Full Commitment: the step's carrier task force goes home
+IC_us_depart_3 = {
+	destroy_ships = { type = ship_hull_carrier count = 1 }
+	destroy_ships = { type = ship_hull_cruiser count = 1 }
+	destroy_ships = { type = ship_hull_light count = 6 }
+}
+
+# Total War: what the step sends to the Pacific bases
+IC_us_arrive_4 = {
+	# carriers, cruisers and destroyers
+	if = { limit = { has_dlc = "Man the Guns" }
+		create_ship = { type = ship_hull_carrier_2 equipment_variant = "Essex Class" creator = USA name = "USS Intrepid" }
+		create_ship = { type = ship_hull_carrier_2 equipment_variant = "Essex Class" creator = USA name = "USS Franklin D. Roosevelt" }
+		create_ship = { type = ship_hull_cruiser_2 equipment_variant = "Baltimore Class" creator = USA name = "USS Macon" }
+		create_ship = { type = ship_hull_cruiser_2 equipment_variant = "Baltimore Class" creator = USA name = "USS Bremerton" }
+		create_ship = { type = ship_hull_light_2 equipment_variant = "Fletcher Class" creator = USA name = "USS Walke" }
+		create_ship = { type = ship_hull_light_2 equipment_variant = "Fletcher Class" creator = USA name = "USS Shields" }
+		create_ship = { type = ship_hull_light_2 equipment_variant = "Fletcher Class" creator = USA name = "USS Fechteler" }
+		create_ship = { type = ship_hull_light_2 equipment_variant = "Fletcher Class" creator = USA name = "USS Wiltsie" }
+		create_ship = { type = ship_hull_light_2 equipment_variant = "Fletcher Class" creator = USA name = "USS Theodore E. Chandler" }
+		create_ship = { type = ship_hull_light_2 equipment_variant = "Fletcher Class" creator = USA name = "USS Brush" }
+		create_ship = { type = ship_hull_light_2 equipment_variant = "Fletcher Class" creator = USA name = "USS Ernest G. Small" }
+		create_ship = { type = ship_hull_light_2 equipment_variant = "Fletcher Class" creator = USA name = "USS Joseph P. Kennedy Jr." }
+	}
+	else = {
+		create_ship = { type = carrier_2 name = "USS Intrepid" }
+		create_ship = { type = carrier_2 name = "USS Franklin D. Roosevelt" }
+		create_ship = { type = heavy_cruiser_2 name = "USS Macon" }
+		create_ship = { type = heavy_cruiser_2 name = "USS Bremerton" }
+		create_ship = { type = destroyer_2 name = "USS Walke" }
+		create_ship = { type = destroyer_2 name = "USS Shields" }
+		create_ship = { type = destroyer_2 name = "USS Fechteler" }
+		create_ship = { type = destroyer_2 name = "USS Wiltsie" }
+		create_ship = { type = destroyer_2 name = "USS Theodore E. Chandler" }
+		create_ship = { type = destroyer_2 name = "USS Brush" }
+		create_ship = { type = destroyer_2 name = "USS Ernest G. Small" }
+		create_ship = { type = destroyer_2 name = "USS Joseph P. Kennedy Jr." }
+	}
+	# air wings, the first time only (aircraft are not recalled)
+	if = { limit = { NOT = { has_global_flag = IC_us_planes_4 } }
+		set_global_flag = IC_us_planes_4
+		if = { limit = { has_dlc = "By Blood Alone" }
+			if = { limit = { has_start_date > 1967.12.31 }
+				add_equipment_to_stockpile = { type = small_plane_airframe_3 amount = 150 producer = USA variant_name = "F-4 Phantom II" }
+				add_equipment_to_stockpile = { type = small_plane_cas_airframe_3 amount = 100 producer = USA variant_name = "A-4 Skyhawk" }
+				add_equipment_to_stockpile = { type = medium_plane_airframe_2 amount = 75 producer = USA variant_name = "F-105 Thunderchief" }
+				add_equipment_to_stockpile = { type = large_plane_airframe_2 amount = 40 producer = USA variant_name = "B-52 Stratofortress" }
+			}
+			else_if = { limit = { has_start_date > 1963.9.30 }
+				add_equipment_to_stockpile = { type = small_plane_airframe_2 amount = 150 producer = USA variant_name = "F-100 Super Sabre" }
+				add_equipment_to_stockpile = { type = small_plane_cas_airframe_2 amount = 100 producer = USA variant_name = "A-1 Skyraider" }
+				add_equipment_to_stockpile = { type = medium_plane_airframe_2 amount = 75 producer = USA variant_name = "B-57 Canberra" }
+				add_equipment_to_stockpile = { type = large_plane_airframe_2 amount = 40 producer = USA variant_name = "B-52 Stratofortress" }
+			}
+			else = {
+				add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 150 producer = USA variant_name = "F-86 Sabre" }
+				add_equipment_to_stockpile = { type = small_plane_cas_airframe_1 amount = 100 producer = USA variant_name = "AD Skyraider" }
+				add_equipment_to_stockpile = { type = medium_plane_airframe_1 amount = 75 producer = USA variant_name = "B-26 Invader" }
+				add_equipment_to_stockpile = { type = large_plane_airframe_1 amount = 40 producer = USA variant_name = "B-29 Superfortress" }
+			}
+		}
+		else = {
+			if = { limit = { has_start_date > 1967.12.31 }
+				add_equipment_to_stockpile = { type = fighter_equipment_3 amount = 150 producer = USA }
+				add_equipment_to_stockpile = { type = CAS_equipment_3 amount = 100 producer = USA }
+				add_equipment_to_stockpile = { type = tac_bomber_equipment_2 amount = 75 producer = USA }
+				add_equipment_to_stockpile = { type = strat_bomber_equipment_2 amount = 40 producer = USA }
+			}
+			else_if = { limit = { has_start_date > 1963.9.30 }
+				add_equipment_to_stockpile = { type = fighter_equipment_2 amount = 150 producer = USA }
+				add_equipment_to_stockpile = { type = CAS_equipment_2 amount = 100 producer = USA }
+				add_equipment_to_stockpile = { type = tac_bomber_equipment_2 amount = 75 producer = USA }
+				add_equipment_to_stockpile = { type = strat_bomber_equipment_2 amount = 40 producer = USA }
+			}
+			else = {
+				add_equipment_to_stockpile = { type = fighter_equipment_1 amount = 150 producer = USA }
+				add_equipment_to_stockpile = { type = CAS_equipment_1 amount = 100 producer = USA }
+				add_equipment_to_stockpile = { type = tac_bomber_equipment_1 amount = 75 producer = USA }
+				add_equipment_to_stockpile = { type = strat_bomber_equipment_1 amount = 40 producer = USA }
+			}
+		}
+	}
+	# the National Guard
+	if = { limit = { NOT = { has_template = "Infantry Brigade" } }
+		division_template = {
+			name = "Infantry Brigade"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				artillery_brigade = { x = 1 y = 0 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				recon = { x = 0 y = 1 }
+			}
+		}
+	}
+	capital_scope = { create_unit = { division = "name = \"1st Brigade, 28th Infantry Division\" division_template = \"Infantry Brigade\" start_experience_factor = 0.1 start_equipment_factor = 1.0" owner = USA id = 7401 allow_spawning_on_enemy_provs = no } }
+	capital_scope = { create_unit = { division = "name = \"2nd Brigade, 28th Infantry Division\" division_template = \"Infantry Brigade\" start_experience_factor = 0.1 start_equipment_factor = 1.0" owner = USA id = 7402 allow_spawning_on_enemy_provs = no } }
+	capital_scope = { create_unit = { division = "name = \"3rd Brigade, 28th Infantry Division\" division_template = \"Infantry Brigade\" start_experience_factor = 0.1 start_equipment_factor = 1.0" owner = USA id = 7403 allow_spawning_on_enemy_provs = no } }
+	capital_scope = { create_unit = { division = "name = \"1st Brigade, 38th Infantry Division\" division_template = \"Infantry Brigade\" start_experience_factor = 0.1 start_equipment_factor = 1.0" owner = USA id = 7404 allow_spawning_on_enemy_provs = no } }
+	capital_scope = { create_unit = { division = "name = \"2nd Brigade, 38th Infantry Division\" division_template = \"Infantry Brigade\" start_experience_factor = 0.1 start_equipment_factor = 1.0" owner = USA id = 7405 allow_spawning_on_enemy_provs = no } }
+	capital_scope = { create_unit = { division = "name = \"3rd Brigade, 38th Infantry Division\" division_template = \"Infantry Brigade\" start_experience_factor = 0.1 start_equipment_factor = 1.0" owner = USA id = 7406 allow_spawning_on_enemy_provs = no } }
+	capital_scope = { create_unit = { division = "name = \"1st Brigade, 47th Infantry Division\" division_template = \"Infantry Brigade\" start_experience_factor = 0.1 start_equipment_factor = 1.0" owner = USA id = 7407 allow_spawning_on_enemy_provs = no } }
+	capital_scope = { create_unit = { division = "name = \"2nd Brigade, 47th Infantry Division\" division_template = \"Infantry Brigade\" start_experience_factor = 0.1 start_equipment_factor = 1.0" owner = USA id = 7408 allow_spawning_on_enemy_provs = no } }
+	capital_scope = { create_unit = { division = "name = \"3rd Brigade, 47th Infantry Division\" division_template = \"Infantry Brigade\" start_experience_factor = 0.1 start_equipment_factor = 1.0" owner = USA id = 7409 allow_spawning_on_enemy_provs = no } }
+	add_manpower = -38700
+}
+
+# Total War: the step's carrier task force goes home
+IC_us_depart_4 = {
+	destroy_ships = { type = ship_hull_carrier count = 2 }
+	destroy_ships = { type = ship_hull_cruiser count = 2 }
+	destroy_ships = { type = ship_hull_light count = 8 }
+	# the National Guard is stood down
+	delete_unit = { id = 7401 disband = yes }
+	delete_unit = { id = 7402 disband = yes }
+	delete_unit = { id = 7403 disband = yes }
+	delete_unit = { id = 7404 disband = yes }
+	delete_unit = { id = 7405 disband = yes }
+	delete_unit = { id = 7406 disband = yes }
+	delete_unit = { id = 7407 disband = yes }
+	delete_unit = { id = 7408 disband = yes }
+	delete_unit = { id = 7409 disband = yes }
+}
+
+# One step up: what it sends, its spirit and ceiling.
+IC_us_commitment_up = {
+	if = { limit = { check_variable = { IC_us_commitment < 4 } }
+		add_to_variable = { IC_us_commitment = 1 }
+		if = { limit = { check_variable = { var = IC_us_commitment value = 1 compare = equals } } IC_us_arrive_1 = yes log = "[GetDateText]: [Root.GetName]: the American commitment rises to Limited War" }
+		else_if = { limit = { check_variable = { var = IC_us_commitment value = 2 compare = equals } } IC_us_arrive_2 = yes log = "[GetDateText]: [Root.GetName]: the American commitment rises to Escalation" }
+		else_if = { limit = { check_variable = { var = IC_us_commitment value = 3 compare = equals } } IC_us_arrive_3 = yes log = "[GetDateText]: [Root.GetName]: the American commitment rises to Full Commitment" }
+		else_if = { limit = { check_variable = { var = IC_us_commitment value = 4 compare = equals } } IC_us_arrive_4 = yes log = "[GetDateText]: [Root.GetName]: the American commitment rises to Total War" }
+		IC_us_commitment_refresh = yes
+		set_country_flag = { flag = IC_commitment_changed days = 120 value = 1 }
+	}
+}
+
+# One step down: the step's task force goes home, its spirit and ceiling give way to the lower step's, and the units
+# above the new ceiling return to the Pacific bases.
+IC_us_commitment_down = {
+	if = { limit = { check_variable = { IC_us_commitment > 0 } }
+		if = { limit = { check_variable = { var = IC_us_commitment value = 4 compare = equals } } IC_us_depart_4 = yes log = "[GetDateText]: [Root.GetName]: the American commitment falls to Full Commitment" }
+		else_if = { limit = { check_variable = { var = IC_us_commitment value = 3 compare = equals } } IC_us_depart_3 = yes log = "[GetDateText]: [Root.GetName]: the American commitment falls to Escalation" }
+		else_if = { limit = { check_variable = { var = IC_us_commitment value = 2 compare = equals } } IC_us_depart_2 = yes log = "[GetDateText]: [Root.GetName]: the American commitment falls to Limited War" }
+		else_if = { limit = { check_variable = { var = IC_us_commitment value = 1 compare = equals } } IC_us_depart_1 = yes log = "[GetDateText]: [Root.GetName]: the American commitment falls to Advisers" }
+		subtract_from_variable = { IC_us_commitment = 1 }
+		IC_us_commitment_refresh = yes
+		IC_us_drawdown = yes
+		set_country_flag = { flag = IC_commitment_changed days = 120 value = 1 }
+	}
+}
+
+# Back to Advisers (the United States leaves the war; its troops have gone home): every step's task force goes home.
+IC_us_commitment_reset = {
+	if = { limit = { check_variable = { IC_us_commitment > 3 } } IC_us_depart_4 = yes }
+	if = { limit = { check_variable = { IC_us_commitment > 2 } } IC_us_depart_3 = yes }
+	if = { limit = { check_variable = { IC_us_commitment > 1 } } IC_us_depart_2 = yes }
+	if = { limit = { check_variable = { IC_us_commitment > 0 } } IC_us_depart_1 = yes }
+	set_variable = { IC_us_commitment = 0 }
+	IC_us_commitment_refresh = yes
+	log = "[GetDateText]: [Root.GetName]: the American commitment returns to Advisers"
+}
+
 # The United States leaves the war in Vietnam (Paris accords or a unilateral withdrawal). Thailand goes too unless a player runs it.
 # The Anti-communist Forces are dismantled first, so the peace and the journey home concern the United States alone.
 IC_us_leave_the_war = {
@@ -239,6 +959,7 @@ IC_us_leave_the_war = {
 	clr_global_flag = IC_us_withdrawing
 	if = { limit = { country_exists = VIN VIN = { has_idea = IC_under_the_bombs } } VIN = { remove_ideas = IC_under_the_bombs } }
 	clr_global_flag = IC_rolling_thunder_on
+	if = { limit = { country_exists = USA } USA = { IC_us_commitment_reset = yes } }
 	log = "[GetDateText]: the United States leaves the war"
 }
 
@@ -318,14 +1039,316 @@ IC_do_usa_tonkin_resolution = {
 	log = "[GetDateText]: [Root.GetName]: IC_usa_tonkin_resolution"
 }
 
+IC_do_usa_rolling_thunder = {
+	VIN = { add_ideas = IC_under_the_bombs }
+	set_global_flag = IC_rolling_thunder_on
+	add_war_support = -0.02
+	set_global_flag = IC_done_usa_rolling_thunder
+	log = "[GetDateText]: [Root.GetName]: IC_usa_rolling_thunder"
+}
+
+IC_do_usa_bombing_halt = {
+	if = { limit = { country_exists = VIN VIN = { has_idea = IC_under_the_bombs } } VIN = { remove_ideas = IC_under_the_bombs } }
+	clr_global_flag = IC_rolling_thunder_on
+	add_war_support = 0.03
+	add_stability = 0.02
+	set_global_flag = IC_done_usa_bombing_halt
+	log = "[GetDateText]: [Root.GetName]: IC_usa_bombing_halt"
+}
+
+IC_do_usa_linebacker = {
+	VIN = { add_timed_idea = { idea = IC_under_the_bombs days = 165 } }
+	add_war_support = -0.02
+	set_global_flag = IC_done_usa_linebacker
+	log = "[GetDateText]: [Root.GetName]: IC_usa_linebacker"
+}
+
+IC_do_usa_linebacker_two = {
+	VIN = {
+		add_timed_idea = { idea = IC_christmas_bombing days = 12 }
+		random_owned_controlled_state = { damage_building = { type = industrial_complex damage = 2 } }
+		random_owned_controlled_state = { damage_building = { type = infrastructure damage = 2 } }
+		random_owned_controlled_state = { damage_building = { type = arms_factory damage = 1 } }
+		set_country_flag = IC_christmas_bombed
+	}
+	add_war_support = -0.03
+	add_stability = -0.02
+	set_global_flag = IC_done_usa_linebacker_two
+	log = "[GetDateText]: [Root.GetName]: IC_usa_linebacker_two"
+}
+
+IC_do_usa_interdict_the_trail = {
+	NLF = { set_country_flag = { flag = IC_trail_interdicted days = 90 value = 1 } }
+	log = "[GetDateText]: [Root.GetName]: IC_usa_interdict_the_trail"
+}
+
+IC_do_usa_vietnamization = {
+	RVN = {
+		add_ideas = IC_vietnamization
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 5000 producer = USA }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 300 producer = USA }
+		add_equipment_to_stockpile = { type = support_equipment amount = 200 producer = USA }
+		add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 100 producer = USA }
+	}
+	set_global_flag = IC_us_withdrawing
+	add_war_support = 0.05
+	set_global_flag = IC_done_usa_vietnamization
+	log = "[GetDateText]: [Root.GetName]: IC_usa_vietnamization"
+}
+
+IC_do_usa_cambodian_incursion = {
+	if = { limit = { country_exists = NLF } NLF = { set_country_flag = { flag = IC_trail_interdicted days = 180 value = 1 } add_manpower = -5000 } }
+	if = { limit = { country_exists = VIN } VIN = { add_equipment_to_stockpile = { type = infantry_equipment amount = -2000 } add_equipment_to_stockpile = { type = artillery_equipment amount = -100 } } }
+	clr_global_flag = IC_sihanouk_trail_open
+	add_war_support = -0.05
+	set_global_flag = IC_done_usa_cambodian_incursion
+	log = "[GetDateText]: [Root.GetName]: IC_usa_cambodian_incursion"
+}
+
+IC_do_usa_paris_peace_accords = {
+	set_country_flag = { flag = IC_accords_offered days = 60 value = 1 }
+	VIN = { country_event = { id = indochina.40 } }
+	log = "[GetDateText]: [Root.GetName]: IC_usa_paris_peace_accords"
+}
+
+IC_do_usa_bring_the_boys_home = {
+	IC_us_leave_the_war = yes
+	add_war_support = 0.05
+	add_stability = -0.05
+	if = { limit = { country_exists = RVN } RVN = { add_stability = -0.15 add_war_support = -0.1 } }
+	if = { limit = { check_variable = { IC_aid_RVN > 1 } } add_to_variable = { IC_aid_RVN = -1 } IC_refresh_aid_RVN = yes }
+	news_event = { id = indochina.43 hours = 6 }
+	set_global_flag = IC_done_usa_bring_the_boys_home
+	log = "[GetDateText]: [Root.GetName]: IC_usa_bring_the_boys_home"
+}
+
+IC_do_usa_return_to_vietnam = {
+	clr_global_flag = IC_us_left_war
+	if = { limit = { RVN = { has_war_with = VIN } } add_to_war = { targeted_alliance = RVN enemy = VIN hostility_reason = asked_to_join } }
+	else = { add_to_war = { targeted_alliance = RVN enemy = NLF hostility_reason = asked_to_join } }
+	IC_free_world_form = yes
+	IC_free_world_add_SIA = yes
+	248 = { teleport_armies = { to_state = 50 limit = { original_tag = USA } } }
+	add_war_support = -0.05
+	if = { limit = { check_variable = { IC_us_commitment < 1 } } custom_effect_tooltip = IC_us_up_1_tt hidden_effect = { IC_us_commitment_up = yes } }
+	log = "[GetDateText]: [Root.GetName]: IC_usa_return_to_vietnam"
+}
+
+IC_do_vin_found_the_nlf = {
+	set_global_flag = indochina_nlf_founded
+	RVN = { release = NLF }
+	NLF = { declare_war_on = { target = RVN type = annex_everything } }
+	NLF = { set_province_controller = 907 set_province_controller = 933 set_province_controller = 949 set_province_controller = 967 set_province_controller = 974 set_province_controller = 985 set_province_controller = 1004 set_province_controller = 1024 set_province_controller = 1034 set_province_controller = 1313 }
+	NLF = { set_province_controller = 1332 set_province_controller = 1334 set_province_controller = 1436 set_province_controller = 1440 set_province_controller = 1442 set_province_controller = 1446 set_province_controller = 1447 set_province_controller = 1490 set_province_controller = 1494 set_province_controller = 1498 }
+	NLF = { set_province_controller = 1500 set_province_controller = 1503 set_province_controller = 1509 set_province_controller = 1517 set_province_controller = 1520 set_province_controller = 1532 set_province_controller = 1534 set_province_controller = 1537 set_province_controller = 1538 set_province_controller = 1539 }
+	NLF = { set_province_controller = 1544 set_province_controller = 1545 set_province_controller = 1547 set_province_controller = 1548 set_province_controller = 1549 set_province_controller = 1552 set_province_controller = 1555 set_province_controller = 1556 set_province_controller = 1558 set_province_controller = 1560 }
+	NLF = { set_province_controller = 1561 set_province_controller = 1562 set_province_controller = 1563 set_province_controller = 1565 set_province_controller = 1592 set_province_controller = 1596 set_province_controller = 1620 set_province_controller = 1622 set_province_controller = 1625 set_province_controller = 1626 }
+	NLF = { set_province_controller = 1627 set_province_controller = 1631 set_province_controller = 1632 set_province_controller = 1675 set_province_controller = 1726 set_province_controller = 1727 set_province_controller = 1731 set_province_controller = 1732 set_province_controller = 1735 set_province_controller = 1738 }
+	NLF = { set_province_controller = 1739 set_province_controller = 1741 }
+	NLF = { give_military_access = VIN }
+	VIN = { give_military_access = NLF }
+	NLF = {
+		if = { limit = { NOT = { has_idea = IC_peoples_war } } add_ideas = IC_peoples_war }
+		if = { limit = { NOT = { has_idea = IC_ho_chi_minh_trail } } add_ideas = IC_ho_chi_minh_trail }
+		if = { limit = { NOT = { has_idea = IC_base_areas } } add_ideas = IC_base_areas }
+		add_ideas = { service_by_requirement war_economy }
+	}
+	RVN = { if = { limit = { NOT = { has_idea = IC_vc_base_areas } } add_ideas = IC_vc_base_areas } }
+	if = { limit = { country_exists = USA } USA = { if = { limit = { NOT = { has_idea = IC_vc_base_areas } } add_ideas = IC_vc_base_areas } } }
+	NLF = { load_oob = "NLF_founding" }
+	set_global_flag = IC_done_vin_found_the_nlf
+	log = "[GetDateText]: [Root.GetName]: IC_vin_found_the_nlf"
+}
+
+IC_do_vin_open_southern_front = {
+	add_to_war = { targeted_alliance = NLF enemy = RVN hostility_reason = asked_to_join }
+	NLF = { give_military_access = VIN }
+	set_global_flag = IC_done_vin_open_southern_front
+	log = "[GetDateText]: [Root.GetName]: IC_vin_open_southern_front"
+}
+
+IC_do_vin_general_offensive = {
+	add_timed_idea = { idea = IC_general_offensive days = 60 }
+	NLF = { add_timed_idea = { idea = IC_general_offensive days = 60 } add_manpower = 20000 }
+	if = { limit = { NLF = { controls_province = 1500 } } NLF = { load_oob = "NLF_recruit_war_zone_d" } }
+	if = { limit = { NLF = { controls_province = 1444 } } NLF = { load_oob = "NLF_recruit_iron_triangle" } }
+	if = { limit = { NLF = { controls_province = 1425 } } NLF = { load_oob = "NLF_recruit_ho_bo" } }
+	if = { limit = { NLF = { controls_province = 1522 } } NLF = { load_oob = "NLF_recruit_rung_sat" } }
+	if = { limit = { NLF = { controls_province = 1479 } } NLF = { load_oob = "NLF_recruit_may_tao" } }
+	if = { limit = { NLF = { controls_province = 1328 } } NLF = { load_oob = "NLF_recruit_phuoc_long" } }
+	if = { limit = { NLF = { controls_province = 1537 } } NLF = { load_oob = "NLF_recruit_plain_of_reeds" } }
+	if = { limit = { NLF = { controls_province = 1625 } } NLF = { load_oob = "NLF_recruit_ben_tre" } }
+	if = { limit = { NLF = { controls_province = 1682 } } NLF = { load_oob = "NLF_recruit_tra_vinh" } }
+	if = { limit = { NLF = { controls_province = 1735 } } NLF = { load_oob = "NLF_recruit_ca_mau" } }
+	if = { limit = { NLF = { controls_province = 1668 } } NLF = { load_oob = "NLF_recruit_chuong_thien" } }
+	if = { limit = { NLF = { controls_province = 1588 } } NLF = { load_oob = "NLF_recruit_seven_mountains" } }
+	if = { limit = { NLF = { controls_province = 1055 } } NLF = { load_oob = "NLF_recruit_an_lao" } }
+	if = { limit = { NLF = { controls_province = 1040 } } NLF = { load_oob = "NLF_recruit_kim_son" } }
+	if = { limit = { NLF = { controls_province = 1100 } } NLF = { load_oob = "NLF_recruit_chu_pong" } }
+	if = { limit = { NLF = { controls_province = 1010 } } NLF = { load_oob = "NLF_recruit_plei_trap" } }
+	if = { limit = { NLF = { controls_province = 1004 } } NLF = { load_oob = "NLF_recruit_do_xa" } }
+	if = { limit = { NLF = { controls_province = 971 } } NLF = { load_oob = "NLF_recruit_batangan" } }
+	if = { limit = { NLF = { controls_province = 972 } } NLF = { load_oob = "NLF_recruit_song_ve" } }
+	if = { limit = { NLF = { controls_province = 950 } } NLF = { load_oob = "NLF_recruit_que_son" } }
+	if = { limit = { NLF = { controls_province = 956 } } NLF = { load_oob = "NLF_recruit_go_noi" } }
+	if = { limit = { NLF = { controls_province = 897 } } NLF = { load_oob = "NLF_recruit_a_shau" } }
+	if = { limit = { NLF = { controls_province = 852 } } NLF = { load_oob = "NLF_recruit_street_without_joy" } }
+	if = { limit = { NLF = { controls_province = 864 } } NLF = { load_oob = "NLF_recruit_ba_long" } }
+	if = { limit = { NLF = { controls_province = 960 } } NLF = { load_oob = "NLF_recruit_hiep_duc" } }
+	if = { limit = { NLF = { controls_province = 1289 } } NLF = { load_oob = "NLF_recruit_quang_duc" } }
+	if = { limit = { NLF = { controls_province = 1322 } } NLF = { load_oob = "NLF_recruit_binh_long" } }
+	news_event = { id = indochina.20 hours = 6 }
+	if = { limit = { country_exists = USA USA = { IC_usa_fighting_in_vietnam = yes } } USA = { country_event = { id = indochina.21 days = 3 } } }
+	RVN = { country_event = { id = indochina.22 days = 7 } }
+	NLF = { country_event = { id = indochina.23 days = 75 } }
+	set_global_flag = IC_done_vin_general_offensive
+	log = "[GetDateText]: [Root.GetName]: IC_vin_general_offensive"
+}
+
+IC_do_vin_paris_talks = {
+	set_global_flag = IC_paris_talks
+	add_political_power = 50
+	USA = { add_war_support = 0.03 }
+	set_global_flag = IC_done_vin_paris_talks
+	log = "[GetDateText]: [Root.GetName]: IC_vin_paris_talks"
+}
+
+IC_do_vin_easter_offensive = {
+	add_timed_idea = { idea = IC_easter_offensive days = 120 }
+	VIN = { load_oob = "VIN_easter_offensive" }
+	add_manpower = -22300
+	add_war_support = -0.02
+	set_global_flag = IC_done_vin_easter_offensive
+	log = "[GetDateText]: [Root.GetName]: IC_vin_easter_offensive"
+}
+
+IC_do_vin_final_offensive = {
+	add_timed_idea = { idea = IC_final_offensive days = 150 }
+	VIN = { load_oob = "VIN_final_offensive" }
+	add_manpower = -31300
+	if = { limit = { country_exists = USA USA = { check_variable = { IC_aid_RVN < 2 } } } RVN = { add_timed_idea = { idea = IC_southern_collapse days = 90 } } }
+	set_global_flag = IC_done_vin_final_offensive
+	log = "[GetDateText]: [Root.GetName]: IC_vin_final_offensive"
+}
+
+IC_do_prc_support_troops = {
+	VIN = { add_ideas = IC_chinese_support_troops }
+	add_manpower = -20000
+	set_global_flag = IC_done_prc_support_troops
+	log = "[GetDateText]: [Root.GetName]: IC_prc_support_troops"
+}
+
+IC_do_prc_withdraw_support_troops = {
+	VIN = { remove_ideas = IC_chinese_support_troops }
+	add_manpower = 20000
+	set_global_flag = IC_done_prc_withdraw_support_troops
+	log = "[GetDateText]: [Root.GetName]: IC_prc_withdraw_support_troops"
+}
+
+IC_do_prc_resist_america = {
+	VIN = { give_military_access = PRC }
+	if = { limit = { VIN = { has_war_with = RVN } } add_to_war = { targeted_alliance = VIN enemy = RVN hostility_reason = asked_to_join } }
+	else = { add_to_war = { targeted_alliance = VIN enemy = USA hostility_reason = asked_to_join } }
+	add_war_support = 0.1
+	news_event = { id = indochina.61 hours = 6 }
+	set_global_flag = IC_done_prc_resist_america
+	log = "[GetDateText]: [Root.GetName]: IC_prc_resist_america"
+}
+
+IC_do_sia_send_the_cobras = {
+	RVN = { give_military_access = SIA }
+	if = { limit = { NOT = { has_war_with = VIN } NOT = { has_war_with = NLF } }
+		if = { limit = { RVN = { has_war_with = VIN } } add_to_war = { targeted_alliance = RVN enemy = VIN hostility_reason = asked_to_join } }
+		else = { add_to_war = { targeted_alliance = RVN enemy = NLF hostility_reason = asked_to_join } }
+	}
+	if = { limit = { country_exists = USA } USA = { IC_free_world_add_SIA = yes } }
+	if = { limit = { NOT = { has_template = "RTA Volunteer Regiment" } }
+		division_template = {
+			name = "RTA Volunteer Regiment"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				artillery_brigade = { x = 1 y = 0 }
+			}
+		}
+	}
+	if = { limit = { 49 = { controller = { OR = { tag = SIA is_in_faction_with = SIA } } } } 49 = { create_unit = { division = "name = \"Queen's Cobras Regiment\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
+	else_if = { limit = { 50 = { controller = { OR = { tag = SIA is_in_faction_with = SIA } } } } 50 = { create_unit = { division = "name = \"Queen's Cobras Regiment\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
+	else_if = { limit = { any_state = { is_core_of = RVN controller = { OR = { tag = SIA is_in_faction_with = SIA } } } } random_state = { limit = { is_core_of = RVN controller = { OR = { tag = SIA is_in_faction_with = SIA } } } create_unit = { division = "name = \"Queen's Cobras Regiment\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
+	else = { capital_scope = { create_unit = { division = "name = \"Queen's Cobras Regiment\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
+	set_global_flag = IC_done_sia_send_the_cobras
+	log = "[GetDateText]: [Root.GetName]: IC_sia_send_the_cobras"
+}
+
+IC_do_sia_black_panthers = {
+	delete_units = { division_template = "RTA Volunteer Regiment" disband = yes }
+	if = { limit = { country_exists = USA } USA = { IC_free_world_add_SIA = yes } }
+	if = { limit = { NOT = { has_template = "RTA Volunteer Regiment" } }
+		division_template = {
+			name = "RTA Volunteer Regiment"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				artillery_brigade = { x = 1 y = 0 }
+			}
+		}
+	}
+	if = { limit = { 49 = { controller = { OR = { tag = SIA is_in_faction_with = SIA } } } } 49 = { create_unit = { division = "name = \"1st Regiment, Black Panther Division\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
+	else_if = { limit = { 50 = { controller = { OR = { tag = SIA is_in_faction_with = SIA } } } } 50 = { create_unit = { division = "name = \"1st Regiment, Black Panther Division\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
+	else_if = { limit = { any_state = { is_core_of = RVN controller = { OR = { tag = SIA is_in_faction_with = SIA } } } } random_state = { limit = { is_core_of = RVN controller = { OR = { tag = SIA is_in_faction_with = SIA } } } create_unit = { division = "name = \"1st Regiment, Black Panther Division\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
+	else = { capital_scope = { create_unit = { division = "name = \"1st Regiment, Black Panther Division\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
+	if = { limit = { 49 = { controller = { OR = { tag = SIA is_in_faction_with = SIA } } } } 49 = { create_unit = { division = "name = \"2nd Regiment, Black Panther Division\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
+	else_if = { limit = { 50 = { controller = { OR = { tag = SIA is_in_faction_with = SIA } } } } 50 = { create_unit = { division = "name = \"2nd Regiment, Black Panther Division\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
+	else_if = { limit = { any_state = { is_core_of = RVN controller = { OR = { tag = SIA is_in_faction_with = SIA } } } } random_state = { limit = { is_core_of = RVN controller = { OR = { tag = SIA is_in_faction_with = SIA } } } create_unit = { division = "name = \"2nd Regiment, Black Panther Division\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
+	else = { capital_scope = { create_unit = { division = "name = \"2nd Regiment, Black Panther Division\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
+	if = { limit = { 49 = { controller = { OR = { tag = SIA is_in_faction_with = SIA } } } } 49 = { create_unit = { division = "name = \"3rd Regiment, Black Panther Division\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
+	else_if = { limit = { 50 = { controller = { OR = { tag = SIA is_in_faction_with = SIA } } } } 50 = { create_unit = { division = "name = \"3rd Regiment, Black Panther Division\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
+	else_if = { limit = { any_state = { is_core_of = RVN controller = { OR = { tag = SIA is_in_faction_with = SIA } } } } random_state = { limit = { is_core_of = RVN controller = { OR = { tag = SIA is_in_faction_with = SIA } } } create_unit = { division = "name = \"3rd Regiment, Black Panther Division\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
+	else = { capital_scope = { create_unit = { division = "name = \"3rd Regiment, Black Panther Division\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
+	set_global_flag = IC_done_sia_black_panthers
+	log = "[GetDateText]: [Root.GetName]: IC_sia_black_panthers"
+}
+
 IC_do_usa_commit_combat_forces = {
 	RVN = { give_military_access = USA }
 	if = { limit = { country_exists = NLF RVN = { has_war_with = NLF } } add_to_war = { targeted_alliance = RVN enemy = NLF hostility_reason = asked_to_join } }
 	else = { add_to_war = { targeted_alliance = RVN enemy = VIN hostility_reason = asked_to_join } }
 	IC_free_world_form = yes
 	248 = { teleport_armies = { to_state = 50 limit = { original_tag = USA } } }
+	if = { limit = { check_variable = { IC_us_commitment < 1 } } custom_effect_tooltip = IC_us_up_1_tt hidden_effect = { IC_us_commitment_up = yes } }
 	set_global_flag = IC_done_usa_commit_combat_forces
 	log = "[GetDateText]: [Root.GetName]: IC_usa_commit_combat_forces"
+}
+
+IC_do_usa_escalate = {
+	custom_effect_tooltip = IC_us_up_2_tt
+	hidden_effect = { IC_us_commitment_up = yes }
+	set_global_flag = IC_done_usa_escalate
+	log = "[GetDateText]: [Root.GetName]: IC_usa_escalate"
+}
+
+IC_do_usa_full_commitment = {
+	custom_effect_tooltip = IC_us_up_3_tt
+	hidden_effect = { IC_us_commitment_up = yes }
+	set_global_flag = IC_done_usa_full_commitment
+	log = "[GetDateText]: [Root.GetName]: IC_usa_full_commitment"
+}
+
+IC_do_usa_total_war = {
+	custom_effect_tooltip = IC_us_up_4_tt
+	hidden_effect = { IC_us_commitment_up = yes }
+	set_global_flag = IC_done_usa_total_war
+	add_war_support = -0.05
+	log = "[GetDateText]: [Root.GetName]: IC_usa_total_war"
+}
+
+IC_do_usa_scale_back = {
+	custom_effect_tooltip = IC_us_down_tt
+	hidden_effect = { IC_us_commitment_down = yes }
+	add_war_support = 0.02
+	log = "[GetDateText]: [Root.GetName]: IC_usa_scale_back"
 }
 
 IC_do_usa_send_reinforcements = {
@@ -615,277 +1638,6 @@ IC_do_usa_send_reinforcements = {
 	log = "[GetDateText]: [Root.GetName]: IC_usa_send_reinforcements"
 }
 
-IC_do_usa_rolling_thunder = {
-	VIN = { add_ideas = IC_under_the_bombs }
-	set_global_flag = IC_rolling_thunder_on
-	add_war_support = -0.02
-	set_global_flag = IC_done_usa_rolling_thunder
-	log = "[GetDateText]: [Root.GetName]: IC_usa_rolling_thunder"
-}
-
-IC_do_usa_bombing_halt = {
-	if = { limit = { country_exists = VIN VIN = { has_idea = IC_under_the_bombs } } VIN = { remove_ideas = IC_under_the_bombs } }
-	clr_global_flag = IC_rolling_thunder_on
-	add_war_support = 0.03
-	add_stability = 0.02
-	set_global_flag = IC_done_usa_bombing_halt
-	log = "[GetDateText]: [Root.GetName]: IC_usa_bombing_halt"
-}
-
-IC_do_usa_linebacker = {
-	VIN = { add_timed_idea = { idea = IC_under_the_bombs days = 165 } }
-	add_war_support = -0.02
-	set_global_flag = IC_done_usa_linebacker
-	log = "[GetDateText]: [Root.GetName]: IC_usa_linebacker"
-}
-
-IC_do_usa_linebacker_two = {
-	VIN = {
-		add_timed_idea = { idea = IC_christmas_bombing days = 12 }
-		random_owned_controlled_state = { damage_building = { type = industrial_complex damage = 2 } }
-		random_owned_controlled_state = { damage_building = { type = infrastructure damage = 2 } }
-		random_owned_controlled_state = { damage_building = { type = arms_factory damage = 1 } }
-		set_country_flag = IC_christmas_bombed
-	}
-	add_war_support = -0.03
-	add_stability = -0.02
-	set_global_flag = IC_done_usa_linebacker_two
-	log = "[GetDateText]: [Root.GetName]: IC_usa_linebacker_two"
-}
-
-IC_do_usa_interdict_the_trail = {
-	NLF = { set_country_flag = { flag = IC_trail_interdicted days = 90 value = 1 } }
-	log = "[GetDateText]: [Root.GetName]: IC_usa_interdict_the_trail"
-}
-
-IC_do_usa_vietnamization = {
-	RVN = {
-		add_ideas = IC_vietnamization
-		add_equipment_to_stockpile = { type = infantry_equipment amount = 5000 producer = USA }
-		add_equipment_to_stockpile = { type = artillery_equipment amount = 300 producer = USA }
-		add_equipment_to_stockpile = { type = support_equipment amount = 200 producer = USA }
-		add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 100 producer = USA }
-	}
-	set_global_flag = IC_us_withdrawing
-	add_war_support = 0.05
-	set_global_flag = IC_done_usa_vietnamization
-	log = "[GetDateText]: [Root.GetName]: IC_usa_vietnamization"
-}
-
-IC_do_usa_cambodian_incursion = {
-	if = { limit = { country_exists = NLF } NLF = { set_country_flag = { flag = IC_trail_interdicted days = 180 value = 1 } add_manpower = -5000 } }
-	if = { limit = { country_exists = VIN } VIN = { add_equipment_to_stockpile = { type = infantry_equipment amount = -2000 } add_equipment_to_stockpile = { type = artillery_equipment amount = -100 } } }
-	clr_global_flag = IC_sihanouk_trail_open
-	add_war_support = -0.05
-	set_global_flag = IC_done_usa_cambodian_incursion
-	log = "[GetDateText]: [Root.GetName]: IC_usa_cambodian_incursion"
-}
-
-IC_do_usa_paris_peace_accords = {
-	set_country_flag = { flag = IC_accords_offered days = 60 value = 1 }
-	VIN = { country_event = { id = indochina.40 } }
-	log = "[GetDateText]: [Root.GetName]: IC_usa_paris_peace_accords"
-}
-
-IC_do_usa_bring_the_boys_home = {
-	IC_us_leave_the_war = yes
-	add_war_support = 0.05
-	add_stability = -0.05
-	if = { limit = { country_exists = RVN } RVN = { add_stability = -0.15 add_war_support = -0.1 } }
-	if = { limit = { check_variable = { IC_aid_RVN > 1 } } add_to_variable = { IC_aid_RVN = -1 } IC_refresh_aid_RVN = yes }
-	news_event = { id = indochina.43 hours = 6 }
-	set_global_flag = IC_done_usa_bring_the_boys_home
-	log = "[GetDateText]: [Root.GetName]: IC_usa_bring_the_boys_home"
-}
-
-IC_do_usa_return_to_vietnam = {
-	clr_global_flag = IC_us_left_war
-	if = { limit = { RVN = { has_war_with = VIN } } add_to_war = { targeted_alliance = RVN enemy = VIN hostility_reason = asked_to_join } }
-	else = { add_to_war = { targeted_alliance = RVN enemy = NLF hostility_reason = asked_to_join } }
-	IC_free_world_form = yes
-	IC_free_world_add_SIA = yes
-	248 = { teleport_armies = { to_state = 50 limit = { original_tag = USA } } }
-	add_war_support = -0.05
-	log = "[GetDateText]: [Root.GetName]: IC_usa_return_to_vietnam"
-}
-
-IC_do_vin_found_the_nlf = {
-	set_global_flag = indochina_nlf_founded
-	RVN = { release = NLF }
-	NLF = { declare_war_on = { target = RVN type = annex_everything } }
-	NLF = { set_province_controller = 907 set_province_controller = 933 set_province_controller = 949 set_province_controller = 967 set_province_controller = 974 set_province_controller = 985 set_province_controller = 1004 set_province_controller = 1024 set_province_controller = 1034 set_province_controller = 1313 }
-	NLF = { set_province_controller = 1332 set_province_controller = 1334 set_province_controller = 1436 set_province_controller = 1440 set_province_controller = 1442 set_province_controller = 1446 set_province_controller = 1447 set_province_controller = 1490 set_province_controller = 1494 set_province_controller = 1498 }
-	NLF = { set_province_controller = 1500 set_province_controller = 1503 set_province_controller = 1509 set_province_controller = 1517 set_province_controller = 1520 set_province_controller = 1532 set_province_controller = 1534 set_province_controller = 1537 set_province_controller = 1538 set_province_controller = 1539 }
-	NLF = { set_province_controller = 1544 set_province_controller = 1545 set_province_controller = 1547 set_province_controller = 1548 set_province_controller = 1549 set_province_controller = 1552 set_province_controller = 1555 set_province_controller = 1556 set_province_controller = 1558 set_province_controller = 1560 }
-	NLF = { set_province_controller = 1561 set_province_controller = 1562 set_province_controller = 1563 set_province_controller = 1565 set_province_controller = 1592 set_province_controller = 1596 set_province_controller = 1620 set_province_controller = 1622 set_province_controller = 1625 set_province_controller = 1626 }
-	NLF = { set_province_controller = 1627 set_province_controller = 1631 set_province_controller = 1632 set_province_controller = 1675 set_province_controller = 1726 set_province_controller = 1727 set_province_controller = 1731 set_province_controller = 1732 set_province_controller = 1735 set_province_controller = 1738 }
-	NLF = { set_province_controller = 1739 set_province_controller = 1741 }
-	NLF = { give_military_access = VIN }
-	VIN = { give_military_access = NLF }
-	NLF = {
-		if = { limit = { NOT = { has_idea = IC_peoples_war } } add_ideas = IC_peoples_war }
-		if = { limit = { NOT = { has_idea = IC_ho_chi_minh_trail } } add_ideas = IC_ho_chi_minh_trail }
-		if = { limit = { NOT = { has_idea = IC_base_areas } } add_ideas = IC_base_areas }
-		add_ideas = { service_by_requirement war_economy }
-	}
-	RVN = { if = { limit = { NOT = { has_idea = IC_vc_base_areas } } add_ideas = IC_vc_base_areas } }
-	if = { limit = { country_exists = USA } USA = { if = { limit = { NOT = { has_idea = IC_vc_base_areas } } add_ideas = IC_vc_base_areas } } }
-	NLF = { load_oob = "NLF_founding" }
-	set_global_flag = IC_done_vin_found_the_nlf
-	log = "[GetDateText]: [Root.GetName]: IC_vin_found_the_nlf"
-}
-
-IC_do_vin_open_southern_front = {
-	add_to_war = { targeted_alliance = NLF enemy = RVN hostility_reason = asked_to_join }
-	NLF = { give_military_access = VIN }
-	set_global_flag = IC_done_vin_open_southern_front
-	log = "[GetDateText]: [Root.GetName]: IC_vin_open_southern_front"
-}
-
-IC_do_vin_general_offensive = {
-	add_timed_idea = { idea = IC_general_offensive days = 60 }
-	NLF = { add_timed_idea = { idea = IC_general_offensive days = 60 } add_manpower = 20000 }
-	if = { limit = { NLF = { controls_province = 1500 } } NLF = { load_oob = "NLF_recruit_war_zone_d" } }
-	if = { limit = { NLF = { controls_province = 1444 } } NLF = { load_oob = "NLF_recruit_iron_triangle" } }
-	if = { limit = { NLF = { controls_province = 1425 } } NLF = { load_oob = "NLF_recruit_ho_bo" } }
-	if = { limit = { NLF = { controls_province = 1522 } } NLF = { load_oob = "NLF_recruit_rung_sat" } }
-	if = { limit = { NLF = { controls_province = 1479 } } NLF = { load_oob = "NLF_recruit_may_tao" } }
-	if = { limit = { NLF = { controls_province = 1328 } } NLF = { load_oob = "NLF_recruit_phuoc_long" } }
-	if = { limit = { NLF = { controls_province = 1537 } } NLF = { load_oob = "NLF_recruit_plain_of_reeds" } }
-	if = { limit = { NLF = { controls_province = 1625 } } NLF = { load_oob = "NLF_recruit_ben_tre" } }
-	if = { limit = { NLF = { controls_province = 1682 } } NLF = { load_oob = "NLF_recruit_tra_vinh" } }
-	if = { limit = { NLF = { controls_province = 1735 } } NLF = { load_oob = "NLF_recruit_ca_mau" } }
-	if = { limit = { NLF = { controls_province = 1668 } } NLF = { load_oob = "NLF_recruit_chuong_thien" } }
-	if = { limit = { NLF = { controls_province = 1588 } } NLF = { load_oob = "NLF_recruit_seven_mountains" } }
-	if = { limit = { NLF = { controls_province = 1055 } } NLF = { load_oob = "NLF_recruit_an_lao" } }
-	if = { limit = { NLF = { controls_province = 1040 } } NLF = { load_oob = "NLF_recruit_kim_son" } }
-	if = { limit = { NLF = { controls_province = 1100 } } NLF = { load_oob = "NLF_recruit_chu_pong" } }
-	if = { limit = { NLF = { controls_province = 1010 } } NLF = { load_oob = "NLF_recruit_plei_trap" } }
-	if = { limit = { NLF = { controls_province = 1004 } } NLF = { load_oob = "NLF_recruit_do_xa" } }
-	if = { limit = { NLF = { controls_province = 971 } } NLF = { load_oob = "NLF_recruit_batangan" } }
-	if = { limit = { NLF = { controls_province = 972 } } NLF = { load_oob = "NLF_recruit_song_ve" } }
-	if = { limit = { NLF = { controls_province = 950 } } NLF = { load_oob = "NLF_recruit_que_son" } }
-	if = { limit = { NLF = { controls_province = 956 } } NLF = { load_oob = "NLF_recruit_go_noi" } }
-	if = { limit = { NLF = { controls_province = 897 } } NLF = { load_oob = "NLF_recruit_a_shau" } }
-	if = { limit = { NLF = { controls_province = 852 } } NLF = { load_oob = "NLF_recruit_street_without_joy" } }
-	if = { limit = { NLF = { controls_province = 864 } } NLF = { load_oob = "NLF_recruit_ba_long" } }
-	if = { limit = { NLF = { controls_province = 960 } } NLF = { load_oob = "NLF_recruit_hiep_duc" } }
-	if = { limit = { NLF = { controls_province = 1289 } } NLF = { load_oob = "NLF_recruit_quang_duc" } }
-	if = { limit = { NLF = { controls_province = 1322 } } NLF = { load_oob = "NLF_recruit_binh_long" } }
-	news_event = { id = indochina.20 hours = 6 }
-	if = { limit = { country_exists = USA USA = { IC_usa_fighting_in_vietnam = yes } } USA = { country_event = { id = indochina.21 days = 3 } } }
-	RVN = { country_event = { id = indochina.22 days = 7 } }
-	NLF = { country_event = { id = indochina.23 days = 75 } }
-	set_global_flag = IC_done_vin_general_offensive
-	log = "[GetDateText]: [Root.GetName]: IC_vin_general_offensive"
-}
-
-IC_do_vin_paris_talks = {
-	set_global_flag = IC_paris_talks
-	add_political_power = 50
-	USA = { add_war_support = 0.03 }
-	set_global_flag = IC_done_vin_paris_talks
-	log = "[GetDateText]: [Root.GetName]: IC_vin_paris_talks"
-}
-
-IC_do_vin_easter_offensive = {
-	add_timed_idea = { idea = IC_easter_offensive days = 120 }
-	VIN = { load_oob = "VIN_easter_offensive" }
-	add_manpower = -22300
-	add_war_support = -0.02
-	set_global_flag = IC_done_vin_easter_offensive
-	log = "[GetDateText]: [Root.GetName]: IC_vin_easter_offensive"
-}
-
-IC_do_vin_final_offensive = {
-	add_timed_idea = { idea = IC_final_offensive days = 150 }
-	VIN = { load_oob = "VIN_final_offensive" }
-	add_manpower = -31300
-	if = { limit = { country_exists = USA USA = { check_variable = { IC_aid_RVN < 2 } } } RVN = { add_timed_idea = { idea = IC_southern_collapse days = 90 } } }
-	set_global_flag = IC_done_vin_final_offensive
-	log = "[GetDateText]: [Root.GetName]: IC_vin_final_offensive"
-}
-
-IC_do_prc_support_troops = {
-	VIN = { add_ideas = IC_chinese_support_troops }
-	add_manpower = -20000
-	set_global_flag = IC_done_prc_support_troops
-	log = "[GetDateText]: [Root.GetName]: IC_prc_support_troops"
-}
-
-IC_do_prc_withdraw_support_troops = {
-	VIN = { remove_ideas = IC_chinese_support_troops }
-	add_manpower = 20000
-	set_global_flag = IC_done_prc_withdraw_support_troops
-	log = "[GetDateText]: [Root.GetName]: IC_prc_withdraw_support_troops"
-}
-
-IC_do_prc_resist_america = {
-	VIN = { give_military_access = PRC }
-	if = { limit = { VIN = { has_war_with = RVN } } add_to_war = { targeted_alliance = VIN enemy = RVN hostility_reason = asked_to_join } }
-	else = { add_to_war = { targeted_alliance = VIN enemy = USA hostility_reason = asked_to_join } }
-	add_war_support = 0.1
-	news_event = { id = indochina.61 hours = 6 }
-	set_global_flag = IC_done_prc_resist_america
-	log = "[GetDateText]: [Root.GetName]: IC_prc_resist_america"
-}
-
-IC_do_sia_send_the_cobras = {
-	RVN = { give_military_access = SIA }
-	if = { limit = { NOT = { has_war_with = VIN } NOT = { has_war_with = NLF } }
-		if = { limit = { RVN = { has_war_with = VIN } } add_to_war = { targeted_alliance = RVN enemy = VIN hostility_reason = asked_to_join } }
-		else = { add_to_war = { targeted_alliance = RVN enemy = NLF hostility_reason = asked_to_join } }
-	}
-	if = { limit = { country_exists = USA } USA = { IC_free_world_add_SIA = yes } }
-	if = { limit = { NOT = { has_template = "RTA Volunteer Regiment" } }
-		division_template = {
-			name = "RTA Volunteer Regiment"
-			regiments = {
-				infantry = { x = 0 y = 0 }
-				infantry = { x = 0 y = 1 }
-				infantry = { x = 0 y = 2 }
-				artillery_brigade = { x = 1 y = 0 }
-			}
-		}
-	}
-	if = { limit = { 49 = { controller = { OR = { tag = SIA is_in_faction_with = SIA } } } } 49 = { create_unit = { division = "name = \"Queen's Cobras Regiment\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
-	else_if = { limit = { 50 = { controller = { OR = { tag = SIA is_in_faction_with = SIA } } } } 50 = { create_unit = { division = "name = \"Queen's Cobras Regiment\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
-	else_if = { limit = { any_state = { is_core_of = RVN controller = { OR = { tag = SIA is_in_faction_with = SIA } } } } random_state = { limit = { is_core_of = RVN controller = { OR = { tag = SIA is_in_faction_with = SIA } } } create_unit = { division = "name = \"Queen's Cobras Regiment\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
-	else = { capital_scope = { create_unit = { division = "name = \"Queen's Cobras Regiment\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
-	set_global_flag = IC_done_sia_send_the_cobras
-	log = "[GetDateText]: [Root.GetName]: IC_sia_send_the_cobras"
-}
-
-IC_do_sia_black_panthers = {
-	delete_units = { division_template = "RTA Volunteer Regiment" disband = yes }
-	if = { limit = { country_exists = USA } USA = { IC_free_world_add_SIA = yes } }
-	if = { limit = { NOT = { has_template = "RTA Volunteer Regiment" } }
-		division_template = {
-			name = "RTA Volunteer Regiment"
-			regiments = {
-				infantry = { x = 0 y = 0 }
-				infantry = { x = 0 y = 1 }
-				infantry = { x = 0 y = 2 }
-				artillery_brigade = { x = 1 y = 0 }
-			}
-		}
-	}
-	if = { limit = { 49 = { controller = { OR = { tag = SIA is_in_faction_with = SIA } } } } 49 = { create_unit = { division = "name = \"1st Regiment, Black Panther Division\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
-	else_if = { limit = { 50 = { controller = { OR = { tag = SIA is_in_faction_with = SIA } } } } 50 = { create_unit = { division = "name = \"1st Regiment, Black Panther Division\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
-	else_if = { limit = { any_state = { is_core_of = RVN controller = { OR = { tag = SIA is_in_faction_with = SIA } } } } random_state = { limit = { is_core_of = RVN controller = { OR = { tag = SIA is_in_faction_with = SIA } } } create_unit = { division = "name = \"1st Regiment, Black Panther Division\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
-	else = { capital_scope = { create_unit = { division = "name = \"1st Regiment, Black Panther Division\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
-	if = { limit = { 49 = { controller = { OR = { tag = SIA is_in_faction_with = SIA } } } } 49 = { create_unit = { division = "name = \"2nd Regiment, Black Panther Division\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
-	else_if = { limit = { 50 = { controller = { OR = { tag = SIA is_in_faction_with = SIA } } } } 50 = { create_unit = { division = "name = \"2nd Regiment, Black Panther Division\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
-	else_if = { limit = { any_state = { is_core_of = RVN controller = { OR = { tag = SIA is_in_faction_with = SIA } } } } random_state = { limit = { is_core_of = RVN controller = { OR = { tag = SIA is_in_faction_with = SIA } } } create_unit = { division = "name = \"2nd Regiment, Black Panther Division\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
-	else = { capital_scope = { create_unit = { division = "name = \"2nd Regiment, Black Panther Division\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
-	if = { limit = { 49 = { controller = { OR = { tag = SIA is_in_faction_with = SIA } } } } 49 = { create_unit = { division = "name = \"3rd Regiment, Black Panther Division\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
-	else_if = { limit = { 50 = { controller = { OR = { tag = SIA is_in_faction_with = SIA } } } } 50 = { create_unit = { division = "name = \"3rd Regiment, Black Panther Division\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
-	else_if = { limit = { any_state = { is_core_of = RVN controller = { OR = { tag = SIA is_in_faction_with = SIA } } } } random_state = { limit = { is_core_of = RVN controller = { OR = { tag = SIA is_in_faction_with = SIA } } } create_unit = { division = "name = \"3rd Regiment, Black Panther Division\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
-	else = { capital_scope = { create_unit = { division = "name = \"3rd Regiment, Black Panther Division\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
-	set_global_flag = IC_done_sia_black_panthers
-	log = "[GetDateText]: [Root.GetName]: IC_sia_black_panthers"
-}
-
 IC_do_rvn_break_the_sects = {
 	remove_ideas = IC_the_sects
 	delete_units = { division_template = "Sect Army" disband = yes }
@@ -1141,9 +1893,9 @@ IC_war_setup_1954 = {
 	if = { limit = { country_exists = USA } USA = { set_variable = { IC_aid_CAM = 1 } IC_refresh_aid_CAM = yes } }
 	if = { limit = { country_exists = PRC } PRC = { set_variable = { IC_aid_VIN = 2 } IC_refresh_aid_VIN = yes } }
 	if = { limit = { country_exists = USA } USA = { set_variable = { IC_us_buildup = 0 } } }
+	if = { limit = { country_exists = USA } USA = { set_variable = { IC_us_commitment = 0 } IC_us_commitment_refresh = yes } }
 	if = { limit = { country_exists = RVN } RVN = { add_ideas = { IC_french_corps IC_the_sects } } }
 	if = { limit = { country_exists = PTL } PTL = { add_ideas = { IC_hanoi_support } } }
-	if = { limit = { country_exists = USA } USA = { add_ideas = { IC_american_economy } } }
 	log = "[GetDateText]: the war layer's 1954 start is set up"
 }
 
@@ -1169,10 +1921,11 @@ IC_war_setup_1963 = {
 	if = { limit = { country_exists = USA } USA = { set_variable = { IC_aid_CAM = 1 } IC_refresh_aid_CAM = yes } }
 	if = { limit = { country_exists = PRC } PRC = { set_variable = { IC_aid_VIN = 2 } IC_refresh_aid_VIN = yes } }
 	if = { limit = { country_exists = USA } USA = { set_variable = { IC_us_buildup = 0 } } }
+	if = { limit = { country_exists = USA } USA = { set_variable = { IC_us_commitment = 0 } IC_us_commitment_refresh = yes } }
 	if = { limit = { country_exists = RVN } RVN = { add_ideas = { IC_buddhist_crisis IC_vc_base_areas } } }
 	if = { limit = { country_exists = PTL } PTL = { add_ideas = { IC_hanoi_support } } }
 	if = { limit = { country_exists = LAO } LAO = { add_ideas = { IC_secret_war } } }
-	if = { limit = { country_exists = USA } USA = { add_ideas = { IC_american_economy IC_vc_base_areas } } }
+	if = { limit = { country_exists = USA } USA = { add_ideas = { IC_vc_base_areas } } }
 	if = { limit = { country_exists = NLF } NLF = { add_manpower = 20000 } }
 	log = "[GetDateText]: the war layer's 1963 start is set up"
 }
@@ -1217,11 +1970,17 @@ IC_war_setup_1968 = {
 	if = { limit = { country_exists = USA } USA = { set_variable = { IC_aid_CAM = 0 } IC_refresh_aid_CAM = yes } }
 	if = { limit = { country_exists = PRC } PRC = { set_variable = { IC_aid_VIN = 3 } IC_refresh_aid_VIN = yes } }
 	if = { limit = { country_exists = USA } USA = { set_variable = { IC_us_buildup = 4 } } }
+	if = { limit = { country_exists = USA } USA = { set_variable = { IC_us_commitment = 3 } IC_us_commitment_refresh = yes } }
+	set_global_flag = IC_us_planes_1
+	set_global_flag = IC_us_planes_2
+	set_global_flag = IC_us_planes_3
+	set_global_flag = IC_done_usa_escalate
+	set_global_flag = IC_done_usa_full_commitment
 	if = { limit = { country_exists = PTL } PTL = { add_ideas = { IC_hanoi_support } } }
 	if = { limit = { country_exists = LAO } LAO = { add_ideas = { IC_secret_war } } }
 	if = { limit = { country_exists = VIN } VIN = { add_ideas = { IC_under_the_bombs IC_chinese_support_troops } } }
 	if = { limit = { country_exists = CAM } CAM = { add_ideas = { IC_sihanouk_trail } } }
-	if = { limit = { country_exists = USA } USA = { add_ideas = { IC_american_economy IC_vc_base_areas } } }
+	if = { limit = { country_exists = USA } USA = { add_ideas = { IC_vc_base_areas } } }
 	if = { limit = { country_exists = RVN } RVN = { add_ideas = { IC_vc_base_areas } } }
 	if = { limit = { country_exists = NLF } NLF = { add_manpower = 40000 } }
 	# three years of Rolling Thunder

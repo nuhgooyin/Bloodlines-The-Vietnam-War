@@ -55,12 +55,48 @@ ideas = {
 				static_anti_air_hit_chance_factor = 0.1
 			}
 		}
-		IC_american_economy = {
-			picture = generic_production_bonus
+		IC_us_commitment_0 = {
+			picture = generic_volunteer_expedition_bonus
 			removal_cost = -1
 			modifier = {
-				industrial_capacity_factory = 1
+				industrial_capacity_factory = 0.25
+				industrial_capacity_dockyard = 0.5
+				consumer_goods_factor = 0.2
+			}
+		}
+		IC_us_commitment_1 = {
+			picture = usa_war_department
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.75
+				industrial_capacity_dockyard = 1
+				consumer_goods_factor = 0.1
+			}
+		}
+		IC_us_commitment_2 = {
+			picture = usa_department_of_defense
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 1.25
 				industrial_capacity_dockyard = 1.5
+			}
+		}
+		IC_us_commitment_3 = {
+			picture = generic_war_preparation
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 1.75
+				industrial_capacity_dockyard = 2
+				consumer_goods_factor = -0.1
+			}
+		}
+		IC_us_commitment_4 = {
+			picture = generic_reserve_divisions
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 2.75
+				industrial_capacity_dockyard = 3
+				consumer_goods_factor = -0.25
 			}
 		}
 		IC_french_corps = {

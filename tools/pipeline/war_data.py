@@ -108,8 +108,84 @@ HAWKS = {"USA_barry_goldwater"}
 DOVES = {"USA_george_mcgovern"}
 USA_PRESIDENTS = ["USA_dwight_d_eisenhower", "USA_john_f_kennedy", "USA_lyndon_b_johnson", "USA_richard_nixon", "USA_barry_goldwater",
                   "USA_hubert_humphrey", "USA_george_mcgovern", "USA_gerald_ford"]
-US_WAR_WEARINESS = 0.003      # war support lost each month while American troops fight in Vietnam
-US_BOMBING_WEARINESS = 0.0015  # and while the North is being bombed
+US_BOMBING_WEARINESS = 0.0015  # war support lost each month while the North is being bombed (on top of the commitment's own)
+
+# ------------------------------------------------------------------ the American commitment (Dan, 11 Dec 2026)
+# Dan: giving the United States the factories, navy and air force it had at the time would let a player throw everything in
+# at once. So the United States climbs a ladder of five steps (the variable IC_us_commitment, 0-4). Each step up costs
+# political power and needs the public behind it; it opens more of America's industry (the step's national spirit, which
+# also stands for the factories the island cannot hold), sends a carrier task force and air wings to the Pacific bases,
+# raises the ceiling on American units in Indochina and opens the bombing campaigns. Units above the ceiling cost war support
+# every month. When war support falls below the step's line, Congress pushes back (an event): accept the cuts (one step down:
+# the step's task force goes home and the units above the new ceiling return to the Pacific bases) or defy Congress at a cost
+# in political power and stability. Total War is ahistorical. The 1954 and 1963 bookmarks start at Advisers, 1968 at Full
+# Commitment with its forces already in place (Dan's choices, 11 Dec 2026). With historical mode on, an AI United States
+# climbs and descends at the historical dates and Congress leaves it alone.
+#   ceiling     American units allowed outside the Pacific bases (brigades and regiments; the Korean and Australian
+#               contingents count, being paid for by Washington). 18 lets the bases' whole 1954 or 1963 force land on
+#               committing; 50 holds the 1968 army (39 units in the field, 11 at the bases).
+#   escalate    war support the step needs to be taken; pushback: Congress pushes back below this (None: never)
+#   weariness   war support lost each month while Americans fight
+#   ships       carrier task force sent when the step is reached and recalled when it is left: (carriers, cruisers, destroyers)
+#   planes      aircraft sent the first time the step is reached (they stay): fighter, close support, tactical and strategic
+#               bombers, of the designs the game's start provides (forces.PLANES)
+US_COMMITMENT = [
+    dict(key="advisers", name="Advisers", pic="generic_volunteer_expedition_bonus", ceiling=0, escalate=None, pushback=None, weariness=0.001,
+         cost=None, mods=dict(industrial_capacity_factory=0.25, industrial_capacity_dockyard=0.5, consumer_goods_factor=0.2),
+         ships=(0, 0, 0), planes={},
+         desc="Military advisers, aid and the Seventh Fleet offshore, but no American combat troops in Indochina. Most of the factories "
+              "of the continental United States, which this map cannot hold, work for the home market."),
+    dict(key="limited_war", name="Limited War", pic="usa_war_department", ceiling=18, escalate=None, pushback=None, weariness=0.002,
+         cost=50, mods=dict(industrial_capacity_factory=0.75, industrial_capacity_dockyard=1.0, consumer_goods_factor=0.1),
+         ships=(1, 1, 4), planes=dict(fighter=50, cas=50),
+         desc="American combat troops fight in Vietnam, within limits: the forces at the Pacific bases, a carrier task force and the "
+              "bombing of the North. The draft is not expanded and the reserves stay at home."),
+    dict(key="escalation", name="Escalation", pic="usa_department_of_defense", ceiling=30, escalate=0.30, pushback=0.20, weariness=0.003,
+         cost=50, mods=dict(industrial_capacity_factory=1.25, industrial_capacity_dockyard=1.5),
+         ships=(1, 1, 4), planes=dict(fighter=75, cas=50, tac=25),
+         desc="The war is America's now: the first waves of the build-up, another carrier task force, more aircraft and more of the "
+              "nation's industry working for the war."),
+    dict(key="full_commitment", name="Full Commitment", pic="generic_war_preparation", ceiling=50, escalate=0.35, pushback=0.30,
+         weariness=0.004, cost=75, mods=dict(industrial_capacity_factory=1.75, industrial_capacity_dockyard=2.0, consumer_goods_factor=-0.1),
+         ships=(1, 1, 6), planes=dict(fighter=75, cas=50, tac=50, strat=20),
+         desc="Half a million men in Vietnam: the whole build-up, another carrier task force, B-52s, heavier strikes on the North, and "
+              "industry working for the war."),
+    dict(key="total_war", name="Total War", pic="generic_reserve_divisions", ceiling=80, escalate=0.50, pushback=0.35, weariness=0.010,
+         cost=100, mods=dict(industrial_capacity_factory=2.75, industrial_capacity_dockyard=3.0, consumer_goods_factor=-0.25),
+         ships=(2, 2, 8), planes=dict(fighter=150, cas=100, tac=75, strat=40),
+         desc="Everything short of the bomb: the reserves and the National Guard called up, the economy on a war footing and the "
+              "restrictions on the bombing of the North lifted. The public will not bear it for long."),
+]
+US_COMMITMENT_COOLDOWN = 120        # days between two changes of step (decisions; a pushback event too)
+US_OVER_CEILING = (0.0025, 0.05)    # war support lost each month per unit above the ceiling, and at most
+US_TOTAL_WAR_SUPPORT = -0.05        # war support taking the Total War step costs (the call-up)
+US_PUSHBACK = dict(defy_pp=75, defy_stability=0.05, defy_grace=180, accept_grace=90, accept_war_support=0.03, accept_stability=0.02)
+US_SCALE_BACK_SUPPORT = 0.02        # war support a voluntary step down brings
+# historical dates of the steps (Commit U.S. Combat Forces is the first; scaling back follows Nixon's withdrawal announcements)
+US_COMMITMENT_HIST = {2: "1965.7.28", 3: "1966.6.29"}
+US_SCALE_BACK_HIST = [("1970.4.20", 3), ("1971.4.7", 2)]
+# the build-up waves (US_BUILDUP) a step allows: waves 1-2 from Escalation, 3-4 from Full Commitment
+US_BUILDUP_LEVEL = [2, 2, 3, 3]
+# carrier task forces sent at each step: (carrier, cruiser, destroyers); the 1954 designs, which every bookmark has
+US_TASK_FORCE_NAMES = {
+    1: (["USS Bon Homme Richard"], ["USS Saint Paul"], ["USS Lofberg", "USS John R. Craig", "USS Buck", "USS Bausell"]),
+    2: (["USS Oriskany"], ["USS Los Angeles"], ["USS O'Brien", "USS Hollister", "USS Towers", "USS Agerholm"]),
+    3: (["USS Constellation"], ["USS Toledo"], ["USS James E. Kyes", "USS Eversole", "USS Southerland", "USS Uhlmann", "USS Bradford",
+                                                 "USS Taussig"]),
+    4: (["USS Intrepid", "USS Franklin D. Roosevelt"], ["USS Macon", "USS Bremerton"],
+        ["USS Walke", "USS Shields", "USS Fechteler", "USS Wiltsie", "USS Theodore E. Chandler", "USS Brush", "USS Ernest G. Small",
+         "USS Joseph P. Kennedy Jr."]),
+}
+US_TASK_FORCE_DESIGNS = ("essex", "baltimore", "fletcher")     # forces.SHIPS keys
+# the aircraft a step sends, by the bookmark the game started from (only that bookmark's history makes its designs)
+US_PLANE_ROLES = {
+    D54: dict(fighter="F-86 Sabre", cas="AD Skyraider", tac="B-26 Invader", strat="B-29 Superfortress"),
+    D63: dict(fighter="F-100 Super Sabre", cas="A-1 Skyraider", tac="B-57 Canberra", strat="B-52 Stratofortress"),
+    D68: dict(fighter="F-4 Phantom II", cas="A-4 Skyhawk", tac="F-105 Thunderchief", strat="B-52 Stratofortress"),
+}
+# the National Guard divisions Total War calls up (to the Pacific bases); stood down when the step is left. create_unit ids:
+US_GUARD = dict(divisions=["28th Infantry Division", "38th Infantry Division", "47th Infantry Division"], template="Infantry Division",
+                first_id=7401)
 
 # ------------------------------------------------------------------ the Anti-communist Forces (the American faction)
 # The game puts a created, loaded or teleported unit only in a province held by its owner or an ally: the same faction,
@@ -149,6 +225,16 @@ SIHANOUK_TRAIL = dict(equipment=300, artillery=20)   # extra each month to the V
 NUMBER_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}
 CATEGORIES = {
     "IC_vietnam_war_category": ("The War in Vietnam", "The great choices of the war: who fights, who bombs, who negotiates, who goes home."),
+    "IC_us_commitment_category": (
+        "American Commitment",
+        "How far the United States goes in Vietnam. Each step up costs political power and needs the public behind it. It puts more "
+        "of America's industry to work for the war, sends a carrier task force and air wings to the Pacific bases and raises the "
+        "ceiling on American units in Indochina. Units above the ceiling cost war support every month, and so does the war itself, "
+        "more at each step. When war support falls below the line for the current step, Congress pushes back.\\n\\n"
+        "Commitment: §Y[IC_us_level_name]§!\\n"
+        "American units in Indochina: §Y[?USA.IC_us_in_theatre|0]§! of §Y[?USA.IC_us_ceiling|0]§! allowed[IC_us_ceiling_status]\\n"
+        "At the Pacific bases: §Y[?USA.IC_us_at_home|0]§!\\n"
+        "[IC_us_pushback_line]"),
     "IC_aid_category": ("Foreign Aid", "How much of your arsenal to give your allies each month. Aid costs political power; cutting it saves that, "
                                        "but your allies will feel it."),
     "IC_saigon_category": ("Saigon Politics", "Sects, coups and reforms: who holds power in the South and how."),

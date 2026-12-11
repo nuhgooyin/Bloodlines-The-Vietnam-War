@@ -13,8 +13,11 @@ from scen_data import D54, D63, D68, DATES, KINDS, TEMPLATES, split_units, POP_A
 import ideology
 from war_data import (LAWS, NLF_START_MANPOWER, RULE_TAGS, RULE_OF, USA_EXTRA_OPTIONS, AID_PAIRS, AID_AMOUNTS, AID_PP_COST, AID_START,
                       AID_HISTORY, AID_NAMES, AID_IDEA_TEXT, US_BUILDUP, WITHDRAWAL_STATES, WITHDRAWAL_DAYS, VIETNAMIZATION_GIFT, ELECTIONS,
-                      US_WAR_WEARINESS, US_BOMBING_WEARINESS, PTL_SUPPORT, SIHANOUK_TRAIL, CATEGORIES, RULE_TEXT, BATTALION_MANPOWER,
-                      NUMBER_WORDS, FREE_WORLD, FREE_WORLD_CLOSED, RVN_ARMY)
+                      US_BOMBING_WEARINESS, PTL_SUPPORT, SIHANOUK_TRAIL, CATEGORIES, RULE_TEXT, BATTALION_MANPOWER,
+                      NUMBER_WORDS, FREE_WORLD, FREE_WORLD_CLOSED, RVN_ARMY, US_COMMITMENT, US_COMMITMENT_COOLDOWN, US_OVER_CEILING,
+                      US_TOTAL_WAR_SUPPORT, US_PUSHBACK, US_SCALE_BACK_SUPPORT, US_COMMITMENT_HIST, US_SCALE_BACK_HIST, US_BUILDUP_LEVEL,
+                      US_TASK_FORCE_NAMES, US_TASK_FORCE_DESIGNS, US_GUARD, US_PLANE_ROLES)
+import forces
 LEADER_IDEOLOGY = {k: v[1] for k, v in LEADER_CHARS.items()}   # character: sub-ideology of its leader role
 
 YEAR = {D54: "1954", D63: "1963", D68: "1968"}
@@ -213,10 +216,17 @@ def build(c):
         for lv in (1, 2, 3):
             nm, ds = AID_IDEA_TEXT[donor][lv - 1]
             idea(f"IC_{'us' if donor == 'USA' else 'prc'}_aid_{lv}", pic, AID_MODS[donor][lv - 1], nm, ds + " (Changed by the donor's Foreign Aid decisions.)")
-    # the island can hold only 25 factories (the game's limit for one state): the rest of America's industry works through this
-    idea("IC_american_economy", "generic_production_bonus", dict(industrial_capacity_factory=1.0, industrial_capacity_dockyard=1.5),
-         "The American Economy", "The factories and shipyards of the continental United States, far beyond this map, stand behind the "
-         "forces in the Pacific: each factory on the bases counts for two, each dockyard for two and a half.")
+    # the American commitment (war_data.US_COMMITMENT): one spirit per step. The island can hold only 25 factories (the game's
+    # limit for one state), so the rest of America's industry works through these: how much of it goes to the war is the step.
+    for lv, cm in enumerate(US_COMMITMENT):
+        more = ""
+        if cm["ceiling"]:
+            more += (f" Up to {cm['ceiling']} American units may serve in Indochina; more cost war support every month. The war costs "
+                     f"{cm['weariness']:.1%} war support a month.")
+        if cm["pushback"]:
+            more += f" Congress pushes back if war support falls below {cm['pushback']:.0%}."
+        idea(f"IC_us_commitment_{lv}", cm["pic"], cm["mods"], f"Vietnam: {cm['name']}",
+             cm["desc"] + more + " (The American Commitment decisions change the step.)")
     idea("IC_french_corps", "FRA_generic_land_1", dict(political_power_gain=-0.15, stability_factor=-0.05), "The French Expeditionary Corps",
          "French Union troops still garrison the South. They fight well, but every French soldier is a gift to the communists' propaganda. "
          "France will take them home by 1957 at the latest.")
@@ -408,6 +418,122 @@ def build(c):
         "if = { limit = { has_global_flag = IC_free_world } " + log("the Anti-communist Forces are dissolved") + " }",
         "clr_global_flag = IC_free_world", "clr_global_flag = IC_free_world_created", "clr_global_flag = IC_free_world_sia", "}"]) + [""]
 
+    # =========================================================================================== the American commitment
+    # war_data.US_COMMITMENT: the steps, what each opens, and why. Country scope: the United States. Variables on it:
+    # IC_us_commitment (the step, 0-4), IC_us_ceiling (units allowed in Indochina), IC_us_in_theatre (American units outside the
+    # Pacific bases, counted weekly and after every change), IC_us_at_home (units at the bases).
+    NLV = len(US_COMMITMENT)
+    lvl = "IC_us_commitment"
+    effects += fmt([
+        "# Count the American units at the Pacific bases and everywhere else (Indochina, or at sea on the way there).",
+        "IC_us_count_forces = {",
+        "set_temp_variable = { ic_home = 0 }",
+        f"{ISLAND_STATE} = {{ every_state_division = {{ limit = {{ OWNER = {{ tag = USA }} }} add_to_temp_variable = {{ ic_home = 1 }} }} }}",
+        "set_variable = { IC_us_at_home = ic_home }",
+        "set_variable = { IC_us_in_theatre = num_divisions }",
+        "subtract_from_variable = { IC_us_in_theatre = ic_home }",
+        "clamp_variable = { var = IC_us_in_theatre min = 0 }", "}"]) + [""]
+    # the units above the ceiling go back to the Pacific bases (the capital), a state at a time in the order of the withdrawal:
+    # the delta first, Saigon last. teleport_armies with no destination sends them to their capital. The count is taken again
+    # after each state; should the move not show in it yet, the state's own count stands in for it.
+    dd = ["# The American units above the ceiling return to the Pacific bases: the delta first, Saigon last.", "IC_us_drawdown = {",
+          "IC_us_count_forces = yes", "if = {", "limit = { check_variable = { IC_us_in_theatre > IC_us_ceiling } }"]
+    for st in [S(n) for n in WITHDRAWAL_STATES]:
+        dd += ["if = {", f"limit = {{ check_variable = {{ IC_us_in_theatre > IC_us_ceiling }} divisions_in_state = {{ state = {st} size > 0 }} }}",
+               "set_temp_variable = { ic_before = IC_us_in_theatre }", "set_temp_variable = { ic_n = 0 }",
+               f"{st} = {{ every_state_division = {{ limit = {{ OWNER = {{ tag = USA }} }} add_to_temp_variable = {{ ic_n = 1 }} }} }}",
+               f"{st} = {{ teleport_armies = {{ limit = {{ original_tag = USA }} }} }}", "IC_us_count_forces = yes",
+               "if = { limit = { check_variable = { var = IC_us_in_theatre value = ic_before compare = equals } } "
+               "subtract_from_variable = { IC_us_in_theatre = ic_n } add_to_variable = { IC_us_at_home = ic_n } }", "}"]
+    dd += [log("[Root.GetName]: the units above the troop ceiling return to the Pacific bases"), "}", "}"]
+    effects += fmt(dd) + [""]
+    rf = ["# The step's national spirit and troop ceiling.", "IC_us_commitment_refresh = {",
+          f"clamp_variable = {{ var = {lvl} min = 0 max = {NLV - 1} }}"]
+    rf += [f"if = {{ limit = {{ has_idea = IC_us_commitment_{k} }} remove_ideas = IC_us_commitment_{k} }}" for k in range(NLV)]
+    rf += [f"{'if' if k == 0 else 'else_if'} = {{ limit = {{ {veq(lvl, k)} }} add_ideas = IC_us_commitment_{k} "
+           f"set_variable = {{ IC_us_ceiling = {cm['ceiling']} }} }}" for k, cm in enumerate(US_COMMITMENT)]
+    rf += ["IC_us_count_forces = yes", "}"]
+    effects += fmt(rf) + [""]
+    # what each step sends to the Pacific bases, and recalls when it is left
+    era_of = [(D68, "has_start_date > 1967.12.31"), (D63, "has_start_date > 1963.9.30"), (D54, None)]
+    for d_, roles in US_PLANE_ROLES.items():          # a design flown at a bookmark must be made by its history (or an earlier one)
+        for role, dz in roles.items():
+            assert any(dz == n for d0 in DATES[:DATES.index(d_) + 1] for n, _, _ in forces.PLANES["USA"].get(d0, [])), (d_, dz)
+
+    def planes_lines(planes, sign=1):
+        o = ['if = { limit = { has_dlc = "By Blood Alone" }']
+        for k, (d_, cond) in enumerate(era_of):
+            o.append(f"{'if' if k == 0 else 'else_if' if cond else 'else'} = {{" + (f" limit = {{ {cond} }}" if cond else ""))
+            for role, n in planes.items():
+                dz = US_PLANE_ROLES[d_][role]
+                o.append(f'add_equipment_to_stockpile = {{ type = {forces.AIRFRAME[dz]} amount = {sign * n} producer = USA variant_name = "{dz}" }}')
+            o.append("}")
+        o += ["}", "else = {"]
+        for k, (d_, cond) in enumerate(era_of):
+            o.append(f"{'if' if k == 0 else 'else_if' if cond else 'else'} = {{" + (f" limit = {{ {cond} }}" if cond else ""))
+            for role, n in planes.items():
+                o.append(f"add_equipment_to_stockpile = {{ type = {forces.LEGACY_PLANE[US_PLANE_ROLES[d_][role]]} amount = {sign * n} producer = USA }}")
+            o.append("}")
+        o.append("}")
+        return o
+    guard_units = split_units("USA", [(nm, US_GUARD["template"], 0, 0) for nm in US_GUARD["divisions"]])
+    guard_ids = list(range(US_GUARD["first_id"], US_GUARD["first_id"] + len(guard_units)))
+    guard_tdefs = []
+    for tn in dict.fromkeys(u[1] for u in guard_units):
+        guard_tdefs += [f'if = {{ limit = {{ NOT = {{ has_template = "{tn}" }} }}'] + [x for x in c.template_text("USA", tn) if x] + ["}"]
+    guard_mp = sum(manpower("USA", u[1]) for u in guard_units)
+    for lv in range(1, NLV):
+        cm = US_COMMITMENT[lv]
+        nc, nk, nd = cm["ships"]
+        cv, ck, cd = US_TASK_FORCE_NAMES[lv]
+        assert (len(cv), len(ck), len(cd)) == (nc, nk, nd), lv
+        ships = list(zip(US_TASK_FORCE_DESIGNS, (cv, ck, cd)))
+        ar = [f"# {cm['name']}: what the step sends to the Pacific bases", f"IC_us_arrive_{lv} = {{", "# carriers, cruisers and destroyers",
+              'if = { limit = { has_dlc = "Man the Guns" }']
+        for dz, names in ships:
+            nm_, hull, _, legacy, _ = forces.SHIPS[dz]
+            ar += [f'create_ship = {{ type = {hull} equipment_variant = "{nm_}" creator = USA name = "{n}" }}' for n in names]
+        ar += ["}", "else = {"]
+        for dz, names in ships:
+            ar += [f'create_ship = {{ type = {forces.SHIPS[dz][3]} name = "{n}" }}' for n in names]
+        ar += ["}", "# air wings, the first time only (aircraft are not recalled)",
+               f"if = {{ limit = {{ NOT = {{ has_global_flag = IC_us_planes_{lv} }} }}", f"set_global_flag = IC_us_planes_{lv}"]
+        ar += planes_lines(cm["planes"]) + ["}"]
+        if lv == NLV - 1:     # Total War: the National Guard is called up, to the Pacific bases
+            ar += ["# the National Guard"] + guard_tdefs
+            for (nm, tn, _, _), uid in zip(guard_units, guard_ids):
+                ar.append(f'capital_scope = {{ create_unit = {{ division = "name = \\"{nm}\\" division_template = \\"{tn}\\" '
+                          f'start_experience_factor = 0.1 start_equipment_factor = 1.0" owner = USA id = {uid} allow_spawning_on_enemy_provs = no }} }}')
+            ar.append(f"add_manpower = -{guard_mp}")
+        ar.append("}")
+        effects += fmt(ar) + [""]
+        dp = [f"# {cm['name']}: the step's carrier task force goes home", f"IC_us_depart_{lv} = {{"]
+        for archetype, n in zip(("ship_hull_carrier", "ship_hull_cruiser", "ship_hull_light"), cm["ships"]):
+            dp.append(f"destroy_ships = {{ type = {archetype} count = {n} }}")
+        if lv == NLV - 1:
+            dp += ["# the National Guard is stood down"] + [f"delete_unit = {{ id = {uid} disband = yes }}" for uid in guard_ids]
+        dp.append("}")
+        effects += fmt(dp) + [""]
+    up = ["# One step up: what it sends, its spirit and ceiling.", "IC_us_commitment_up = {",
+          f"if = {{ limit = {{ check_variable = {{ {lvl} < {NLV - 1} }} }}", f"add_to_variable = {{ {lvl} = 1 }}"]
+    up += [f"{'if' if lv == 1 else 'else_if'} = {{ limit = {{ {veq(lvl, lv)} }} IC_us_arrive_{lv} = yes "
+           f"{log('[Root.GetName]: the American commitment rises to ' + US_COMMITMENT[lv]['name'])} }}" for lv in range(1, NLV)]
+    up += ["IC_us_commitment_refresh = yes", f"set_country_flag = {{ flag = IC_commitment_changed days = {US_COMMITMENT_COOLDOWN} value = 1 }}", "}", "}"]
+    effects += fmt(up) + [""]
+    down = ["# One step down: the step's task force goes home, its spirit and ceiling give way to the lower step's, and the units",
+            "# above the new ceiling return to the Pacific bases.", "IC_us_commitment_down = {",
+            f"if = {{ limit = {{ check_variable = {{ {lvl} > 0 }} }}"]
+    down += [f"{'if' if lv == NLV - 1 else 'else_if'} = {{ limit = {{ {veq(lvl, lv)} }} IC_us_depart_{lv} = yes "
+             f"{log('[Root.GetName]: the American commitment falls to ' + US_COMMITMENT[lv - 1]['name'])} }}" for lv in range(NLV - 1, 0, -1)]
+    down += [f"subtract_from_variable = {{ {lvl} = 1 }}", "IC_us_commitment_refresh = yes", "IC_us_drawdown = yes",
+             f"set_country_flag = {{ flag = IC_commitment_changed days = {US_COMMITMENT_COOLDOWN} value = 1 }}", "}", "}"]
+    effects += fmt(down) + [""]
+    effects += fmt(["# Back to Advisers (the United States leaves the war; its troops have gone home): every step's task force goes home.",
+                    "IC_us_commitment_reset = {"]
+                   + [f"if = {{ limit = {{ check_variable = {{ {lvl} > {lv - 1} }} }} IC_us_depart_{lv} = yes }}" for lv in range(NLV - 1, 0, -1)]
+                   + [f"set_variable = {{ {lvl} = 0 }}", "IC_us_commitment_refresh = yes",
+                      log("[Root.GetName]: the American commitment returns to Advisers"), "}"]) + [""]
+
     # the United States (and Thailand, if the AI runs it) leave the war: peace with every communist enemy, troops home
     effects += fmt([
         "# The United States leaves the war in Vietnam (Paris accords or a unilateral withdrawal). Thailand goes too unless a player runs it.",
@@ -424,6 +550,7 @@ def build(c):
         "set_global_flag = IC_us_left_war", "clr_global_flag = IC_us_withdrawing",
         "if = { limit = { country_exists = VIN VIN = { has_idea = IC_under_the_bombs } } VIN = { remove_ideas = IC_under_the_bombs } }",
         "clr_global_flag = IC_rolling_thunder_on",
+        "if = { limit = { country_exists = USA } USA = { IC_us_commitment_reset = yes } }",
         log("the United States leaves the war"), "}"]) + [""]
 
     # the French leave (decision or the 1957 deadline)
@@ -528,8 +655,38 @@ def build(c):
     LA = "IC_laos_category"
     CA = "IC_cambodia_category"
     BA = "IC_base_areas_category"
+    UC = "IC_us_commitment_category"
     us_war = "IC_usa_fighting_in_vietnam = yes"
     decs = []
+    # requirements of the commitment decisions, with readable tooltips. A historical AI follows the dates whatever its war support.
+    cooldown = f"custom_trigger_tooltip = {{ tooltip = IC_us_cooldown_tt NOT = {{ has_country_flag = IC_commitment_changed }} }}"
+    loc("IC_us_cooldown_tt", f"The commitment has not changed in the last {US_COMMITMENT_COOLDOWN} days")
+
+    up_done = set()
+
+    def up_tt(lv):
+        cm = US_COMMITMENT[lv]
+        if lv in up_done:
+            return [f"custom_effect_tooltip = IC_us_up_{lv}_tt", "hidden_effect = { IC_us_commitment_up = yes }"]
+        up_done.add(lv)
+        nc, nk, nd = cm["ships"]
+        tf = (f"a carrier task force ({nc} carrier, {nk} cruiser, {nd} destroyers)" if nc == 1
+              else f"{NUMBER_WORDS[nc]} carrier task forces ({nc} carriers, {nk} cruisers, {nd} destroyers)")
+        guard = (f", {NUMBER_WORDS[len(US_GUARD['divisions'])]} National Guard divisions" if lv == len(US_COMMITMENT) - 1 else "")
+        loc(f"IC_us_up_{lv}_tt", f"The American commitment rises to §Y{cm['name']}§!: up to §Y{cm['ceiling']}§! American units in Indochina; "
+                                 f"{tf}{guard} and, the first time, §Y{sum(cm['planes'].values())}§! aircraft sent to the Pacific bases; more of "
+                                 "America's industry for the war.")
+        return [f"custom_effect_tooltip = IC_us_up_{lv}_tt", "hidden_effect = { IC_us_commitment_up = yes }"]
+    loc("IC_us_down_tt", "The American commitment falls one step: the step's carrier task force goes home (and the National Guard, "
+                         "if called up), and the American units above the lower ceiling return to the Pacific bases.")
+    down_eff = ["custom_effect_tooltip = IC_us_down_tt", "hidden_effect = { IC_us_commitment_down = yes }"]
+
+    def ws_req(lv):
+        loc(f"IC_us_ws_{lv}_tt", f"War support above {US_COMMITMENT[lv]['escalate']:.0%}")
+        return (f"custom_trigger_tooltip = {{ tooltip = IC_us_ws_{lv}_tt OR = {{ has_war_support > {US_COMMITMENT[lv]['escalate']:g} "
+                f"hidden_trigger = {{ is_ai = yes IC_hist_USA = yes }} }} }}")
+    at_war_step = f"custom_trigger_tooltip = {{ tooltip = IC_us_level_1_tt check_variable = {{ IC_us_commitment > 0 }} }}"
+    loc("IC_us_level_1_tt", f"American commitment: {US_COMMITMENT[1]['name']} or more")
 
     def D(*a, **k):
         decs.append(Dec(*a, **k))
@@ -564,9 +721,10 @@ def build(c):
       available=["IC_south_at_war = yes"], hist="1964.8.7",
       effect=["add_war_support = 0.1", "news_event = { id = indochina.44 hours = 6 }"],
       ai_base=1, ai=["factor = 3 RVN = { surrender_progress > 0.05 }", "factor = 5 IC_USA_hawk = yes", "factor = 0.2 IC_USA_dove = yes"])
-    D("IC_usa_commit_combat_forces", "USA", W, "generic_military", "Commit U.S. Combat Forces",
+    D("IC_usa_commit_combat_forces", "USA", UC, "generic_military", "Commit U.S. Combat Forces",
       "Advisers are no longer enough. Send American combat troops to fight for South Vietnam: Washington and Saigon form the "
-      "Anti-communist Forces, and the forces at the Pacific bases land at Saigon.",
+      f"Anti-communist Forces, the forces at the Pacific bases land at Saigon, and the commitment rises to {US_COMMITMENT[1]['name']} "
+      f"(up to {US_COMMITMENT[1]['ceiling']} American units in Indochina, a carrier task force and air wings, more of America's industry for the war).",
       visible=["country_exists = RVN", "NOT = { has_war_with = NLF }", "NOT = { has_war_with = VIN }", "NOT = { has_global_flag = IC_us_left_war }"],
       available=["IC_south_at_war = yes", f"OR = {{ has_global_flag = {done('IC_usa_tonkin_resolution')} has_war_support > 0.5 }}"],
       cost=50, hist="1965.3.8",
@@ -574,18 +732,65 @@ def build(c):
               "if = { limit = { country_exists = NLF RVN = { has_war_with = NLF } } add_to_war = { targeted_alliance = RVN enemy = NLF hostility_reason = asked_to_join } }",
               "else = { add_to_war = { targeted_alliance = RVN enemy = VIN hostility_reason = asked_to_join } }",
               "IC_free_world_form = yes",
-              f"{ISLAND_STATE} = {{ teleport_armies = {{ to_state = {SAIGON} limit = {{ original_tag = USA }} }} }}"],
+              f"{ISLAND_STATE} = {{ teleport_armies = {{ to_state = {SAIGON} limit = {{ original_tag = USA }} }} }}",
+              f"if = {{ limit = {{ check_variable = {{ IC_us_commitment < 1 }} }} {' '.join(up_tt(1))} }}"],
       ai_base=0.2, ai=["factor = 5 RVN = { surrender_progress > 0.1 }", "factor = 3 RVN = { has_stability < 0.3 }", "factor = 10 IC_USA_hawk = yes",
                        "factor = 0 IC_USA_dove = yes NOT = { RVN = { surrender_progress > 0.4 } }"])
+    step_text = {
+        2: ("IC_usa_escalate", "generic_army_support", "Escalate the War",
+            "Westmoreland wants the war taken to the enemy. Congress must be persuaded and the public kept behind it."),
+        3: ("IC_usa_full_commitment", "generic_military", "Full Commitment",
+            "Give Westmoreland what he asks for, and the bombers what they need."),
+        4: ("IC_usa_total_war", "generic_break_treaty", "Total War",
+            "Call up the reserves and the National Guard, put the economy on a war footing and lift the restrictions on the bombing "
+            "of the North. No president has dared it; the public will not bear it for long."),
+    }
+    for lv in range(2, len(US_COMMITMENT)):
+        cm = US_COMMITMENT[lv]
+        key, icon, nm, lead = step_text[lv]
+        brings = [f"up to {cm['ceiling']} American units in Indochina"]
+        brings += {2: ["the first two waves of the build-up"], 3: ["the last two waves of the build-up", "heavier strikes on the North"],
+                   4: [f"{NUMBER_WORDS[len(US_GUARD['divisions'])]} National Guard divisions at the Pacific bases",
+                       "unrestricted bombing of the North"]}[lv]
+        nc = cm["ships"][0]
+        brings += ["another carrier task force" if nc == 1 else f"{NUMBER_WORDS[nc]} more carrier task forces", "more aircraft at the Pacific bases",
+                   "industry on a war footing" if lv == len(US_COMMITMENT) - 1 else "more of America's industry for the war"]
+        tail = (f" Congress will push back if war support falls below {cm['pushback']:.0%}." + (f" The call-up costs {-US_TOTAL_WAR_SUPPORT:.0%} war support."
+                if lv == len(US_COMMITMENT) - 1 else ""))
+        hist = US_COMMITMENT_HIST.get(lv)
+        D(key, "USA", UC, icon, nm, f"{lead} The commitment rises to {cm['name']}: " + ", ".join(brings[:-1]) + " and " + brings[-1] + "." + tail,
+          visible=[us_war, veq("IC_us_commitment", lv - 1)], available=[ws_req(lv), cooldown], cost=cm["cost"], hist=hist, once=False,
+          effect=up_tt(lv) + [f"set_global_flag = {done(key)}"] + ([f"add_war_support = {US_TOTAL_WAR_SUPPORT:g}"]
+                                                                                     if lv == len(US_COMMITMENT) - 1 else []),
+          enforce=[(hist, [f"NOT = {{ has_global_flag = {done(key)} }}"])] if hist else None,
+          ai_base={2: 0.5, 3: 0.3, 4: 0.05}[lv],
+          ai=[f"factor = 3 RVN = {{ surrender_progress > {0.05 * lv:g} }}", "factor = 5 IC_USA_hawk = yes", "factor = 0 IC_USA_dove = yes",
+              f"factor = 0.3 has_war_support < {cm['escalate'] + 0.1:g}"])
+    D("IC_usa_scale_back", "USA", UC, "generic_political_discourse", "Scale Back the War",
+      "Bring the commitment down a step: the step's carrier task force goes home, the American units above the lower ceiling return "
+      "to the Pacific bases, and the public breathes a little easier.",
+      visible=[us_war, "check_variable = { IC_us_commitment > 1 }"], available=[cooldown], cost=0, once=False,
+      effect=down_eff + [f"add_war_support = {US_SCALE_BACK_SUPPORT:g}"],
+      enforce=[(dt, [veq("IC_us_commitment", lv)]) for dt, lv in US_SCALE_BACK_HIST],
+      ai_base=0.05, ai=["factor = 10 has_war_support < 0.25", "factor = 5 IC_USA_dove = yes", "factor = 0 IC_USA_hawk = yes has_war_support > 0.15"])
     bu = []
     for k, (dt, units) in enumerate(US_BUILDUP, start=1):
         lines_, mp_ = spawns[f"USA_buildup_{k}"]
         bu += [f"{'if' if k == 1 else 'else_if'} = {{", f"limit = {{ check_variable = {{ IC_us_buildup < {k} }} }}"] + lines_ + [f"add_manpower = -{mp_}", "}"]
-    D("IC_usa_send_reinforcements", "USA", W, "generic_army_support", "Send More Troops",
+    assert len(US_BUILDUP_LEVEL) == len(US_BUILDUP)
+    wave_ok = "OR = { " + " ".join(f"AND = {{ {veq('IC_us_buildup', k)} check_variable = {{ IC_us_commitment > {lv - 1} }} }}"
+                                   for k, lv in enumerate(US_BUILDUP_LEVEL)) + " }"
+    by_step = {}
+    for k, lv in enumerate(US_BUILDUP_LEVEL, start=1):
+        by_step.setdefault(lv, []).append(NUMBER_WORDS[k])
+    loc("IC_us_wave_step_tt", "The next wave needs the step it belongs to: " + "; ".join(
+        f"wave{'s' if len(ws_) > 1 else ''} {' and '.join(ws_)}, {US_COMMITMENT[lv]['name']}" for lv, ws_ in sorted(by_step.items())))
+    D("IC_usa_send_reinforcements", "USA", UC, "generic_army_support", "Send More Troops",
       "General Westmoreland asks for more men. Each request brings the next wave of the build-up: American divisions and brigades, "
-      "and the Korean, Australian and New Zealand contingents Washington pays for. The manpower comes from the draft.",
+      "and the Korean, Australian and New Zealand contingents Washington pays for. The manpower comes from the draft. Each wave "
+      "needs its step of the American commitment, and counts against its troop ceiling.",
       visible=[us_war, "check_variable = { IC_us_buildup < %d }" % len(US_BUILDUP), f"NOT = {{ has_global_flag = {done('IC_usa_vietnamization')} }}"],
-      available=["has_manpower > 30000"], cost=50, repeat=90, once=False,
+      available=["has_manpower > 30000", f"custom_trigger_tooltip = {{ tooltip = IC_us_wave_step_tt {wave_ok} }}"], cost=50, repeat=90, once=False,
       effect=bu + ["add_to_variable = { IC_us_buildup = 1 }", "add_war_support = -0.02"],
       enforce=[(dt, [f"check_variable = {{ IC_us_buildup < {k} }}"]) for k, (dt, _) in enumerate(US_BUILDUP, start=1)],
       ai_base=1, ai=["factor = 0 has_war_support < 0.3 NOT = { IC_USA_hawk = yes }", "factor = 3 RVN = { surrender_progress > 0.1 }",
@@ -593,7 +798,7 @@ def build(c):
     D("IC_usa_rolling_thunder", "USA", W, "generic_air", "Operation Rolling Thunder",
       "Bomb the North: bridges, railways, depots, power stations and factories. Hanoi will rebuild, and American opinion will notice.",
       visible=["country_exists = VIN", "NOT = { IC_north_bombed = yes }"],
-      available=[f"has_global_flag = {done('IC_usa_tonkin_resolution')}",
+      available=[f"has_global_flag = {done('IC_usa_tonkin_resolution')}", at_war_step,
                  "OR = { VIN = { has_war_with = RVN } VIN = { has_war_with = USA } AND = { country_exists = NLF NLF = { has_war_with = RVN } } }"],
       cost=50, hist="1965.3.2",
       effect=["VIN = { add_ideas = IC_under_the_bombs }", "set_global_flag = IC_rolling_thunder_on", "add_war_support = -0.02"],
@@ -607,14 +812,14 @@ def build(c):
     D("IC_usa_linebacker", "USA", W, "generic_air", "Operation Linebacker",
       "Answer the offensive in the South with the bombers: mine Haiphong and strike the North's railways for six months.",
       visible=["country_exists = VIN", f"has_global_flag = {done('IC_usa_vietnamization')}", "NOT = { IC_north_bombed = yes }"],
-      available=["VIN = { has_war_with = USA }"], cost=50, hist="1972.5.10",
+      available=["VIN = { has_war_with = USA }", at_war_step], cost=50, hist="1972.5.10",
       effect=["VIN = { add_timed_idea = { idea = IC_under_the_bombs days = 165 } }", "add_war_support = -0.02"],
       ai_base=0.3, ai=["factor = 10 VIN = { OR = { has_idea = IC_easter_offensive has_idea = IC_final_offensive } }", "factor = 5 IC_USA_hawk = yes",
                        "factor = 0 IC_USA_dove = yes"])
     D("IC_usa_linebacker_two", "USA", W, "generic_air", "Linebacker II",
       "Eleven nights of B-52 raids on Hanoi and Haiphong, to force a settlement before Congress cuts off the money.",
       visible=[f"has_global_flag = {done('IC_usa_linebacker')}", "has_global_flag = IC_paris_talks"],
-      available=["VIN = { has_war_with = USA }", "NOT = { IC_north_bombed = yes }"], cost=50, hist="1972.12.18",
+      available=["VIN = { has_war_with = USA }", "NOT = { IC_north_bombed = yes }", at_war_step], cost=50, hist="1972.12.18",
       effect=["VIN = {", "add_timed_idea = { idea = IC_christmas_bombing days = 12 }",
               "random_owned_controlled_state = { damage_building = { type = industrial_complex damage = 2 } }",
               "random_owned_controlled_state = { damage_building = { type = infrastructure damage = 2 } }",
@@ -623,7 +828,7 @@ def build(c):
       ai_base=0.3, ai=["factor = 3 IC_USA_hawk = yes", "factor = 0 IC_USA_dove = yes"])
     D("IC_usa_interdict_the_trail", "USA", W, "generic_air", "Bomb the Ho Chi Minh Trail",
       "Send the bombers against the trail through Laos. For three months the Viet Cong receive half the men and weapons the North sends them.",
-      visible=["country_exists = NLF"], available=[us_war, "NLF = { NOT = { has_country_flag = IC_trail_interdicted } }"],
+      visible=["country_exists = NLF"], available=[us_war, at_war_step, "NLF = { NOT = { has_country_flag = IC_trail_interdicted } }"],
       repeat=90, once=False, effect=["NLF = { set_country_flag = { flag = IC_trail_interdicted days = 90 value = 1 } }"],
       enforce=[("1965.4.3", ["NOT = { has_global_flag = IC_done_usa_paris_peace_accords }"])],
       ai_base=5, ai=["factor = 0.3 IC_USA_dove = yes"])
@@ -661,14 +866,16 @@ def build(c):
       ai_base=0.2, ai=["factor = 0 has_war_support > 0.15 NOT = { IC_USA_dove = yes }", "factor = 10 IC_USA_dove = yes has_war_support < 0.3",
                        "factor = 0 IC_USA_hawk = yes"])
     D("IC_usa_return_to_vietnam", "USA", W, "generic_military", "Return to Vietnam",
-      "Saigon is falling. Break the promise to stay out and send the troops back in: the Anti-communist Forces are formed again.",
+      f"Saigon is falling. Break the promise to stay out and send the troops back in: the Anti-communist Forces are formed again and the "
+      f"commitment returns to {US_COMMITMENT[1]['name']}.",
       visible=["has_global_flag = IC_us_left_war", "IC_south_at_war = yes"], available=["OR = { has_war_support > 0.4 AND = { IC_USA_hawk = yes has_war_support > 0.3 } }"],
       cost=100, repeat=180, once=False,
       effect=["clr_global_flag = IC_us_left_war",
               "if = { limit = { RVN = { has_war_with = VIN } } add_to_war = { targeted_alliance = RVN enemy = VIN hostility_reason = asked_to_join } }",
               "else = { add_to_war = { targeted_alliance = RVN enemy = NLF hostility_reason = asked_to_join } }",
               "IC_free_world_form = yes", "IC_free_world_add_SIA = yes",
-              f"{ISLAND_STATE} = {{ teleport_armies = {{ to_state = {SAIGON} limit = {{ original_tag = USA }} }} }}", "add_war_support = -0.05"],
+              f"{ISLAND_STATE} = {{ teleport_armies = {{ to_state = {SAIGON} limit = {{ original_tag = USA }} }} }}", "add_war_support = -0.05",
+              f"if = {{ limit = {{ check_variable = {{ IC_us_commitment < 1 }} }} {' '.join(up_tt(1))} }}"],
       ai_base=0.2, ai=["factor = 0 NOT = { RVN = { surrender_progress > 0.5 } } NOT = { IC_USA_hawk = yes }",
                        "factor = 10 IC_USA_hawk = yes RVN = { surrender_progress > 0.25 }", "factor = 0 IC_USA_dove = yes"])
 
@@ -1003,17 +1210,38 @@ def build(c):
                    "\ttext = { localization_key = IC_BA_ST_READY }", "}", ""]
     dec_lines += ba_lines + ["}", ""]
     files["common/scripted_localisation/indochina_base_areas.txt"] = "\n".join(sl) + "\n"
+    # ---------------------------------------------------------------- the American commitment's status, for its category's text
+    cl = ["# The American commitment's status, for the American Commitment decisions (war.py). The first text whose trigger holds is shown.", "",
+          "defined_text = {", "\tname = IC_us_level_name"]
+    for k, cm in enumerate(US_COMMITMENT):
+        cl.append(f"\ttext = {{ trigger = {{ USA = {{ {veq('IC_us_commitment', k)} }} }} localization_key = IC_US_LEVEL_{k} }}")
+        loc(f"IC_US_LEVEL_{k}", cm["name"])
+    cl += ["}", "", "defined_text = {", "\tname = IC_us_ceiling_status",
+           "\ttext = { trigger = { USA = { check_variable = { IC_us_in_theatre > IC_us_ceiling } } } localization_key = IC_US_OVER_CEILING }",
+           "\ttext = { localization_key = IC_US_EMPTY }", "}", "", "defined_text = {", "\tname = IC_us_pushback_line",
+           "\ttext = { trigger = { USA = { has_country_flag = IC_congress_grace } } localization_key = IC_US_PUSHBACK_GRACE }"]
+    loc("IC_US_OVER_CEILING", " §R(over the ceiling: war support falls every month)§!")
+    loc("IC_US_EMPTY", "")
+    loc("IC_US_PUSHBACK_GRACE", "Congress has had its say: it will not push back again for a while.")
+    for k, cm in enumerate(US_COMMITMENT):
+        if cm["pushback"]:
+            cl.append(f"\ttext = {{ trigger = {{ USA = {{ {veq('IC_us_commitment', k)} }} }} localization_key = IC_US_PUSHBACK_{k} }}")
+            loc(f"IC_US_PUSHBACK_{k}", f"Congress pushes back if war support falls below §Y{cm['pushback']:.0%}§!.")
+    cl += ["\ttext = { localization_key = IC_US_PUSHBACK_NONE }", "}"]
+    loc("IC_US_PUSHBACK_NONE", "Congress does not push back at this step.")
+    files["common/scripted_localisation/indochina_us_commitment.txt"] = "\n".join(cl) + "\n"
     files["common/decisions/indochina_war.txt"] = "\n".join(dec_lines) + "\n"
     cat_txt = []
     allowed = {W: ["USA", "VIN", "PRC", "SIA"], A: ["USA", "PRC", "RVN", "LAO", "SIA", "CAM", "VIN"], SG: ["RVN"], LA: ["LAO", "PTL"], CA: ["PRC", "CAM"],
-               BA: ["NLF", "VIN", "RVN", "USA"]}
+               BA: ["NLF", "VIN", "RVN", "USA"], UC: ["USA"]}
     icons = {W: "generic_political_actions", A: "generic_arms_trade", SG: "power_struggle", LA: "generic_foreign_policy", CA: "generic_foreign_policy",
-             BA: "generic_communist_revolution"}
+             BA: "generic_communist_revolution", UC: "usa_intervention_mandate"}
     cat_visible = {BA: ["country_exists = NLF"]}
+    priority = {W: 100, UC: 95, BA: 80}
     for k, (nm, ds) in CATEGORIES.items():
         cat_txt += fmt([f"{k} = {{", f"icon = {icons[k]}", "allowed = {", "OR = {"] + [f"original_tag = {t}" for t in allowed[k]] + ["}", "}"]
                        + (["visible = {"] + cat_visible[k] + ["}"] if k in cat_visible else [])
-                       + [f"priority = {100 if k == W else (80 if k == BA else 90)}", "}"]) + [""]
+                       + [f"priority = {priority.get(k, 90)}", "}"]) + [""]
         loc(k, nm)
         loc(k + "_desc", ds)
     files["common/decisions/categories/indochina_categories.txt"] = "\n".join(cat_txt) + "\n"
@@ -1038,15 +1266,40 @@ def build(c):
                                   "IC_south_at_war = yes", "}", "IC_free_world_form = yes", "IC_free_world_add_SIA = yes", "}"]))
     on_add("on_monthly_USA", fmt(["# while the AI fights in Vietnam, the divisions it raises at the Pacific bases (its capital) land at Saigon:",
                                   "# the island is off the map, and the AI left its new divisions there (December 2026). The teleport needs",
-                                  "# the Anti-communist Forces: the game moves units only to provinces held by their owner or an ally.",
-                                  "if = {", "limit = {", "is_ai = yes", us_war, "NOT = { has_global_flag = IC_us_withdrawing }",
+                                  "# the Anti-communist Forces: the game moves units only to provinces held by their owner or an ally. They go",
+                                  "# only if all of them fit under the troop ceiling (the teleport takes every unit at the bases).",
+                                  "IC_us_count_forces = yes", "set_temp_variable = { ic_room = IC_us_ceiling }",
+                                  "subtract_from_temp_variable = { ic_room = IC_us_in_theatre }", "subtract_from_temp_variable = { ic_room = IC_us_at_home }",
+                                  "if = {", "limit = {", "is_ai = yes", us_war, "NOT = { has_global_flag = IC_us_withdrawing }", "check_variable = { ic_room > -1 }",
                                   "NOT = { has_global_flag = IC_us_left_war }", f"divisions_in_state = {{ state = {ISLAND_STATE} size > 0 }}",
                                   "country_exists = RVN", "is_in_faction_with = RVN",
                                   f"{SAIGON} = {{ controller = {{ OR = {{ tag = USA is_in_faction_with = USA }} }} }}", "}",
                                   f"{ISLAND_STATE} = {{ teleport_armies = {{ to_state = {SAIGON} limit = {{ original_tag = USA }} }} }}",
                                   log("[Root.GetName]: new divisions from the Pacific bases land at Saigon"), "}"]))
-    on_add("on_monthly_USA", fmt(["# war weariness", "if = {", f"limit = {{ {us_war} }}", f"add_war_support = -{US_WAR_WEARINESS:g}",
-                                  f"if = {{ limit = {{ IC_north_bombed = yes }} add_war_support = -{US_BOMBING_WEARINESS:g} }}",
+    # the American commitment: the war's cost at each step, the troop ceiling, Congress (war_data.US_COMMITMENT)
+    lvl = "IC_us_commitment"
+    on_add("on_weekly_USA", fmt(["# the American units in Indochina and at the Pacific bases, for the American Commitment decisions",
+                                 "IC_us_count_forces = yes"]))
+    over_k, over_max = US_OVER_CEILING
+    pb = US_PUSHBACK
+    on_add("on_monthly_USA", fmt(
+        ["# a war fought without committing the forces (declared by a player) is Limited War",
+         "if = {", "limit = {", us_war, "check_variable = { IC_us_commitment < 1 }", "}", "IC_us_commitment_up = yes", "}",
+         "# units above the troop ceiling cost war support every month",
+         "IC_us_count_forces = yes",
+         "if = {", "limit = {", us_war, "check_variable = { IC_us_in_theatre > IC_us_ceiling }", "}",
+         "set_temp_variable = { ic_over = IC_us_in_theatre }", "subtract_from_temp_variable = { ic_over = IC_us_ceiling }",
+         f"multiply_temp_variable = {{ ic_over = {-over_k:g} }}", f"clamp_temp_variable = {{ var = ic_over min = {-over_max:g} max = 0 }}",
+         "add_war_support = ic_over", log("[Root.GetName]: American units above the troop ceiling cost war support"), "}",
+         "# Congress pushes back when war support falls below the step's line (not on a historical AI: history decides its steps)",
+         "if = {", "limit = {", us_war, "NOT = { AND = { is_ai = yes IC_hist_USA = yes } }", "NOT = { has_country_flag = IC_congress_grace }",
+         "OR = {"] + [f"AND = {{ {veq(lvl, k)} has_war_support < {cm['pushback']:g} }}" for k, cm in enumerate(US_COMMITMENT) if cm["pushback"]] +
+        ["}", "}", "set_country_flag = { flag = IC_congress_grace days = 30 value = 1 }", "country_event = { id = indochina.51 }", "}"]))
+    on_add("on_monthly_USA", fmt(["# war weariness: more at each step of the commitment, more again while the North is bombed", "if = {",
+                                  f"limit = {{ {us_war} }}"] +
+                                 [f"{'if' if k == 0 else 'else_if'} = {{ limit = {{ {veq(lvl, k)} }} add_war_support = -{cm['weariness']:g} }}"
+                                  for k, cm in enumerate(US_COMMITMENT)] +
+                                 [f"if = {{ limit = {{ IC_north_bombed = yes }} add_war_support = -{US_BOMBING_WEARINESS:g} }}",
                                   "if = { limit = { has_war_support < 0.3 NOT = { has_global_flag = IC_antiwar_movement } }",
                                   "set_global_flag = IC_antiwar_movement", "country_event = { id = indochina.50 }", "}", "}"]))
     ev_weekly = {t: [] for t in ("USA", "VIN", "SIA", "RVN")}
@@ -1118,10 +1371,16 @@ def build(c):
         + ["if = {", "limit = {", f"has_manpower > {ra['rich_manpower']}", f"has_equipment = {{ infantry_equipment > {ra['rich_rifles']} }}", "}"]
         + raise_in_rear(ra["raise_strength"]) + ["}", log("[Root.GetName]: new regiments from unused manpower and rifles"), "}"]))
     # North Vietnam under the bombs
-    on_add("on_monthly_VIN", fmt(["# American bombing: something is hit every month", "if = {", "limit = { IC_north_bombed = yes }",
+    on_add("on_monthly_VIN", fmt(["# American bombing: something is hit every month, more at the higher steps of the American commitment",
+                                  "if = {", "limit = { IC_north_bombed = yes }",
                                   "random_owned_controlled_state = { damage_building = { type = infrastructure damage = 1 } }",
                                   "random_owned_controlled_state = { damage_building = { type = industrial_complex damage = 1 } }",
-                                  "random_owned_controlled_state = { damage_building = { type = arms_factory damage = 1 } }", "}"]))
+                                  "random_owned_controlled_state = { damage_building = { type = arms_factory damage = 1 } }",
+                                  f"if = {{ limit = {{ country_exists = USA USA = {{ check_variable = {{ IC_us_commitment > 2 }} }} }}",
+                                  "random_owned_controlled_state = { damage_building = { type = infrastructure damage = 1 } }", "}",
+                                  f"if = {{ limit = {{ country_exists = USA USA = {{ check_variable = {{ IC_us_commitment > 3 }} }} }}",
+                                  "random_owned_controlled_state = { damage_building = { type = industrial_complex damage = 1 } }",
+                                  "random_owned_controlled_state = { damage_building = { type = arms_factory damage = 1 } }", "}", "}"]))
     # the Pathet Lao: Hanoi's support
     on_add("on_monthly_PTL", fmt(["# Hanoi's support for the Pathet Lao", "if = {", "limit = { has_idea = IC_hanoi_support country_exists = VIN NOT = { has_war_with = VIN } }",
                                   "if = { limit = { has_war_with = LAO }", f"add_manpower = {PTL_SUPPORT['manpower_war']}",
@@ -1148,10 +1407,8 @@ def build(c):
                 D63: {"RVN": ["IC_buddhist_crisis"], "PTL": ["IC_hanoi_support"], "LAO": ["IC_secret_war"]},
                 D68: {"PTL": ["IC_hanoi_support"], "LAO": ["IC_secret_war"], "VIN": ["IC_under_the_bombs", "IC_chinese_support_troops"],
                       "CAM": ["IC_sihanouk_trail"]}}
-    for d_ in DATES:
-        ideas_by[d_]["USA"] = ["IC_american_economy"]
     for d_ in (D63, D68):                       # the Viet Cong exist: the note on their base areas
-        ideas_by[d_]["USA"].append("IC_vc_base_areas")
+        ideas_by[d_].setdefault("USA", []).append("IC_vc_base_areas")
         ideas_by[d_].setdefault("RVN", []).append("IC_vc_base_areas")
     damage68 = [("Hanoi", "infrastructure", 1), ("Hanoi", "industrial_complex", 1), ("Haiphong", "infrastructure", 1), ("Haiphong", "dockyard", 1),
                 ("Thai Nguyen", "arms_factory", 1), ("Thai Nguyen", "industrial_complex", 1), ("Phu Tho", "industrial_complex", 1),
@@ -1164,6 +1421,12 @@ def build(c):
         for (dn, r), lv in AID_START[d_].items():
             o.append(f"if = {{ limit = {{ country_exists = {dn} }} {dn} = {{ set_variable = {{ IC_aid_{r} = {lv} }} IC_refresh_aid_{r} = yes }} }}")
         o.append(f"if = {{ limit = {{ country_exists = USA }} USA = {{ set_variable = {{ IC_us_buildup = {len(US_BUILDUP) if d_ == D68 else 0} }} }} }}")
+        # the American commitment: Advisers, or Full Commitment in 1968 with its forces in place (its steps' aircraft count as sent,
+        # and the historical AI does not take the steps again)
+        start_lv = 3 if d_ == D68 else 0
+        o.append(f"if = {{ limit = {{ country_exists = USA }} USA = {{ set_variable = {{ IC_us_commitment = {start_lv} }} IC_us_commitment_refresh = yes }} }}")
+        o += [f"set_global_flag = IC_us_planes_{k}" for k in range(1, start_lv + 1)]
+        o += [f"set_global_flag = {done(k_)}" for k_ in ("IC_usa_escalate", "IC_usa_full_commitment")[:max(0, start_lv - 1)]]
         for t, ids in ideas_by[d_].items():
             o.append(f"if = {{ limit = {{ country_exists = {t} }} {t} = {{ add_ideas = {{ {' '.join(ids)} }} }} }}")
         if d_ in NLF_START_MANPOWER:
@@ -1210,6 +1473,7 @@ PICTURES = {
     "buddhist_protest": ("report_event_india_protests2", "report_event_1963_buddhist_crisis"),
     "communique": ("report_event_generic_sign_treaty1", None),
     "buddhists": ("report_event_JAP_communists_arrested", "report_event_VIN_buddhistcrackdown"),
+    "congress": ("report_event_generic_parliament", None),
 }
 VANILLA_PIC_PATH = "gfx/event_pictures/{}.dds"
 # option keys: <event>.a, .b, .c, then .e: .d is the event's description and .t its title
@@ -1421,6 +1685,21 @@ def events(c, loc):
         ("End the draft", ["add_ideas = volunteer_only", "add_war_support = 0.08", "add_stability = 0.02"],
          ["base = 10", "modifier = { factor = 0 IC_hist_USA = yes }", "modifier = { factor = 3 IC_USA_dove = yes }", "modifier = { factor = 0 IC_USA_hawk = yes }"],
          ["NOT = { has_idea = volunteer_only }"])])
+    pb = US_PUSHBACK
+    ev(51, "Congress Pushes Back", "Congress has had enough. With the casualty lists growing and the polls falling, the leaders of both parties "
+                                   "threaten to cut off the war's money unless the administration steps back from §Y[IC_us_level_name]§!: the "
+                                   "carrier task force of the last escalation comes home, and so do the troops above a lower ceiling.", "congress",
+       [("Accept the cuts", ["custom_effect_tooltip = IC_us_down_tt", "hidden_effect = { IC_us_commitment_down = yes }",
+                             f"add_war_support = {pb['accept_war_support']:g}", f"add_stability = {pb['accept_stability']:g}",
+                             f"set_country_flag = {{ flag = IC_congress_grace days = {pb['accept_grace']} value = 1 }}"],
+         ["base = 60", "modifier = { factor = 5 IC_USA_dove = yes }", "modifier = { factor = 0.25 IC_USA_hawk = yes }",
+          "modifier = { factor = 3 has_stability < 0.3 }"]),
+        ("Defy Congress", [f"add_political_power = -{pb['defy_pp']}", f"add_stability = -{pb['defy_stability']:g}",
+                           f"set_country_flag = {{ flag = IC_congress_grace days = {pb['defy_grace']} value = 1 }}"],
+         ["base = 40", "modifier = { factor = 4 IC_USA_hawk = yes }", "modifier = { factor = 0 IC_USA_dove = yes }",
+          "modifier = { factor = 0.2 has_stability < 0.3 }"],
+         [f"has_political_power > {pb['defy_pp'] - 1}"])],
+       tag_trigger=["check_variable = { IC_us_commitment > 1 }"])
     ev(61, "China Enters the War", "Chinese divisions are crossing into North Vietnam to fight the Americans and their allies.",
        "GFX_news_event_chinese_soldiers_mountain", [("Korea all over again", [], [])], news=True, major=True)
     # sprites: vanilla pictures in this build; s14 points them at Bloodlines' own pictures

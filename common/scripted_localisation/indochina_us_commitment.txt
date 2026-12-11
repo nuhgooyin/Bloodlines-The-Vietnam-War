@@ -1,0 +1,25 @@
+# The American commitment's status, for the American Commitment decisions (war.py). The first text whose trigger holds is shown.
+
+defined_text = {
+	name = IC_us_level_name
+	text = { trigger = { USA = { check_variable = { var = IC_us_commitment value = 0 compare = equals } } } localization_key = IC_US_LEVEL_0 }
+	text = { trigger = { USA = { check_variable = { var = IC_us_commitment value = 1 compare = equals } } } localization_key = IC_US_LEVEL_1 }
+	text = { trigger = { USA = { check_variable = { var = IC_us_commitment value = 2 compare = equals } } } localization_key = IC_US_LEVEL_2 }
+	text = { trigger = { USA = { check_variable = { var = IC_us_commitment value = 3 compare = equals } } } localization_key = IC_US_LEVEL_3 }
+	text = { trigger = { USA = { check_variable = { var = IC_us_commitment value = 4 compare = equals } } } localization_key = IC_US_LEVEL_4 }
+}
+
+defined_text = {
+	name = IC_us_ceiling_status
+	text = { trigger = { USA = { check_variable = { IC_us_in_theatre > IC_us_ceiling } } } localization_key = IC_US_OVER_CEILING }
+	text = { localization_key = IC_US_EMPTY }
+}
+
+defined_text = {
+	name = IC_us_pushback_line
+	text = { trigger = { USA = { has_country_flag = IC_congress_grace } } localization_key = IC_US_PUSHBACK_GRACE }
+	text = { trigger = { USA = { check_variable = { var = IC_us_commitment value = 2 compare = equals } } } localization_key = IC_US_PUSHBACK_2 }
+	text = { trigger = { USA = { check_variable = { var = IC_us_commitment value = 3 compare = equals } } } localization_key = IC_US_PUSHBACK_3 }
+	text = { trigger = { USA = { check_variable = { var = IC_us_commitment value = 4 compare = equals } } } localization_key = IC_US_PUSHBACK_4 }
+	text = { localization_key = IC_US_PUSHBACK_NONE }
+}

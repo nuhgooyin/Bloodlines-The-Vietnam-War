@@ -167,9 +167,10 @@ THE WAR: HISTORICAL MODE, DECISIONS AND EVENTS
                    bomb the trail, Vietnamization (1969: a state's American units go home every two
                    months, the delta first), the Cambodian incursion (1970), Linebacker and Linebacker II
                    (1972), terms in Paris (1973: the Americans leave the war); and, off history's path,
-                   bring the boys home without a treaty, or go back in when Saigon is falling.
-                   War weariness costs war support every month while Americans fight, more while the
-                   North is bombed; when it falls below 30 % the antiwar movement forces a choice (the
+                   bring the boys home without a treaty, or go back in when Saigon is falling. How far
+                   the United States goes is its commitment (below). War weariness costs war support
+                   every month while Americans fight, more at each step of the commitment and more while
+                   the North is bombed; when it falls below 30 % the antiwar movement forces a choice (the
                    silent majority, a crackdown, a promise of a way out that opens the Paris talks, or
                    the end of the draft). Presidential elections in 1960, 1964, 1968 and 1972 (events; in
                    historical mode Kennedy, Johnson, Nixon twice); Kennedy's assassination and Nixon's
@@ -201,6 +202,28 @@ THE WAR: HISTORICAL MODE, DECISIONS AND EVENTS
                    Sihanouk trail (1966) and gets Lon Nol's coup (1970); Thailand sends the Queen's Cobras
                    (1967) and the Black Panther Division (1968). The Pathet Lao get men and weapons from
                    Hanoi every month.
+
+THE AMERICAN COMMITMENT
+  The United States climbs a ladder of five steps (the American Commitment decisions): Advisers, Limited War, Escalation, Full Commitment
+  and the ahistorical Total War. 1954 and 1963 start at Advisers; 1968 at Full Commitment, with its forces in place.
+  Committing the combat forces is the first step up. Each step up costs political power and needs war support
+  (Escalation 30%, Full Commitment 35%, Total War 50%) and 120 days since the last change. A step
+  * is a national spirit: how much of America's industry works for the war (factory and dockyard output,
+    consumer goods), standing for the factories the island cannot hold;
+  * sends a carrier task force to the Pacific bases and, the first time, aircraft of the bookmark's designs;
+  * sets the ceiling on American units outside the Pacific bases (Limited War 18, Escalation 30, Full Commitment 50, Total War 80;
+    the Korean and Australian contingents count). Every unit above it costs war support every month;
+  * opens the build-up waves (two at Escalation, two more at Full Commitment) and the bombing
+    campaigns (Limited War or more; the strikes on the North grow heavier at Full Commitment and
+    Total War); Total War calls up three National Guard divisions;
+  * costs war support every month while Americans fight (0.2%, 0.3%, 0.4%, 1.0%).
+  When war support falls below the step's line (Escalation 20%, Full Commitment 30%, Total War 35%),
+  Congress pushes back (an event): accept the cuts (one step down) or defy Congress (political power and
+  stability; no new pushback for half a year). A step down, taken or forced, sends the step's task force
+  home (and the National Guard), and the units above the lower ceiling return to the Pacific bases, the
+  delta first and Saigon last. Leaving the war brings the commitment back to Advisers. In historical mode the
+  AI takes the steps at the historical dates (Escalation 1965.7.28, Full Commitment 1966.6.29;
+  down again 1970.4.20 and 1971.4.7) and Congress leaves it alone.
 
 AIR FORCES AND NAVIES
   Planes and ships per country (1954, 1963, 1968):

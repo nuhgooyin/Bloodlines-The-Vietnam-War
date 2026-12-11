@@ -13,7 +13,7 @@ import war
 import ideology
 import tutorial
 import forces
-from war_data import LAWS
+from war_data import LAWS, US_COMMITMENT, US_COMMITMENT_COOLDOWN, US_COMMITMENT_HIST, US_SCALE_BACK_HIST
 
 VERSION = "0.4.4"
 MOD_TITLE = "Indochina Map (Vietnam War)"
@@ -1492,9 +1492,10 @@ THE WAR: HISTORICAL MODE, DECISIONS AND EVENTS
                    bomb the trail, Vietnamization (1969: a state's American units go home every two
                    months, the delta first), the Cambodian incursion (1970), Linebacker and Linebacker II
                    (1972), terms in Paris (1973: the Americans leave the war); and, off history's path,
-                   bring the boys home without a treaty, or go back in when Saigon is falling.
-                   War weariness costs war support every month while Americans fight, more while the
-                   North is bombed; when it falls below 30 % the antiwar movement forces a choice (the
+                   bring the boys home without a treaty, or go back in when Saigon is falling. How far
+                   the United States goes is its commitment (below). War weariness costs war support
+                   every month while Americans fight, more at each step of the commitment and more while
+                   the North is bombed; when it falls below 30 % the antiwar movement forces a choice (the
                    silent majority, a crackdown, a promise of a way out that opens the Paris talks, or
                    the end of the draft). Presidential elections in 1960, 1964, 1968 and 1972 (events; in
                    historical mode Kennedy, Johnson, Nixon twice); Kennedy's assassination and Nixon's
@@ -1526,6 +1527,28 @@ THE WAR: HISTORICAL MODE, DECISIONS AND EVENTS
                    Sihanouk trail (1966) and gets Lon Nol's coup (1970); Thailand sends the Queen's Cobras
                    (1967) and the Black Panther Division (1968). The Pathet Lao get men and weapons from
                    Hanoi every month.
+
+THE AMERICAN COMMITMENT
+  The United States climbs a ladder of five steps (the American Commitment decisions): {", ".join(c_["name"] for c_ in US_COMMITMENT[:-1])}
+  and the ahistorical {US_COMMITMENT[-1]["name"]}. 1954 and 1963 start at {US_COMMITMENT[0]["name"]}; 1968 at {US_COMMITMENT[3]["name"]}, with its forces in place.
+  Committing the combat forces is the first step up. Each step up costs political power and needs war support
+  ({", ".join(f'{c_["name"]} {c_["escalate"]:.0%}' for c_ in US_COMMITMENT if c_["escalate"])}) and {US_COMMITMENT_COOLDOWN} days since the last change. A step
+  * is a national spirit: how much of America's industry works for the war (factory and dockyard output,
+    consumer goods), standing for the factories the island cannot hold;
+  * sends a carrier task force to the Pacific bases and, the first time, aircraft of the bookmark's designs;
+  * sets the ceiling on American units outside the Pacific bases ({", ".join(f'{c_["name"]} {c_["ceiling"]}' for c_ in US_COMMITMENT[1:])};
+    the Korean and Australian contingents count). Every unit above it costs war support every month;
+  * opens the build-up waves (two at {US_COMMITMENT[2]["name"]}, two more at {US_COMMITMENT[3]["name"]}) and the bombing
+    campaigns ({US_COMMITMENT[1]["name"]} or more; the strikes on the North grow heavier at {US_COMMITMENT[3]["name"]} and
+    {US_COMMITMENT[4]["name"]}); {US_COMMITMENT[4]["name"]} calls up three National Guard divisions;
+  * costs war support every month while Americans fight ({", ".join(f'{c_["weariness"]:.1%}' for c_ in US_COMMITMENT[1:])}).
+  When war support falls below the step's line ({", ".join(f'{c_["name"]} {c_["pushback"]:.0%}' for c_ in US_COMMITMENT if c_["pushback"])}),
+  Congress pushes back (an event): accept the cuts (one step down) or defy Congress (political power and
+  stability; no new pushback for half a year). A step down, taken or forced, sends the step's task force
+  home (and the National Guard), and the units above the lower ceiling return to the Pacific bases, the
+  delta first and Saigon last. Leaving the war brings the commitment back to {US_COMMITMENT[0]["name"]}. In historical mode the
+  AI takes the steps at the historical dates ({", ".join(f'{US_COMMITMENT[lv]["name"]} {dt}' for lv, dt in sorted(US_COMMITMENT_HIST.items()))};
+  down again {" and ".join(dt for dt, _ in US_SCALE_BACK_HIST)}) and Congress leaves it alone.
 
 AIR FORCES AND NAVIES
   Planes and ships per country (1954, 1963, 1968):

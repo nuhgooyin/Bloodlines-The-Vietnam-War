@@ -96,61 +96,6 @@ IC_vietnam_war_category = {
 		}
 	}
 
-	IC_usa_commit_combat_forces = {
-		icon = generic_military
-		allowed = { original_tag = USA }
-		visible = {
-			NOT = { has_global_flag = IC_done_usa_commit_combat_forces }
-			country_exists = RVN
-			NOT = { has_war_with = NLF }
-			NOT = { has_war_with = VIN }
-			NOT = { has_global_flag = IC_us_left_war }
-		}
-		available = {
-			IC_south_at_war = yes
-			OR = { has_global_flag = IC_done_usa_tonkin_resolution has_war_support > 0.5 }
-		}
-		cost = 50
-		fire_only_once = yes
-		complete_effect = {
-			IC_do_usa_commit_combat_forces = yes
-		}
-		ai_will_do = {
-			base = 0.2
-			modifier = { factor = 0 IC_hist_USA = yes }
-			modifier = { factor = 5 RVN = { surrender_progress > 0.1 } }
-			modifier = { factor = 3 RVN = { has_stability < 0.3 } }
-			modifier = { factor = 10 IC_USA_hawk = yes }
-			modifier = { factor = 0 IC_USA_dove = yes NOT = { RVN = { surrender_progress > 0.4 } } }
-		}
-	}
-
-	IC_usa_send_reinforcements = {
-		icon = generic_army_support
-		allowed = { original_tag = USA }
-		visible = {
-			IC_usa_fighting_in_vietnam = yes
-			check_variable = { IC_us_buildup < 4 }
-			NOT = { has_global_flag = IC_done_usa_vietnamization }
-		}
-		available = {
-			has_manpower > 30000
-		}
-		cost = 50
-		days_re_enable = 90
-		complete_effect = {
-			IC_do_usa_send_reinforcements = yes
-		}
-		ai_will_do = {
-			base = 1
-			modifier = { factor = 0 IC_hist_USA = yes }
-			modifier = { factor = 0 has_war_support < 0.3 NOT = { IC_USA_hawk = yes } }
-			modifier = { factor = 3 RVN = { surrender_progress > 0.1 } }
-			modifier = { factor = 3 IC_USA_hawk = yes }
-			modifier = { factor = 0.2 IC_USA_dove = yes }
-		}
-	}
-
 	IC_usa_rolling_thunder = {
 		icon = generic_air
 		allowed = { original_tag = USA }
@@ -161,6 +106,7 @@ IC_vietnam_war_category = {
 		}
 		available = {
 			has_global_flag = IC_done_usa_tonkin_resolution
+			custom_trigger_tooltip = { tooltip = IC_us_level_1_tt check_variable = { IC_us_commitment > 0 } }
 			OR = { VIN = { has_war_with = RVN } VIN = { has_war_with = USA } AND = { country_exists = NLF NLF = { has_war_with = RVN } } }
 		}
 		cost = 50
@@ -208,6 +154,7 @@ IC_vietnam_war_category = {
 		}
 		available = {
 			VIN = { has_war_with = USA }
+			custom_trigger_tooltip = { tooltip = IC_us_level_1_tt check_variable = { IC_us_commitment > 0 } }
 		}
 		cost = 50
 		fire_only_once = yes
@@ -234,6 +181,7 @@ IC_vietnam_war_category = {
 		available = {
 			VIN = { has_war_with = USA }
 			NOT = { IC_north_bombed = yes }
+			custom_trigger_tooltip = { tooltip = IC_us_level_1_tt check_variable = { IC_us_commitment > 0 } }
 		}
 		cost = 50
 		fire_only_once = yes
@@ -256,6 +204,7 @@ IC_vietnam_war_category = {
 		}
 		available = {
 			IC_usa_fighting_in_vietnam = yes
+			custom_trigger_tooltip = { tooltip = IC_us_level_1_tt check_variable = { IC_us_commitment > 0 } }
 			NLF = { NOT = { has_country_flag = IC_trail_interdicted } }
 		}
 		cost = 25
@@ -650,6 +599,163 @@ IC_vietnam_war_category = {
 		ai_will_do = {
 			base = 1
 			modifier = { factor = 0 IC_hist_SIA = yes }
+		}
+	}
+
+}
+
+IC_us_commitment_category = {
+	IC_usa_commit_combat_forces = {
+		icon = generic_military
+		allowed = { original_tag = USA }
+		visible = {
+			NOT = { has_global_flag = IC_done_usa_commit_combat_forces }
+			country_exists = RVN
+			NOT = { has_war_with = NLF }
+			NOT = { has_war_with = VIN }
+			NOT = { has_global_flag = IC_us_left_war }
+		}
+		available = {
+			IC_south_at_war = yes
+			OR = { has_global_flag = IC_done_usa_tonkin_resolution has_war_support > 0.5 }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			IC_do_usa_commit_combat_forces = yes
+		}
+		ai_will_do = {
+			base = 0.2
+			modifier = { factor = 0 IC_hist_USA = yes }
+			modifier = { factor = 5 RVN = { surrender_progress > 0.1 } }
+			modifier = { factor = 3 RVN = { has_stability < 0.3 } }
+			modifier = { factor = 10 IC_USA_hawk = yes }
+			modifier = { factor = 0 IC_USA_dove = yes NOT = { RVN = { surrender_progress > 0.4 } } }
+		}
+	}
+
+	IC_usa_escalate = {
+		icon = generic_army_support
+		allowed = { original_tag = USA }
+		visible = {
+			IC_usa_fighting_in_vietnam = yes
+			check_variable = { var = IC_us_commitment value = 1 compare = equals }
+		}
+		available = {
+			custom_trigger_tooltip = { tooltip = IC_us_ws_2_tt OR = { has_war_support > 0.3 hidden_trigger = { is_ai = yes IC_hist_USA = yes } } }
+			custom_trigger_tooltip = { tooltip = IC_us_cooldown_tt NOT = { has_country_flag = IC_commitment_changed } }
+		}
+		cost = 50
+		complete_effect = {
+			IC_do_usa_escalate = yes
+		}
+		ai_will_do = {
+			base = 0.5
+			modifier = { factor = 0 IC_hist_USA = yes }
+			modifier = { factor = 3 RVN = { surrender_progress > 0.1 } }
+			modifier = { factor = 5 IC_USA_hawk = yes }
+			modifier = { factor = 0 IC_USA_dove = yes }
+			modifier = { factor = 0.3 has_war_support < 0.4 }
+		}
+	}
+
+	IC_usa_full_commitment = {
+		icon = generic_military
+		allowed = { original_tag = USA }
+		visible = {
+			IC_usa_fighting_in_vietnam = yes
+			check_variable = { var = IC_us_commitment value = 2 compare = equals }
+		}
+		available = {
+			custom_trigger_tooltip = { tooltip = IC_us_ws_3_tt OR = { has_war_support > 0.35 hidden_trigger = { is_ai = yes IC_hist_USA = yes } } }
+			custom_trigger_tooltip = { tooltip = IC_us_cooldown_tt NOT = { has_country_flag = IC_commitment_changed } }
+		}
+		cost = 75
+		complete_effect = {
+			IC_do_usa_full_commitment = yes
+		}
+		ai_will_do = {
+			base = 0.3
+			modifier = { factor = 0 IC_hist_USA = yes }
+			modifier = { factor = 3 RVN = { surrender_progress > 0.15 } }
+			modifier = { factor = 5 IC_USA_hawk = yes }
+			modifier = { factor = 0 IC_USA_dove = yes }
+			modifier = { factor = 0.3 has_war_support < 0.45 }
+		}
+	}
+
+	IC_usa_total_war = {
+		icon = generic_break_treaty
+		allowed = { original_tag = USA }
+		visible = {
+			IC_usa_fighting_in_vietnam = yes
+			check_variable = { var = IC_us_commitment value = 3 compare = equals }
+		}
+		available = {
+			custom_trigger_tooltip = { tooltip = IC_us_ws_4_tt OR = { has_war_support > 0.5 hidden_trigger = { is_ai = yes IC_hist_USA = yes } } }
+			custom_trigger_tooltip = { tooltip = IC_us_cooldown_tt NOT = { has_country_flag = IC_commitment_changed } }
+		}
+		cost = 100
+		complete_effect = {
+			IC_do_usa_total_war = yes
+		}
+		ai_will_do = {
+			base = 0.05
+			modifier = { factor = 0 IC_hist_USA = yes }
+			modifier = { factor = 3 RVN = { surrender_progress > 0.2 } }
+			modifier = { factor = 5 IC_USA_hawk = yes }
+			modifier = { factor = 0 IC_USA_dove = yes }
+			modifier = { factor = 0.3 has_war_support < 0.6 }
+		}
+	}
+
+	IC_usa_scale_back = {
+		icon = generic_political_discourse
+		allowed = { original_tag = USA }
+		visible = {
+			IC_usa_fighting_in_vietnam = yes
+			check_variable = { IC_us_commitment > 1 }
+		}
+		available = {
+			custom_trigger_tooltip = { tooltip = IC_us_cooldown_tt NOT = { has_country_flag = IC_commitment_changed } }
+		}
+		cost = 0
+		complete_effect = {
+			IC_do_usa_scale_back = yes
+		}
+		ai_will_do = {
+			base = 0.05
+			modifier = { factor = 0 IC_hist_USA = yes }
+			modifier = { factor = 10 has_war_support < 0.25 }
+			modifier = { factor = 5 IC_USA_dove = yes }
+			modifier = { factor = 0 IC_USA_hawk = yes has_war_support > 0.15 }
+		}
+	}
+
+	IC_usa_send_reinforcements = {
+		icon = generic_army_support
+		allowed = { original_tag = USA }
+		visible = {
+			IC_usa_fighting_in_vietnam = yes
+			check_variable = { IC_us_buildup < 4 }
+			NOT = { has_global_flag = IC_done_usa_vietnamization }
+		}
+		available = {
+			has_manpower > 30000
+			custom_trigger_tooltip = { tooltip = IC_us_wave_step_tt OR = { AND = { check_variable = { var = IC_us_buildup value = 0 compare = equals } check_variable = { IC_us_commitment > 1 } } AND = { check_variable = { var = IC_us_buildup value = 1 compare = equals } check_variable = { IC_us_commitment > 1 } } AND = { check_variable = { var = IC_us_buildup value = 2 compare = equals } check_variable = { IC_us_commitment > 2 } } AND = { check_variable = { var = IC_us_buildup value = 3 compare = equals } check_variable = { IC_us_commitment > 2 } } } }
+		}
+		cost = 50
+		days_re_enable = 90
+		complete_effect = {
+			IC_do_usa_send_reinforcements = yes
+		}
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 IC_hist_USA = yes }
+			modifier = { factor = 0 has_war_support < 0.3 NOT = { IC_USA_hawk = yes } }
+			modifier = { factor = 3 RVN = { surrender_progress > 0.1 } }
+			modifier = { factor = 3 IC_USA_hawk = yes }
+			modifier = { factor = 0.2 IC_USA_dove = yes }
 		}
 	}
 

@@ -20,6 +20,10 @@ spriteTypes = {
 		texturefile = "gfx/event_pictures/report_event_generic_sign_treaty1.dds"
 	}
 	spriteType = {
+		name = "GFX_IC_event_congress"
+		texturefile = "gfx/event_pictures/report_event_generic_parliament.dds"
+	}
+	spriteType = {
 		name = "GFX_IC_event_coup"
 		texturefile = "gfx/event_pictures/report_event_1963_southcoup.dds"
 	}
