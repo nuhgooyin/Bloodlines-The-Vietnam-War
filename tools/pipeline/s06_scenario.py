@@ -10,18 +10,21 @@ import numpy as np
 from scipy import ndimage as ndi
 from cfg import *
 
+# name: the country's official name, as the game shows it (Dan, 11 Dec 2026); the Pathet Lao keep the name the movement gave
+# itself. file: the name of its history and country files, unchanged so that installed copies (with the starting
+# technologies retime_tech.py wrote) are updated in place, not duplicated.
 TAGS = {
-    "VIN": dict(name="North Vietnam", long="the Democratic Republic of Vietnam", adj="North Vietnamese", ideology="communism", color=(170, 40, 40), capital=(21.03, 105.85), pop=17.0e6, culture="asian"),
-    "RVN": dict(name="South Vietnam", long="the Republic of Vietnam", adj="South Vietnamese", ideology="neutrality", color=(226, 190, 40), capital=(10.78, 106.70), pop=14.5e6, culture="asian"),
-    "LAO": dict(name="Laos", long="the Kingdom of Laos", adj="Laotian", ideology="neutrality", color=(96, 150, 205), capital=(17.97, 102.60), pop=2.2e6, culture="asian"),
-    "PTL": dict(name="Pathet Lao", long="the Pathet Lao", adj="Pathet Lao", ideology="communism", color=(226, 120, 176), capital=(20.42, 104.05), pop=0.35e6, culture="asian"),
-    "CAM": dict(name="Cambodia", long="the Kingdom of Cambodia", adj="Cambodian", ideology="neutrality", color=(140, 100, 190), capital=(11.56, 104.92), pop=5.7e6, culture="asian"),
-    "SIA": dict(name="Thailand", long="the Kingdom of Thailand", adj="Thai", ideology="military", color=(80, 165, 110), capital=(13.75, 100.50), pop=27.0e6, culture="asian"),
-    "PRC": dict(name="China", long="the People's Republic of China", adj="Chinese", ideology="communism", color=(200, 90, 80), capital=(23.13, 113.26), pop=75.0e6, culture="asian"),
-    "USA": dict(name="United States", long="the United States of America", adj="American", ideology="democratic", color=(50, 80, 160), capital=None, capital_state_name="U.S. Pacific Bases", pop=3.0e6, culture="western_european"),
-    "NLF": dict(name="Viet Cong", long="the National Liberation Front of South Vietnam", adj="Viet Cong", ideology="communism", color=(150, 30, 90), capital=None, capital_state_name="War Zone C", pop=0, culture="asian"),
+    "VIN": dict(name="Democratic Republic of Vietnam", file="North Vietnam", long="the Democratic Republic of Vietnam", adj="North Vietnamese", ideology="communism", color=(170, 40, 40), capital=(21.03, 105.85), pop=17.0e6, culture="asian"),
+    "RVN": dict(name="Republic of Vietnam", file="South Vietnam", long="the Republic of Vietnam", adj="South Vietnamese", ideology="neutrality", color=(226, 190, 40), capital=(10.78, 106.70), pop=14.5e6, culture="asian"),
+    "LAO": dict(name="Kingdom of Laos", file="Laos", long="the Kingdom of Laos", adj="Laotian", ideology="neutrality", color=(96, 150, 205), capital=(17.97, 102.60), pop=2.2e6, culture="asian"),
+    "PTL": dict(name="Pathet Lao", file="Pathet Lao", long="the Pathet Lao", adj="Pathet Lao", ideology="communism", color=(226, 120, 176), capital=(20.42, 104.05), pop=0.35e6, culture="asian"),
+    "CAM": dict(name="Kingdom of Cambodia", file="Cambodia", long="the Kingdom of Cambodia", adj="Cambodian", ideology="neutrality", color=(140, 100, 190), capital=(11.56, 104.92), pop=5.7e6, culture="asian"),
+    "SIA": dict(name="Kingdom of Thailand", file="Thailand", long="the Kingdom of Thailand", adj="Thai", ideology="military", color=(80, 165, 110), capital=(13.75, 100.50), pop=27.0e6, culture="asian"),
+    "PRC": dict(name="People's Republic of China", file="China", long="the People's Republic of China", adj="Chinese", ideology="communism", color=(200, 90, 80), capital=(23.13, 113.26), pop=75.0e6, culture="asian"),
+    "USA": dict(name="United States of America", file="United States", long="the United States of America", adj="American", ideology="democratic", color=(50, 80, 160), capital=None, capital_state_name="U.S. Pacific Bases", pop=3.0e6, culture="western_european"),
+    "NLF": dict(name="National Liberation Front", file="Viet Cong", long="the National Liberation Front of South Vietnam", adj="Viet Cong", ideology="communism", color=(150, 30, 90), capital=None, capital_state_name="War Zone C", pop=0, culture="asian"),
     # the Khmer Rouge own nothing on any start date: a decision releases them in Ratanakiri from January 1968
-    "KHR": dict(name="Khmer Rouge", long="the Communist Party of Kampuchea", adj="Khmer Rouge", ideology="communism", color=(105, 30, 30), capital=None, capital_state_name="Ratanakiri", pop=0, culture="asian"),
+    "KHR": dict(name="Communist Party of Kampuchea", file="Khmer Rouge", long="the Communist Party of Kampuchea", adj="Khmer Rouge", ideology="communism", color=(105, 30, 30), capital=None, capital_state_name="Ratanakiri", pop=0, culture="asian"),
 }
 # countries that own land in the base geometry (NLF only owns land from 1963 on, through the scenario tables below)
 GEO_TAGS = ["VIN", "RVN", "LAO", "PTL", "CAM", "SIA", "PRC", "USA"]

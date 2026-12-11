@@ -967,14 +967,15 @@ def build(c):
               "if = { limit = { RVN = { has_war_with = VIN } } add_to_war = { targeted_alliance = RVN enemy = VIN hostility_reason = asked_to_join } }",
               "else = { add_to_war = { targeted_alliance = RVN enemy = NLF hostility_reason = asked_to_join } }", "}",
               "if = { limit = { country_exists = USA } USA = { IC_free_world_add_SIA = yes } }",
-              ] + spawns["SIA_cobras"][0],
+              ] + spawns["SIA_cobras"][0] + [f"add_manpower = -{spawns['SIA_cobras'][1]}"],
       ai_base=0.5, ai=["factor = 3 country_exists = USA USA = { check_variable = { IC_aid_SIA > 1 } }"])
     D("IC_sia_black_panthers", "SIA", W, "generic_military", "The Black Panther Division",
       "Replace the Cobras with a full volunteer division.",
       visible=[f"has_global_flag = {done('IC_sia_send_the_cobras')}", "NOT = { has_global_flag = IC_us_left_war }"],
       available=["OR = { has_war_with = VIN has_war_with = NLF }"], hist="1968.7.15",
       effect=['delete_units = { division_template = "RTA Volunteer Regiment" disband = yes }',
-              "if = { limit = { country_exists = USA } USA = { IC_free_world_add_SIA = yes } }"] + spawns["SIA_black_panthers"][0])   # the Cobras and the division at home (its regiments)
+              "if = { limit = { country_exists = USA } USA = { IC_free_world_add_SIA = yes } }"] + spawns["SIA_black_panthers"][0]
+             + [f"add_manpower = -{spawns['SIA_black_panthers'][1]}"])   # the Cobras go home (disbanded) and the division comes
 
     # ---------------------------------------------------------------- South Vietnam
     D("IC_rvn_break_the_sects", "RVN", SG, "generic_police_action", "Break the Sects",
@@ -1343,13 +1344,13 @@ def build(c):
                                   "random = {", "chance = 10", "set_country_flag = { flag = IC_coup_pending days = 60 value = 1 }",
                                   "country_event = { id = indochina.10 days = 7 }", "}", "}"]))
     # South Vietnam's AI army (war_data.RVN_ARMY): a regiment raised in Saigon whenever the capital is left empty, and new
-    # regiments from manpower and rifles the AI leaves unused. They start part-strength and fill up from the manpower pool
-    # and the stockpile, as trained units do.
+    # regiments from manpower and rifles the AI leaves unused. They start empty and fill up from South Vietnam's own manpower
+    # pool and stockpile, as trained units do: nothing is created for free.
     tmpl = ra["template"]
     tdef = [f'if = {{ limit = {{ NOT = {{ has_template = "{tmpl}" }} }}'] + [x for x in c.template_text("RVN", tmpl) if x] + ["}"]
 
     def raise_unit(strength):
-        return (f'create_unit = {{ division = "division_template = \\"{tmpl}\\" start_experience_factor = 0.1 '
+        return (f'create_unit = {{ division = "division_template = \\"{tmpl}\\" start_experience_factor = 0 '
                 f'start_equipment_factor = {strength} start_manpower_factor = {strength}" owner = RVN allow_spawning_on_enemy_provs = no }}')
 
     def raise_in_rear(strength):
@@ -1362,14 +1363,14 @@ def build(c):
         "# the AI: a regiment for an empty Saigon", "if = {", "limit = {", "is_ai = yes", "has_war = yes",
         f"{SAIGON} = {{ is_controlled_by = RVN }}", f"NOT = {{ divisions_in_state = {{ state = {SAIGON} size > 0 }} }}",
         f"NOT = {{ USA = {{ divisions_in_state = {{ state = {SAIGON} size > 0 }} }} }}", f"has_manpower > {ra['garrison_manpower']}", "}"]
-        + tdef + [f"{SAIGON} = {{ {raise_unit(ra['garrison_strength'])} }}",
+        + tdef + [f"{SAIGON} = {{ {raise_unit(ra['start_strength'])} }}",
                   log("[Root.GetName]: a regiment is raised to hold Saigon"), "}",
                   "# the AI: unused manpower and rifles become new regiments", "if = {", "limit = {", "is_ai = yes", "has_war = yes",
                   f"has_manpower > {ra['raise_manpower']}", f"has_equipment = {{ infantry_equipment > {ra['raise_rifles']} }}",
                   f"num_divisions < {ra['max_units']}", "}"]
-        + tdef + raise_in_rear(ra["raise_strength"])
+        + tdef + raise_in_rear(ra["start_strength"])
         + ["if = {", "limit = {", f"has_manpower > {ra['rich_manpower']}", f"has_equipment = {{ infantry_equipment > {ra['rich_rifles']} }}", "}"]
-        + raise_in_rear(ra["raise_strength"]) + ["}", log("[Root.GetName]: new regiments from unused manpower and rifles"), "}"]))
+        + raise_in_rear(ra["start_strength"]) + ["}", log("[Root.GetName]: new regiments from unused manpower and rifles"), "}"]))
     # North Vietnam under the bombs
     on_add("on_monthly_VIN", fmt(["# American bombing: something is hit every month, more at the higher steps of the American commitment",
                                   "if = {", "limit = { IC_north_bombed = yes }",

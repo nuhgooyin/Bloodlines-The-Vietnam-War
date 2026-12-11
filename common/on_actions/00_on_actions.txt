@@ -25,18 +25,20 @@ on_actions = {
 					PTL = { give_military_access = VIN give_military_access = NLF }
 					NLF = { set_province_controller = 852 set_province_controller = 859 set_province_controller = 864 set_province_controller = 866 set_province_controller = 868 set_province_controller = 874 set_province_controller = 879 set_province_controller = 895 set_province_controller = 904 set_province_controller = 907 }
 					NLF = { set_province_controller = 920 set_province_controller = 922 set_province_controller = 933 set_province_controller = 941 set_province_controller = 943 set_province_controller = 949 set_province_controller = 950 set_province_controller = 957 set_province_controller = 960 set_province_controller = 963 }
-					NLF = { set_province_controller = 967 set_province_controller = 971 set_province_controller = 972 set_province_controller = 974 set_province_controller = 979 set_province_controller = 985 set_province_controller = 986 set_province_controller = 1004 set_province_controller = 1024 set_province_controller = 1034 }
-					NLF = { set_province_controller = 1040 set_province_controller = 1045 set_province_controller = 1052 set_province_controller = 1055 set_province_controller = 1057 set_province_controller = 1063 set_province_controller = 1067 set_province_controller = 1279 set_province_controller = 1283 set_province_controller = 1289 }
-					NLF = { set_province_controller = 1297 set_province_controller = 1301 set_province_controller = 1304 set_province_controller = 1313 set_province_controller = 1314 set_province_controller = 1317 set_province_controller = 1318 set_province_controller = 1323 set_province_controller = 1324 set_province_controller = 1328 }
-					NLF = { set_province_controller = 1332 set_province_controller = 1333 set_province_controller = 1334 set_province_controller = 1339 set_province_controller = 1341 set_province_controller = 1425 set_province_controller = 1430 set_province_controller = 1436 set_province_controller = 1438 set_province_controller = 1440 }
-					NLF = { set_province_controller = 1442 set_province_controller = 1444 set_province_controller = 1445 set_province_controller = 1446 set_province_controller = 1447 set_province_controller = 1456 set_province_controller = 1461 set_province_controller = 1466 set_province_controller = 1472 set_province_controller = 1479 }
-					NLF = { set_province_controller = 1480 set_province_controller = 1490 set_province_controller = 1494 set_province_controller = 1495 set_province_controller = 1498 set_province_controller = 1500 set_province_controller = 1503 set_province_controller = 1505 set_province_controller = 1506 set_province_controller = 1509 }
-					NLF = { set_province_controller = 1510 set_province_controller = 1513 set_province_controller = 1517 set_province_controller = 1520 set_province_controller = 1522 set_province_controller = 1523 set_province_controller = 1524 set_province_controller = 1532 set_province_controller = 1534 set_province_controller = 1537 }
-					NLF = { set_province_controller = 1538 set_province_controller = 1539 set_province_controller = 1544 set_province_controller = 1545 set_province_controller = 1547 set_province_controller = 1548 set_province_controller = 1549 set_province_controller = 1552 set_province_controller = 1555 set_province_controller = 1556 }
-					NLF = { set_province_controller = 1558 set_province_controller = 1560 set_province_controller = 1561 set_province_controller = 1562 set_province_controller = 1563 set_province_controller = 1565 set_province_controller = 1578 set_province_controller = 1581 set_province_controller = 1582 set_province_controller = 1588 }
-					NLF = { set_province_controller = 1592 set_province_controller = 1596 set_province_controller = 1620 set_province_controller = 1622 set_province_controller = 1625 set_province_controller = 1626 set_province_controller = 1627 set_province_controller = 1631 set_province_controller = 1632 set_province_controller = 1642 }
-					NLF = { set_province_controller = 1643 set_province_controller = 1650 set_province_controller = 1655 set_province_controller = 1663 set_province_controller = 1665 set_province_controller = 1668 set_province_controller = 1670 set_province_controller = 1672 set_province_controller = 1673 set_province_controller = 1675 }
-					NLF = { set_province_controller = 1678 set_province_controller = 1682 set_province_controller = 1726 set_province_controller = 1727 set_province_controller = 1731 set_province_controller = 1732 set_province_controller = 1735 set_province_controller = 1738 set_province_controller = 1739 set_province_controller = 1741 }
+					NLF = { set_province_controller = 967 set_province_controller = 971 set_province_controller = 972 set_province_controller = 974 set_province_controller = 979 set_province_controller = 985 set_province_controller = 986 set_province_controller = 998 set_province_controller = 1004 set_province_controller = 1013 }
+					NLF = { set_province_controller = 1015 set_province_controller = 1017 set_province_controller = 1018 set_province_controller = 1024 set_province_controller = 1033 set_province_controller = 1034 set_province_controller = 1040 set_province_controller = 1045 set_province_controller = 1052 set_province_controller = 1055 }
+					NLF = { set_province_controller = 1057 set_province_controller = 1063 set_province_controller = 1067 set_province_controller = 1078 set_province_controller = 1086 set_province_controller = 1098 set_province_controller = 1111 set_province_controller = 1201 set_province_controller = 1208 set_province_controller = 1211 }
+					NLF = { set_province_controller = 1218 set_province_controller = 1231 set_province_controller = 1237 set_province_controller = 1242 set_province_controller = 1279 set_province_controller = 1283 set_province_controller = 1289 set_province_controller = 1297 set_province_controller = 1301 set_province_controller = 1304 }
+					NLF = { set_province_controller = 1313 set_province_controller = 1314 set_province_controller = 1317 set_province_controller = 1318 set_province_controller = 1323 set_province_controller = 1324 set_province_controller = 1328 set_province_controller = 1332 set_province_controller = 1333 set_province_controller = 1334 }
+					NLF = { set_province_controller = 1339 set_province_controller = 1341 set_province_controller = 1425 set_province_controller = 1430 set_province_controller = 1436 set_province_controller = 1438 set_province_controller = 1440 set_province_controller = 1442 set_province_controller = 1444 set_province_controller = 1445 }
+					NLF = { set_province_controller = 1446 set_province_controller = 1447 set_province_controller = 1456 set_province_controller = 1461 set_province_controller = 1466 set_province_controller = 1472 set_province_controller = 1479 set_province_controller = 1480 set_province_controller = 1490 set_province_controller = 1494 }
+					NLF = { set_province_controller = 1495 set_province_controller = 1498 set_province_controller = 1500 set_province_controller = 1503 set_province_controller = 1505 set_province_controller = 1506 set_province_controller = 1509 set_province_controller = 1510 set_province_controller = 1513 set_province_controller = 1517 }
+					NLF = { set_province_controller = 1520 set_province_controller = 1522 set_province_controller = 1523 set_province_controller = 1524 set_province_controller = 1532 set_province_controller = 1534 set_province_controller = 1537 set_province_controller = 1538 set_province_controller = 1539 set_province_controller = 1544 }
+					NLF = { set_province_controller = 1545 set_province_controller = 1547 set_province_controller = 1548 set_province_controller = 1549 set_province_controller = 1552 set_province_controller = 1555 set_province_controller = 1556 set_province_controller = 1558 set_province_controller = 1560 set_province_controller = 1561 }
+					NLF = { set_province_controller = 1562 set_province_controller = 1563 set_province_controller = 1565 set_province_controller = 1578 set_province_controller = 1581 set_province_controller = 1582 set_province_controller = 1588 set_province_controller = 1592 set_province_controller = 1596 set_province_controller = 1620 }
+					NLF = { set_province_controller = 1622 set_province_controller = 1625 set_province_controller = 1626 set_province_controller = 1627 set_province_controller = 1631 set_province_controller = 1632 set_province_controller = 1642 set_province_controller = 1643 set_province_controller = 1650 set_province_controller = 1655 }
+					NLF = { set_province_controller = 1663 set_province_controller = 1665 set_province_controller = 1668 set_province_controller = 1670 set_province_controller = 1672 set_province_controller = 1673 set_province_controller = 1675 set_province_controller = 1678 set_province_controller = 1682 set_province_controller = 1726 }
+					NLF = { set_province_controller = 1727 set_province_controller = 1731 set_province_controller = 1732 set_province_controller = 1735 set_province_controller = 1738 set_province_controller = 1739 set_province_controller = 1741 }
 					VIN = { load_oob = "VIN_1963_field" }
 					NLF = { load_oob = "NLF_1963" }
 				}
@@ -61,19 +63,21 @@ on_actions = {
 					NLF = { set_province_controller = 852 set_province_controller = 868 set_province_controller = 874 set_province_controller = 879 set_province_controller = 880 set_province_controller = 882 set_province_controller = 887 set_province_controller = 892 set_province_controller = 895 set_province_controller = 897 }
 					NLF = { set_province_controller = 904 set_province_controller = 907 set_province_controller = 910 set_province_controller = 920 set_province_controller = 922 set_province_controller = 933 set_province_controller = 941 set_province_controller = 943 set_province_controller = 949 set_province_controller = 950 }
 					NLF = { set_province_controller = 956 set_province_controller = 957 set_province_controller = 960 set_province_controller = 963 set_province_controller = 967 set_province_controller = 971 set_province_controller = 972 set_province_controller = 974 set_province_controller = 979 set_province_controller = 985 }
-					NLF = { set_province_controller = 986 set_province_controller = 996 set_province_controller = 1004 set_province_controller = 1010 set_province_controller = 1021 set_province_controller = 1024 set_province_controller = 1028 set_province_controller = 1034 set_province_controller = 1040 set_province_controller = 1045 }
-					NLF = { set_province_controller = 1052 set_province_controller = 1055 set_province_controller = 1057 set_province_controller = 1063 set_province_controller = 1067 set_province_controller = 1083 set_province_controller = 1100 set_province_controller = 1102 set_province_controller = 1119 set_province_controller = 1279 }
-					NLF = { set_province_controller = 1283 set_province_controller = 1289 set_province_controller = 1297 set_province_controller = 1301 set_province_controller = 1304 set_province_controller = 1312 set_province_controller = 1313 set_province_controller = 1314 set_province_controller = 1317 set_province_controller = 1318 }
-					NLF = { set_province_controller = 1322 set_province_controller = 1323 set_province_controller = 1324 set_province_controller = 1328 set_province_controller = 1331 set_province_controller = 1332 set_province_controller = 1333 set_province_controller = 1334 set_province_controller = 1339 set_province_controller = 1341 }
-					NLF = { set_province_controller = 1344 set_province_controller = 1425 set_province_controller = 1430 set_province_controller = 1436 set_province_controller = 1438 set_province_controller = 1440 set_province_controller = 1442 set_province_controller = 1444 set_province_controller = 1445 set_province_controller = 1446 }
-					NLF = { set_province_controller = 1447 set_province_controller = 1456 set_province_controller = 1461 set_province_controller = 1466 set_province_controller = 1472 set_province_controller = 1479 set_province_controller = 1480 set_province_controller = 1490 set_province_controller = 1494 set_province_controller = 1495 }
-					NLF = { set_province_controller = 1498 set_province_controller = 1500 set_province_controller = 1503 set_province_controller = 1505 set_province_controller = 1506 set_province_controller = 1509 set_province_controller = 1510 set_province_controller = 1513 set_province_controller = 1517 set_province_controller = 1520 }
-					NLF = { set_province_controller = 1522 set_province_controller = 1523 set_province_controller = 1524 set_province_controller = 1532 set_province_controller = 1534 set_province_controller = 1537 set_province_controller = 1538 set_province_controller = 1539 set_province_controller = 1544 set_province_controller = 1545 }
-					NLF = { set_province_controller = 1547 set_province_controller = 1548 set_province_controller = 1549 set_province_controller = 1552 set_province_controller = 1555 set_province_controller = 1556 set_province_controller = 1558 set_province_controller = 1560 set_province_controller = 1561 set_province_controller = 1562 }
-					NLF = { set_province_controller = 1563 set_province_controller = 1565 set_province_controller = 1578 set_province_controller = 1581 set_province_controller = 1582 set_province_controller = 1588 set_province_controller = 1592 set_province_controller = 1596 set_province_controller = 1620 set_province_controller = 1622 }
-					NLF = { set_province_controller = 1625 set_province_controller = 1626 set_province_controller = 1627 set_province_controller = 1631 set_province_controller = 1632 set_province_controller = 1642 set_province_controller = 1643 set_province_controller = 1650 set_province_controller = 1655 set_province_controller = 1663 }
-					NLF = { set_province_controller = 1665 set_province_controller = 1668 set_province_controller = 1670 set_province_controller = 1672 set_province_controller = 1673 set_province_controller = 1675 set_province_controller = 1678 set_province_controller = 1682 set_province_controller = 1726 set_province_controller = 1727 }
-					NLF = { set_province_controller = 1731 set_province_controller = 1732 set_province_controller = 1735 set_province_controller = 1738 set_province_controller = 1739 set_province_controller = 1741 }
+					NLF = { set_province_controller = 986 set_province_controller = 996 set_province_controller = 998 set_province_controller = 1004 set_province_controller = 1010 set_province_controller = 1013 set_province_controller = 1015 set_province_controller = 1017 set_province_controller = 1018 set_province_controller = 1021 }
+					NLF = { set_province_controller = 1024 set_province_controller = 1028 set_province_controller = 1033 set_province_controller = 1034 set_province_controller = 1040 set_province_controller = 1045 set_province_controller = 1052 set_province_controller = 1055 set_province_controller = 1057 set_province_controller = 1063 }
+					NLF = { set_province_controller = 1067 set_province_controller = 1078 set_province_controller = 1083 set_province_controller = 1086 set_province_controller = 1098 set_province_controller = 1100 set_province_controller = 1102 set_province_controller = 1111 set_province_controller = 1119 set_province_controller = 1201 }
+					NLF = { set_province_controller = 1208 set_province_controller = 1211 set_province_controller = 1218 set_province_controller = 1231 set_province_controller = 1237 set_province_controller = 1242 set_province_controller = 1279 set_province_controller = 1283 set_province_controller = 1289 set_province_controller = 1297 }
+					NLF = { set_province_controller = 1301 set_province_controller = 1304 set_province_controller = 1312 set_province_controller = 1313 set_province_controller = 1314 set_province_controller = 1317 set_province_controller = 1318 set_province_controller = 1322 set_province_controller = 1323 set_province_controller = 1324 }
+					NLF = { set_province_controller = 1328 set_province_controller = 1331 set_province_controller = 1332 set_province_controller = 1333 set_province_controller = 1334 set_province_controller = 1339 set_province_controller = 1341 set_province_controller = 1344 set_province_controller = 1425 set_province_controller = 1430 }
+					NLF = { set_province_controller = 1436 set_province_controller = 1438 set_province_controller = 1440 set_province_controller = 1442 set_province_controller = 1444 set_province_controller = 1445 set_province_controller = 1446 set_province_controller = 1447 set_province_controller = 1456 set_province_controller = 1461 }
+					NLF = { set_province_controller = 1466 set_province_controller = 1472 set_province_controller = 1479 set_province_controller = 1480 set_province_controller = 1490 set_province_controller = 1494 set_province_controller = 1495 set_province_controller = 1498 set_province_controller = 1500 set_province_controller = 1503 }
+					NLF = { set_province_controller = 1505 set_province_controller = 1506 set_province_controller = 1509 set_province_controller = 1510 set_province_controller = 1513 set_province_controller = 1517 set_province_controller = 1520 set_province_controller = 1522 set_province_controller = 1523 set_province_controller = 1524 }
+					NLF = { set_province_controller = 1532 set_province_controller = 1534 set_province_controller = 1537 set_province_controller = 1538 set_province_controller = 1539 set_province_controller = 1544 set_province_controller = 1545 set_province_controller = 1547 set_province_controller = 1548 set_province_controller = 1549 }
+					NLF = { set_province_controller = 1552 set_province_controller = 1555 set_province_controller = 1556 set_province_controller = 1558 set_province_controller = 1560 set_province_controller = 1561 set_province_controller = 1562 set_province_controller = 1563 set_province_controller = 1565 set_province_controller = 1578 }
+					NLF = { set_province_controller = 1581 set_province_controller = 1582 set_province_controller = 1588 set_province_controller = 1592 set_province_controller = 1596 set_province_controller = 1620 set_province_controller = 1622 set_province_controller = 1625 set_province_controller = 1626 set_province_controller = 1627 }
+					NLF = { set_province_controller = 1631 set_province_controller = 1632 set_province_controller = 1642 set_province_controller = 1643 set_province_controller = 1650 set_province_controller = 1655 set_province_controller = 1663 set_province_controller = 1665 set_province_controller = 1668 set_province_controller = 1670 }
+					NLF = { set_province_controller = 1672 set_province_controller = 1673 set_province_controller = 1675 set_province_controller = 1678 set_province_controller = 1682 set_province_controller = 1726 set_province_controller = 1727 set_province_controller = 1731 set_province_controller = 1732 set_province_controller = 1735 }
+					NLF = { set_province_controller = 1738 set_province_controller = 1739 set_province_controller = 1741 }
 					LAO = { set_province_controller = 2250 set_province_controller = 2262 set_province_controller = 2294 set_province_controller = 2557 set_province_controller = 2566 set_province_controller = 2578 set_province_controller = 2580 set_province_controller = 2588 }
 					VIN = { load_oob = "VIN_1968_field" }
 					NLF = { load_oob = "NLF_1968" }
@@ -229,6 +233,9 @@ on_actions = {
 			if = { limit = { check_variable = { global.IC_ba_wait_hiep_duc > 0 } } subtract_from_variable = { global.IC_ba_wait_hiep_duc = 1 } }
 			if = { limit = { check_variable = { global.IC_ba_wait_quang_duc > 0 } } subtract_from_variable = { global.IC_ba_wait_quang_duc = 1 } }
 			if = { limit = { check_variable = { global.IC_ba_wait_binh_long > 0 } } subtract_from_variable = { global.IC_ba_wait_binh_long = 1 } }
+			if = { limit = { check_variable = { global.IC_ba_wait_dak_to > 0 } } subtract_from_variable = { global.IC_ba_wait_dak_to = 1 } }
+			if = { limit = { check_variable = { global.IC_ba_wait_duc_co > 0 } } subtract_from_variable = { global.IC_ba_wait_duc_co = 1 } }
+			if = { limit = { check_variable = { global.IC_ba_wait_darlac > 0 } } subtract_from_variable = { global.IC_ba_wait_darlac = 1 } }
 			# Local recruitment: a base area whose heart the Viet Cong still hold raises a local-force battalion,
 			# at most one every 3 months, for 1000 manpower. Cut-off units cannot be reinforced, so this is
 			# how the pockets replace their losses.
@@ -504,6 +511,36 @@ on_actions = {
 					add_manpower = -1000
 					set_variable = { global.IC_ba_wait_binh_long = 3 }
 				}
+				if = {
+					limit = {
+						controls_province = 998
+						has_manpower > 999
+						check_variable = { global.IC_ba_wait_dak_to < 1 }
+					}
+					load_oob = "NLF_recruit_dak_to"
+					add_manpower = -1000
+					set_variable = { global.IC_ba_wait_dak_to = 3 }
+				}
+				if = {
+					limit = {
+						controls_province = 1111
+						has_manpower > 999
+						check_variable = { global.IC_ba_wait_duc_co < 1 }
+					}
+					load_oob = "NLF_recruit_duc_co"
+					add_manpower = -1000
+					set_variable = { global.IC_ba_wait_duc_co = 3 }
+				}
+				if = {
+					limit = {
+						controls_province = 1201
+						has_manpower > 999
+						check_variable = { global.IC_ba_wait_darlac < 1 }
+					}
+					load_oob = "NLF_recruit_darlac"
+					add_manpower = -1000
+					set_variable = { global.IC_ba_wait_darlac = 3 }
+				}
 			}
 			# the Sihanouk trail: Chinese weapons through Sihanoukville while Cambodia allows it
 			if = {
@@ -624,7 +661,7 @@ on_actions = {
 						}
 					}
 				}
-				50 = { create_unit = { division = "division_template = \"ARVN Infantry Regiment\" start_experience_factor = 0.1 start_equipment_factor = 0.5 start_manpower_factor = 0.5" owner = RVN allow_spawning_on_enemy_provs = no } }
+				50 = { create_unit = { division = "division_template = \"ARVN Infantry Regiment\" start_experience_factor = 0 start_equipment_factor = 0.01 start_manpower_factor = 0.01" owner = RVN allow_spawning_on_enemy_provs = no } }
 				log = "[GetDateText]: [Root.GetName]: a regiment is raised to hold Saigon"
 			}
 			# the AI: unused manpower and rifles become new regiments
@@ -649,17 +686,17 @@ on_actions = {
 						}
 					}
 				}
-				if = { limit = { 50 = { is_controlled_by = RVN } } 50 = { create_unit = { division = "division_template = \"ARVN Infantry Regiment\" start_experience_factor = 0.1 start_equipment_factor = 0.3 start_manpower_factor = 0.3" owner = RVN allow_spawning_on_enemy_provs = no } } }
-				else_if = { limit = { any_state = { is_core_of = RVN is_controlled_by = RVN } } random_state = { limit = { is_core_of = RVN is_controlled_by = RVN } create_unit = { division = "division_template = \"ARVN Infantry Regiment\" start_experience_factor = 0.1 start_equipment_factor = 0.3 start_manpower_factor = 0.3" owner = RVN allow_spawning_on_enemy_provs = no } } }
-				else = { capital_scope = { create_unit = { division = "division_template = \"ARVN Infantry Regiment\" start_experience_factor = 0.1 start_equipment_factor = 0.3 start_manpower_factor = 0.3" owner = RVN allow_spawning_on_enemy_provs = no } } }
+				if = { limit = { 50 = { is_controlled_by = RVN } } 50 = { create_unit = { division = "division_template = \"ARVN Infantry Regiment\" start_experience_factor = 0 start_equipment_factor = 0.01 start_manpower_factor = 0.01" owner = RVN allow_spawning_on_enemy_provs = no } } }
+				else_if = { limit = { any_state = { is_core_of = RVN is_controlled_by = RVN } } random_state = { limit = { is_core_of = RVN is_controlled_by = RVN } create_unit = { division = "division_template = \"ARVN Infantry Regiment\" start_experience_factor = 0 start_equipment_factor = 0.01 start_manpower_factor = 0.01" owner = RVN allow_spawning_on_enemy_provs = no } } }
+				else = { capital_scope = { create_unit = { division = "division_template = \"ARVN Infantry Regiment\" start_experience_factor = 0 start_equipment_factor = 0.01 start_manpower_factor = 0.01" owner = RVN allow_spawning_on_enemy_provs = no } } }
 				if = {
 					limit = {
 						has_manpower > 60000
 						has_equipment = { infantry_equipment > 3000 }
 					}
-					if = { limit = { 50 = { is_controlled_by = RVN } } 50 = { create_unit = { division = "division_template = \"ARVN Infantry Regiment\" start_experience_factor = 0.1 start_equipment_factor = 0.3 start_manpower_factor = 0.3" owner = RVN allow_spawning_on_enemy_provs = no } } }
-					else_if = { limit = { any_state = { is_core_of = RVN is_controlled_by = RVN } } random_state = { limit = { is_core_of = RVN is_controlled_by = RVN } create_unit = { division = "division_template = \"ARVN Infantry Regiment\" start_experience_factor = 0.1 start_equipment_factor = 0.3 start_manpower_factor = 0.3" owner = RVN allow_spawning_on_enemy_provs = no } } }
-					else = { capital_scope = { create_unit = { division = "division_template = \"ARVN Infantry Regiment\" start_experience_factor = 0.1 start_equipment_factor = 0.3 start_manpower_factor = 0.3" owner = RVN allow_spawning_on_enemy_provs = no } } }
+					if = { limit = { 50 = { is_controlled_by = RVN } } 50 = { create_unit = { division = "division_template = \"ARVN Infantry Regiment\" start_experience_factor = 0 start_equipment_factor = 0.01 start_manpower_factor = 0.01" owner = RVN allow_spawning_on_enemy_provs = no } } }
+					else_if = { limit = { any_state = { is_core_of = RVN is_controlled_by = RVN } } random_state = { limit = { is_core_of = RVN is_controlled_by = RVN } create_unit = { division = "division_template = \"ARVN Infantry Regiment\" start_experience_factor = 0 start_equipment_factor = 0.01 start_manpower_factor = 0.01" owner = RVN allow_spawning_on_enemy_provs = no } } }
+					else = { capital_scope = { create_unit = { division = "division_template = \"ARVN Infantry Regiment\" start_experience_factor = 0 start_equipment_factor = 0.01 start_manpower_factor = 0.01" owner = RVN allow_spawning_on_enemy_provs = no } } }
 				}
 				log = "[GetDateText]: [Root.GetName]: new regiments from unused manpower and rifles"
 			}

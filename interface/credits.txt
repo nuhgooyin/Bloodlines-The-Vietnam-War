@@ -38,16 +38,16 @@ Bookmark and event pictures
 1 January 1968
 
 #Countries
-North Vietnam
-South Vietnam
-Viet Cong
-Laos
+Democratic Republic of Vietnam
+Republic of Vietnam
+National Liberation Front
+Kingdom of Laos
 Pathet Lao
-Cambodia
-Khmer Rouge
-Thailand
-China
-United States
+Kingdom of Cambodia
+Communist Party of Kampuchea
+Kingdom of Thailand
+People's Republic of China
+United States of America
 
 #Hearts of Iron IV
 Paradox Development Studio

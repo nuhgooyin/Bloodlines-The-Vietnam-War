@@ -311,6 +311,34 @@ units = {
 		start_experience_factor = 0.4
 		start_equipment_factor = 1.0
 	}
+	division = {
+		name = "Dak To Highlands Local Force"
+		location = 998
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Duc Co Border Local Force"
+		location = 1111
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Darlac Border Local Force"
+		location = 1201
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "Darlac Border Local Force 2"
+		location = 1201
+		division_template = "Local Force Battalion"
+		start_experience_factor = 0.4
+		start_equipment_factor = 1.0
+	}
 }
 
 instant_effect = {

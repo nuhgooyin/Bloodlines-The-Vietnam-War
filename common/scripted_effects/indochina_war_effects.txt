@@ -1197,6 +1197,9 @@ IC_do_vin_general_offensive = {
 	if = { limit = { NLF = { controls_province = 960 } } NLF = { load_oob = "NLF_recruit_hiep_duc" } }
 	if = { limit = { NLF = { controls_province = 1289 } } NLF = { load_oob = "NLF_recruit_quang_duc" } }
 	if = { limit = { NLF = { controls_province = 1322 } } NLF = { load_oob = "NLF_recruit_binh_long" } }
+	if = { limit = { NLF = { controls_province = 998 } } NLF = { load_oob = "NLF_recruit_dak_to" } }
+	if = { limit = { NLF = { controls_province = 1111 } } NLF = { load_oob = "NLF_recruit_duc_co" } }
+	if = { limit = { NLF = { controls_province = 1201 } } NLF = { load_oob = "NLF_recruit_darlac" } }
 	news_event = { id = indochina.20 hours = 6 }
 	if = { limit = { country_exists = USA USA = { IC_usa_fighting_in_vietnam = yes } } USA = { country_event = { id = indochina.21 days = 3 } } }
 	RVN = { country_event = { id = indochina.22 days = 7 } }
@@ -1277,6 +1280,7 @@ IC_do_sia_send_the_cobras = {
 	else_if = { limit = { 50 = { controller = { OR = { tag = SIA is_in_faction_with = SIA } } } } 50 = { create_unit = { division = "name = \"Queen's Cobras Regiment\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
 	else_if = { limit = { any_state = { is_core_of = RVN controller = { OR = { tag = SIA is_in_faction_with = SIA } } } } random_state = { limit = { is_core_of = RVN controller = { OR = { tag = SIA is_in_faction_with = SIA } } } create_unit = { division = "name = \"Queen's Cobras Regiment\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
 	else = { capital_scope = { create_unit = { division = "name = \"Queen's Cobras Regiment\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
+	add_manpower = -3500
 	set_global_flag = IC_done_sia_send_the_cobras
 	log = "[GetDateText]: [Root.GetName]: IC_sia_send_the_cobras"
 }
@@ -1307,6 +1311,7 @@ IC_do_sia_black_panthers = {
 	else_if = { limit = { 50 = { controller = { OR = { tag = SIA is_in_faction_with = SIA } } } } 50 = { create_unit = { division = "name = \"3rd Regiment, Black Panther Division\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
 	else_if = { limit = { any_state = { is_core_of = RVN controller = { OR = { tag = SIA is_in_faction_with = SIA } } } } random_state = { limit = { is_core_of = RVN controller = { OR = { tag = SIA is_in_faction_with = SIA } } } create_unit = { division = "name = \"3rd Regiment, Black Panther Division\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
 	else = { capital_scope = { create_unit = { division = "name = \"3rd Regiment, Black Panther Division\" division_template = \"RTA Volunteer Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0" owner = SIA allow_spawning_on_enemy_provs = no } } }
+	add_manpower = -10500
 	set_global_flag = IC_done_sia_black_panthers
 	log = "[GetDateText]: [Root.GetName]: IC_sia_black_panthers"
 }

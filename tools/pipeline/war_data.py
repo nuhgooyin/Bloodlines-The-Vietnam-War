@@ -202,18 +202,18 @@ FREE_WORLD_CLOSED = ("LAO", "CAM")   # never invited and never asking (the AI): 
 # ------------------------------------------------------------------ South Vietnam's AI army (Dan, 11 Dec 2026)
 # Dan's 1963 game: the AI left Saigon empty, and sat on its manpower and rifles without training anything. The AI
 # strategies (war.py) ask for a garrison in Saigon and for more units; while that AI is at war, monthly checks back them
-# up. New regiments start part-strength and fill up from the manpower pool and the stockpile, as trained units do.
+# up. Nothing is given away (Dan asked, 11 Dec): a new regiment starts empty (start_strength) and fills up from South
+# Vietnam's own manpower pool and stockpile, as a trained unit does.
 RVN_ARMY = dict(
     template="ARVN Infantry Regiment",
     saigon_buffer=0.04,           # put_unit_buffers: the share of the army the AI keeps in the Saigon state
     wanted_divisions=100,         # ai_wanted_divisions_factor: +100 % units wanted while at war
     garrison_manpower=5000,       # a regiment is raised in Saigon when no South Vietnamese or American unit is there
-    garrison_strength=0.5,        # ... at half strength
     raise_manpower=25000,         # new regiments only from manpower beyond this reserve
     raise_rifles=1000,            # ... and infantry equipment beyond this
     rich_manpower=60000,          # two a month above these
     rich_rifles=3000,
-    raise_strength=0.3,           # start at 30 % of manpower and equipment
+    start_strength=0.01,          # share of manpower and equipment a new regiment starts with (the rest comes from the pool)
     max_units=150,                # no new regiments at or above this many units
 )
 

@@ -701,6 +701,12 @@ BASE_AREAS = [
     ("hiep_duc", "Hiep Duc", [(15.55, 108.05, 12)], [D63, D68]),
     ("quang_duc", "Quang Duc Border", [(12.25, 107.45, 16)], [D63, D68]),
     ("binh_long", "Binh Long Border", [(11.80, 106.55, 14)], [D68]),
+    # the Cambodian border of the highlands, where the trail came out of Laos and Cambodia (Dan, 11 Dec 2026): the hills of
+    # Dak To and Ben Het below the tri-border, the border west of Pleiku around Duc Co, and the Darlac border along the Srepok.
+    # Listed last, so they take no province from the areas above and are served last when manpower is short.
+    ("dak_to", "Dak To Highlands", [(14.66, 107.68, 14)], [D63, D68]),
+    ("duc_co", "Duc Co Border", [(13.85, 107.63, 12)], [D63, D68]),
+    ("darlac", "Darlac Border", [(12.92, 107.72, 16)], [D63, D68]),
 ]
 POCKET_RADIUS_SCALE = 1.35     # one knob to grow or shrink every base area
 

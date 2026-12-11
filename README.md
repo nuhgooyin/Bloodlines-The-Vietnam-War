@@ -94,7 +94,7 @@ THE THREE BOOKMARKS
                               in Phongsaly and Sam Neua; the French Expeditionary Corps and the sect
                               armies still in the South. The whole war lies ahead (see THE WAR).
   Fall of Diem, 1 Oct 1963    The Viet Cong (own country, tag NLF) hold War Zone C and the U Minh forest
-                              and 22 base areas (140 provinces) scattered across the South;
+                              and 25 base areas (157 provinces) scattered across the South;
                               they are at war with South Vietnam.
                               The Pathet Lao, holding the Plain of Jars and the trail, are at war with Laos.
                               North Vietnam and the United States are not at war yet: each has a decision
@@ -109,7 +109,7 @@ THE THREE BOOKMARKS
                               makes it the Khmer Republic and takes it into South Vietnam's war (the Khmer
                               Rouge rise with it if they have not already).
   Viet Cong base areas        Pockets of Viet Cong-held provinces inside South Vietnam, after period maps of
-                              their war zones and base areas: 22 in 1963, 26 in 1968 (156 provinces), and the
+                              their war zones and base areas: 25 in 1963, 29 in 1968 (173 provinces), and the
                               first 5 when North Vietnam founds the NLF in the 1954 game. Each starts with one
                               to three local-force battalions. What keeps them alive:
                               - the guerrilla battalion (ic_guerrilla): cheap, light on supply, strong
@@ -128,7 +128,7 @@ THE THREE BOOKMARKS
                                 United States) explain the rule;
                               - more state supply in the countryside (shared by everyone in a state,
                                 split by who holds its provinces).
-  Units on the map: 125 (1954), 205 (1963), 282 (1968). They are brigades and regiments of
+  Units on the map: 125 (1954), 209 (1963), 286 (1968). They are brigades and regiments of
   3-4 battalions (about a third of a division; the game still calls them divisions): each division of the period is
   there as its brigades or regiments. The full list, with locations, is in order_of_battle.csv next to this file.
 

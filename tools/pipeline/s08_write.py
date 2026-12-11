@@ -491,7 +491,7 @@ type={{
     # =============================== countries ==========================================================
     tag_lines, color_lines = [], []
     for tag, d in TAGS.items():
-        fname = d["name"]
+        fname = d["file"]
         tag_lines.append(f'{tag} = "countries/{fname}.txt"')
         r, g, b = d["color"]
         gc = "asian" if d["culture"] == "asian" else "western_european"
@@ -728,7 +728,7 @@ type={{
             b += ["\t" + x for x in forces.history_lines(tag, d_)]
             h += [f"{d_} = {{"] + b + ["}", ""]
             prev = d_
-        w(f"history/countries/{tag} - {d['name']}.txt", "\n".join(h), crlf=True)
+        w(f"history/countries/{tag} - {d['file']}.txt", "\n".join(h), crlf=True)
 
     # =============================== bookmarks ===========================================================
     bm = ["bookmarks = {"]
@@ -1246,7 +1246,7 @@ end
         loc(k, v)
         loc(k + "_desc", "Placeholder focus for the map sandbox.")
     for t_ in ("VIN", "RVN", "USA", "NLF"):
-        loc(f"difficulty_adjustment_{t_.lower()}", f"Strengthen {TAGS[t_]['name']}")
+        loc(f"difficulty_adjustment_{t_.lower()}", f"Strengthen {TAGS[t_]['long']}")
     assert not clashes, f"localisation keys given two different texts: {sorted(set(clashes))}"
     text = "\n".join(L) + "\n"
     w("localisation/english/replace/indochina_map_l_english.yml", text, bom=True)
